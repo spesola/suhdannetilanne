@@ -1096,6 +1096,9 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
 .clog .cp { color: var(--q-up); } .clog .cm { color: var(--q-down); }
 #chg.updd { width: min(880px, calc(100vw - 24px)); height: min(720px, calc(100vh - 48px)); }
 @media (max-width: 560px) { .clog th:nth-child(3), .clog td:nth-child(3), .clog .yy { display: none; } .clog { font-size: .78rem; } .clog td, .clog th { padding-right: 6px; } .clog .n { padding-left: 6px; } }
+/* ?luonnos, D: kuvioiden ja kartan erottelu yläviivalla ja lyhyellä tummalla aksentilla */
+html.luonnos .card { border-top: 1px solid var(--line); position: relative; }
+html.luonnos .card::before { content: ""; position: absolute; left: 0; top: -1px; width: 36px; height: 2px; background: var(--fg); }
 </style>
 
 <header class="topbar">
@@ -1257,6 +1260,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
   /* ---------- liike (pois, jos käyttäjä on vähentänyt liikettä) ---------- */
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)"), motion = () => !RMQ.matches;
   let scrubbing = false, scrubT = 0, scrubRaf = 0;   // aikavalitsimen veto käynnissä
+  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt kuvioiden yläviiva ja aksentti, D)
   const LUONNOS = !new URLSearchParams(location.search).has("vanha"),   /* suhdanneaalto käyttöön 24.11.2026; ?vanha näyttää edellisen etusivun */ VAIHEET = new URLSearchParams(location.search).has("vaiheet"); let PHMAP = null;   // luonnos (?luonnos): kokonaisindikaattorin laskuvaiheiden varjostus aikasarjoihin, ei vielä käytössä
   const ANIM = new Map();                                            // kerran animoidut: näkymä + kortin otsikko -> "done" tai "pend" (odottaa vieritystä; uudelleenpiirretty kortti perii tilan)
   let rvIO = null, animQ = 0;
