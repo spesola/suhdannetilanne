@@ -1,0 +1,44 @@
+# Ohjeet Claudelle: suhdannetilanne.fi
+
+Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista tilastoista. Repo on julkinen: älä kirjoita tänne, commit-viesteihin tai sivulle henkilötietoja, sähköpostiosoitteita tai viittauksia ylläpitäjän työnantajaan.
+
+## Rakenne
+- `series.json`: sarjat (lähde, muunnokset), välilehdet (`sets`), kuviot (`charts`), taulukot ja tekstit.
+- `pipeline.R`: hakee datan, laskee ja kirjoittaa `clock.json`. Tarkistukset kerätään `CHECKS`-listaan (`meta.checks`).
+- `clock_template.html`: koko sivu (CSS + JS) yhdessä tiedostossa. Data upotetaan paikkaan `__DATA__`, git-loki paikkaan `/*__COMMITS__*/[]`.
+- `tools/kokoa_sivu.py pohja data ulos`: kokoaa sivun. `tools/tarkistus_issue.py`: tarkistushuomiot GitHub-issueksi.
+- `src/worker.js` + `wrangler.jsonc`: Cloudflare Worker (staattinen sivu ja ajastus, joka käynnistää GitHub-ajon).
+- `.github/workflows/update.yml`: täysajo tai pikajulkaisu. `valvonta.yml`: issue, jos julkaistu data on yli 26 h vanha.
+
+## Komennot
+- Paikallinen sivu julkaistulla datalla:
+  `curl -s https://suhdannetilanne.fi/clock.json -o /tmp/r/clock.json && python3 tools/kokoa_sivu.py clock_template.html /tmp/r/clock.json /tmp/r/index.html`, sitten `python3 -m http.server` hakemistossa `/tmp/r`.
+- Testit: `node tests/smoke.js <html>` (estää julkaisun, jos sivu on rikki) ja `node tests/visual.js` (kiinteä aineisto `tests/visual/fixture.json.gz`). Tarkoituksellisen muutoksen jälkeen `node tests/visual.js --update`.
+- Pikajulkaisu (vain sivupohja, data edellisestä julkaisusta, noin 2 min):
+  `gh api -X POST repos/spesola/suhdannetilanne/actions/workflows/update.yml/dispatches -f ref=main -f 'inputs[pika]=true'`
+- Täysajo (tarvitaan, kun `series.json` tai `pipeline.R` muuttuu, myös pelkät kuvioasetukset; 10–30 min): sama ilman `inputs[pika]`.
+- Ajon odotus: `until [ "$(gh run list -w update.yml -L 1 --json status -q '.[0].status')" = completed ]; do sleep 15; done`
+- Yhden sarjan tai välilehden testaus R:llä: ota `pipeline.R`:n alku riviin `for (set in cfg$sets) {` asti, suodata `cfg$sets` ja aja `LANG=C.UTF-8 Rscript`.
+
+## Kieli ja tyyli
+- Sivun tekstit ja commit-viestit suomeksi, neutraali asiatyyli (VM-rekisteri): ei ajatusviivoja, ei emojeja, ei puhekieltä. Ääkköset aina oikein.
+- Commit-viestit näkyvät sivun Muutokset-osiossa (ilman linkkejä): ensimmäinen rivi on kirjoitettu sivun käyttäjälle.
+- Ennen isompia ulkoasumuutoksia luonnos: kuvakaappaukset vaihtoehdoista tai kokeilu `?luonnos`-parametrin taakse (`html.luonnos`-luokka). `?vanha` näyttää edellisen etusivun.
+
+## Ulkoasun periaatteet
+- Korteton ulkoasu: osiot erotetaan viivoilla, ei laatikoilla. Pastelliväripaletti `:root`-muuttujissa (`--q-up/turn/down/rec`, `--g1..--g8`).
+- Y-akseli nollasta, kun vaihtelu on vähintään 40 % tasosta (`zeroAx`), muuten katkaistu akseli merkitään vinoviivoilla. Kuvion `zero: true/false` ohittaa säännön.
+- Sama erä samalla värillä kaikissa kuvioissa (`stackColors`). Huom: kuvion `colors` on sivulla yhteinen sarjatunnukselle; jos sama sarja tarvitsee eri värin eri kuviossa, tee sarjasta kopio omalla tunnuksella.
+- Kuvioasetuksia: `size: "half"` (puolikas), `wide: true` (täysleveä), `tt` (leveä + erittelypalsta), oletus kolmannes. `from`: vuosi tai `"YYYY-MM"`. `hideLines`: viiva vain erittelyssä.
+- Pariton määrä puolikkaita kortteja: viimeinen täysleveäksi.
+
+## Data ja sisältö
+- Sektorirajat: sosiaali- ja terveyspalvelut siirtyivät kunnilta hyvinvointialueille vuoden 2023 alussa. Kuntien ja hyvinvointialueiden rakennekuviot alkavat 12/2023 (liukuva summa), vuosimuutokset 12/2024. Kela ja työttömyysvakuutus kuuluvat sosiaaliturvarahastoihin (S13149).
+- Alasektorien tulot ja menot ovat sulauttamattomia (OTRU/OTEU): sisältävät siirrot muiden julkisyhteisöjen kanssa.
+- Älä keksi dataa. Tarkista luvut lähteestä (StatFin PxWeb, Eurostat). Julkaisemattomia ennusteita ei lisätä.
+- StatFin: vältä turhia kyselyjä (rajoitus); putki käyttää levyvälimuistia.
+
+## Valvonta ja ajastus
+- Worker ajastaa arkisin (`mon-fri`; Cloudflaren cronissa 1 = sunnuntai, älä käytä `1-5`). GitHubin oma ajastus on varmistus ja viivästyy usein tunteja.
+- Täysajon tarkistushuomiot menevät issueen (label `tarkistus`), puuttuva ajo issueen (label `valvonta`). Issue sulkeutuu itsestään, kun kaikki on kunnossa.
+- Salaisuudet (GH_TOKEN, Cloudflare-avaimet) vain Cloudflaren ja GitHubin asetuksiin, ei repoon eikä keskusteluun.
