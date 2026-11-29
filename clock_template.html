@@ -1512,7 +1512,8 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
   addEventListener("resize", () => renderAx());
   $("tails").addEventListener("change", e => { showTails = e.target.checked; update(); });
   const minIdx = () => { const C = set.composite && set.indicators ? comp() : null; if (!C) return 0; const k = set.periods.findIndex((_, i) => C.level[i] != null && C.change[i] != null); return Math.max(0, k); };   // alku: kokonaisindikaattorin muutos puuttuu ensimmäiseltä jaksolta
-  $("per").addEventListener("input", e => { stopPlay(); idx = Math.max(minIdx(), +e.target.value); e.target.value = idx; e.target.style.setProperty("--pct", idx / e.target.max * 100 + "%"); update(); });
+  $("per").addEventListener("input", e => { stopPlay(); idx = Math.max(minIdx(), +e.target.value); e.target.value = idx; e.target.style.setProperty("--pct", idx / e.target.max * 100 + "%");
+    updPill(); scrubbing = true; if (!scrubRaf) scrubRaf = requestAnimationFrame(() => { scrubRaf = 0; update(); }); });   // nuppi ja kupla heti, muu näkymä kerran ruudunpäivityksessä
   document.querySelectorAll(".xbtn[data-x]").forEach(b => b.onclick = () => { const p = $(b.dataset.x); p.hidden = !p.hidden;
     b.setAttribute("aria-expanded", String(!p.hidden)); b.title = p.hidden ? "Näytä selite" : "Piilota selite"; b.setAttribute("aria-label", b.title); });
   $("prev").onclick = () => { stopPlay(); if (idx > minIdx()) { idx--; update(); } };
@@ -2101,8 +2102,10 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
     $("charts").hidden = !charts || !!set.growth;
     if (charts) { renderTiles(); if (set.growth) renderGrowth(); if (set.summary) renderSummary(); renderKpis(); drawCharts(); renderFc(); return; }
     renderKpis();
+    if (scrubbing) { clearTimeout(scrubT); scrubT = setTimeout(() => { scrubbing = false; renderTS(); renderHM(); }, 160); return; }   // vedon aikana raskaat kuviot vasta, kun liike pysähtyy
     renderTS(); renderHM();
   }
+  let scrubbing = false, scrubT = 0, scrubRaf = 0;
 
   /* ---------- kasvutaulukko (kansantalous) ---------- */
   let grMode = "yy", grSel = "bkt", grRev = false, grMeas = "v";   // grMeas: v volyymi, c arvo (käyvin hinnoin), p hinta (implisiittinen hintaindeksi)
