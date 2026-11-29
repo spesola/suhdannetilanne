@@ -1087,6 +1087,17 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
 @media (max-width: 860px) { .ubox { align-self: stretch; justify-self: stretch; max-width: none; margin-top: 8px; } }
 @media (prefers-reduced-motion: reduce) { .pls, .phx.anim .phr .sq i, .pt .fd, .topbar::after { animation: none; } .fcard.rv { opacity: 1; transform: none; } .wipe { clip-path: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* muutoshistoria: git-loki taulukkona */
+.clog { width: 100%; border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.clog th { text-align: left; font-weight: 600; color: var(--fg); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.clog td { padding: 5px 10px 5px 0; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+.clog .n { text-align: right; white-space: nowrap; padding-right: 0; padding-left: 10px; }
+.clog .cd { white-space: nowrap; color: var(--muted); }
+.clog a { color: var(--fg); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent); text-underline-offset: 2px; }
+.clog a:hover { text-decoration-color: currentColor; }
+.clog .cp { color: var(--q-up); } .clog .cm { color: var(--q-down); }
+#chg.updd { width: min(880px, calc(100vw - 24px)); height: min(720px, calc(100vh - 48px)); }
+@media (max-width: 560px) { .clog th:nth-child(3), .clog td:nth-child(3), .clog .yy { display: none; } .clog { font-size: .78rem; } .clog td, .clog th { padding-right: 6px; } .clog .n { padding-left: 6px; } }
 </style>
 
 <header class="topbar">
@@ -2633,109 +2644,15 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
     if (top) setTimeout(() => { const t = $("topSec"), bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
-  const CHANGES = [
-    { d: "2026-11-29", t: "Alatunnisteessa datan päivitysaika. Päivitysten valvonta: tarkistushuomiot ja puuttuvat päivitysajot ilmoitetaan ylläpitäjälle." },
-    { d: "2026-11-29", t: "Kokonaisindikaattorin aiemmat arviot näytetään renkaiden sijaan ohuena katkoviivana." },
-    { d: "2026-11-29", t: "Kuvioiden y-akseli alkaa nollasta aina, kun vaihtelu on suurta suhteessa tasoon; katkaistu akseli on merkitty vinoviivoilla." },
-    { d: "2026-11-29", t: "Julkisen talouden erittelysivut yhtenäistetty: sama kuviojärjestys ja samat värit kaikilla sektoreilla, kuviot vuodesta 2010. Rahoitusasema- ja Menot-sivut yhdistetty Julkisyhteisöt-sivuksi, Tulot-sivu on nyt Verotulot. Velka-sivulle velka alasektoreittain." },
-    { d: "2026-11-29", t: "Julkisen talouden sektorien tulo- ja menorakennekuvioista poistettu yhteensä-viiva; summa näkyy edelleen erittelyssä." },
-    { d: "2026-11-29", t: "Julkinen talous: omat erittelysivut valtionhallinnolle, kuntahallinnolle, hyvinvointialueille ja sosiaaliturvarahastoille (tulot ja menot, rakenne, rahoitusasema, velka). Työeläkelaitosten sijoitustuotto ja työttömyysetuudet siirretty sosiaaliturvarahastoihin, valtionvelan kuviot valtionhallintoon." },
-    { d: "2026-11-27", t: "Aikavalitsin uudistettu: pehmeä ura täytöllä, pyöreä nuppi ja päivämäärä kuplassa nupin yllä; tiiviimpi asettelu." },
-    { d: "2026-11-27", t: "Indikaattorin kuvio näyttää oletuksena uusimman havainnon (ei kokonaisindikaattorin viimeistä kuukautta)." },
-    { d: "2026-11-26", t: "Etusivun julkaisulistassa kolme julkaistua ja viisi tulevaa; tulevat korostettuina." },
-    { d: "2026-11-25", t: "Aikavalitsin siirretty aallon alle (ohjaa koko näkymää), uusi ulkoasu ja vuosiluvut." },
-    { d: "2026-11-25", t: "Julkisen talouden yleiskuvan ja aihesivujen välillä siirtymäanimaatio." },
-    { d: "2026-11-25", t: "Suhdannekartan toistopainike poistettu; aikaa selataan liukusäätimellä." },
-    { d: "2026-11-25", t: "Taulukoiden nimisarake läpinäkyvä taustan liukumaa vasten (peittävä vain vaakavieritettäessä)." },
-    { d: "2026-11-25", t: "Julkinen talous: yleiskuvana taulukko, rivistä aukeaa aiheen oma erittelysivu (rahoitusasema, tulot, menot, velka) kaikkine kuvioineen." },
-    { d: "2026-11-25", t: "Reaalitalouden BKT-näkymästä poistettu lisäkuviot, jotka ovat BKT:n erittelysivulla." },
-    { d: "2026-11-25", t: "Kuvioiden hover sujuvaksi (raskaat CSS-valitsimet korvattu)." },
-    { d: "2026-11-25", t: "BKT:n toimialaerittelyssä teollisuuden ja palveluiden alatoimialat avattavina." },
-    { d: "2026-11-25", t: "Alatunnisteen yötaivas sidottu alatunnisteeseen (ei enää katoa), enemmän tilaa ennen alatunnistetta. Aikavalitsin ei enää mene jaksolle, jolta kokonaisindikaattorin muutos puuttuu." },
-    { d: "2026-11-25", t: "Asuntojen hinnat myös kuukausittain (ennakkotieto). Kartan toiston animaatio sujuvammaksi." },
-    { d: "2026-11-25", t: "Vaporwave-teema uuteen ilmeeseen: vaiheen synthwave-taivas yläreunasta asti, läpinäkyvä yläpalkki ja yötaivas alatunnisteessa." },
-    { d: "2026-11-25", t: "Uusi logo: suhdanneaalto ja aurinko, joka näyttää nykyisen vaiheen myös välilehden kuvakkeessa." },
-    { d: "2026-11-24", t: "Sivun alaosa liukuu iltaan, alatunniste yötaivaalla; horisonttiviivan piste nykyvaiheen kohdalla." },
-    { d: "2026-11-24", t: "Vaiheen taivas ulottuu yläreunaan asti kaikilla välilehdillä, yläpalkki läpinäkyvä. Kevyemmät painikkeet ja yhtenäinen uuden tiedon merkki." },
-    { d: "2026-11-24", t: "Uusi värimaailma: pastellisävyiset vaihevärit ja vaiheen mukaan vaihtuva taivas etusivulla. Petrooli-teema poistettu." },
-    { d: "2026-11-24", t: "Ennusteisiin valinta: BKT:n lisäksi huoltotaseen erät ja julkisyhteisöjen rahoitusasema ennustajittain", set: "Reaalitalous" },
-    { d: "2026-11-24", t: "Uusi etusivu: suhdanneaalto, jossa aurinko kuvaa kokonaisindikaattoria ja taivas suhdannevaihetta" },
-    { d: "2026-11-24", t: "Työttömyyden erittelyyn pitkäaikaistyöttömyys (yli vuoden ja yli kaksi vuotta työttömänä olleet)" },
-    { d: "2026-11-24", t: "Suhdannekartan kulku pehmeänä käyränä pisteen värissä" },
-    { d: "2026-11-23", t: "Etusivulle julkaisuaikajana: viimeksi päivittyneet ja tulevat julkaisut samalla janalla, jakajana tämä päivä", set: "Suhdannetilanne" },
-    { d: "2026-11-23", t: "Kuvioissa viivojen nimet suoraan viivan päässä selitteen sijaan (2–5 viivaa)" },
-    { d: "2026-11-23", t: "Erittelysivuille revisiot: muutos edelliseen julkaisuun (Revisio-valinta)", set: "Reaalitalous" },
-    { d: "2026-11-23", t: "Erittelysivut myös kuluttajahinnoille hyödykeryhmittäin, asuntojen hinnoille alueittain ja julkisille kulutusmenoille alasektoreittain", set: "Reaalitalous" },
-    { d: "2026-11-23", t: "Erittelysivut myös BKT:lle toimialoittain, työtunneille, työttömyysasteelle ja ansiotasolle; erittelysivulla aiheen kaikki kuviot näkyvissä", set: "Reaalitalous" },
-    { d: "2026-11-23", t: "Erittelysivut: yksityisen kulutuksen, investointien, viennin ja tuonnin osaerät avautuvat kasvutaulukon riviltä", set: "Reaalitalous" },
-    { d: "2026-11-23", t: "Tietoa sivusta -osio alapalkkiin; vaihevärit varattu vain suhdannevaiheille; kolme päällekkäistä kuviota poistettu; taulukoiden parikuvioiden korkeus sovitettu taulukkoon" },
-    { d: "2026-11-22", t: "Etusivulle päivityslaatikko: viimeksi päivittyneet ja tulevat julkaisut nuolilla vaihtaen; Julkaisut- ja Muutokset-ikkunat uudistettu", set: "Suhdannetilanne" },
-    { d: "2026-11-20", t: "Kysyntäerien nimellinen kasvu: volyymi ja hinta (yksityinen ja julkinen kulutus, investoinnit, vienti, tuonti)", set: "Reaalitalous" },
-    { d: "2026-11-20", t: "Epävarmuusindeksit 3 kk liukuvina keskiarvoina; korjauksia kuvioiden selitteisiin" },
-    { d: "2026-11-19", t: "Verokertymät verolajeittain (vuoden alusta) ja verolajien vaikutus verokertymän vuosimuutokseen", set: "Julkinen talous" },
-    { d: "2026-11-19", t: "Liike: kuviot piirtyvät esiin, kortit nousevat vieritettäessä, suhdannekartan pisteet liukuvat kuukausien välillä, alleviivat liukuvat, vaiheviiva yläpalkin alla" },
-    { d: "2026-11-19", t: "Uusi-merkit näkymäkohtaisesti; julkisen talouden alasektorit kuntahallinto ja hyvinvointialuehallinto" },
-    { d: "2026-11-18", t: "Siistimpi ulkoasu: tiiviimmät välit, kevyemmät osio- ja korttiviivat, kortin toiminnot näkyvät osoitettaessa" },
-    { d: "2026-11-18", t: "Rahoitusmarkkinat: rahoitusolot-taulukko sivun alkuun", set: "Rahoitusmarkkinat" },
-    { d: "2026-11-18", t: "Pörssiosakkeiden markkina-arvo", set: "Rahoitusmarkkinat", id: "osake_mv" },
-    { d: "2026-11-18", t: "Epävarmuusindeksit samaan kuvioon, Fed ohjauskorkokuvioon, Japani pois", set: "Rahoitusmarkkinat" },
-    { d: "2026-11-18", t: "Yksiviivaisista kuvioista arvorivi pois (arvot hoverissa)" },
-    { d: "2026-11-18", t: "Uusi logo ja sivustokuvake: vaiheet kiertävät kehää kuten suhdannekartassa" },
-    { d: "2026-11-18", t: "Julkinen talous: yleiskuvataulukko sivun alkuun", set: "Julkinen talous" },
-    { d: "2026-11-18", t: "Rahoitusasema alasektoreittain: kunnat ja hyvinvointialueet erikseen", set: "Julkinen talous", id: "jt_b9_hva" },
-    { d: "2026-11-18", t: "Menot ja niiden rakenne, % BKT:stä", set: "Julkinen talous", id: "jt_me_d62" },
-    { d: "2026-11-18", t: "Julkinen talous: päällekkäiset kuviot yhdistetty, sijoitustuotto rahoitusaseman yhteyteen", set: "Julkinen talous" },
-    { d: "2026-11-18", t: "Kaikkiin kuvioihin ja taulukoihin selitenuoli" },
-    { d: "2026-11-17", t: "Kokonaisindikaattorin aiemmat arviot talteen: kuviossa rengas, jos vaihe on myöhemmin muuttunut" },
-    { d: "2026-11-17", t: "Päivittyneen sarjan merkki näyttää muutokset edellisen käynnin jälkeen" },
-    { d: "2026-11-17", t: "Menetelmä: BKT-vertailuun viiveet ja käännepisteiden ajoitus" },
-    { d: "2026-11-17", t: "Kasvutaulukkoon revisiot: muutos edelliseen julkaisuun (taulukon valikosta)", set: "Reaalitalous" },
-    { d: "2026-11-17", t: "Rahoitusasema alasektoreittain: erittely kuvion viereen", set: "Julkinen talous", id: "jt_b9_val" },
-    { d: "2026-11-17", t: "Kuvioiden lähderiviltä aukeaa selite ja päivityspäivä" },
-    { d: "2026-11-17", t: "Taulukon soluihin vihje, jossa taso, muutos ja päivityspäivä" },
-    { d: "2026-11-17", t: "Google-hakuihin työttömyysturvaan liittyvät haut", set: "Suhdannetilanne", id: "hakuindeksi" },
-    { d: "2026-11-16", t: "Google-haut (kokeellinen) suhdannekarttaan", set: "Suhdannetilanne", id: "hakuindeksi" },
-    { d: "2026-11-16", t: "Talouden ilmapiiri-indikaattori, Suomi ja EU (Luottamus-ryhmän kuvio)" },
-    { d: "2026-11-16", t: "Taulukossa uudet havainnot merkitty sinisellä pisteellä" },
-    { d: "2026-11-16", t: "Suhdannekartan aikajana uudistettu" },
-    { d: "2026-11-15", t: "Palveluvienti palveluryhmittäin", set: "Reaalitalous", id: "x_pv_ict" },
-    { d: "2026-11-15", t: "Kokonaisindikaattorin ja BKT:n vertailukuvio Menetelmään" },
-    { d: "2026-11-15", t: "Rahoitusmarkkinoiden ja julkisen talouden osiot vieritettävinä" },
-    { d: "2026-11-15", t: "Tavarajunat (kokeellinen) suhdannekarttaan", set: "Suhdannetilanne", id: "tavarajunat" },
-    { d: "2026-11-14", t: "Julkiset investoinnit alasektoreittain", set: "Reaalitalous", id: "x_jinv_val" },
-    { d: "2026-11-14", t: "Yksityisten ja julkisten investointien volyymi", set: "Reaalitalous", id: "inv_yks_yy" },
-    { d: "2026-11-14", t: "Paketti- ja kuorma-autojen ensirekisteröinnit", set: "Reaalitalous", id: "x_ensirek_pa" },
-    { d: "2026-11-14", t: "Konttiliikenne satamissa", set: "Reaalitalous", id: "x_teu_v" },
-    { d: "2026-11-13", t: "Meriliikenteen vienti ja tuonti sekä merivienti tavaralajeittain", set: "Reaalitalous", id: "x_mv_tot" },
-    { d: "2026-11-13", t: "Merivienti (kokeellinen) suhdannekarttaan", set: "Suhdannetilanne", id: "meriv" },
-    { d: "2026-11-13", t: "Työttömyysetuuksien saajat ja euromäärät (tulorekisteri)", set: "Julkinen talous", id: "jt_tt_n_ansio" },
-    { d: "2026-11-13", t: "Ansiotasoindeksi sektoreittain", set: "Reaalitalous", id: "x_ati_kok" },
-    { d: "2026-11-13", t: "Asuinrakentamisen kustannukset", set: "Reaalitalous", id: "x_rki_as" },
-    { d: "2026-11-13", t: "Työttömien määrän muutoksen hajotelma työvoiman kautta", set: "Reaalitalous", id: "tu_d" },
-    { d: "2026-11-13", t: "Kuvioiden lähteet linkkeinä tilastojen sivuille" },
-    { d: "2026-11-13", t: "Inflaatio kuukausittain: KHI, YKHI, pohjainflaatio ja kontribuutiot", set: "Reaalitalous", id: "x_khi_m" },
-    { d: "2026-11-13", t: "Julkisten kulutusmenojen menolajihajotelma", set: "Julkinen talous", id: "jt_jk_tot" },
-    { d: "2026-11-13", t: "Euroalueen 10 vuoden korko avainlukuihin", set: "Rahoitusmarkkinat", id: "h_y10_ea" },
-    { d: "2026-11-12", t: "Tavaroiden ja palveluiden ulkomaankauppa", set: "Reaalitalous", id: "x_tp_x" },
-    { d: "2026-11-12", t: "Talouden ilmapiiri: Suomi ja vientimaat", set: "Reaalitalous", id: "x_esi_fi" },
-    { d: "2026-11-12", t: "Syvälinkit ja kuvion linkin kopiointi" },
-    { d: "2026-11-11", t: "Työeläkelaitosten sijoitustuotto, arvio", set: "Julkinen talous", id: "jt_tel_ret" },
-    { d: "2026-11-10", t: "M3 rahan määrän kuvioon", set: "Rahoitusmarkkinat", id: "ea_m3" },
-    { d: "2026-11-09", t: "Korko-kasvuero (r − g)", set: "Julkinen talous", id: "jt_rg" },
-    { d: "2026-11-09", t: "Valtionvelan erääntymisprofiili", set: "Julkinen talous", id: "jt_eraant" },
-    { d: "2026-11-09", t: "BKT:n kasvu toimialoittain", set: "Reaalitalous", id: "kt_teol" },
-    { d: "2026-11-09", t: "Funktionaalinen tulonjako", set: "Reaalitalous", id: "x_tj_palkka" },
-    { d: "2026-11-09", t: "Raskas liikenne (kokeellinen)", set: "Suhdannetilanne", id: "raskasliik" },
-    { d: "2026-11-09", t: "Loki ja tulevat julkaisut" },
-  ];
+  const COMMITS = /*__COMMITS__*/[];   // muutoshistoria git-lokista (tools/kokoa_sivu.py): h tunniste, d aika, s viesti, f tiedostot, a lisätyt, r poistetut rivit
   function openChg() {
-    const g = new Map(); CHANGES.forEach(c => { if (!g.has(c.d)) g.set(c.d, []); g.get(c.d).push(c); });
-    const monHdr = monHdrF(), today = new Date().toDateString(), ord = [...D.sets.map(s => s.label), undefined];   // välilehtien järjestys, yleiset viimeisenä
-    $("chgList").innerHTML = [...g].map(([ds, cs]) => { const d = new Date(ds + "T12:00:00");
-      return monHdr(d) + `<div class="dg">${dayEl(d, d.toDateString() === today)}<div>` +
-        ord.filter(l => cs.some(c => c.set === l)).map(l => `<p class="us">${escH(l || "Koko sivusto")}</p>` +
-          cs.filter(c => c.set === l).map(c => logRow(c, escH(l && c.t.startsWith(l + ": ") ? c.t[l.length + 2].toUpperCase() + c.t.slice(l.length + 3) : c.t), "")).join("")).join("") + "</div></div>"; }).join("");
-    $("chgList").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { $("chg").close(); goTo(b.dataset.go); });
+    const nf = v => v.toLocaleString("fi-FI");
+    $("chgList").innerHTML = COMMITS.length ? `<table class="clog"><thead><tr><th>Päivä</th><th>Muutos</th><th class="n">Tiedostot</th><th class="n">+</th><th class="n">−</th></tr></thead><tbody>` +
+      COMMITS.map(c => { const [dd, mm, yy] = new Date(c.d).toLocaleDateString("fi-FI", { timeZone: "Europe/Helsinki" }).split(".");   // mobiilissa vuosi piiloon
+        return `<tr><td class="cd">${dd}.${mm}.<span class="yy">${yy}</span></td>` +
+        `<td><a href="https://github.com/spesola/suhdannetilanne/commit/${c.h}" target="_blank" rel="noopener">${escH(c.s)}</a></td>` +
+        `<td class="n">${c.f}</td><td class="n cp">+${nf(c.a)}</td><td class="n cm">−${nf(c.r)}</td></tr>`; }).join("") + "</tbody></table>"
+      : "<p>Muutoshistoria ei ole saatavilla.</p>";
     $("chg").showModal(); $("chg").focus();
   }
   $("chgClose").onclick = () => $("chg").close();

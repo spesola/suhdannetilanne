@@ -83,12 +83,13 @@ jobs:
         if: ${{ inputs.pika }}
         run: |
           curl -fsS --retry 3 -o clock.json https://suhdannetilanne.fi/clock.json
+          git fetch -q --depth 2000 origin main || true   # Muutokset-osion git-loki
           python3 tools/kokoa_sivu.py
 
       - name: Uusin sivupohja (ajon aikana tehdyt ulkoasumuutokset)
         if: ${{ !inputs.pika && hashFiles('clock.json') != '' }}
         run: |
-          if git fetch -q --depth 1 origin main && git show origin/main:clock_template.html > /tmp/pohja.html; then mv /tmp/pohja.html clock_template.html; fi
+          if git fetch -q --depth 2000 origin main && git show origin/main:clock_template.html > /tmp/pohja.html; then mv /tmp/pohja.html clock_template.html; fi   # syvyys: Muutokset-osion git-loki
           python3 tools/kokoa_sivu.py
 
       - name: Kokoa julkaisu
