@@ -1,7 +1,7 @@
 // Sivu tarjoillaan staattisina tiedostoina (public/). Ajastus kaynnistaa GitHubin paivitysajon,
 // koska GitHubin oma ajastus viivastyy ja kytkeytyy pois, jos repoon ei tule committeja 60 paivaan.
 // Vaatii salaisuuden GH_TOKEN (fine-grained token, vain tama repo, Actions: Read and write).
-const BACKUP = ["35 6 * * 1-5", "5 11 * * 1-5"];
+const BACKUP = ["35 6 * * mon-fri", "5 11 * * mon-fri"];
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
