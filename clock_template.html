@@ -2628,6 +2628,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
   const CHANGES = [
+    { d: "2026-11-29", t: "Kuvioiden y-akseli alkaa nollasta aina, kun vaihtelu on suurta suhteessa tasoon; katkaistu akseli on merkitty vinoviivoilla." },
     { d: "2026-11-29", t: "Julkisen talouden erittelysivut yhtenäistetty: sama kuviojärjestys ja samat värit kaikilla sektoreilla, kuviot vuodesta 2010. Rahoitusasema- ja Menot-sivut yhdistetty Julkisyhteisöt-sivuksi, Tulot-sivu on nyt Verotulot. Velka-sivulle velka alasektoreittain." },
     { d: "2026-11-29", t: "Julkisen talouden sektorien tulo- ja menorakennekuvioista poistettu yhteensä-viiva; summa näkyy edelleen erittelyssä." },
     { d: "2026-11-29", t: "Julkinen talous: omat erittelysivut valtionhallinnolle, kuntahallinnolle, hyvinvointialueille ja sosiaaliturvarahastoille (tulot ja menot, rakenne, rahoitusasema, velka). Työeläkelaitosten sijoitustuotto ja työttömyysetuudet siirretty sosiaaliturvarahastoihin, valtionvelan kuviot valtionhallintoon." },
@@ -2987,15 +2988,20 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
     if (c.note) noteInto(card, null, c.note, null, c);
     return card;
   }
+  // y-akseli nollasta, jos vaihtelu on suurta suhteessa tasoon (c.zero: true pakottaa, false estää); muuten akseli katkaistaan ja merkitään
+  const zeroAx = (lo, hi, c) => { if (c.zero === false) return [lo, hi]; const m = Math.max(Math.abs(lo), Math.abs(hi)), ok = c.zero || (hi - lo) / m >= 0.4;
+    return lo > 0 && ok ? [0, hi] : hi < 0 && ok ? [lo, 0] : [lo, hi]; };
+  const yBrk = (svg, x, y) => el("path", { d: `M${x + 2} ${y + 4}l5 -8M${x + 7} ${y + 4}l5 -8`, stroke: "var(--muted)", "stroke-width": 1.2, fill: "none", class: "ybrk" }, svg);
   function curveCard(c, narrow) {
     const K = c.curve, card = document.createElement("div"); card.className = "card fcard" + (narrow ? "" : " half"); card._zc = c;
     card.innerHTML = `<div class="fhead"><h3>${c.title}</h3><span class="fval"></span></div><p class="fsub"></p>`;
     const W2 = c.w || (narrow ? 420 : 560), H2 = c.height || 300, fs = c.w ? 12 : narrow ? 13 : 12, ml = 44, mr = 14, mt = 10, mb = 35, n = K.maturities.length;
     const svg = el("svg", { class: "fc", viewBox: `0 0 ${W2} ${H2}`, role: "img", "aria-label": c.title }, card);
     const all = K.lines.flatMap(l => l.values).filter(v => v != null);
-    let lo = Math.min(...all), hi = Math.max(...all); const step = niceStep(hi - lo) || 0.5;
+    let [lo, hi] = zeroAx(Math.min(...all), Math.max(...all), c); const step = niceStep(hi - lo) || 0.5;
     lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
     const xs = i => ml + i * (W2 - ml - mr) / (n - 1), ys = v => mt + (hi - v) / (hi - lo) * (H2 - mt - mb);
+    if (lo > 0) yBrk(svg, ml, H2 - mb);
     for (let v = lo; v <= hi + step / 2; v += step) { const vv = Math.round(v / step) * step;
       el("line", { x1: ml, x2: W2 - mr, y1: ys(vv), y2: ys(vv), stroke: "var(--grid)", "stroke-width": 1 }, svg);
       el("text", { x: ml - 6, y: ys(vv) + 4, "text-anchor": "end", "font-size": fs, fill: "var(--muted)" }, svg).textContent = fmtV(vv, step >= 1 ? 0 : Number.isInteger(+(step * 10).toFixed(6)) ? 1 : 2); }
@@ -3381,7 +3387,10 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
       const sums = S.length ? P.map((_, i) => [S.reduce((a, s) => a + Math.min(0, s[i] || 0), 0), S.reduce((a, s) => a + Math.max(0, s[i] || 0), 0)]) : [];
       const all = [...L.filter((_, k) => !isY2(k)).flat(), ...(B || []), ...sums.flat(), ...(c.ref != null ? [c.ref] : [])].filter(v => v != null);   // ref: kynnysviiva asteikkoon
       let lo = Math.min(...all, B || S.length ? 0 : Infinity), hi = Math.max(...all);
+      // y-akseli nollasta, jos vaihtelu on suurta suhteessa tasoon (c.zero: true pakottaa, false estää); muuten katkaistu akseli merkitään
+      if (!c.std && all.length) [lo, hi] = zeroAx(lo, hi, c);
       const step = niceStep(hi - lo); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+      const yBreak = !c.std && lo > 0;                                    // katkaistu akseli: merkintä alareunaan
       const xs = i => ml + i * (W2 - ml - mr) / (n - 1), ys = v => mt + (hi - v) / (hi - lo) * (pb - mt);
       let ys2 = ys;
       if (Y2.length) { const a2 = L.filter((_, k) => isY2(k)).flat().filter(v => v != null);
@@ -3396,6 +3405,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
         el("text", { x: ml - 6, y: ys(vv) + 4, "text-anchor": "end", "font-size": fs, fill: "var(--muted)" }, svg).textContent =
           c.ts && !c.rawv && !c.lvl && Number.isInteger(vv) ? tick(vv) : fmtV(vv, stepDec(step));
       }
+      if (yBreak) yBrk(svg, ml, pb);
       if (VAIHEET && !c.ts && n > 40 && PHMAP) {                        // ?vaiheet: kokonaisindikaattorin laskuvaiheet taustalle
         const ph = per => PHMAP[per] || (/-Q\d$/.test(per) ? PHMAP[per.slice(0, 4) + "-" + String(+per.slice(6) * 3).padStart(2, "0")] : null);
         const dx = (W2 - ml - mr) / (n - 1); let s0 = -1;
