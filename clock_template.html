@@ -1247,6 +1247,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
   const qcol = q => `var(${Q[q].v})`;
   /* ---------- liike (pois, jos käyttäjä on vähentänyt liikettä) ---------- */
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)"), motion = () => !RMQ.matches;
+  let scrubbing = false, scrubT = 0, scrubRaf = 0;   // aikavalitsimen veto käynnissä
   const LUONNOS = !new URLSearchParams(location.search).has("vanha"),   /* suhdanneaalto käyttöön 24.11.2026; ?vanha näyttää edellisen etusivun */ VAIHEET = new URLSearchParams(location.search).has("vaiheet"); let PHMAP = null;   // luonnos (?luonnos): kokonaisindikaattorin laskuvaiheiden varjostus aikasarjoihin, ei vielä käytössä
   const ANIM = new Map();                                            // kerran animoidut: näkymä + kortin otsikko -> "done" tai "pend" (odottaa vieritystä; uudelleenpiirretty kortti perii tilan)
   let rvIO = null, animQ = 0;
@@ -1608,7 +1609,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
         F.st.sun = { u: mv(F.st.sun.u, F.to.sun.u), s: F.st.sun.s + (F.to.sun.s - F.st.sun.s) * k };
         F.to.sq.forEach((t, id) => F.st.sq.set(id, mv(F.st.sq.has(id) ? F.st.sq.get(id) : t, t))); [...F.st.sq.keys()].forEach(id => { if (!F.to.sq.has(id)) F.st.sq.delete(id); });
         F.st.tr = F.to.tr.map((t, j) => { const a = F.st.tr[j] || t; return { u: mv(a.u, t.u), s: a.s + (t.s - a.s) * k }; });
-        F.draw(F.st); if (playT || mx > 2e-4) wvRaf = requestAnimationFrame(loop); else wvFol = null; };
+        F.draw(F.st); if (playT || scrubbing || mx > 2e-4) wvRaf = requestAnimationFrame(loop); else wvFol = null; };
       wvRaf = requestAnimationFrame(loop); return;
     }
     wvFol = null;
@@ -1638,7 +1639,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
     else if (mot && trail.length) { const tl = trail[trail.length - 1]; sunF = { u: tl.u, s: tl.s, q: quad(C.level[cp.i - 1] ?? cp.l, C.change[cp.i - 1] ?? cp.c) }; move = true; }   // ensimmäinen piirto: edellisestä kuukaudesta
     const sun = { u: wvU(cp.l, cp.c), s, q: cq, per: fmtP(P[cp.i]),
       sub: `${Q[cq].short}\nTaso ${fmt2(cp.l)}, muutos ${fmt2(cp.c)}` };
-    return { items, counts, cq, sun, trail, sunF, move, prev, step: prev ? idx - prev.idx : 0, fast: !!playT, anim: mot && !prev, qf };
+    return { items, counts, cq, sun, trail, sunF, move, prev, step: prev ? idx - prev.idx : 0, fast: !!playT || scrubbing, anim: mot && !prev, qf };
   }
 
   /* ---------- yhteenveto ja luettelo ---------- */
@@ -2105,7 +2106,6 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
     if (scrubbing) { clearTimeout(scrubT); scrubT = setTimeout(() => { scrubbing = false; renderTS(); renderHM(); }, 160); return; }   // vedon aikana raskaat kuviot vasta, kun liike pysähtyy
     renderTS(); renderHM();
   }
-  let scrubbing = false, scrubT = 0, scrubRaf = 0;
 
   /* ---------- kasvutaulukko (kansantalous) ---------- */
   let grMode = "yy", grSel = "bkt", grRev = false, grMeas = "v";   // grMeas: v volyymi, c arvo (käyvin hinnoin), p hinta (implisiittinen hintaindeksi)
