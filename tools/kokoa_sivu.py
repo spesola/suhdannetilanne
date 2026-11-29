@@ -17,7 +17,7 @@ def commits():
         h, ad, s = head.split("\x1f", 2)
         rows = [x.split("\t") for x in rows if x.strip()]
         num = lambda v: int(v) if v.isdigit() else 0   # binaaritiedosto: "-"
-        out.append({"h": h[:10], "d": ad, "s": s, "f": len(rows), "a": sum(num(x[0]) for x in rows), "r": sum(num(x[1]) for x in rows)})
+        out.append({"d": ad, "s": s, "f": len(rows), "a": sum(num(x[0]) for x in rows), "r": sum(num(x[1]) for x in rows)})
     return out
 
 PH = "/*__COMMITS__*/[]"

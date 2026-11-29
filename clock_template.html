@@ -1093,8 +1093,6 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
 .clog td { padding: 5px 10px 5px 0; vertical-align: top; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
 .clog .n { text-align: right; white-space: nowrap; padding-right: 0; padding-left: 10px; }
 .clog .cd { white-space: nowrap; color: var(--muted); }
-.clog a { color: var(--fg); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--fg) 30%, transparent); text-underline-offset: 2px; }
-.clog a:hover { text-decoration-color: currentColor; }
 .clog .cp { color: var(--q-up); } .clog .cm { color: var(--q-down); }
 #chg.updd { width: min(880px, calc(100vw - 24px)); height: min(720px, calc(100vh - 48px)); }
 @media (max-width: 560px) { .clog th:nth-child(3), .clog td:nth-child(3), .clog .yy { display: none; } .clog { font-size: .78rem; } .clog td, .clog th { padding-right: 6px; } .clog .n { padding-left: 6px; } }
@@ -2644,13 +2642,13 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
     if (top) setTimeout(() => { const t = $("topSec"), bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
-  const COMMITS = /*__COMMITS__*/[];   // muutoshistoria git-lokista (tools/kokoa_sivu.py): h tunniste, d aika, s viesti, f tiedostot, a lisätyt, r poistetut rivit
+  const COMMITS = /*__COMMITS__*/[];   // muutoshistoria git-lokista (tools/kokoa_sivu.py): d aika, s viesti, f tiedostot, a lisätyt, r poistetut rivit
   function openChg() {
     const nf = v => v.toLocaleString("fi-FI");
     $("chgList").innerHTML = COMMITS.length ? `<table class="clog"><thead><tr><th>Päivä</th><th>Muutos</th><th class="n">Tiedostot</th><th class="n">+</th><th class="n">−</th></tr></thead><tbody>` +
       COMMITS.map(c => { const [dd, mm, yy] = new Date(c.d).toLocaleDateString("fi-FI", { timeZone: "Europe/Helsinki" }).split(".");   // mobiilissa vuosi piiloon
         return `<tr><td class="cd">${dd}.${mm}.<span class="yy">${yy}</span></td>` +
-        `<td><a href="https://github.com/spesola/suhdannetilanne/commit/${c.h}" target="_blank" rel="noopener">${escH(c.s)}</a></td>` +
+        `<td>${escH(c.s)}</td>` +
         `<td class="n">${c.f}</td><td class="n cp">+${nf(c.a)}</td><td class="n cm">−${nf(c.r)}</td></tr>`; }).join("") + "</tbody></table>"
       : "<p>Muutoshistoria ei ole saatavilla.</p>";
     $("chg").showModal(); $("chg").focus();
