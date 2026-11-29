@@ -2628,6 +2628,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
   const CHANGES = [
+    { d: "2026-11-29", t: "Julkinen talous: omat erittelysivut valtionhallinnolle, kuntahallinnolle, hyvinvointialueille ja sosiaaliturvarahastoille (tulot ja menot, rakenne, rahoitusasema, velka). Työeläkelaitosten sijoitustuotto ja työttömyysetuudet siirretty sosiaaliturvarahastoihin, valtionvelan kuviot valtionhallintoon." },
     { d: "2026-11-27", t: "Aikavalitsin uudistettu: pehmeä ura täytöllä, pyöreä nuppi ja päivämäärä kuplassa nupin yllä; tiiviimpi asettelu." },
     { d: "2026-11-27", t: "Indikaattorin kuvio näyttää oletuksena uusimman havainnon (ei kokonaisindikaattorin viimeistä kuukautta)." },
     { d: "2026-11-26", t: "Etusivun julkaisulistassa kolme julkaistua ja viisi tulevaa; tulevat korostettuina." },
@@ -2796,7 +2797,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
   function chartCSV(c) {
     const ser = id => set.series.find(x => x.id === id), lbl = id => (c.labels && c.labels[id]) || ser(id).label;
     const ids = [...c.lines, ...(c.bars ? [c.bars] : []), ...(c.stack || [])].filter(id => ser(id));
-    const i0 = c.from ? Math.max(0, set.periods.indexOf(c.from + "-01")) : 0, rows = [["Jakso", ...ids.map(lbl)]];
+    const i0 = c.from ? Math.max(0, set.periods.findIndex(p => p >= String(c.from))) : 0, rows = [["Jakso", ...ids.map(lbl)]];
     for (let i = i0; i < set.periods.length; i++) { const r = ids.map(id => ser(id).values[i]); if (r.some(v => v != null)) rows.push([set.periods[i], ...r]); }
     saveFile(`suhdannetilanne-${slug(c.title)}.csv`, toCSV(rows));
   }
@@ -3368,7 +3369,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
       tgt.appendChild(card); if (main) { lastMainH = H2; lastLower = !!c.lower; }
 
       // kuviokohtainen alkuvuosi: indeksit paikallisia (i), jaettu hover globaali (i + i0)
-      const i0 = c.from ? Math.max(0, set.periods.indexOf(c.from + "-01")) : 0, P = set.periods.slice(i0), n = P.length;
+      const i0 = c.from ? Math.max(0, set.periods.findIndex(p => p >= String(c.from))) : 0, P = set.periods.slice(i0), n = P.length;
       const L = c.lines.map(id => { const a = ser(id).values.slice(i0); if (!c.std) return a;   // std: kukin sarja keskihajontoina omasta keskiarvostaan
         const v = a.filter(x => x != null), mu = v.reduce((s, x) => s + x, 0) / v.length, sd = Math.sqrt(v.reduce((s, x) => s + (x - mu) ** 2, 0) / Math.max(1, v.length - 1)) || 1;
         return a.map(x => x == null ? null : (x - mu) / sd); }), B = c.bars ? ser(c.bars).values.slice(i0) : null;
