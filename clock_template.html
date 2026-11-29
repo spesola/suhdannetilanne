@@ -2628,6 +2628,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
   const CHANGES = [
+    { d: "2026-11-29", t: "Julkisen talouden erittelysivut yhtenäistetty: sama kuviojärjestys ja samat värit kaikilla sektoreilla, kuviot vuodesta 2010. Rahoitusasema- ja Menot-sivut yhdistetty Julkisyhteisöt-sivuksi, Tulot-sivu on nyt Verotulot. Velka-sivulle velka alasektoreittain." },
     { d: "2026-11-29", t: "Julkisen talouden sektorien tulo- ja menorakennekuvioista poistettu yhteensä-viiva; summa näkyy edelleen erittelyssä." },
     { d: "2026-11-29", t: "Julkinen talous: omat erittelysivut valtionhallinnolle, kuntahallinnolle, hyvinvointialueille ja sosiaaliturvarahastoille (tulot ja menot, rakenne, rahoitusasema, velka). Työeläkelaitosten sijoitustuotto ja työttömyysetuudet siirretty sosiaaliturvarahastoihin, valtionvelan kuviot valtionhallintoon." },
     { d: "2026-11-27", t: "Aikavalitsin uudistettu: pehmeä ura täytöllä, pyöreä nuppi ja päivämäärä kuplassa nupin yllä; tiiviimpi asettelu." },
@@ -3657,7 +3658,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
   let wantCard = null;
   function applyHash() {                                               // palauttaa tilan osoitteesta; tuntematon -> oletus
     const [hp, kv] = decodeURIComponent(location.hash.slice(1)).split("~"), [a, b0] = hp.split("/"); if (kv) wantCard = kv;
-    const b = ({ verotulot: "tulot", sosiaalietuudet: "menot" })[b0] || b0;   // vanhat osioiden nimet
+    const b = ({ tulot: "verotulot", menot: "julkisyhteisot", sosiaalietuudet: "julkisyhteisot", rahoitusasema: "julkisyhteisot" })[b0] || b0;   // vanhat osioiden nimet
     const s = D.sets.find(x => (HASH[x.id] || x.id) === a) || D.sets.find(x => x.default) || D.sets[0];
     // valinta: rivin id (#reaalitalous/tyottomat) tai aiheen id (vanhat linkit, #reaalitalous/tyomarkkinat)
     const tb = s.tabs && s.tabs.find(x => x.id === b);
