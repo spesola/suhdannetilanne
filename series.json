@@ -3654,7 +3654,8 @@
             "jt_val_tr": "var(--fg)"
           },
           "size": "half",
-          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Lähde: Tilastokeskus."
+          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Lähde: Tilastokeskus.",
+          "hideLines": true
         },
         {
           "id": "jt_val_tes",
@@ -3682,7 +3683,8 @@
             "jt_val_te": "var(--fg)"
           },
           "size": "half",
-          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Siirrot muille julkisyhteisöille: mm. valtionosuudet kunnille, hyvinvointialueiden rahoitus ja Kelan etuuksien rahoitus. Lähde: Tilastokeskus."
+          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Siirrot muille julkisyhteisöille: mm. valtionosuudet kunnille, hyvinvointialueiden rahoitus ja Kelan etuuksien rahoitus. Lähde: Tilastokeskus.",
+          "hideLines": true
         },
         {
           "id": "jt_val_v",
@@ -3804,7 +3806,8 @@
             "jt_kun_tr": "var(--fg)"
           },
           "size": "half",
-          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Tuloverot: kunnallisvero ja osuus yhteisöverosta. Vuodesta 2023, sote-uudistuksen jälkeen. Lähde: Tilastokeskus."
+          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Tuloverot: kunnallisvero ja osuus yhteisöverosta. Vuodesta 2023, sote-uudistuksen jälkeen. Lähde: Tilastokeskus.",
+          "hideLines": true
         },
         {
           "id": "jt_kun_tes",
@@ -3829,7 +3832,8 @@
             "jt_kun_te": "var(--fg)"
           },
           "size": "half",
-          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Vuodesta 2023, sote-uudistuksen jälkeen. Lähde: Tilastokeskus."
+          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Vuodesta 2023, sote-uudistuksen jälkeen. Lähde: Tilastokeskus.",
+          "hideLines": true
         },
         {
           "id": "jt_paik_v",
@@ -3906,7 +3910,8 @@
             "jt_hva_tr": "var(--fg)"
           },
           "size": "half",
-          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Hyvinvointialueet aloittivat vuonna 2023. Lähde: Tilastokeskus."
+          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Hyvinvointialueet aloittivat vuonna 2023. Lähde: Tilastokeskus.",
+          "hideLines": true
         },
         {
           "id": "jt_hva_tes",
@@ -3932,7 +3937,8 @@
             "jt_hva_te": "var(--fg)"
           },
           "size": "half",
-          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Hyvinvointialueet aloittivat vuonna 2023. Lähde: Tilastokeskus."
+          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Hyvinvointialueet aloittivat vuonna 2023. Lähde: Tilastokeskus.",
+          "hideLines": true
         },
         {
           "id": "jt_ssr_yy",
@@ -4002,7 +4008,8 @@
             "jt_ssr_tr": "var(--fg)"
           },
           "size": "half",
-          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Siirrot julkisyhteisöiltä: pääosin valtion rahoitus Kelan etuuksiin. Lähde: Tilastokeskus."
+          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Siirrot julkisyhteisöiltä: pääosin valtion rahoitus Kelan etuuksiin. Lähde: Tilastokeskus.",
+          "hideLines": true
         },
         {
           "id": "jt_ssr_tes",
@@ -4026,7 +4033,8 @@
             "jt_ssr_te": "var(--fg)"
           },
           "size": "half",
-          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Lähde: Tilastokeskus."
+          "note": "Neljän neljänneksen liukuvat summat suhteessa BKT:hen. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Lähde: Tilastokeskus.",
+          "hideLines": true
         },
         {
           "id": "jt_tel",
