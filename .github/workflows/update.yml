@@ -18,7 +18,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    permissions: { contents: write }   # arkisto-haaraan kirjoitus
+    permissions: { contents: write, issues: write }   # arkisto-haaraan kirjoitus, tarkistushuomiot issueen
     steps:
       - uses: actions/checkout@v4
 
@@ -146,6 +146,15 @@ jobs:
           else git worktree add -q --orphan -b arkisto ../arkisto; fi
           mkdir -p ../arkisto/$y && gzip -9 -n -c public/clock.json > ../arkisto/$y/$d.json.gz
           cd ../arkisto && git add -A && { git commit -qm "Arkisto $d" || exit 0; } && git push -q origin arkisto
+
+      - name: Tarkistushuomiot issueen
+        if: ${{ always() && !inputs.pika }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.run.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 tools/tarkistus_issue.py huomiot
 
       - name: Ilmoita tarkistushuomioista
         if: steps.run.outcome == 'failure'

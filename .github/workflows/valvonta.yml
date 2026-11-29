@@ -1,0 +1,19 @@
+name: Valvonta
+# Puuttuvan paivitysajon havaitseminen: arkisin iltapaivalla tarkistetaan, onko julkaistu data alle 26 h vanha.
+# GitHubin ajastus voi viivastya tunteja, mutta 26 h raja kestaa viiveen (myos perjantain tarkistus lauantain puolella).
+# Erillaan Cloudflare Workerista, jotta valvonta toimii, vaikka Workerin ajastus tai token olisi rikki.
+on:
+  schedule:
+    - cron: "43 12 * * 1-5"   # GitHubissa 1-5 = ma-pe
+  workflow_dispatch:
+permissions: { issues: write, contents: read }
+jobs:
+  valvo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Datan ikä
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 tools/tarkistus_issue.py valvonta

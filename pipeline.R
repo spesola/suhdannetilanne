@@ -1468,6 +1468,27 @@ for (k in names(log_state)) {
   log_state[[k]]$since <- sn
 }
 out$meta$seen <- lapply(Filter(function(a) !is.na(a$since), log_state), function(a) a$since)
+# Julkaisutahti: huomio, jos lahteesta ei ole tullut uutta havaintoa noin 1,5 kertaa tavallista valia pidempaan
+# (kuukausisarja 55 pv, neljannessarja 147 pv havainnon ilmestymisesta). Jos ilmestymispaiva ei ole tiedossa, verrataan
+# havaintojakson loppuun (kuukausi 105 pv, neljannes 191 pv, vuosi 565 pv). Kalibroitu 29.11.2026: ei huomioita.
+per_end <- function(p) { if (grepl("^\\d{4}-Q\\d$", p)) { y <- as.integer(substr(p, 1, 4)); m <- 3L * as.integer(substr(p, 7, 7)) }
+  else if (grepl("^\\d{4}-\\d{2}$", p)) { y <- as.integer(substr(p, 1, 4)); m <- as.integer(substr(p, 6, 7)) }
+  else if (grepl("^\\d{4}$", p)) { y <- as.integer(p); m <- 12L } else return(NA)
+  seq(as.Date(sprintf("%d-%02d-01", y, m)), by = "month", length.out = 2)[2] - 1 }
+OVERDUE <- list()
+for (k in names(log_state)) { a <- log_state[[k]]; if (is.na(a$src)) next
+  pe <- per_end(a$last); if (is.na(pe)) next
+  step <- if (grepl("-Q", a$last) || isTRUE(a$qo)) 91 else if (nchar(a$last) == 4) 365 else 30
+  d0 <- as.Date(today)
+  late <- if (!is.na(a$since)) as.numeric(d0 - as.Date(a$since)) > 1.5 * step + 10
+          else as.numeric(d0 - pe) > step + c(`30` = 75, `91` = 100, `365` = 200)[[as.character(step)]]
+  if (!late) next
+  g <- paste(a$set, a$src, sep = "|"); o <- OVERDUE[[g]]
+  if (is.null(o) || a$last > o$last) OVERDUE[[g]] <- list(set = a$set, src = a$src, last = a$last, since = a$since, n = (if (is.null(o)) 0 else o$n) + 1, step = step)
+  else OVERDUE[[g]]$n <- o$n + 1 }
+for (o in OVERDUE) CHECKS <- c(CHECKS, sprintf("julkaisutahti: %s / %s: viimeisin havainto %s%s, sarjoja %d (tavallisesti uusi havainto n. %d pv välein)",
+  o$set, o$src, if (nchar(o$last) == 4) o$last else fmt_per(o$last, o$step == 91 && !grepl("-Q", o$last)), if (is.na(o$since)) "" else sprintf(", ilmestyi %s", format(as.Date(o$since), "%d.%m.%Y")), o$n, o$step))
+CHECKS <- unique(CHECKS); out$meta$checks <- CHECKS
 upd_walk <- function(x) { if (!is.list(x)) return(character()); r <- character()
   if (identical(x$source, "statfin") && !is.null(x$table)) r <- c(r, SRC_TUPD[[paste0("px:", px_base_of(x), x$table)]])
   if (identical(x$source, "eurostat") && !is.null(x$ds) && grepl("^ei_bs", x$ds)) r <- c(r, SRC_TUPD[[paste0("es:", x$ds)]])   # paivitysaika koskee koko aineistoa: vain luottamusindikaattorit, joissa kaikki maat julkaistaan samana paivana
