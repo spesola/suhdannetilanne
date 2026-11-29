@@ -278,10 +278,10 @@ body.bwv .topbar::after { display: none; }
 .wvx .phn i.wl-hz { width: 14px; height: 2px; border-radius: 1px; background: var(--muted); box-shadow: none; vertical-align: 3px; }
 .wvx .phn i.st { background: var(--muted); opacity: .4; box-shadow: none; }
 .wvx .phn i.wl-new { width: 9px; height: 9px; margin: 0 8px 0 4px; box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px color-mix(in srgb, var(--fg) 80%, transparent); }
-.wvx .phlb { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 18px; padding: 0 0 0 10px; transform: none; margin-top: 36px; }   /* selitteet virrassa, ei kartan päällä */
+.wvx .phlb { position: static; flex-direction: row; flex-wrap: wrap; gap: 4px 18px; padding: 0 0 0 10px; transform: none; margin-top: 24px; }   /* selitteet virrassa, ei kartan päällä */
 .wvx .phlb.off { display: none; }
 @media (min-width: 700px) { .wvx .phlb.off { display: flex; visibility: hidden; } }   /* selitteen tila varattu: kartta ei siirry, kun selite avataan */
-body.bwv #topSec { margin-top: 46px; }   /* kartta hieman alemmas taivaan alta */
+body.bwv #topSec { margin-top: 14px; }   /* kartta hieman alemmas taivaan alta */
 .wv .wvbg { fill: var(--plot); }
 .wv .wvph { stroke: var(--muted); stroke-opacity: .35; stroke-dasharray: 3 4; }
 .wv .wvhz { stroke: var(--muted); stroke-opacity: .7; stroke-width: 2.5; }
@@ -493,12 +493,12 @@ footer#foot .ngd { position: absolute; top: -23px; width: 8px; height: 8px; marg
 .perax b.ae { display: none; }
 /* aikavalitsin: pehmeä ura, pyöreä nuppi, päivämäärä kuplassa nupin yllä */
 .perpill { display: none; }
-.hero > .tb-hero { width: min(544px, 46%); margin-top: 40px; }
+.hero > .tb-hero { width: min(544px, 46%); margin-top: 16px; gap: 6px; }
 .hero .timebar.tb-hero output { position: absolute !important; left: 0 !important; margin: 0 !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .hero .timebar.tb-hero input[type=range] { height: 30px; }
-.hero .timebar.tb-hero input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 16%, transparent); }
+.hero .timebar.tb-hero input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 42%, transparent) var(--pct, 100%), color-mix(in srgb, var(--fg) 14%, transparent) var(--pct, 100%)); }
 .hero .timebar.tb-hero input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 16%, transparent); }
-.hero .timebar.tb-hero input[type=range]::-moz-range-progress { background: transparent; }
+.hero .timebar.tb-hero input[type=range]::-moz-range-progress { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 42%, transparent); }
 .hero .timebar.tb-hero input[type=range]::-webkit-slider-thumb { width: 18px; height: 18px; margin-top: -5px; border-radius: 50%; border: 0; background: var(--fg); box-shadow: 0 0 0 3px rgba(255,255,255,.85), 0 2px 6px rgba(20,25,45,.2); transition: transform .15s; }
 .hero .timebar.tb-hero input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 0; background: var(--fg); box-shadow: 0 0 0 3px rgba(255,255,255,.85), 0 2px 6px rgba(20,25,45,.2); }
 .hero .timebar.tb-hero input[type=range]:hover::-webkit-slider-thumb, .hero .timebar.tb-hero input[type=range]:active::-webkit-slider-thumb { transform: scale(1.1); }
@@ -506,6 +506,8 @@ footer#foot .ngd { position: absolute; top: -23px; width: 8px; height: 8px; marg
 .hero .timebar.tb-hero .perax { left: 0; right: 0; top: 28px; } .hero .timebar.tb-hero .perax b.s { left: 0; } .hero .timebar.tb-hero .perax b.e { right: 0; }
 .hero .timebar.tb-hero .perpill { display: block; position: absolute; top: -22px; transform: translateX(-50%); background: var(--fg); color: var(--bg); font: 600 0.74rem/1 var(--font-body); font-variant-numeric: tabular-nums; padding: 5px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
 .hero .timebar.tb-hero .perpill::after { content: ""; position: absolute; left: 50%; bottom: -4px; margin-left: -4px; border: 4px solid transparent; border-bottom: 0; border-top-color: var(--fg); }
+.hero .timebar.tb-hero .step { color: color-mix(in srgb, var(--fg) 72%, transparent); width: 26px; } .hero .timebar.tb-hero .step svg { width: 13px; height: 13px; } .hero .timebar.tb-hero .step svg path { stroke-width: 2; } .hero .timebar.tb-hero .step:hover { color: var(--fg); }
+.hero .timebar.tb-hero.ns .perax b.s, .hero .timebar.tb-hero.ne .perax b.e { opacity: 0; } .hero .timebar.tb-hero .perax b.ae { transition: opacity .15s; }   /* alku-/loppuvuosi piiloon kuplan alta */
 @media (max-width: 699px) { .hero > .tb-hero { width: 100%; margin-top: 34px; } }
 .timebar > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 /* aikajana: kuljettu osa tumma, loppu vaalea; alla vuosimerkit (#perAx) kahvan keskipisteen liikealueella */
@@ -1487,7 +1489,8 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
   function updPill() {                                                // päivämäärä nupissa (etusivun aikavalitsin)
     const pl = document.querySelector(".tb-hero .perpill"), r = $("per"); if (!pl || !set.periods) return;
     const q = +r.max > 0 ? +r.value / +r.max : 1; pl.textContent = fmtP(set.periods[+r.value] || set.periods[idx]);
-    pl.style.left = `calc(${(q * 100).toFixed(3)}% + ${((0.5 - q) * 18).toFixed(1)}px)`; }
+    pl.style.left = `calc(${(q * 100).toFixed(3)}% + ${((0.5 - q) * 18).toFixed(1)}px)`;
+    const tb = pl.closest(".tb-hero"); tb.classList.toggle("ne", q > 0.86); tb.classList.toggle("ns", q < 0.14); }
   function renderTime() {
     $("tailsTg").title = `Näytä pisteiden kulku ${set.tail} ${set.freq === "M" ? "kuukauden" : "neljänneksen"} ajalta`;
     $("tailsLbl").textContent = `Kulku ${set.tail} ${set.freq === "M" ? "kk" : "nelj."}`;
@@ -2622,7 +2625,7 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
   const CHANGES = [
-    { d: "2026-11-27", t: "Aikavalitsin uudistettu: pehmeä ura, pyöreä nuppi ja päivämäärä kuplassa nupin yllä; valitsin kapeampi." },
+    { d: "2026-11-27", t: "Aikavalitsin uudistettu: pehmeä ura täytöllä, pyöreä nuppi ja päivämäärä kuplassa nupin yllä; tiiviimpi asettelu." },
     { d: "2026-11-27", t: "Indikaattorin kuvio näyttää oletuksena uusimman havainnon (ei kokonaisindikaattorin viimeistä kuukautta)." },
     { d: "2026-11-26", t: "Etusivun julkaisulistassa kolme julkaistua ja viisi tulevaa; tulevat korostettuina." },
     { d: "2026-11-25", t: "Aikavalitsin siirretty aallon alle (ohjaa koko näkymää), uusi ulkoasu ja vuosiluvut." },
