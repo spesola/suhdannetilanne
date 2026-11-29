@@ -1678,9 +1678,9 @@
             },
             {
               "k": "rah",
-              "label": "Julkinen alijäämä",
+              "label": "Julkisyhteisöjen rahoitusasema",
               "t": "Julkisyhteisöjen rahoitusasema: toteutunut ja ennusteet",
-              "unit": "% BKT:sta"
+              "unit": "% BKT:stä"
             }
           ],
           "rows": [
@@ -1850,7 +1850,7 @@
           ],
           "note": "Ennusteiden keskiarvo ja vaihteluväli alle neljä kuukautta vanhoista ennusteista. Komission, OECD:n ja IMF:n luvut haetaan rajapinnoista. Kaikki ennustajat eivät julkaise kaikkia eriä. Lähteet: Tilastokeskus, ennustelaitokset.",
           "from": 2019,
-          "note_rah": "Julkisyhteisöjen rahoitusasema (alijäämä negatiivinen), % BKT:sta. Ennusteiden keskiarvo ja vaihteluväli alle neljä kuukautta vanhoista ennusteista. Lähteet: Tilastokeskus, ennustelaitokset."
+          "note_rah": "Julkisyhteisöjen rahoitusasema (alijäämä negatiivinen), % BKT:stä. Ennusteiden keskiarvo ja vaihteluväli alle neljä kuukautta vanhoista ennusteista. Lähteet: Tilastokeskus, ennustelaitokset."
         }
       },
       "detail": {
