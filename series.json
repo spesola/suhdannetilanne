@@ -4211,24 +4211,19 @@
           "section": "Sosiaaliturvarahastot",
           "title": "Työttömyysetuudet, mrd. € (12 kk summa)",
           "lines": [
-            "jt_tt_e_tot"
-          ],
-          "stack": [
+            "jt_tt_e_tot",
             "jt_tt_e_ansio",
             "jt_tt_e_kela"
           ],
-          "stackColors": [
-            "var(--accent)",
-            "var(--g2)"
-          ],
           "colors": {
-            "jt_tt_e_tot": "var(--fg)"
+            "jt_tt_e_tot": "var(--fg)",
+            "jt_tt_e_ansio": "var(--accent)",
+            "jt_tt_e_kela": "var(--g2)"
           },
           "labels": {
             "jt_tt_e_tot": "Yhteensä"
           },
           "unit": "mrd. €",
-          "stackUnit": "mrd. €",
           "dec": 2,
           "from": 2022,
           "size": "half",
