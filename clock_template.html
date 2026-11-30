@@ -1096,14 +1096,14 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
 .clog .cp { color: var(--q-up); } .clog .cm { color: var(--q-down); }
 #chg.updd { width: min(880px, calc(100vw - 24px)); height: min(720px, calc(100vh - 48px)); }
 @media (max-width: 560px) { .clog th:nth-child(3), .clog td:nth-child(3), .clog .yy { display: none; } .clog { font-size: .78rem; } .clog td, .clog th { padding-right: 6px; } .clog .n { padding-left: 6px; } }
-/* ?luonnos: kartta kevyesti kehystettynä, hehku vaiheen värissä (--phc); indikaattorit ilman viivaa; kuviot kevyin reunuksin */
-html.luonnos #topSec > .card:first-child { border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent); border-radius: 16px; padding: 18px 20px 14px;
+/* suhdannekartta kevyesti kehystettynä, hehku vaiheen värissä (--phc); indikaattorit ilman viivaa. ?luonnos: lisäksi kuviot kevyin reunuksin */
+#topSec > .card:first-child { border: 1px solid color-mix(in srgb, var(--fg) 9%, transparent); border-radius: 16px; padding: 18px 20px 14px;
   background: color-mix(in srgb, var(--surface) 80%, transparent); transition: box-shadow .6s ease;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 18%, transparent), 0 10px 36px color-mix(in srgb, var(--phc, var(--fg)) 18%, transparent); }
-html.luonnos #topSec > .card:nth-child(2) { border-top: 0; padding-top: 18px; }
+#topSec > .card:nth-child(2) { border-top: 0; padding-top: 18px; }
 html.luonnos .card.fcard { border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent); border-radius: 16px; padding: 18px 20px 14px;
   background: color-mix(in srgb, var(--surface) 80%, transparent); box-shadow: 0 1px 2px rgb(0 0 0 / .03), 0 8px 24px rgb(0 0 0 / .035); }
-@media (max-width: 560px) { html.luonnos #topSec > .card:first-child, html.luonnos .card.fcard { padding: 14px 12px 10px; } }
+@media (max-width: 560px) { #topSec > .card:first-child, html.luonnos .card.fcard { padding: 14px 12px 10px; } }
 </style>
 
 <header class="topbar">
@@ -1265,7 +1265,7 @@ html.luonnos .card.fcard { border: 1px solid color-mix(in srgb, var(--fg) 8%, tr
   /* ---------- liike (pois, jos käyttäjä on vähentänyt liikettä) ---------- */
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)"), motion = () => !RMQ.matches;
   let scrubbing = false, scrubT = 0, scrubRaf = 0;   // aikavalitsimen veto käynnissä
-  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt kartta kehystettynä vaiheen värisellä hehkulla, kuviot kevyin reunuksin)
+  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt kuviot kevyin reunuksin)
   const LUONNOS = !new URLSearchParams(location.search).has("vanha"),   /* suhdanneaalto käyttöön 24.11.2026; ?vanha näyttää edellisen etusivun */ VAIHEET = new URLSearchParams(location.search).has("vaiheet"); let PHMAP = null;   // luonnos (?luonnos): kokonaisindikaattorin laskuvaiheiden varjostus aikasarjoihin, ei vielä käytössä
   const ANIM = new Map();                                            // kerran animoidut: näkymä + kortin otsikko -> "done" tai "pend" (odottaa vieritystä; uudelleenpiirretty kortti perii tilan)
   let rvIO = null, animQ = 0;
@@ -1604,7 +1604,7 @@ html.luonnos .card.fcard { border: 1px solid color-mix(in srgb, var(--fg) 8%, tr
     if (!sk) { sk = document.createElement("div"); sk.className = "wvsky"; sk.setAttribute("aria-hidden", "true");
       sk.innerHTML = QORDER.map(q => `<div class="wsl wp-${q}" data-q="${q}"></div>`).join("") + `<div class="wsg"></div>`; hero.prepend(sk);
       sk.querySelector(`.wsl[data-q="${cq}"]`).classList.add("on"); sk.offsetWidth; wvGlow(); }
-    sk.querySelectorAll(".wsl").forEach(l => l.classList.toggle("on", l.dataset.q === cq)); sk.querySelector(".wsg").className = "wsg wp-" + cq; hero.classList.toggle("hdown", cq === "down"); document.documentElement.style.setProperty("--phc", qcol(cq));   // luonnos: kartan hehku vaiheen värissä
+    sk.querySelectorAll(".wsl").forEach(l => l.classList.toggle("on", l.dataset.q === cq)); sk.querySelector(".wsg").className = "wsg wp-" + cq; hero.classList.toggle("hdown", cq === "down"); document.documentElement.style.setProperty("--phc", qcol(cq));   // kartan hehku vaiheen värissä
   }
   let wvFol = null;
   function wvPlay(o) {                                                // aurinko, valo, neliöt ja jälki liukuvat edellisestä kohdasta uuteen
