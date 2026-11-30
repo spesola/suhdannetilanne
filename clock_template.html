@@ -1126,21 +1126,6 @@ html.luonnos .kpiy { display: none; }
   html.luonnos .kpi svg { width: calc(100% + 24px); margin: 10px -12px 8px; height: 48px; }
   html.luonnos .kpiv { font-size: 1.2rem; } html.luonnos .kpic { text-align: left; }
 }
-/* ?luonnos: etusivun aikavalitsin hieman pienempänä ja valitun jakson vaiheen värisenä (nuppi kuin pieni aurinko), valittu kuukausi säätimen oikealla puolella */
-html.luonnos .hero > .tb-hero { width: min(480px, 40%); margin-top: 0; }   /* kuplan tila pois */
-html.luonnos .hero .timebar.tb-hero .perpill { display: none; }
-html.luonnos .hero .timebar.tb-hero output { position: absolute !important; left: 100% !important; top: 0; height: 30px; width: auto; overflow: visible; clip: auto; margin: 0 0 0 10px !important;
-  display: flex; align-items: center; font-size: 0.875rem; font-weight: 600; color: var(--fg); white-space: nowrap; }
-html.luonnos .hero .timebar.tb-hero input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px;
-  background: linear-gradient(90deg, var(--phc, var(--fg)) var(--pct, 100%), color-mix(in srgb, var(--phc, var(--fg)) 22%, transparent) var(--pct, 100%)); }
-html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--phc, var(--fg)) 22%, transparent); }
-html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--phc, var(--fg)); }
-html.luonnos .hero .timebar.tb-hero input[type=range]::-webkit-slider-thumb { width: 15px; height: 15px; margin-top: -4.5px; background: var(--phc, var(--fg)); box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 1px 6px rgba(20,25,45,.2); }
-html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-thumb { width: 15px; height: 15px; background: var(--phc, var(--fg)); box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 1px 6px rgba(20,25,45,.2); }
-html.luonnos .hero .timebar.tb-hero input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 0 0 5px var(--accent); }
-html.luonnos .hero .timebar.tb-hero.ns .perax b.s, html.luonnos .hero .timebar.tb-hero.ne .perax b.e { opacity: 1; }   /* kuplaa ei ole: alku- ja loppuvuosi aina näkyvissä */
-html.luonnos .hero .timebar.tb-hero .step { color: color-mix(in srgb, var(--fg) 55%, transparent); }
-@media (max-width: 699px) { html.luonnos .hero > .tb-hero { width: 100%; margin-top: 12px; } html.luonnos .hero .timebar.tb-hero output { position: static !important; height: auto; margin-left: 2px !important; } }
 </style>
 
 <header class="topbar">
