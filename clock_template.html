@@ -1104,6 +1104,22 @@ a.ubr, button.ubr { cursor: pointer; } a.ubr:hover .t, button.ubr:hover .t { tex
 html.luonnos .card.fcard { border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent); border-radius: 16px; padding: 18px 20px 14px;
   background: color-mix(in srgb, var(--surface) 80%, transparent); box-shadow: 0 1px 2px rgb(0 0 0 / .03), 0 8px 24px rgb(0 0 0 / .035); }
 @media (max-width: 560px) { #topSec > .card:first-child, html.luonnos .card.fcard { padding: 14px 12px 10px; } }
+/* ?luonnos: avainluvut läpinäkyvinä kortteina, ohut neutraali reunus ja pehmeä hehku (H2); kuvio reunasta reunaan, luku ja vertailu alla */
+html.luonnos .kpirow { border: 0; gap: 16px; }
+html.luonnos .kpi { border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 16px; padding: 16px 18px 14px; background: transparent;
+  box-shadow: 0 0 16px rgb(0 0 0 / .05); overflow: hidden; display: grid; grid-template-columns: auto 1fr; grid-template-areas: "h h" "s s" "v c"; align-items: baseline; column-gap: 10px; }
+html.luonnos .kpih { grid-area: h; flex-direction: column; gap: 2px; align-items: flex-start; }
+html.luonnos .kpil { font-size: .95rem; } html.luonnos .kpip { font-size: .8rem; }
+html.luonnos .kpi svg { grid-area: s; width: calc(100% + 36px); margin: 14px -18px 10px; height: 64px; }
+html.luonnos .kpiv { grid-area: v; margin-top: 0; font-size: 1.5rem; }
+html.luonnos .kpic { grid-area: c; margin: 0; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.luonnos .kpiy { display: none; }
+@media (max-width: 860px) {
+  html.luonnos .kpirow { gap: 10px; }
+  html.luonnos .kpi { padding: 12px 12px 10px; grid-template-areas: "h h" "s s" "v v" "c c"; }
+  html.luonnos .kpi svg { width: calc(100% + 24px); margin: 10px -12px 8px; height: 48px; }
+  html.luonnos .kpiv { font-size: 1.2rem; } html.luonnos .kpic { text-align: left; }
+}
 </style>
 
 <header class="topbar">
@@ -1265,7 +1281,7 @@ html.luonnos .card.fcard { border: 1px solid color-mix(in srgb, var(--fg) 8%, tr
   /* ---------- liike (pois, jos käyttäjä on vähentänyt liikettä) ---------- */
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)"), motion = () => !RMQ.matches;
   let scrubbing = false, scrubT = 0, scrubRaf = 0;   // aikavalitsimen veto käynnissä
-  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt kuviot kevyin reunuksin)
+  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt avainlukukortit ja kuviot kevyin reunuksin)
   const LUONNOS = !new URLSearchParams(location.search).has("vanha"),   /* suhdanneaalto käyttöön 24.11.2026; ?vanha näyttää edellisen etusivun */ VAIHEET = new URLSearchParams(location.search).has("vaiheet"); let PHMAP = null;   // luonnos (?luonnos): kokonaisindikaattorin laskuvaiheiden varjostus aikasarjoihin, ei vielä käytössä
   const ANIM = new Map();                                            // kerran animoidut: näkymä + kortin otsikko -> "done" tai "pend" (odottaa vieritystä; uudelleenpiirretty kortti perii tilan)
   let rvIO = null, animQ = 0;
