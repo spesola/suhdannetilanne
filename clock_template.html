@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="fi">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Suhdannetilanne</title>
@@ -94,6 +96,8 @@ body { font-variant-numeric: tabular-nums; background: var(--bg); min-height: 10
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 0 56px; }
 .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 52px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* vain ruudunlukijalle */
+.wrap > main { display: flex; flex-direction: column; gap: inherit; min-width: 0; }   /* maamerkki; osiovali kuten .wrapissa */
 /* ylapalkki: koko levea, pysyy ylhaalla, lapikuultava ja sumentava */
 .topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: stretch; gap: 0 28px; min-height: 60px;
   margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 36px calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
@@ -790,11 +794,11 @@ button.dl:hover { text-decoration-color: var(--fg); }
 .fsec { grid-column: 1 / -1; font-size: 0.75rem; line-height: 1.3; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 40px 0 -30px; scroll-margin-top: 64px; }   /* osion nimi pienena tunnisteena, ei omaa viivaa */
 .fsec:first-child { margin-top: 0; }
 .secnav + .fsec { height: 0; margin: -28px 0 -34px; overflow: hidden; visibility: hidden; }   /* ensimmainen osio = ensimmainen valilehti: nimi piiloon, sijainti jaa vieritysta varten */
-.fsec[role="button"] { cursor: pointer; display: flex; align-items: center; gap: 8px; user-select: none; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--fg); border-top: 1px solid var(--line); padding-top: 14px; }   /* avattava osio: sama kuin Aikasarjat ja Taulukko */
+.fsec.rfold { cursor: pointer; display: flex; align-items: center; gap: 8px; user-select: none; font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--fg); border-top: 1px solid var(--line); padding-top: 14px; }   /* avattava osio: sama kuin Aikasarjat ja Taulukko */
 .fsec .chev { color: var(--muted); display: flex; }
 .fsec .chev svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-.fsec[aria-expanded="true"] .chev svg { transform: rotate(90deg); }
-.fsec[role="button"]:hover .chev { color: var(--fg); }
+.fsec [aria-expanded="true"] .chev svg { transform: rotate(90deg); }
+.fsec.rfold:hover .chev { color: var(--fg); }
 .fgrid > [hidden] { display: none !important; }
 .fcvsel { grid-column: 1 / -1; margin-bottom: -36px; } .fcvsel .mini { flex-wrap: wrap; gap: 6px 18px; }   /* ennusteen muuttujavalinta */
 .grpair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: start; }   /* taulukko koko leveydelta, alla paakuvio ja erittely */
@@ -958,8 +962,10 @@ table.snap { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-v
 .hmhead { cursor: pointer; display: flex; align-items: center; gap: 8px; user-select: none; }
 .hmhead .chev { color: var(--muted); display: flex; }
 .hmhead .chev svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
-.hmhead[aria-expanded="true"] .chev svg { transform: rotate(90deg); }
+.hmhead [aria-expanded="true"] .chev svg { transform: rotate(90deg); }
 .hmhead:hover .chev { color: var(--fg); }
+.hbtn { display: flex; align-items: center; gap: 8px; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }   /* avattavan otsikon painike */
+.hbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .hmsub { font-weight: 400; color: var(--muted); margin-left: 4px; }
 #detail.hmfold #hmBody, #detail.hmfold .hmctl, #detail.hmfold .hmsub, #tsSec.hmfold #tsBody { display: none; }
 #detail.hmfold .viewhead, #tsSec.hmfold .viewhead { margin-bottom: 0; }
@@ -1137,6 +1143,7 @@ html.luonnos .kpiy { display: none; }
   </div>
 </header>
 <div class="wrap">
+<main>
 
   <section class="hero">
     <div class="hlead" id="hlead"></div>
@@ -1169,7 +1176,7 @@ html.luonnos .kpiy { display: none; }
   </section>
 
   <section class="card" id="tsSec">
-    <div class="viewhead"><h2 class="hmhead" id="tsHead" role="button" tabindex="0" aria-expanded="true" aria-controls="tsBody"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Aikasarjat</h2></div>
+    <div class="viewhead"><h2 class="hmhead" id="tsHead"><button type="button" class="hbtn" aria-expanded="true" aria-controls="tsBody"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Aikasarjat</button></h2></div>
     <div id="tsBody">
       <div class="tsgrid" id="tsGrid">
         <div class="tsmain">
@@ -1194,8 +1201,8 @@ html.luonnos .kpiy { display: none; }
     </div></div>
     <div class="grrow"><div class="grcol" id="grCharts"></div><div class="grside" id="grSide"></div></div>
   </section>
-  <section class="grmore" id="grMore" hidden><h2 class="fsec rfold" data-k="more" role="button" tabindex="0" aria-expanded="false"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Lisää<span class="fcnt" id="grMoreN"></span></h2><div class="fgrid" id="grMoreGrid"></div></section>
-  <section class="fcsec" id="fcSec" hidden><h2 class="fsec rfold" data-k="fc" role="button" tabindex="0" aria-expanded="false"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Ennusteet</h2><div class="fgrid" id="fcGrid"></div></section>
+  <section class="grmore" id="grMore" hidden><h2 class="fsec rfold" data-k="more"><button type="button" class="hbtn" aria-expanded="false"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Lisää<span class="fcnt" id="grMoreN"></span></button></h2><div class="fgrid" id="grMoreGrid"></div></section>
+  <section class="fcsec" id="fcSec" hidden><h2 class="fsec rfold" data-k="fc"><button type="button" class="hbtn" aria-expanded="false"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Ennusteet</button></h2><div class="fgrid" id="fcGrid"></div></section>
   <section class="card" id="finSum" hidden></section>
   <section class="fgrid" id="charts" hidden></section>
   <dialog class="zoom updd" id="upd" aria-label="Julkaisut" tabindex="-1"><div class="zbar"><button type="button" id="updClose" aria-label="Sulje" title="Sulje">Sulje</button></div>
@@ -1208,7 +1215,7 @@ html.luonnos .kpiy { display: none; }
 
   <section class="card" id="detail">
     <div id="view-hm">
-      <div class="viewhead"><h2 class="hmhead" id="hmHead" role="button" tabindex="0" aria-expanded="false" aria-controls="hmBody"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Taulukko<span class="hmsub" id="hmTitle">Poikkeama trendistä</span></h2>
+      <div class="viewhead"><h2 class="hmhead" id="hmHead"><button type="button" class="hbtn" aria-expanded="false" aria-controls="hmBody"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Taulukko<span class="hmsub" id="hmTitle">Poikkeama trendistä</span></button></h2>
         <div class="hmctl">
           <div class="mini" role="group" aria-label="Taulukon arvo"><button type="button" id="hm-chg" aria-pressed="true">Muutos</button><button type="button" id="hm-lvl" aria-pressed="false">Taso</button><button type="button" id="hm-raw" aria-pressed="false">Arvo</button></div><span class="tdots"><button type="button" class="more" aria-haspopup="true" aria-expanded="false" aria-label="Taulukon toiminnot" title="Lataa"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="cmenu" hidden><button type="button" class="dl" id="hm-dl">Lataa CSV</button></div></span></div></div>
       <div id="hmBody"><div class="hmwrap"><table class="hm" id="hm"></table></div>
@@ -1216,6 +1223,7 @@ html.luonnos .kpiy { display: none; }
     </div>
   </section>
 
+</main>
   <footer id="foot"></footer>
 </div>
 
@@ -2045,7 +2053,7 @@ html.luonnos .kpiy { display: none; }
       const ar = !lvl || c == null ? "" : `<span class="ar">${c >= 0 ? "▲" : "▼"}</span>`;
       return `<td class="hc${t < 0.35 ? " lo" : ""}" style="--hc:${base};--hp:${Math.round(8 + 45 * t)}%;--hv:${Math.round(22 + 48 * t)}%" ${s ? tipA(s, k, `taso ${l == null ? "–" : fmtN(l)}, muutos ${c == null ? "–" : fmtN(c)}`) : ""}${nw}>${fmtN(v)}${ar}</td>`;
     };
-    let h = `<thead><tr><th></th>${cols.map(p => `<th>${fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
+    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map(p => `<th>${fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
     const nm = s => s.comp ? s.label : (s.list || s.label);
     const row = s => { const fk = nwK(s); if (fk >= start && fk < start + cols.length) anyNw = true;
       return raw
@@ -2167,7 +2175,7 @@ html.luonnos .kpiy { display: none; }
     const end = Math.max(...TR.map(r => lastOf(r.id)));                // uusin havainto milla tahansa valilehden rivilla
     const cols = P.slice(Math.max(0, end - N + 1), end + 1), i0 = Math.max(0, end - N + 1);
     const rows = [...TR].sort((a, b) => (b.id === "bkt") - (a.id === "bkt")); let anyRev = false;
-    let h = `<thead><tr><th></th>${cols.map(p => `<th title="${fmtP(p)}">${fmtP(p).replace(/\/20(\d\d)$/, "/$1")}</th>`).join("")}</tr></thead><tbody>`;
+    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map(p => `<th title="${fmtP(p)}">${fmtP(p).replace(/\/20(\d\d)$/, "/$1")}</th>`).join("")}</tr></thead><tbody>`;
     rows.forEach(r => {
       const S0 = ser(sk(r.id)), all = S0.values, a = all.slice(i0, end + 1), rv = grRev && S0.rev;
       if (rv) anyRev = true;
@@ -2267,7 +2275,7 @@ html.luonnos .kpiy { display: none; }
     }
     const end = Math.max(...rows.map(x => lastNN(x.v))), gw = $("growthSec").clientWidth || 0, N = gw > 1000 ? 12 : gw > 760 ? 10 : 8, i0 = Math.max(0, end - N + 1), cols = P.slice(i0, end + 1);
     const hl = ERA_ROW[grSel];
-    let h = `<thead><tr><th></th>${cols.map(p => `<th title="${fmtP(p)}">${fmtP(p).replace(/\/20(\d\d)$/, "/$1")}</th>`).join("")}</tr></thead><tbody>`;
+    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map(p => `<th title="${fmtP(p)}">${fmtP(p).replace(/\/20(\d\d)$/, "/$1")}</th>`).join("")}</tr></thead><tbody>`;
     // detail.fold: rivi, jota seuraa syvemmälle sisennettyjä rivejä, on avattava ryhmä (oletuksena kiinni; korostettu rivi avaa ryhmänsä)
     const fo = eraOpen[EK] || (eraOpen[EK] = new Set()), par = rows.map(() => -1), isP = rows.map(() => false);
     if (E.fold) { const st = []; rows.forEach((x, i) => { const d = x.r.indent || 0; while (st.length && (rows[st[st.length - 1]].r.indent || 0) >= d) st.pop(); par[i] = st.length ? st[st.length - 1] : -1; if (par[i] >= 0) isP[par[i]] = true; st.push(i); });
@@ -2440,7 +2448,7 @@ html.luonnos .kpiy { display: none; }
     const tc = document.createElement("div"); tc.className = "card fcard tcard";
     const nm = r => r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.who}</a>` : r.who;
     const dd = d => +d.slice(0, 4) === now.getFullYear() ? `${+d.slice(8, 10)}.${+d.slice(5, 7)}.` : fmtD(d);
-    tc.innerHTML = `<div class="fhead"><h3>Ennustajat</h3></div><table class="snap fct"><thead><tr><th></th><th>Julkaistu</th>${FY.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
+    tc.innerHTML = `<div class="fhead"><h3>Ennustajat</h3></div><table class="snap fct"><thead><tr><th><span class="vh">Ennustaja</span></th><th>Julkaistu</th>${FY.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
       inc.map(r => `<tr><th>${nm(r)}</th><td class="d">${dd(r.date)}</td>${r.v.map(v => `<td>${v == null ? "–" : pc(v)}</td>`).join("")}</tr>`).join("") +
       `<tr class="avg"><th>Keskiarvo</th><td></td>${st.map(s => `<td>${s ? pc(s.mean) : "–"}</td>`).join("")}</tr></tbody></table>` +
       (F.src_url ? `<p class="fnote"><a href="${F.src_url}" target="_blank" rel="noopener">Finanssialan ennustekoonti</a></p>` : "");
@@ -2777,7 +2785,7 @@ html.luonnos .kpiy { display: none; }
     const ser = id => set.series.find(x => x.id === id), y0 = set.periods[0].slice(0, 4);
     const sg = (v, dec) => v == null ? "–" : (+v.toFixed(dec) > 0 ? "+" : "") + fmtV(v, dec);
     let h = `<div class="phead"><h2>Rahoitusolot nyt</h2><span class="meta">Muutos samassa yksikössä; sijoitus = osuus kuukausista vuodesta ${y0}, jolloin arvo oli matalampi</span></div>
-      <table><thead><tr><th class="l"></th><th>Viimeisin</th><th>3 kk</th><th>12 kk</th><th class="hide-s">Sijoitus</th></tr></thead><tbody>`;
+      <table><thead><tr><th class="l"><span class="vh">Sarja</span></th><th>Viimeisin</th><th>3 kk</th><th>12 kk</th><th class="hide-s">Sijoitus</th></tr></thead><tbody>`;
     set.summary.forEach(r => { const s = ser(r.id); if (!s) return;
       const a = s.values, i = lastNN(a); if (i < 0) return;
       const at = k => (k >= 0 && a[k] != null ? a[k] : null), v = a[i], u = r.unit ? (r.unit === "%" ? " %" : " " + r.unit) : "";
@@ -2801,7 +2809,7 @@ html.luonnos .kpiy { display: none; }
     const cnt = {}; c.rows.forEach(r => { cnt[r.date] = (cnt[r.date] || 0) + 1; });   // taulukon paiva = yleisin havaintopaiva
     const maxD = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || (a < b ? 1 : -1))[0] || "";
     let h = `<div class="fhead"><h3>${c.title}</h3><span class="fval">${maxD ? fmtD(maxD) : ""}</span></div>
-      <table class="snap${cols[0] === "d1" ? " daily" : ""}"><thead><tr><th></th><th>${c.lastH || "Viimeisin"}</th>${cols.map(k => `<th>${CH[k]}</th>`).join("")}</tr></thead><tbody>`;
+      <table class="snap${cols[0] === "d1" ? " daily" : ""}"><thead><tr><th><span class="vh">Sarja</span></th><th>${c.lastH || "Viimeisin"}</th>${cols.map(k => `<th>${CH[k]}</th>`).join("")}</tr></thead><tbody>`;
     c.rows.forEach(r => {
       if (r.group) h += `<tr class="g"><th colspan="${cols.length + 2}">${r.group}</th></tr>`;
       const old = r.date !== maxD;                     // eri havaintopaiva kuin taulukon uusin: paiva nakyviin
@@ -2831,7 +2839,7 @@ html.luonnos .kpiy { display: none; }
     const w = box.clientWidth || 1000, N = w > 1000 ? 12 : w > 760 ? 10 : 8, js = qi.slice(Math.max(0, lastQ - N + 1), lastQ + 1);
     const fq = k => c.monthly ? fmtP(P[k]) : "Q" + Math.ceil(+P[k].slice(5, 7) / 3) + "/" + P[k].slice(0, 4);
     const card = document.createElement("div"); card.className = "card fcard wide qcard";
-    let h = `<div class="fhead"><h3>${c.title}</h3></div>${c.sub ? `<p class="fsub">${c.sub}</p>` : ""}<div class="hmwrap"><table class="hm"><thead><tr><th></th>${js.map(k => `<th title="${fq(k)}">${fq(k).replace(/\/20(\d\d)$/, "/$1")}</th>`).join("")}</tr></thead><tbody>`;
+    let h = `<div class="fhead"><h3>${c.title}</h3></div>${c.sub ? `<p class="fsub">${c.sub}</p>` : ""}<div class="hmwrap"><table class="hm"><thead><tr><th><span class="vh">Sarja</span></th>${js.map(k => `<th title="${fq(k)}">${fq(k).replace(/\/20(\d\d)$/, "/$1")}</th>`).join("")}</tr></thead><tbody>`;
     rows.forEach((r, ri) => {
       // vari: taso suhteessa sarjan keskiarvoon (alusta tai c.meanFrom, pl. 2020-2021; uusi alasektori vasta ensimmaisesta nollasta poikkeavasta arvosta)
       const v = ser(r.id).values, k0 = qi.find(k => v[k] != null && v[k] !== 0) ?? 0;
@@ -3254,9 +3262,9 @@ html.luonnos .kpiy { display: none; }
     const smc = {};                                                       // osion "Lisää"-ruudukot (series.json: more)
     const secMore = sec => { if (smc[sec]) return smc[sec];
       const k = set.id + "|" + sec, w = document.createElement("div"); w.className = "smore";
-      w.innerHTML = `<h3 class="fsec rfold" role="button" tabindex="0" aria-expanded="${moreOpen.has(k)}"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Lisää<span class="fcnt"></span></h3><div class="fgrid smg"${moreOpen.has(k) ? "" : " hidden"}></div>`;
+      w.innerHTML = `<h3 class="fsec rfold"><button type="button" class="hbtn" aria-expanded="${moreOpen.has(k)}"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Lisää<span class="fcnt"></span></button></h3><div class="fgrid smg"${moreOpen.has(k) ? "" : " hidden"}></div>`;
       const h = w.firstChild, tog = () => { if (moreOpen.has(k)) moreOpen.delete(k); else moreOpen.add(k); const y = scrollY; drawCharts(); scrollTo(0, y); };
-      h.onclick = tog; h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } };
+      h.onclick = tog;   // painikkeen click kuplii otsikolle; koko rivi klikattava
       box.appendChild(w); return (smc[sec] = w.lastChild); };
     charts.forEach(c0 => {
       const mon = !!(c0.monthly && MSET), set = mon ? MSET : SET, ser = mon ? (id => set.series.find(x => x.id === id)) : SER;
@@ -3540,7 +3548,7 @@ html.luonnos .kpiy { display: none; }
     mark();
   })();
   (function () {                                                    // oma vihje [data-tip]-elementeille (selaimen title-laatikon sijaan)
-    const t = document.createElement("div"); t.id = "tip"; t.setAttribute("role", "tooltip"); document.body.appendChild(t); let cur = null;
+    const t = document.createElement("div"); t.id = "tip"; t.setAttribute("aria-hidden", "true"); document.body.appendChild(t); let cur = null;   // vain osoittimelle, sama tieto data-tip-attribuutissa
     const hide = () => { cur = null; t.classList.remove("on"); };
     document.addEventListener("pointerover", e => { const el = e.target.closest && e.target.closest("[data-tip]"); if (el === cur) return; if (!el) return hide(); cur = el;
       t.replaceChildren(); const hd = document.createElement("b"); hd.textContent = el.dataset.tip; t.appendChild(hd);
@@ -3581,17 +3589,17 @@ html.luonnos .kpiy { display: none; }
   [["tsHead", "tsSec", "aikasarjat", true, () => renderTS()], ["hmHead", "detail", "taulukko", false, null]].forEach(([hid, sid, key, def, onOpen]) => {
     const h = $(hid), d = $(sid); let on = def;                     // taittuvat osiot: aikasarjat oletuksena auki, taulukko kiinni; tila muistetaan selaimessa
     try { const v = localStorage.getItem(key); if (v) on = v === "auki"; } catch (e) {}
-    const sync = () => { d.classList.toggle("hmfold", !on); h.setAttribute("aria-expanded", on); };
+    const sync = () => { d.classList.toggle("hmfold", !on); h.querySelector("button").setAttribute("aria-expanded", on); };
     const tog = () => { on = !on; sync(); try { localStorage.setItem(key, on ? "auki" : "kiinni"); } catch (e) {} if (on && onOpen) onOpen(); };
-    h.onclick = tog; h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } };
+    h.onclick = tog;
     sync();
   });
   (function () {                                                    // Reaalitalous: lisakuviot ja ennusteet taittuvina osioina (oletuksena kiinni)
     const open = new Set(), hs = [...document.querySelectorAll(".rfold")];
-    const sync = () => hs.forEach(h => { const on = open.has(h.dataset.k); h.parentElement.classList.toggle("folded", !on); h.setAttribute("aria-expanded", on); });
+    const sync = () => hs.forEach(h => { const on = open.has(h.dataset.k); h.parentElement.classList.toggle("folded", !on); h.querySelector("button").setAttribute("aria-expanded", on); });
     hs.forEach(h => { const tog = () => { const k = h.dataset.k; open.has(k) ? open.delete(k) : open.add(k); sync();
         if (open.has(k) && h.offsetParent) { if (k === "fc") renderFc(); else drawCharts(); } };   // piilossa piirretyt kuviot uudelleen oikeaan leveyteen
-      h.onclick = tog; h.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(); } }; });
+      h.onclick = tog; });
     sync();
   })();
   document.addEventListener("scroll", e => { const w = e.target; if (w && w.classList && w.classList.contains("hmwrap")) w.classList.toggle("sx", w.scrollLeft > 0); }, { capture: true, passive: true });
