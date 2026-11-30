@@ -1126,6 +1126,32 @@ html.luonnos .kpiy { display: none; }
   html.luonnos .kpi svg { width: calc(100% + 24px); margin: 10px -12px 8px; height: 48px; }
   html.luonnos .kpiv { font-size: 1.2rem; } html.luonnos .kpic { text-align: left; }
 }
+/* ?luonnos: pelkistetty etusivu. Iso vaiheen nimi, aalto selvästi sen alapuolella (vain käyrä ja aurinko), aikavalitsin vaiheväreinä, julkaisut ryhmiteltyinä ilman katkaisua */
+html.luonnos .hero.wvon .wvx > .phl, html.luonnos svg.wv .wvq, html.luonnos svg.wv .wvt, html.luonnos svg.wv line.wvph, html.luonnos .wvlr > .phleg, html.luonnos .wvx .phn { display: none; }
+html.luonnos .hero.wvon .phb b { font-size: clamp(2.4rem, calc(15.5vw - 8px), 5.6rem); letter-spacing: -0.035em; }   /* pisin nimi (Hidastuminen) mahtuu palstaan */
+@media (min-width: 861px) { html.luonnos .hero.wvon .phb b { font-size: clamp(2.4rem, calc(15.6vw - 62px), 5.6rem); } }   /* julkaisut oikealla */
+html.luonnos .hero.wvon .wvw { padding-top: 44px; }
+html.luonnos .hero.wvon .wvx > .phb { margin-right: 330px; }   /* julkaisut (300 px) oikealla */
+html.luonnos .hero.wvon .ubox { width: 300px; max-width: 300px; }
+html.luonnos .hero .ubox .ubl.ubm .ubr { font-size: 0.8125rem; line-height: 1.4; padding: 2px 0; grid-template-columns: 4.6em minmax(0, 1fr) auto; }
+html.luonnos .hero .ubox .ubl.ubm .ubr .t { white-space: normal; overflow: visible; text-overflow: clip; }
+html.luonnos .hero .ubox .ubl.ubm li.past .t { opacity: .85; }
+html.luonnos .hero .ubox .ubl.ubm > li.grp { font-size: 0.6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin: 12px 0 3px; }
+html.luonnos .hero .ubox .ubl.ubm > li.grp:first-child { margin-top: 6px; }
+html.luonnos .hero > .tb-hero { width: min(880px, 78%); margin-top: 22px; }
+html.luonnos .hero .timebar.tb-hero input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent var(--pct, 100%), rgba(255,255,255,.6) var(--pct, 100%)), var(--phs, color-mix(in srgb, var(--fg) 16%, transparent)); }
+html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-track { height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent var(--pct, 100%), rgba(255,255,255,.6) var(--pct, 100%)), var(--phs, color-mix(in srgb, var(--fg) 16%, transparent)); }
+html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-progress { background: transparent; }
+html.luonnos .hero .timebar.tb-hero input[type=range]::-webkit-slider-thumb { margin-top: -6px; background: #fff; box-shadow: 0 0 0 2px var(--fg), 0 2px 8px rgba(20,25,45,.25); }
+html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-thumb { background: #fff; box-shadow: 0 0 0 2px var(--fg), 0 2px 8px rgba(20,25,45,.25); }
+html.luonnos .hero .timebar.tb-hero .perpill { background: none; color: var(--fg); padding: 0; top: -18px; font-size: 0.8125rem; }
+html.luonnos .hero .timebar.tb-hero .perpill::after { display: none; }
+html.luonnos .hero .timebar.tb-hero .perax { left: 9px; right: 9px; top: 26px; }
+html.luonnos .hero .timebar.tb-hero .perax b:not(.ae) { display: block; } html.luonnos .hero .timebar.tb-hero .perax b.ae { display: none; }
+@media (max-width: 699px) { html.luonnos .hero > .tb-hero { width: 100%; margin-top: 30px; } html.luonnos .hero.wvon .wvw { padding-top: 28px; } }
+@media (max-width: 860px) { html.luonnos .hero.wvon .wvx > .phb { margin-right: 0; } html.luonnos .hero.wvon .ubox { width: auto; max-width: none; } }
 </style>
 
 <header class="topbar">
@@ -1289,7 +1315,8 @@ html.luonnos .kpiy { display: none; }
   /* ---------- liike (pois, jos käyttäjä on vähentänyt liikettä) ---------- */
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)"), motion = () => !RMQ.matches;
   let scrubbing = false, scrubT = 0, scrubRaf = 0;   // aikavalitsimen veto käynnissä
-  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt avainlukukortit ja kuviot kevyin reunuksin)
+  const KOKEILU = new URLSearchParams(location.search).has("luonnos");   // ?luonnos-parametri (html.luonnos); eri asia kuin LUONNOS (= ei ?vanha)
+  if (KOKEILU) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt avainlukukortit ja kuviot kevyin reunuksin)
   const LUONNOS = !new URLSearchParams(location.search).has("vanha"),   /* suhdanneaalto käyttöön 24.11.2026; ?vanha näyttää edellisen etusivun */ VAIHEET = new URLSearchParams(location.search).has("vaiheet"); let PHMAP = null;   // luonnos (?luonnos): kokonaisindikaattorin laskuvaiheiden varjostus aikasarjoihin, ei vielä käytössä
   const ANIM = new Map();                                            // kerran animoidut: näkymä + kortin otsikko -> "done" tai "pend" (odottaa vieritystä; uudelleenpiirretty kortti perii tilan)
   let rvIO = null, animQ = 0;
@@ -1543,7 +1570,20 @@ html.luonnos .kpiy { display: none; }
     r.style.setProperty("--pct", (r.max > 0 ? idx / r.max * 100 : 100) + "%");
     $("perOut").textContent = fmtP(set.periods[idx]);
     updPill();
-    renderAx();
+    renderAx(); renderStrip();
+  }
+  // ?luonnos: etusivun aikavalitsimen ura kokonaisindikaattorin vaiheväreinä (jakso nupin keskikohdan kohdalla)
+  let stripKey = "";
+  function renderStrip() {
+    const r = $("per"); if (!KOKEILU || !r) return;
+    const C = set.composite && set.indicators ? comp() : null, n = set.periods.length - 1, key = set.id + "|" + n + "|" + (set.composite && set.composite.last);
+    if (!C || n < 1) { r.style.removeProperty("--phs"); stripKey = ""; return; }
+    if (key === stripKey) return; stripKey = key;
+    const pos = i => `calc(9px + (100% - 18px) * ${(Math.max(0, Math.min(n, i)) / n).toFixed(4)})`, st = []; let q0, a = 0;
+    for (let i = 0; i <= n + 1; i++) { const q = i <= n && C.level[i] != null && C.change[i] != null ? quad(C.level[i], C.change[i]) : null;
+      if (i === 0) { q0 = q; continue; }
+      if (i > n || q !== q0) { const col = q0 ? `var(--q-${q0})` : "color-mix(in srgb, var(--fg) 14%, transparent)"; st.push(`${col} ${pos(a - .5)}`, `${col} ${pos(i - .5)}`); q0 = q; a = i; } }
+    r.style.setProperty("--phs", `linear-gradient(90deg, ${st.join(", ")})`);
   }
   // vuosimerkit aikajanan alle, vuosikymmenet pidempinä
   let axKey = "";
@@ -2107,7 +2147,7 @@ html.luonnos .kpiy { display: none; }
   // etusivun julkaisuaikajana: viimeksi päivittyneet (loki) jakajan yläpuolella, tulevat julkaisut alapuolella; jakajassa tämä päivä
   function renderUbox(on) {
     const el = $("ubox"); el.hidden = !on; if (!on) { el.innerHTML = ""; return; }
-    const W = LUONNOS ? ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"] : ["su", "ma", "ti", "ke", "to", "pe", "la"], NP = 3, NF = LUONNOS ? 5 : 3, td = new Date(), today = td.toDateString();
+    const W = LUONNOS ? ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"] : ["su", "ma", "ti", "ke", "to", "pe", "la"], NP = KOKEILU ? 2 : 3, NF = KOKEILU ? 3 : LUONNOS ? 5 : 3, td = new Date(), today = td.toDateString();
     const dt = d => `${W[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`, dl = d => `<span class="wd">${W[d.getDay()]}</span><span class="dn">${d.getDate()}.${d.getMonth() + 1}.</span>`;   // viikonpäivä ja päivämäärä omiin sarakkeisiinsa
     const past = [];                                                   // uusimmat ensin lokista, nimi kerran; näytetään vanhin ylimpänä
     for (const e of D.meta.log || []) { const d = new Date(e.date + "T12:00:00"), nm = new Set();
@@ -2120,9 +2160,10 @@ html.luonnos .kpiy { display: none; }
     const pastRow = ({ d, n, u }) => { const k = d.toDateString(), tdy = LUONNOS && k === today ? " tdy" : "", s = D.sets.find(x => x.label === u.set), go = u.id ? targetOf(u.set, u.id) : null, fr = s && u.id && seenPeek(s.id, u.id);
       const inner = `<span class="d">${k !== pk ? dl(d) : ""}</span><span class="t">${escH(n)}${fr ? '<span class="fresh" title="Uusi edellisen käyntisi jälkeen"></span>' : ""}</span><span class="p">${escH(u.period || "")}</span>`;
       h += go ? `<li class="past${tdy}"><button type="button" class="ubr" data-go="${go}" title="Siirry kuvioon">${inner}</button></li>` : `<li class="past${tdy}"><div class="ubr">${inner}</div></li>`; pk = k; };
+    if (KOKEILU && past.length) h += `<li class="grp">Päivittyneet</li>`;
     past.forEach(pastRow);
     // uusi etusivu: kaksi julkaistua, ohut viiva (nyt), kaksi tulevaa; tänään julkaistut korostettuina, päivämäärä aina näkyvissä viivan yläpuolella
-    h += LUONNOS ? `<li class="sep" aria-hidden="true"></li>` : `<li class="now" aria-label="Tänään ${dt(td)}"><span>${dl(td)}</span></li>`; pk = LUONNOS ? null : today;
+    h += KOKEILU ? `<li class="grp">Tulossa</li>` : LUONNOS ? `<li class="sep" aria-hidden="true"></li>` : `<li class="now" aria-label="Tänään ${dt(td)}"><span>${dl(td)}</span></li>`; pk = LUONNOS ? null : today;
     fut.forEach(r => { const d = new Date(r.date), k = d.toDateString(), tm = d.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" });
       const m = r.title.replace(/\s\d{4}(?=,|$)/, "").match(/^(.*?),\s*(?:(?:tammi|helmi|maalis|huhti|touko|kesä|heinä|elo|syys|loka|marras|joulu)kuu|\d\. (?:vuosi)?neljännes)/);
       h += `<li class="fu"><a class="ubr" href="${r.url}" target="_blank" rel="noopener" title="${escH(r.title)}"><span class="d">${k !== pk ? dl(d) : ""}</span><span class="t">${escH((m ? m[1] : r.title).replace(/\s*\(.*$/, ""))}</span><span class="p tm">${LUONNOS || tm === "08.00" ? "" : "klo " + tm.replace(".00", "")}</span></a></li>`; pk = k; });
