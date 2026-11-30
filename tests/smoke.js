@@ -50,6 +50,22 @@ let file;
         }
       }
     }
+    // hiiri kuvion päällä ja välilehti vaihtuu (esim. selaimen Takaisin): vanhan kuvion pointerleave ei saa kaatua
+    for (const h of ["#julkinen-talous", "#julkinen-talous/velka", "#reaalitalous", "#rahoitus"]) {
+      await p.goto(file + h); await p.waitForTimeout(500);
+      const vis = () => [...document.querySelectorAll("#charts svg rect[fill=transparent], #grCharts svg rect[fill=transparent]")].filter(r => r.getClientRects().length).length;
+      const n = await p.evaluate(vis);                                 // kuvioiden hover-alueet (näkyvät)
+      for (const k of [...new Set([0, 1, 2, 3].map(j => Math.floor(j * n / 4)))].filter(k => k < n)) {
+        if (k) { await p.goto(file + h); await p.waitForTimeout(300); }
+        const pt = await p.evaluate(k => { const r = [...document.querySelectorAll("#charts svg rect[fill=transparent], #grCharts svg rect[fill=transparent]")].filter(r => r.getClientRects().length)[k];
+          if (!r) return null; r.scrollIntoView({ block: "center" }); const b = r.getBoundingClientRect(); return b.width > 4 && b.height > 4 ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : null; }, k);
+        if (!pt) continue;
+        await p.mouse.move(pt.x, pt.y); await p.mouse.move(pt.x + 3, pt.y); await p.waitForTimeout(80);
+        const e0 = fails.length; await p.goto(file + "#suhdanne"); await p.waitForTimeout(300);
+        if (fails.length > e0) fails.push(`${w}px ${h}: virhe, kun välilehti vaihtui hiiren ollessa kuvion ${k + 1}/${n} päällä`);
+      }
+    }
+    await p.mouse.move(0, 0);
     await p.close();
   }
   await b.close(); srv.close();

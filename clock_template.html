@@ -3202,7 +3202,7 @@ html.luonnos .kpiy { display: none; }
     if (kb) { const f = sec ? box.querySelector(".tback .lnk") : box.querySelector(`.qcard tr[data-sec]`); if (f) f.focus({ preventScroll: true }); } }
   function renderCharts0(box = $("charts"), only = null) {
     box.innerHTML = ""; chartHooks = [];
-    const ser = id => set.series.find(x => x.id === id);
+    const S0 = set, ser = id => S0.series.find(x => x.id === id);     // piirron aikainen välilehti: vanhan kuvion hover-koukut (pointerleave välilehden vaihtuessa) eivät hae uuden välilehden sarjoista
     const col = box.id === "grCharts";                                  // taulukon vieressa allekkain: kuviot puolikkaan kokoisina
     const narrow = box.clientWidth < (col ? 420 : 640), colOf = {};
     const gRow = set.growth && set.growth.find(r => r.id === grSel);
