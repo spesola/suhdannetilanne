@@ -1126,6 +1126,20 @@ html.luonnos .kpiy { display: none; }
   html.luonnos .kpi svg { width: calc(100% + 24px); margin: 10px -12px 8px; height: 48px; }
   html.luonnos .kpiv { font-size: 1.2rem; } html.luonnos .kpic { text-align: left; }
 }
+/* ?luonnos: päivä kuluu iltaan vieritettäessä (taustan sävy vierityksen mukaan, vain selaimissa, jotka tukevat vieritykseen sidottua animaatiota),
+   alatunnisteessa terävä horisontti, maisemasiluetti ja tuikkivat valopisteet */
+@supports (animation-timeline: scroll()) {
+  html.luonnos:not([data-theme="vapor"]) body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; animation: ilta linear both; animation-timeline: scroll(root block); }
+}
+@keyframes ilta { 0% { background-color: #fbfbfc; } 45% { background-color: #fbf8f1; } 100% { background-color: #f8ece5; } }
+html.luonnos:not([data-theme="vapor"]) footer#foot::before {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64V30C150 18 290 12 450 22S760 46 930 30S1230 6 1440 24V64Z' fill='%23b48e9e' fill-opacity='.55'/%3E%3Cpath d='M0 64V44C180 36 330 28 520 38S860 58 1050 46S1310 32 1440 42V64Z' fill='%23434b6b'/%3E%3C/svg%3E") 0 416px / 100% 64px no-repeat,
+    linear-gradient(transparent 0, transparent 150px, #f4e3db 300px, #eed5cd 400px, #dcb2b5 479px, #434b6b 481px, #2b3150 560px, #1f243b 660px, #1d2238 100%); }   /* horisontti 480 px yläreunasta */
+html.luonnos footer#foot .yo { position: absolute; z-index: -1; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: -12px; bottom: -64px; overflow: hidden; }
+html.luonnos footer#foot .yo i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff4d8; box-shadow: 0 0 8px 2px rgba(255,236,190,.35); opacity: .2; animation: tuike var(--d) ease-in-out var(--t) infinite alternate; }
+@keyframes tuike { to { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { html.luonnos footer#foot .yo i { animation: none; opacity: .55; } }
+@media (max-width: 699px) { html.luonnos:not([data-theme="vapor"]) footer#foot::before { background-position: 0 442px, 0 0; background-size: 100% 38px, auto; } html.luonnos footer#foot .yo i:nth-child(2n) { display: none; } }
 </style>
 
 <header class="topbar">
@@ -2073,7 +2087,9 @@ html.luonnos .kpiy { display: none; }
 
   function renderFoot() {
     const logo = document.querySelector(".brand svg.logo");
-    $("foot").innerHTML = (NGU != null ? `<i class="ngd" aria-hidden="true" style="left:${(NGU * 100).toFixed(1)}%"></i>` : "") + `<div><div class="fbrand">${logo ? logo.outerHTML : ""}Suhdannetilanne</div><nav class="flinks" aria-label="Sivuston tiedot"><button type="button" class="lnk" data-info="about">Tietoa sivusta</button><button type="button" class="lnk" data-info="met">Menetelmä</button><button type="button" class="lnk" data-info="src">Lähteet</button><button type="button" class="lnk" id="updOpen2">Julkaisut</button><button type="button" class="lnk" id="chgOpen">Muutokset</button></nav></div>
+    const yo = document.documentElement.classList.contains("luonnos") ? (() => { let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // ?luonnos: valopisteet alatunnisteen yöhön
+      return `<div class="yo" aria-hidden="true">${Array.from({ length: 26 }, () => `<i style="left:${(r() * 100).toFixed(1)}%;top:${(4 + r() * 90).toFixed(1)}%;--s:${(1.5 + r() * 1.6).toFixed(1)}px;--d:${(2.5 + r() * 4).toFixed(1)}s;--t:-${(r() * 6).toFixed(1)}s"></i>`).join("")}</div>`; })() : "";
+    $("foot").innerHTML = yo + (NGU != null ? `<i class="ngd" aria-hidden="true" style="left:${(NGU * 100).toFixed(1)}%"></i>` : "") + `<div><div class="fbrand">${logo ? logo.outerHTML : ""}Suhdannetilanne</div><nav class="flinks" aria-label="Sivuston tiedot"><button type="button" class="lnk" data-info="about">Tietoa sivusta</button><button type="button" class="lnk" data-info="met">Menetelmä</button><button type="button" class="lnk" data-info="src">Lähteet</button><button type="button" class="lnk" id="updOpen2">Julkaisut</button><button type="button" class="lnk" id="chgOpen">Muutokset</button></nav></div>
       <div><p class="fh">Huomioitavaa</p><p>Suomen talouden suhdannetilanne avoimista tilastoista. Päivittyy arkisin. Data päivitetty ${genTxt()}.</p><p>Luvut haetaan automaattisesti avoimista tilastolähteistä, eikä niitä ole tarkoitettu sijoitusneuvoiksi. Tilastot tarkentuvat jälkikäteen, joten aiemmin esitetyt luvut voivat muuttua.</p></div>
       <div><p class="fh">Tietolähteet</p><p>${(D.meta.sources || []).map(x => x.name).join(", ")}.</p><p>Laskelmat ja esitystapa ovat omia.</p></div>`;
     INFO.about = { t: "Tietoa sivusta", h: `<p>Suhdannetilanne.fi kokoaa Suomen talouden suhdannetta kuvaavat avoimet tilastot yhdelle sivulle. Sivu päivittyy automaattisesti arkisin, kun tilastolähteet julkaisevat uusia lukuja.</p>
