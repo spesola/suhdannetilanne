@@ -22,7 +22,7 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 
 ## Kieli ja tyyli
 - Sivun tekstit ja commit-viestit suomeksi, neutraali asiatyyli (VM-rekisteri): ei ajatusviivoja, ei emojeja, ei puhekieltä. Ääkköset aina oikein.
-- Commit-viestit näkyvät sivun Muutokset-osiossa (ilman linkkejä): ensimmäinen rivi on kirjoitettu sivun käyttäjälle.
+- Sivun Muutokset-osioon tulevat vain sisältöä koskevat ja isot, olennaiset ulkoasumuutokset. Merkitse ne commit-viestiin trailerilla `Muutosloki: <käyttäjälle näkyvä teksti>` (tai `Muutosloki: kyllä`, jolloin näytetään otsikkorivi). Vanhat valinnat ja tekstien korjaukset: `muutosloki.tsv`. Muut commitit eivät näy sivulla.
 - Ennen isompia ulkoasumuutoksia luonnos: kuvakaappaukset vaihtoehdoista tai kokeilu `?luonnos`-parametrin taakse (`html.luonnos`-luokka). `?vanha` näyttää edellisen etusivun.
 
 ## Ulkoasun periaatteet

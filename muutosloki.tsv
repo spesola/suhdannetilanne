@@ -1,0 +1,88 @@
+# Sivuston muutokset -luettelo: vain sisältöä koskevat ja isot, olennaiset ulkoasumuutokset.
+# Muoto: commitin lyhyt tunniste <TAB> sivulla näkyvä teksti. Uudet muutokset myös commit-viestin trailerilla "Muutosloki: <teksti>".
+31a9474	Kuvioiden y-akseli alkaa nollasta, kun vaihtelu on suurta suhteessa tasoon; katkaistu akseli on merkitty
+11ed6db	Julkinen talous: Julkisyhteisöt- ja Verotulot-sivut, velka alasektoreittain, sektorisivut yhtenäistetty
+fb7f22a	Julkinen talous: omat sivut valtionhallinnolle, kuntahallinnolle, hyvinvointialueille ja sosiaaliturvarahastoille
+a5d0d08	Julkinen talous: yleiskuvataulukko ja aiheiden omat erittelysivut
+8659323	Asuntojen hinnat kuukausittain
+74802f2	Uusi ulkoasu: pastellivärit ja suhdannevaiheen mukainen taivas
+af3bbe0	Ennusteet: muuttujan valinta (BKT, huoltotaseen erät, julkisyhteisöjen rahoitusasema) ja ennustajataulukko
+0c10327	Etusivulle suhdanneaalto: kokonaisindikaattorin vaihe aallolla ja aikavalitsin
+76e60c7	Työttömyyserittelyyn pitkäaikaistyöttömät (yli vuoden ja yli kaksi vuotta työttömänä olleet)
+f0c40fd	Erittelysivuille revisiot: muutos edelliseen julkaisuun
+2bf6d08	Erittelysivut: kuluttajahinnat hyödykeryhmittäin, asuntojen hinnat alueittain ja julkiset kulutusmenot
+9d66f0e	Erittelysivut: BKT toimialoittain, työtunnit, työttömyysaste ja ansiotaso
+ad1bfe9	Reaalitalouden erittelysivut: yksityinen kulutus, investoinnit, vienti ja tuonti
+f3dc412	Tietoa sivusta -osio
+faf4598	Kasvutaulukko: volyymi, arvo ja hinta valittavissa
+4559f6a	Reaalitalous: kysyntäerien nimellinen kasvu jaettuna volyymiin ja hintaan
+8d352ba	Julkinen talous: verokertymät verolajeittain
+d00c889	Rahoitusmarkkinat: rahoitusolot-taulukko, pörssiosakkeiden markkina-arvo ja epävarmuusindeksit
+6b83c6e	Julkinen talous: avainluvut sivun alkuun
+7bbb5d6	Julkinen talous: yleiskuvataulukko, kunnat ja hyvinvointialueet erikseen, menot menolajeittain
+531f697	Kokonaisindikaattorin aiemmat arviot, muutokset edellisen käynnin jälkeen, BKT-vertailuun viiveet ja käännepisteet
+d99f429	Kasvutaulukkoon revisiot
+f3e68aa	Kokeelliset: Google-hakuindeksi (taantuma sekä YT- ja muutosneuvottelut)
+40c5dcc	Luottamus: talouden ilmapiiri-indikaattori (ESI), Suomi ja EU
+364ec00	Palveluvienti palveluryhmittäin
+421694a	Menetelmä: kuvio kokonaisindikaattorista ja BKT:n trendipoikkeamasta
+7624385	Investoinnit: investointiaste sekä yksityiset ja julkiset investoinnit
+9a5f8c0	Kokeelliset: tavarajunat suhdannekarttaan
+2e1db1f	Reaalitalouden taulukossa työttömyysaste työttömien määrän sijaan
+6fccf66	Julkinen talous jaettu osioihin: rahoitusasema, tulot, menot ja velka
+91edad3	Investoinnit: yksityisten ja julkisten investointien muutos, julkiset investoinnit alasektoreittain
+d75a43b	Paketti- ja kuorma-autojen ensirekisteröinnit sekä konttiliikenne
+b391393	Meriliikenne: vienti ja tuonti sekä merivienti tavaralajeittain
+a04b0e5	Julkinen talous: työttömyysetuuksien saajat ja euromäärät
+39076be	Ansiotasoindeksi sektoreittain ja asuinrakentamisen kustannukset
+1be3da4	Työttömien määrän muutoksen hajotelma (väestö, työvoimaosuus, työttömyysaste)
+7458418	Inflaatio kuukausittain: KHI, YKHI, pohjainflaatio ja kontribuutiot
+2c2db94	Rahoituksen avainluvuksi euroalueen 10 vuoden korko
+61335ab	Tavaroiden ja palveluiden ulkomaankauppa
+922a4d4	Talouden ilmapiiri-indikaattori: Suomi, Ruotsi, Saksa ja euroalue
+9696413	Kokonaisindikaattorin ennakkoluku (vähintään 75 % sarjoista), rahoitusmarkkinoiden stressi-indeksi CLIFS
+1db4ea7	Työeläkelaitosten sijoitustuoton arvio
+21931cd	Rahan määrä M3
+dc17cb2	Raskas liikenne suhdannekarttaan
+c4aa3b1	Korko-kasvuero, valtionvelan erääntymisprofiili, BKT:n kasvu toimialoittain ja funktionaalinen tulonjako
+7e1f51c	Loki uusista havainnoista ja vaihemuutoksista sekä Tilastokeskuksen tulevat julkaisut
+90faf11	Työttömyysaste ja NAWRU, työmarkkinoiden trendisarjat
+dd57d76	Julkisten kulutusmenojen muutos menolajeittain
+5037f26	Valinnainen vaporwave-teema
+f9e7ce4	Julkinen talous: nettovelka, tulot, menot, veroaste ja velan virta-varantokorjaus
+8de4622	Uusi välilehti: Julkinen talous
+74244c7	Rahoitus: geopoliittinen riski-indeksi, osakemarkkinoiden volatiliteetti ja kuparin ja kullan hintasuhde
+79fb1fb	Reaalitalous: BKT-ennusteet (konsensus, vaihteluväli ja ennustajat)
+84be724	Kauppapoliittisen epävarmuuden indeksi
+fbb37b4	Avoimet työpaikat työtöntä kohden ja yksikkötyökustannukset (Suomi, Ruotsi, Saksa, euroalue)
+f3d9687	Inflaatio hyödykeryhmien kontribuutioina
+1b4358c	Avainluvut Reaalitalous- ja Rahoitus-välilehdille
+996b1c6	Konkurssit toimialoittain
+4a016da	Rahan määrä M2 ja Eurojärjestelmän tase
+faa2f59	BKT: nimellisen kasvun jako volyymiin ja hintaan
+f67cb43	Kotitalouksien reaalitulon osatekijät, Eurojärjestelmän tase, M2 ja luotonanto
+8035480	Palvelualojen volyymi, lomautetut ja tavaravienti
+c3a2ba4	Menetelmä: saldolukujen ja asteiden muutos tasoitetun sarjan omasta muutoksesta
+080d14e	Menetelmä: ennustejatke ennen trendisuodatusta (päätepisteongelma)
+8000bb0	Etusivun yläosaan kokonaisindikaattorin vaihe, taso, muutos ja vaiheen kesto
+d18f318	Menetelmäkuvaus päivitetty, lähdeluettelo ja kuvioiden lataus kuvana
+5b88de1	Inflaatio-odotukset, asuntotuotanto, vaihtotase, tavarakauppa käyttötarkoituksen mukaan ja pankkien luotonantokysely
+7379190	Rakentamisen liikevaihdon volyymi toimialoittain
+d3e2061	Palkkasumma
+2702175	Asuntojen reaalihinnat
+56dc500	Asuntojen hinnat suhteessa tuloihin ja vuokriin
+dc2b885	Reaalitalous: lisäkuviot BKT:lle, kulutukselle, julkiselle taloudelle, investoinneille ja ulkomaankaupalle
+dd9c165	Työmarkkinat: työllisyys- ja työttömyysaste, avoimet työpaikat ja Beveridgen käyrä
+ab8db36	Reaalitalous: kasvutaulukko ja valitun rivin kuviot
+4d04060	Kausitasoitetut työmarkkina- ja tuotantosarjat, BKT-erittely
+79e0ca2	Teollisuuden kapasiteetin käyttöaste suhdannekarttaan
+19fa8b8	Kausitasoitettu taso julkaistun arvon kuvioon
+18915a1	Inflaatio: kuluttajahintaindeksi ja yhdenmukaistettu kuluttajahintaindeksi Tilastokeskukselta
+9ef2394	BKT-erien kontribuutiot
+d4cd9d8	Raaka-ainehinnat (Maailmanpankki)
+6793e96	Rahoitusmarkkinat: tilannetaulukot ja tuottokäyrä
+f6f9902	Uusi ulkoasu: yhteenvetopalkki, vaihesävyinen suhdannekartta ja taulukkolista
+8cf930d	Asuntojen hinnat ja kauppamäärät alueittain
+af6bd79	Vastuuvapauslauseke ja käyttöehdot
+fcb7085	Sivun nimeksi Suhdannetilanne
+e727949	Suhdannekartta julkaistu
