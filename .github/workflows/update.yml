@@ -96,8 +96,7 @@ jobs:
         if: hashFiles('suhdannetilanne.html') != ''
         run: |
           mkdir -p public
-          # doctype ja kieli: ilman doctypea selain kayttaa quirks-tilaa
-          { echo '<!doctype html><html lang="fi">'; cat suhdannetilanne.html; } > public/index.html
+          cp suhdannetilanne.html public/index.html   # doctype ja kieli sivupohjassa
           cp clock.json favicon.svg favicon.ico favicon-96.png apple-touch-icon.png og.png robots.txt public/
           cp -r fonts public/
           # sivustokartta hakukoneille, muutospaivana julkaisupaiva
