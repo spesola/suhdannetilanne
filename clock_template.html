@@ -1205,12 +1205,16 @@ html.luonnos .hero .ubox #ubAll:hover { opacity: 1; }
 /* ?luonnos, indikaattorit leveällä: ryhmän sarjat pienessä valikossa ryhmän rivin vieressä (ei kartan päällä), vaiheen nimi, valinta ryhmän alla */
 html.luonnos #topSec > .card:nth-child(2) { overflow: visible; }
 html.luonnos #list.flym .grp { position: relative; }
-html.luonnos #list.flym .gh { grid-template-columns: minmax(0, 1fr) auto 18px; border-radius: 10px; padding-inline: 8px; margin-inline: -8px; width: calc(100% + 16px); }
+html.luonnos #list.flym .gh { grid-template-columns: minmax(0, 1fr) auto 18px; border-radius: 10px; padding-inline: 8px; margin-inline: -8px; width: calc(100% + 16px); border-bottom: 0; }
+html.luonnos #list.flym .grp:not(.gtop) { border-bottom: 1px solid var(--line); }   /* väliviiva ryhmän alle suorana, korostus omana pyöristettynä taustanaan */
+@media (min-width: 861px) { html.luonnos #topSec.flyr { padding-right: max(0px, calc(316px - (100vw - 100%) / 2)); } }
+html.luonnos #list.flym .gn, html.luonnos #list.flym .ind .nm, html.luonnos #list.flym .cnt { white-space: nowrap; }
+@media (max-width: 1199px) { html.luonnos #list.flym .strip { gap: 1px; } html.luonnos #list.flym .strip i { width: 6px; } html.luonnos #list.flym .strip i.last { width: 12px; height: 12px; margin-left: 3px; } }   /* kapeampi nauha, kun valikolle on varattu tilaa */   /* tilaa valikolle listan oikealla puolella (sivun reunus lasketaan mukaan) */
 html.luonnos #list.flym .gh .chev { display: none; }
 html.luonnos #list.flym .gh .garr { justify-self: end; align-self: center; width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid currentColor; border-right: 0; opacity: .55; }
 html.luonnos #list.flym .grp.fon > .gh { background: color-mix(in srgb, var(--fc, var(--accent)) 22%, var(--surface)); }
 html.luonnos #list.flym .grp.fon > .gh .garr { opacity: .9; }
-html.luonnos #list .gbody.fly { position: absolute; z-index: 20; top: -2px; left: calc(100% + 14px); width: 290px; padding: 6px; display: none;
+html.luonnos #list .gbody.fly { position: absolute; z-index: 20; top: -2px; left: calc(100% + 14px); width: 280px; padding: 6px; display: none;
   background: var(--surface); border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); border-radius: 12px; box-shadow: 0 10px 30px rgba(30,25,40,.14);
   }
 html.luonnos #list .grp.fon > .gbody.fly { display: block; animation: flyIn .14s ease-out; }   /* piilossa display: none, ettei vie tilaa (vaakavieritys) */
@@ -1852,7 +1856,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       chip.setAttribute("aria-label", `Poista valinta: ${nm}`); chip.title = "Poista valinta"; chip.onclick = clearPicks; }
     const NS = 12, k0 = Math.max(0, idx - NS + 1);
     const fullG = set.groups.filter(g => { const m = set.indicators.filter(v => v.group === g); return m.length > 1 && m.every(v => picked.has(v.id)); });   // kokonaan valitut ryhmat
-    const list = $("list"); list.innerHTML = ""; const fly = flyMode(); list.classList.toggle("flym", fly); if (!fly) { flyG = null; flyPin = false; }
+    const list = $("list"); list.innerHTML = ""; const fly = flyMode(); list.classList.toggle("flym", fly); $("topSec").classList.toggle("flyr", fly); if (!fly) { flyG = null; flyPin = false; }
     // vaihenauha: jokaisen jakson vaihe, viimeisin (uusin saatavilla oleva) isompana
     const strip = s => { let h = ""; for (let k = k0; k <= idx; k++) {
         const pp = k === idx ? at(s, idx) : (s.level[k] != null && s.change[k] != null ? { i: k, l: s.level[k], c: s.change[k] } : null);
