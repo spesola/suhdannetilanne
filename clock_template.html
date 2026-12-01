@@ -1205,12 +1205,18 @@ html.luonnos .hero .ubox #ubAll:hover { opacity: 1; }
 /* ?luonnos, indikaattorit leveällä: ryhmän sarjat pienessä valikossa ryhmän rivin vieressä (ei kartan päällä), vaiheen nimi, valinta ryhmän alla */
 html.luonnos #topSec > .card:nth-child(2) { overflow: visible; }
 html.luonnos #list.flym .grp { position: relative; }
-html.luonnos #list.flym .gh .chev svg { transform: none; }
-html.luonnos #list.flym .grp.fon > .gh { background: color-mix(in srgb, var(--fg) 4%, transparent); }
-html.luonnos #list .gbody.fly { position: absolute; z-index: 20; right: -10px; top: 4px; width: max(62%, 310px); padding: 6px; display: block;
+html.luonnos #list.flym .gh { grid-template-columns: minmax(0, 1fr) auto 18px; border-radius: 10px; padding-inline: 8px; margin-inline: -8px; width: calc(100% + 16px); }
+html.luonnos #list.flym .gh .chev { display: none; }
+html.luonnos #list.flym .gh .garr { justify-self: end; align-self: center; width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid currentColor; border-right: 0; opacity: .55; }
+html.luonnos #list.flym .grp.fon > .gh { background: color-mix(in srgb, var(--fc, var(--accent)) 22%, var(--surface)); }
+html.luonnos #list.flym .grp.fon > .gh .garr { opacity: .9; }
+html.luonnos #list .gbody.fly { position: absolute; z-index: 20; top: -2px; left: calc(100% + 14px); width: 290px; padding: 6px; display: none;
   background: var(--surface); border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); border-radius: 12px; box-shadow: 0 10px 30px rgba(30,25,40,.14);
-  opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .14s, transform .14s, visibility .14s; }
-html.luonnos #list .grp.fon > .gbody.fly { opacity: 1; visibility: visible; transform: none; }
+  }
+html.luonnos #list .grp.fon > .gbody.fly { display: block; animation: flyIn .14s ease-out; }   /* piilossa display: none, ettei vie tilaa (vaakavieritys) */
+@keyframes flyIn { from { opacity: 0; transform: translateX(-4px); } }
+@media (prefers-reduced-motion: reduce) { html.luonnos #list .grp.fon > .gbody.fly { animation: none; } }
+html.luonnos #list .gbody.fly.vas { left: auto; right: calc(100% + 14px); }   /* ei tilaa oikealla: vasemmalle */
 html.luonnos #list .gbody.fly .ind { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 0; border-radius: 8px; }
 html.luonnos #list .gbody.fly .ind:hover, html.luonnos #list .gbody.fly .ind:focus-visible { background: color-mix(in srgb, var(--fg) 6%, transparent); outline: none; }
 html.luonnos #list .gbody.fly .ind[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
@@ -1798,7 +1804,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   const flyMode = () => KOKEILU && FLYMQ.matches && !qf;
   let flyQuiet = 0;
   const flySet = (g, pin) => { clearTimeout(flyT); flyG = g; flyPin = !!(g && pin);
-    document.querySelectorAll("#list .grp").forEach(b => { const on = !!g && b.dataset.g === g; b.classList.toggle("fon", on); const h = b.querySelector(":scope > .gh"); if (h && b.querySelector(".gbody.fly")) h.setAttribute("aria-expanded", on); }); };
+    document.querySelectorAll("#list .grp").forEach(b => { const on = !!g && b.dataset.g === g; b.classList.toggle("fon", on);
+      const fb = b.querySelector(".gbody.fly"); if (on && fb) fb.classList.toggle("vas", b.getBoundingClientRect().right + 14 + fb.offsetWidth > document.documentElement.clientWidth - 8); const h = b.querySelector(":scope > .gh"); if (h && b.querySelector(".gbody.fly")) h.setAttribute("aria-expanded", on); }); };
   if (KOKEILU) { FLYMQ.addEventListener("change", () => { flySet(null); update(); });
     document.addEventListener("pointerdown", e => { if (flyG && !(e.target.closest && e.target.closest("#list .grp.fon"))) flySet(null); }); }
   function renderPanel() {
@@ -1901,13 +1908,13 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       h.onmouseenter = () => hlPoints(all.map(x => x.id)); h.onmouseleave = () => hlPoints([]);
       box.dataset.g = g; box.appendChild(h);
       if (fly) {                                                         // ?luonnos: valikko rivin vieressä
-        h.title = "Näytä ryhmän sarjat"; h.setAttribute("aria-haspopup", "true"); h.setAttribute("aria-expanded", flyG === g);
+        h.title = "Näytä ryhmän sarjat"; h.setAttribute("aria-haspopup", "true"); h.insertAdjacentHTML("beforeend", `<span class="garr" aria-hidden="true"></span>`); if (gq) h.style.setProperty("--fc", qcol(gq)); h.setAttribute("aria-expanded", flyG === g);
         const body = document.createElement("div"); body.className = "gbody fly"; body.setAttribute("role", "group"); body.setAttribute("aria-label", g);
         if (all.length > 1) { const a = document.createElement("button"); a.type = "button"; a.className = "ind gall"; a.setAttribute("aria-pressed", fullG.includes(g));
           a.innerHTML = `<span class="nm">Koko ryhmä</span>`; a.onclick = () => { flySet(null); flyQuiet = Date.now() + 700; openG.clear(); picked.clear(); all.forEach(x => picked.add(x.id)); sel = "g:" + g; setTab("ts"); update(); };
           a.onmouseenter = () => hlPoints(all.map(x => x.id)); a.onmouseleave = () => hlPoints([]); body.appendChild(a); }
         mem.forEach(s => body.appendChild(mk(s))); box.appendChild(body);
-        const items = () => [...body.querySelectorAll("button")], flyFocus = () => { body.style.transition = "none"; void body.offsetWidth; items()[0].focus(); body.style.transition = ""; };
+        const items = () => [...body.querySelectorAll("button")], flyFocus = () => { void body.offsetWidth; items()[0].focus(); };
         h.onclick = e => { const on = !(flyG === g && flyPin); flySet(on ? g : null, on); if (on && !e.detail) flyFocus(); };   // napautus ja Enter kiinnittävät valikon
         box.onmouseenter = () => { clearTimeout(flyT); if (flyG !== g && !flyPin && Date.now() > flyQuiet) flyT = setTimeout(() => flySet(g), flyG ? 220 : 150); };   // viive: ei vilkkumista listan yli eikä vaihtoa viistosti valikkoon liikuttaessa
         box.onmouseleave = () => { clearTimeout(flyT); if (!flyPin && flyG === g) flyT = setTimeout(() => flySet(null), 150); };
