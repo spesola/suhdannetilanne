@@ -497,8 +497,8 @@ footer#foot .ngd { position: absolute; top: -23px; width: 8px; height: 8px; marg
 .perax b.ae { display: none; }
 /* aikavalitsin: pehmeä ura, pyöreä nuppi, päivämäärä kuplassa nupin yllä */
 .perpill { display: none; }
-.hero > .tb-hero { width: min(544px, 46%); margin-top: 16px; gap: 6px; }
-.hero .timebar.tb-hero output { position: absolute !important; left: 0 !important; margin: 0 !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero > .tb-hero { width: min(460px, 40%); margin-top: 16px; gap: 6px; }
+.hero .timebar.tb-hero output { height: 30px; margin-left: 8px; color: var(--fg); white-space: nowrap; }   /* valittu kuukausi säätimen oikealla puolella (ei kuplaa) */
 .hero .timebar.tb-hero input[type=range] { height: 30px; }
 .hero .timebar.tb-hero input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 42%, transparent) var(--pct, 100%), color-mix(in srgb, var(--fg) 14%, transparent) var(--pct, 100%)); }
 .hero .timebar.tb-hero input[type=range]::-moz-range-track { height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--fg) 16%, transparent); }
@@ -508,7 +508,7 @@ footer#foot .ngd { position: absolute; top: -23px; width: 8px; height: 8px; marg
 .hero .timebar.tb-hero input[type=range]:hover::-webkit-slider-thumb, .hero .timebar.tb-hero input[type=range]:active::-webkit-slider-thumb { transform: scale(1.1); }
 .hero .timebar.tb-hero input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px rgba(255,255,255,.85), 0 0 0 5px var(--accent); }
 .hero .timebar.tb-hero .perax { left: 0; right: 0; top: 28px; } .hero .timebar.tb-hero .perax b.s { left: 0; } .hero .timebar.tb-hero .perax b.e { right: 0; }
-.hero .timebar.tb-hero .perpill { display: block; position: absolute; top: -22px; transform: translateX(-50%); background: var(--fg); color: var(--bg); font: 600 0.74rem/1 var(--font-body); font-variant-numeric: tabular-nums; padding: 5px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
+.hero .timebar.tb-hero .perpill { display: none; position: absolute; top: -22px; transform: translateX(-50%); background: var(--fg); color: var(--bg); font: 600 0.74rem/1 var(--font-body); font-variant-numeric: tabular-nums; padding: 5px 8px; border-radius: 6px; white-space: nowrap; pointer-events: none; }
 .hero .timebar.tb-hero .perpill::after { content: ""; position: absolute; left: 50%; bottom: -4px; margin-left: -4px; border: 4px solid transparent; border-bottom: 0; border-top-color: var(--fg); }
 .hero .timebar.tb-hero .step { color: color-mix(in srgb, var(--fg) 72%, transparent); width: 26px; } .hero .timebar.tb-hero .step svg { width: 13px; height: 13px; } .hero .timebar.tb-hero .step svg path { stroke-width: 2; } .hero .timebar.tb-hero .step:hover { color: var(--fg); }
 .hero .timebar.tb-hero.ns .perax b.s, .hero .timebar.tb-hero.ne .perax b.e { opacity: 0; } .hero .timebar.tb-hero .perax b.ae { transition: opacity .15s; }   /* alku-/loppuvuosi piiloon kuplan alta */
