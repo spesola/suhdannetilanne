@@ -1152,6 +1152,56 @@ html.luonnos .wv .wvd { fill: url(#wvSunG); }
 html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-rec { --sun: #ff9a74; } html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-up { --sun: #ffc933; }
 html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-turn { --sun: #ff8f22; } html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-down { --sun: #ee5533; }   /* aamu, päivä, ilta, auringonlasku */
 html.luonnos .hero.wvon .phl::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; vertical-align: middle; background: var(--phc, var(--accent)); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+/* ?luonnos, etusivu: yhtenäisemmät vaihevärit (horisontin alla sama sävymaailma kuin taivaassa) ja maisema trenditason alla */
+html.luonnos:not([data-theme="vapor"]) .wp-turn { --g1: #e2855f; --g2: #f0ae88; --g3: #fde2c4; --g4: #e2bfbb; --g5: #f5e9ea; --wvG: #fff0cc; --wvGp: 75%; --h1: #ecd0c2; --h2: #d9ada4; --h3: #b98d92; }
+html.luonnos:not([data-theme="vapor"]) .wp-up { --g1: #5aa3d4; --g2: #a7d1ec; --g3: #f1f8f6; --g4: #b8dbc9; --g5: #eef6f1; --wvG: #ffffff; --wvGp: 75%; --h1: #cfe8da; --h2: #a3cfb8; --h3: #78b49b; }
+html.luonnos:not([data-theme="vapor"]) .wp-rec { --g1: #7b8dcd; --g2: #c2c1e9; --g3: #fbe3cf; --g4: #c8c4e1; --g5: #f1eef7; --wvG: #ffe9d6; --wvGp: 70%; --h1: #dcd7ee; --h2: #b6b1da; --h3: #9290c0; }
+html.luonnos:not([data-theme="vapor"]) .wp-down { --g1: #3d4566; --g2: #8b83ab; --g3: #f4c1a6; --g4: #9a89a5; --g5: #ece3ea; --wvG: #ffd0b8; --wvGp: 65%; --h1: #b7a3b7; --h2: #857a9b; --h3: #5c5b7c; }
+html.luonnos .wvsky > .maa { position: absolute; left: 0; right: 0; top: calc(var(--wvH, 300px) + 1px); bottom: 0; z-index: 2; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 170px), transparent); mask-image: linear-gradient(#000 calc(100% - 170px), transparent); }
+html[data-theme="vapor"] .wvsky > .maa { display: none; }
+html.luonnos .wvsky > .maa > i { position: absolute; left: 0; right: 0; bottom: 0; transition: background-color .8s;
+  -webkit-mask: var(--m) top / 100% 120px no-repeat, linear-gradient(#000, #000) 0 119px / 100% calc(100% - 119px) no-repeat;
+          mask: var(--m) top / 100% 120px no-repeat, linear-gradient(#000, #000) 0 119px / 100% calc(100% - 119px) no-repeat; }
+html.luonnos .wvsky > .maa > .m1 { top: 0; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V16C160 6 300 2 470 9S800 24 980 11S1280 0 1440 13V120Z' fill='%23000'/%3E%3C/svg%3E"); background: var(--h1); }
+html.luonnos .wvsky > .maa > .m2 { top: 172px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V42C200 28 360 22 540 36S880 64 1080 44S1330 26 1440 38V120Z' fill='%23000'/%3E%3C/svg%3E"); background: var(--h2); }
+html.luonnos .wvsky > .maa > .m3 { top: 258px; --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V74C180 58 380 52 560 66S900 98 1120 80S1350 62 1440 72V120Z' fill='%23000'/%3E%3C/svg%3E"); background: var(--h3); }
+@media (max-width: 699px) { html.luonnos .wvsky > .maa > .m2 { top: 140px; } html.luonnos .wvsky > .maa > .m3 { top: 222px; } }
+/* ?luonnos, etusivu leveällä: koko ensimmäinen ruutu, tekstit vasemmalla ja aalto oikealla (kapeampi palsta, joten käyrä jyrkempi) */
+@media (min-width: 861px) {
+  html.luonnos .hero.wvon { position: relative; min-height: calc(100svh - 128px); grid-template-rows: 1fr auto; align-items: stretch; }
+  html.luonnos .hero.wvon > .hsum { grid-column: 1 / -1; justify-self: end; width: 62%; display: flex; flex-direction: column; }
+  html.luonnos .hero.wvon #summary { flex: 1; display: flex; flex-direction: column; }
+  html.luonnos .hero.wvon .phx.wvx { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  html.luonnos .hero.wvon .phx.wvx > .phl { position: absolute; left: 0; top: 4px; margin: 0; }
+  html.luonnos .hero.wvon .phx.wvx > .phb { position: absolute; left: 0; top: 28px; margin: 0; max-width: 36%; flex-direction: column; align-items: flex-start; gap: 8px; }
+  html.luonnos .hero.wvon .phx.wvx > .phb b { font-size: 3.9rem; letter-spacing: -0.035em; }
+  html.luonnos .hero.wvon .phx.wvx > .phb em { font-size: 0.95rem; }
+  html.luonnos .hero.wvon .ubox { left: 0; right: auto; top: 196px; width: 28%; max-width: 330px; }
+  html.luonnos .hero.wvon > .tb-hero { align-self: end; justify-self: end; margin-right: calc(31% - 230px); }
+  html.luonnos .hero.wvon > .wvsky { height: 100svh; }
+  html.luonnos .hero.wvon > .wvsky::after { top: calc(var(--wvH, 300px) - 1px); bottom: auto;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 46%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 46%, #000 88%, transparent); }   /* trenditaso vain aallon kohdalla */
+  html.luonnos:not([data-theme="vapor"]) .hero.wvon > .wvsky > .wsl { background: linear-gradient(var(--g1) 0, var(--g2) calc(var(--wvH, 300px) * .5), var(--g3) calc(var(--wvH, 300px) * .93),
+      var(--g4) calc(var(--wvH, 300px) + 60px), var(--g5) calc(100% - 110px), var(--bg) 100%); }
+}
+/* ?luonnos, julkaisut: otsikko ja nuolet (vasen = päivittyneet, oikea = tulossa), kolme kerrallaan, koko lista alla */
+html.luonnos .hero .ubox .ubh0 { display: flex; align-items: center; justify-content: space-between; align-self: stretch; margin: 0 0 8px; }
+html.luonnos .hero .ubox .ubl.ubm .ubr .t { white-space: normal; }   /* kolme riviä: nimi kokonaan */
+@media (max-width: 860px) { html.luonnos .hero.wvon .ubox { width: auto; } }   /* kapealla koko levyinen */
+html.luonnos .hero .ubox .ubh0 > b { font: 600 0.75rem/1 var(--font-body); letter-spacing: .09em; text-transform: uppercase; color: var(--fg); }
+html.luonnos .hero .ubox .nuo { display: inline-flex; gap: 4px; margin-right: -6px; }
+html.luonnos .hero .ubox .nuo button { width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--fg); padding: 0; }
+html.luonnos .hero .ubox .nuo button:hover:not(:disabled) { background: rgba(255,255,255,.45); }
+html.luonnos .hero .ubox .nuo button:disabled { opacity: .25; cursor: default; }
+html.luonnos .hero .ubox .nuo button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+html.luonnos .hero .ubox .nuo svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html.luonnos .hero .ubox:not(.men) .ubl.ubm > li.past, html.luonnos .hero .ubox.men .ubl.ubm > li.fu { display: none; }
+html.luonnos .hero .ubox .ubl.ubm > li.past .t { opacity: 1; color: var(--fg); }
+html.luonnos .hero .ubox .ubl.ubm > li.past .p { display: inline; opacity: .55; font-size: .92em; }
+html.luonnos .hero .ubox .ubl.ubm { margin-bottom: 10px; }
+html.luonnos .hero .ubox #ubAll { align-self: flex-start; margin: 0; font: 500 0.78rem/1 var(--font-body); letter-spacing: 0; text-transform: none; opacity: .75; }
+html.luonnos .hero .ubox #ubAll:hover { opacity: 1; }
 @media (max-width: 699px) { html.luonnos:not([data-theme="vapor"]) footer#foot::before { background-position: 0 442px, 0 0; background-size: 100% 38px, auto; } }
 </style>
 
@@ -1316,7 +1366,8 @@ html.luonnos .hero.wvon .phl::before { content: ""; display: inline-block; width
   /* ---------- liike (pois, jos käyttäjä on vähentänyt liikettä) ---------- */
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)"), motion = () => !RMQ.matches;
   let scrubbing = false, scrubT = 0, scrubRaf = 0;   // aikavalitsimen veto käynnissä
-  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt avainlukukortit ja kuviot kevyin reunuksin)
+  const KOKEILU = new URLSearchParams(location.search).has("luonnos");   // ?luonnos (html.luonnos); eri asia kuin LUONNOS (= ei ?vanha)
+  if (KOKEILU) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt avainlukukortit ja kuviot kevyin reunuksin)
   const LUONNOS = !new URLSearchParams(location.search).has("vanha"),   /* suhdanneaalto käyttöön 24.11.2026; ?vanha näyttää edellisen etusivun */ VAIHEET = new URLSearchParams(location.search).has("vaiheet"); let PHMAP = null;   // luonnos (?luonnos): kokonaisindikaattorin laskuvaiheiden varjostus aikasarjoihin, ei vielä käytössä
   const ANIM = new Map();                                            // kerran animoidut: näkymä + kortin otsikko -> "done" tai "pend" (odottaa vieritystä; uudelleenpiirretty kortti perii tilan)
   let rvIO = null, animQ = 0;
@@ -1656,8 +1707,9 @@ html.luonnos .hero.wvon .phl::before { content: ""; display: inline-block; width
       sk.innerHTML = QORDER.map(q => `<div class="wsl wp-${q}" data-q="${q}"></div>`).join("") + `<div class="wsg"></div>`; hero.prepend(sk);
       { let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // tähdet, näkyvät laskuvaiheessa (.hdown)
         sk.insertAdjacentHTML("beforeend", `<div class="wst">${Array.from({ length: 18 }, () => `<i style="left:${(r() * 100).toFixed(1)}%;top:${(3 + r() * 80).toFixed(1)}%;--s:${(1.2 + r() * 1.6).toFixed(1)}px;--d:${(2.5 + r() * 4).toFixed(1)}s;--t:-${(r() * 6).toFixed(1)}s"></i>`).join("")}</div>`); }
+      if (KOKEILU) sk.insertAdjacentHTML("beforeend", `<div class="maa"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>`);   // ?luonnos: mäet trenditason alla
       sk.querySelector(`.wsl[data-q="${cq}"]`).classList.add("on"); sk.offsetWidth; wvGlow(); }
-    sk.querySelectorAll(".wsl").forEach(l => l.classList.toggle("on", l.dataset.q === cq)); sk.querySelector(".wsg").className = "wsg wp-" + cq; hero.classList.toggle("hdown", cq === "down"); document.documentElement.style.setProperty("--phc", qcol(cq));   // kartan hehku vaiheen värissä
+    sk.querySelectorAll(".wsl").forEach(l => l.classList.toggle("on", l.dataset.q === cq)); sk.querySelector(".wsg").className = "wsg wp-" + cq; { const ma = sk.querySelector(".maa"); if (ma) ma.className = "maa wp-" + cq; } hero.classList.toggle("hdown", cq === "down"); document.documentElement.style.setProperty("--phc", qcol(cq));   // kartan hehku vaiheen värissä
   }
   let wvFol = null;
   function wvPlay(o) {                                                // aurinko, valo, neliöt ja jälki liukuvat edellisestä kohdasta uuteen
@@ -2138,7 +2190,7 @@ html.luonnos .hero.wvon .phl::before { content: ""; display: inline-block; width
   // etusivun julkaisuaikajana: viimeksi päivittyneet (loki) jakajan yläpuolella, tulevat julkaisut alapuolella; jakajassa tämä päivä
   function renderUbox(on) {
     const el = $("ubox"); el.hidden = !on; if (!on) { el.innerHTML = ""; return; }
-    const W = LUONNOS ? ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"] : ["su", "ma", "ti", "ke", "to", "pe", "la"], NP = 3, NF = LUONNOS ? 5 : 3, td = new Date(), today = td.toDateString();
+    const W = LUONNOS ? ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"] : ["su", "ma", "ti", "ke", "to", "pe", "la"], NP = 3, NF = KOKEILU ? 3 : LUONNOS ? 5 : 3, td = new Date(), today = td.toDateString();
     const dt = d => `${W[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`, dl = d => `<span class="wd">${W[d.getDay()]}</span><span class="dn">${d.getDate()}.${d.getMonth() + 1}.</span>`;   // viikonpäivä ja päivämäärä omiin sarakkeisiinsa
     const past = [];                                                   // uusimmat ensin lokista, nimi kerran; näytetään vanhin ylimpänä
     for (const e of D.meta.log || []) { const d = new Date(e.date + "T12:00:00"), nm = new Set();
@@ -2153,16 +2205,23 @@ html.luonnos .hero.wvon .phl::before { content: ""; display: inline-block; width
       h += go ? `<li class="past${tdy}"><button type="button" class="ubr" data-go="${go}" title="Siirry kuvioon">${inner}</button></li>` : `<li class="past${tdy}"><div class="ubr">${inner}</div></li>`; pk = k; };
     past.forEach(pastRow);
     // uusi etusivu: kaksi julkaistua, ohut viiva (nyt), kaksi tulevaa; tänään julkaistut korostettuina, päivämäärä aina näkyvissä viivan yläpuolella
-    h += LUONNOS ? `<li class="sep" aria-hidden="true"></li>` : `<li class="now" aria-label="Tänään ${dt(td)}"><span>${dl(td)}</span></li>`; pk = LUONNOS ? null : today;
+    h += KOKEILU ? "" : LUONNOS ? `<li class="sep" aria-hidden="true"></li>` : `<li class="now" aria-label="Tänään ${dt(td)}"><span>${dl(td)}</span></li>`; pk = LUONNOS ? null : today;
     fut.forEach(r => { const d = new Date(r.date), k = d.toDateString(), tm = d.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" });
       const m = r.title.replace(/\s\d{4}(?=,|$)/, "").match(/^(.*?),\s*(?:(?:tammi|helmi|maalis|huhti|touko|kesä|heinä|elo|syys|loka|marras|joulu)kuu|\d\. (?:vuosi)?neljännes)/);
       h += `<li class="fu"><a class="ubr" href="${r.url}" target="_blank" rel="noopener" title="${escH(r.title)}"><span class="d">${k !== pk ? dl(d) : ""}</span><span class="t">${escH((m ? m[1] : r.title).replace(/\s*\(.*$/, ""))}</span><span class="p tm">${LUONNOS || tm === "08.00" ? "" : "klo " + tm.replace(".00", "")}</span></a></li>`; pk = k; });
     if (!fut.length) h += `<li class="fu"><div class="ubr"><span class="d"></span><span class="t" style="color:var(--muted)">Ei tiedossa olevia julkaisuja</span><span></span></div></li>`;
-    if (LUONNOS) el.innerHTML = `<button type="button" id="ubAll" class="ubh ubhb" title="Kaikki julkaisut">Julkaisut →</button><ol class="ubl ubm">${h}</ol>`;   // otsikko on linkki: ei erillistä alariviä   // luonnos: pelkistetty aikajana
+    const chv = d => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg>`;
+    if (KOKEILU) el.innerHTML = `<div class="ubh0"><b aria-live="polite"></b><span class="nuo"><button type="button" class="v" aria-label="Päivittyneet tilastot">${chv("M7.5 2.5L4 6l3.5 3.5")}</button><button type="button" class="o" aria-label="Tulevat julkaisut">${chv("M4.5 2.5L8 6l-3.5 3.5")}</button></span></div><ol class="ubl ubm">${h}</ol><button type="button" id="ubAll" class="ubh ubhb">Kaikki julkaisut →</button>`;   // ?luonnos: tulevat tai päivittyneet nuolilla
+    else if (LUONNOS) el.innerHTML = `<button type="button" id="ubAll" class="ubh ubhb" title="Kaikki julkaisut">Julkaisut →</button><ol class="ubl ubm">${h}</ol>`;   // otsikko on linkki: ei erillistä alariviä   // luonnos: pelkistetty aikajana
     else el.innerHTML = `<p class="ubh">Julkaisut</p><ol class="ubl">${h}</ol><div class="ubf"><button type="button" id="ubAll">Kaikki julkaisut →</button></div>`;
     el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => goTo(b.dataset.go));
     $("ubAll").onclick = () => { updK = 1; openUpd(); };
+    if (KOKEILU) { const sync = () => { el.classList.toggle("men", ubMen); el.querySelector(".ubh0 > b").textContent = ubMen ? "Päivittyneet tilastot" : "Tulevat julkaisut";
+        el.querySelector(".nuo .v").disabled = ubMen; el.querySelector(".nuo .o").disabled = !ubMen; };
+      el.querySelector(".nuo .v").onclick = () => { ubMen = true; sync(); el.querySelector(".nuo .o").focus(); };
+      el.querySelector(".nuo .o").onclick = () => { ubMen = false; sync(); el.querySelector(".nuo .v").focus(); }; sync(); }
   }
+  var ubMen = false;   // (var: luetaan jo ennen tätä riviä) ?luonnos: julkaisulistassa päivittyneet (true) vai tulevat
 
   function update() {
     syncHash();
