@@ -276,6 +276,11 @@ body.bwv .topbar::after { display: none; }
 .wvsky > .wsg { position: absolute; left: -440px; top: -270px; width: 880px; height: 540px; z-index: 2; will-change: transform; background: radial-gradient(440px 270px at 50% 50%, color-mix(in srgb, var(--wvG) var(--wvGp), transparent), transparent 70%); }   /* valo liikkuu transformilla: ei koko taivaan uudelleenpiirtoa joka ruudulla */
 .wvsky { overflow: hidden; } .wvsky > .wsl { will-change: opacity; }
 .wvsky::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 55px; height: 1.5px; background: var(--muted); opacity: .45; }   /* horisontti = trenditaso, taivaskerrosten päällä */
+/* tähdet taivaan yläosaan laskuvaiheessa (taivas tumma) */
+.wvsky > .wst { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--wvH, 300px) * .55); z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1.2s ease .3s;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+.hero.hdown .wvsky > .wst { opacity: 1; }
+.wvsky > .wst i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,.45); opacity: .2; animation: tuike var(--d) ease-in-out var(--t) infinite alternate; }
 :root:not([data-theme="vapor"]) .hero.wvon .phb b { color: color-mix(in srgb, var(--qc) 78%, #000); }   /* taivasta vasten riittävä kontrasti */
 .wvx .phn i.wl-sun { width: 11px; height: 11px; border-radius: 50%; background: var(--sun); box-shadow: none; }
 .wvx .phn i.wl-tr { width: 5px; height: 5px; border-radius: 50%; background: var(--sun); box-shadow: 7px 0 0 0 color-mix(in srgb, var(--sun) 55%, transparent); margin-right: 14px; vertical-align: 1px; }
@@ -312,6 +317,12 @@ footer#foot::before { content: ""; position: absolute; z-index: -1; pointer-even
   background: linear-gradient(transparent 0, #fbf6f3 130px, #f7ece6 300px, #efd8d1 405px, #d9b0b4 465px, #4f5878 540px, #262c45 645px, #1d2238 100%); }
 footer#foot::after { content: ""; position: absolute; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: -20px; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75) 18%, rgba(255,255,255,.75) 82%, transparent); }   /* horisontti */
 footer#foot .ngd { position: absolute; top: -23px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 6px rgba(255,255,255,.28); pointer-events: none; }   /* nykyvaihe kuten aurinko yläosassa */
+/* alatunnisteen yössä tuikkivat valopisteet (kiinteät sijainnit; kapealla joka toinen; vähennetty liike: ei tuiketta) */
+footer#foot .yo { position: absolute; z-index: -1; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: 40px; bottom: -64px; overflow: hidden; }
+footer#foot .yo i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff4d8; box-shadow: 0 0 8px 2px rgba(255,236,190,.35); opacity: .2; animation: tuike var(--d) ease-in-out var(--t) infinite alternate; }
+@keyframes tuike { to { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { footer#foot .yo i, .wvsky > .wst i { animation: none; opacity: .55; } }
+@media (max-width: 699px) { footer#foot .yo i:nth-child(2n) { display: none; } }
 :root[data-theme="vapor"] footer#foot::before { background: linear-gradient(transparent 0, transparent 170px, #140b26 320px, #3a1442 420px, #9a3474 474px, #ff8fbf 481px, #3a1650 493px, #170c2c 590px, #07050d 100%); }
 :root[data-theme="vapor"] footer#foot .ngd { box-shadow: 0 0 14px 6px rgba(255,143,191,.45); }
 :root footer { color: #c3c8d8; border-top-color: transparent; } :root footer .fh { color: #9198b2; } :root footer .fbrand { color: #fff; }
@@ -1127,7 +1138,7 @@ html.luonnos .kpiy { display: none; }
   html.luonnos .kpiv { font-size: 1.2rem; } html.luonnos .kpic { text-align: left; }
 }
 /* ?luonnos: päivä kuluu iltaan vieritettäessä (taustan sävy vierityksen mukaan, vain selaimissa, jotka tukevat vieritykseen sidottua animaatiota),
-   alatunnisteessa terävä horisontti, maisemasiluetti ja tuikkivat valopisteet */
+   alatunnisteessa terävä horisontti ja maisemasiluetti */
 @supports (animation-timeline: scroll()) {
   html.luonnos:not([data-theme="vapor"]) body::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; animation: ilta linear both; animation-timeline: scroll(root block); }
 }
@@ -1135,21 +1146,13 @@ html.luonnos .kpiy { display: none; }
 html.luonnos:not([data-theme="vapor"]) footer#foot::before {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 64' preserveAspectRatio='none'%3E%3Cpath d='M0 64V30C150 18 290 12 450 22S760 46 930 30S1230 6 1440 24V64Z' fill='%23b48e9e' fill-opacity='.55'/%3E%3Cpath d='M0 64V44C180 36 330 28 520 38S860 58 1050 46S1310 32 1440 42V64Z' fill='%23434b6b'/%3E%3C/svg%3E") 0 416px / 100% 64px no-repeat,
     linear-gradient(transparent 0, transparent 150px, #f4e3db 300px, #eed5cd 400px, #dcb2b5 479px, #434b6b 481px, #2b3150 560px, #1f243b 660px, #1d2238 100%); }   /* horisontti 480 px yläreunasta */
-html.luonnos footer#foot .yo { position: absolute; z-index: -1; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: -12px; bottom: -64px; overflow: hidden; }
-html.luonnos footer#foot .yo i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff4d8; box-shadow: 0 0 8px 2px rgba(255,236,190,.35); opacity: .2; animation: tuike var(--d) ease-in-out var(--t) infinite alternate; }
-@keyframes tuike { to { opacity: .8; } }
-@media (prefers-reduced-motion: reduce) { html.luonnos footer#foot .yo i { animation: none; opacity: .55; } }
-/* ?luonnos, etusivun yläosa: aurinkoon pieni liukuväri (keskeltä vaaleampi, reunalta syvempi) ja selvemmin vaihtuvat vaihevärit, tähdet taivaalle laskuvaiheessa, vaiheen värinen pallo tunnisteen edessä */
+html.luonnos footer#foot .yo { top: -12px; }   /* luonnoksen terävä horisontti: valopisteet heti sen alta */
+/* ?luonnos, etusivun yläosa: aurinkoon pieni liukuväri (keskeltä vaaleampi, reunalta syvempi) ja selvemmin vaihtuvat vaihevärit, vaiheen värinen pallo tunnisteen edessä */
 html.luonnos .wv .wvd { fill: url(#wvSunG); }
 html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-rec { --sun: #ff9a74; } html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-up { --sun: #ffc933; }
 html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-turn { --sun: #ff8f22; } html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-down { --sun: #ee5533; }   /* aamu, päivä, ilta, auringonlasku */
-html.luonnos .wvsky > .wst { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--wvH, 300px) * .55); z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1.2s ease .3s;
-  -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
-html.luonnos .hero.hdown .wvsky > .wst { opacity: 1; }
-html.luonnos .wvsky > .wst i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,.45); opacity: .2; animation: tuike var(--d) ease-in-out var(--t) infinite alternate; }
-@media (prefers-reduced-motion: reduce) { html.luonnos .wvsky > .wst i { animation: none; opacity: .55; } }
 html.luonnos .hero.wvon .phl::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; vertical-align: middle; background: var(--phc, var(--accent)); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
-@media (max-width: 699px) { html.luonnos:not([data-theme="vapor"]) footer#foot::before { background-position: 0 442px, 0 0; background-size: 100% 38px, auto; } html.luonnos footer#foot .yo i:nth-child(2n) { display: none; } }
+@media (max-width: 699px) { html.luonnos:not([data-theme="vapor"]) footer#foot::before { background-position: 0 442px, 0 0; background-size: 100% 38px, auto; } }
 </style>
 
 <header class="topbar">
@@ -1651,7 +1654,7 @@ html.luonnos .hero.wvon .phl::before { content: ""; display: inline-block; width
     if (!cq) { if (sk) sk.remove(); return; }
     if (!sk) { sk = document.createElement("div"); sk.className = "wvsky"; sk.setAttribute("aria-hidden", "true");
       sk.innerHTML = QORDER.map(q => `<div class="wsl wp-${q}" data-q="${q}"></div>`).join("") + `<div class="wsg"></div>`; hero.prepend(sk);
-      if (document.documentElement.classList.contains("luonnos")) { let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // ?luonnos: tähdet, näkyvät laskuvaiheessa (.hdown)
+      { let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // tähdet, näkyvät laskuvaiheessa (.hdown)
         sk.insertAdjacentHTML("beforeend", `<div class="wst">${Array.from({ length: 18 }, () => `<i style="left:${(r() * 100).toFixed(1)}%;top:${(3 + r() * 80).toFixed(1)}%;--s:${(1.2 + r() * 1.6).toFixed(1)}px;--d:${(2.5 + r() * 4).toFixed(1)}s;--t:-${(r() * 6).toFixed(1)}s"></i>`).join("")}</div>`); }
       sk.querySelector(`.wsl[data-q="${cq}"]`).classList.add("on"); sk.offsetWidth; wvGlow(); }
     sk.querySelectorAll(".wsl").forEach(l => l.classList.toggle("on", l.dataset.q === cq)); sk.querySelector(".wsg").className = "wsg wp-" + cq; hero.classList.toggle("hdown", cq === "down"); document.documentElement.style.setProperty("--phc", qcol(cq));   // kartan hehku vaiheen värissä
@@ -2099,8 +2102,8 @@ html.luonnos .hero.wvon .phl::before { content: ""; display: inline-block; width
 
   function renderFoot() {
     const logo = document.querySelector(".brand svg.logo");
-    const yo = document.documentElement.classList.contains("luonnos") ? (() => { let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // ?luonnos: valopisteet alatunnisteen yöhön
-      return `<div class="yo" aria-hidden="true">${Array.from({ length: 13 }, () => `<i style="left:${(r() * 100).toFixed(1)}%;top:${(4 + r() * 90).toFixed(1)}%;--s:${(1.5 + r() * 1.6).toFixed(1)}px;--d:${(2.5 + r() * 4).toFixed(1)}s;--t:-${(r() * 6).toFixed(1)}s"></i>`).join("")}</div>`; })() : "";
+    const yo = (() => { let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // valopisteet alatunnisteen yöhön
+      return `<div class="yo" aria-hidden="true">${Array.from({ length: 13 }, () => `<i style="left:${(r() * 100).toFixed(1)}%;top:${(4 + r() * 90).toFixed(1)}%;--s:${(1.5 + r() * 1.6).toFixed(1)}px;--d:${(2.5 + r() * 4).toFixed(1)}s;--t:-${(r() * 6).toFixed(1)}s"></i>`).join("")}</div>`; })();
     $("foot").innerHTML = yo + (NGU != null ? `<i class="ngd" aria-hidden="true" style="left:${(NGU * 100).toFixed(1)}%"></i>` : "") + `<div><div class="fbrand">${logo ? logo.outerHTML : ""}Suhdannetilanne</div><nav class="flinks" aria-label="Sivuston tiedot"><button type="button" class="lnk" data-info="about">Tietoa sivusta</button><button type="button" class="lnk" data-info="met">Menetelmä</button><button type="button" class="lnk" data-info="src">Lähteet</button><button type="button" class="lnk" id="updOpen2">Julkaisut</button><button type="button" class="lnk" id="chgOpen">Muutokset</button></nav></div>
       <div><p class="fh">Huomioitavaa</p><p>Suomen talouden suhdannetilanne avoimista tilastoista. Päivittyy arkisin. Data päivitetty ${genTxt()}.</p><p>Luvut haetaan automaattisesti avoimista tilastolähteistä, eikä niitä ole tarkoitettu sijoitusneuvoiksi. Tilastot tarkentuvat jälkikäteen, joten aiemmin esitetyt luvut voivat muuttua.</p></div>
       <div><p class="fh">Tietolähteet</p><p>${(D.meta.sources || []).map(x => x.name).join(", ")}.</p><p>Laskelmat ja esitystapa ovat omia.</p></div>`;
