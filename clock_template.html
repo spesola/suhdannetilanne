@@ -1139,18 +1139,16 @@ html.luonnos footer#foot .yo { position: absolute; z-index: -1; pointer-events: 
 html.luonnos footer#foot .yo i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff4d8; box-shadow: 0 0 8px 2px rgba(255,236,190,.35); opacity: .2; animation: tuike var(--d) ease-in-out var(--t) infinite alternate; }
 @keyframes tuike { to { opacity: .8; } }
 @media (prefers-reduced-motion: reduce) { html.luonnos footer#foot .yo i { animation: none; opacity: .55; } }
-/* ?luonnos, etusivun yläosa: aurinko sävytettynä pallona lämpimällä hehkulla, tähdet taivaalle laskuvaiheessa, vaiheen värinen pallo tunnisteen edessä, pienet luvut tasalevyisinä */
+/* ?luonnos, etusivun yläosa: aurinkoon pieni liukuväri (keskeltä vaaleampi, reunalta syvempi) ja selvemmin vaihtuvat vaihevärit, tähdet taivaalle laskuvaiheessa, vaiheen värinen pallo tunnisteen edessä */
 html.luonnos .wv .wvd { fill: url(#wvSunG); }
-html.luonnos .wv .wvh { fill: url(#wvSunH); opacity: 1; }
+html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-rec { --sun: #ff9a74; } html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-up { --sun: #ffc933; }
+html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-turn { --sun: #ff8f22; } html.luonnos:not([data-theme="vapor"]) .wv .wvsun.sp-down { --sun: #ee5533; }   /* aamu, päivä, ilta, auringonlasku */
 html.luonnos .wvsky > .wst { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--wvH, 300px) * .55); z-index: 2; pointer-events: none; opacity: 0; transition: opacity 1.2s ease .3s;
   -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
 html.luonnos .hero.hdown .wvsky > .wst { opacity: 1; }
 html.luonnos .wvsky > .wst i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255,255,255,.45); opacity: .2; animation: tuike var(--d) ease-in-out var(--t) infinite alternate; }
 @media (prefers-reduced-motion: reduce) { html.luonnos .wvsky > .wst i { animation: none; opacity: .55; } }
 html.luonnos .hero.wvon .phl::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; vertical-align: middle; background: var(--phc, var(--accent)); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
-html.luonnos .hero .ubox .ubr .d, html.luonnos .hero .timebar.tb-hero .perax b, html.luonnos .hero .timebar.tb-hero .perpill {
-  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; letter-spacing: -0.01em; }
-html.luonnos .hero .ubox .ubr .d { font-size: 0.92em; }
 @media (max-width: 699px) { html.luonnos:not([data-theme="vapor"]) footer#foot::before { background-position: 0 442px, 0 0; background-size: 100% 38px, auto; } html.luonnos footer#foot .yo i:nth-child(2n) { display: none; } }
 </style>
 
@@ -1624,7 +1622,7 @@ html.luonnos .hero .ubox .ubr .d { font-size: 0.92em; }
     const src = o.move && pv && o.step === 1 ? pv.tr.concat([{ u: pv.sun.u, s: pv.sun.s }]) : null;   // kuukausi eteenpäin: pisteet liukuvat yhden pykälän, vanha aurinko jäljen uusimmaksi
     o.trail.forEach((tt, j, T) => { const t = { u: tt.u, s: tt.s }, f = src && src[j + src.length - T.length] || t, p = wvTrP(f); plan.tr.push({ f, t });
       g += `<circle class="wvt" data-tip="Kokonaisindikaattori ${tt.per}" data-sub="${Q[tt.q].short}" data-qc="${qcol(tt.q)}" style="--k:${k + j};opacity:${(.2 + .55 * (j + 1) / T.length).toFixed(2)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}"/>`; });
-    g += `<g class="wvsun sp-${cq}" data-tip="Kokonaisindikaattori ${escH(o.sun.per)}" data-sub="${escH(o.sun.sub)}" data-qc="${qcol(cq)}" transform="translate(${f0.x.toFixed(1)} ${f0.y.toFixed(1)})">${document.documentElement.classList.contains("luonnos") ? `<radialGradient id="wvSunG" fx=".36" fy=".3"><stop offset="0" style="stop-color:color-mix(in srgb, var(--sun) 40%, #fff)"/><stop offset=".55" style="stop-color:var(--sun)"/><stop offset="1" style="stop-color:color-mix(in srgb, var(--sun) 80%, #6b2a10)"/></radialGradient><radialGradient id="wvSunH"><stop offset=".45" style="stop-color:var(--sun);stop-opacity:.5"/><stop offset=".7" style="stop-color:color-mix(in srgb, var(--sun) 50%, #fff);stop-opacity:.22"/><stop offset="1" style="stop-color:#fff;stop-opacity:0"/></radialGradient>` : ""}<circle class="wvh" r="${(f0.r * 1.9).toFixed(1)}"/><circle class="wvd" r="${f0.r.toFixed(1)}" stroke-width="${f0.r < 8 ? 2 : 3}"/></g></g>`;
+    g += `<g class="wvsun sp-${cq}" data-tip="Kokonaisindikaattori ${escH(o.sun.per)}" data-sub="${escH(o.sun.sub)}" data-qc="${qcol(cq)}" transform="translate(${f0.x.toFixed(1)} ${f0.y.toFixed(1)})">${document.documentElement.classList.contains("luonnos") ? `<radialGradient id="wvSunG"><stop offset="0" style="stop-color:color-mix(in srgb, var(--sun) 62%, #fff3bf)"/><stop offset=".6" style="stop-color:var(--sun)"/><stop offset="1" style="stop-color:color-mix(in srgb, var(--sun) 78%, #d2451a)"/></radialGradient>` : ""}<circle class="wvh" r="${(f0.r * 1.9).toFixed(1)}"/><circle class="wvd" r="${f0.r.toFixed(1)}" stroke-width="${f0.r < 8 ? 2 : 3}"/></g></g>`;
     const lbl = `Suhdanneaalto ${o.sun.per}: kokonaisindikaattori vaiheessa ${Q[cq].short.toLowerCase()}, etäisyys trendistä ${o.sun.s.toFixed(2).replace(".", ",")}. Indikaattoreita vaiheittain: ${QORDER.map(q => Q[q].short.toLowerCase() + " " + o.counts[q]).join(", ")}.`;
     const fq = o.sunF.q && o.sunF.q !== cq ? o.sunF.q : null, nt = o.trail.length, per = set.freq === "M" ? "kuukautta" : "neljännestä";
     return `<div class="wvw" style="margin-top:${wvMt}px"><svg class="wv${o.anim ? " anim" : ""}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${escH(lbl)}">${g}</svg></div>`
