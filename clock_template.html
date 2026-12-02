@@ -1127,8 +1127,8 @@ html.maisema:not([data-theme="vapor"]) .wv .wvsun.sp-turn { --sun: #ee5533; } ht
 html.maisema .hero.wvon .phl::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; vertical-align: middle; background: var(--phc, var(--accent)); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
 /* etusivu: maisema trenditason alla */
 html.maisema .hero.wvon { isolation: auto; }   /* taivas body-tason pinoon (body on eristetty): kapealla horisontin alle jatkuva taivas jää suhdannekartan alle, ei sen päälle */
-html.maisema #topSec .cfoot { display: block; margin-top: 10px; } html.maisema #topSec .phead > .tg { align-self: center; }   /* suhdannekartta: kulku yläkulmassa, aikavalitsin alla */
-html.maisema .timebar.tb-k { margin-top: 0; flex-wrap: nowrap; gap: 6px; } html.maisema .timebar.tb-k .pertrk { flex: 1; } html.maisema .timebar.tb-k output { min-width: 7ch; }
+html.maisema #topSec .cfoot { display: block; margin-top: 10px; } html.maisema #topSec .phead > .tg { align-self: center; } html.maisema #tailsLbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* suhdannekartta: historia-kytkin yläkulmassa ilman näkyvää tekstiä (nimi ruudunlukijalle, selitys vihjeenä), aikavalitsin alla */
+html.maisema .timebar.tb-k { width: min(100%, max(56%, 270px)); margin: 0 auto; flex-wrap: nowrap; gap: 6px; } html.maisema .timebar.tb-k .pertrk { flex: 1; } html.maisema .timebar.tb-k output { min-width: 7ch; }
 html.maisema .wvsky::before { -webkit-mask-image: linear-gradient(#000 calc(100% - 220px), transparent); mask-image: linear-gradient(#000 calc(100% - 220px), transparent); }   /* rae häipyy taivaan alareunaan: ei rajaa taivaan ja sivun taustan välille */
 html.maisema .wvsky > .maa { position: absolute; left: 0; right: 0; top: calc(var(--wvH, 300px) + var(--maaD, 0px)); bottom: 0; z-index: 2; pointer-events: none; --yo: 0%; }
 html[data-theme="vapor"] .wvsky > .maa, html[data-theme="vapor"] .wvsky::before { display: none; }
@@ -1596,13 +1596,13 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     items.forEach(({ s, col }) => {
       const p = at(s, idx); if (!p) return;
       // vari: vaihevari, paitsi valintatilassa valitsemattomat neutraalin harmaina; yksittaisen valitun polku sen vaihevarilla
-      const single = !(sel && sel.startsWith("g:"));   // yksitellen valitut: kullekin oma polku; koko ryhma vain Kulku-kytkimella
+      const single = !(sel && sel.startsWith("g:"));   // yksitellen valitut: kullekin oma polku; koko ryhma vain historia-kytkimella
       if (!s.comp) col = !selMode || hi(s) ? qcol(quad(p.l, p.c)) : "var(--dim)"; else col = qcol(quad(p.l, p.c));   // kokonaisindikaattori ja sen polku vaihevärissä
       const tailCol = s.comp || (hi(s) && single) || !selMode ? col : "var(--muted)";   // polku pisteen värissä; valintatilassa valitsemattomat harmaina
       const off = qf && (quad(p.l, p.c) !== qf || (!s.comp && !s.isGroup && !s.in_composite)) && !hi(s);
       const dim = false;                                                // valitsemattomat neutraalin harmaina (vari yllä), ei himmennysta
       const g = el("g", { class: "pt" + (s.comp ? " comp" : "") + (hi(s) ? " sel" : "") + (off ? " off" : "") + (dim ? " dim" : ""), tabindex: -1, "data-id": s.id }, svg);   // kaikki pisteet samanlaisia; vanha havainto ja kokonaisindikaattorin ulkopuolisuus kerrotaan vihjeessa
-      const pts = [], from = (showTails || (hi(s) && single) || s.comp) ? Math.max(0, p.i - set.tail) : p.i;   // polku: kokonaisindikaattori aina, yksittainen valittu; ryhmassa vain Kulku-kytkimella
+      const pts = [], from = (showTails || (hi(s) && single) || s.comp) ? Math.max(0, p.i - set.tail) : p.i;   // polku: kokonaisindikaattori aina, yksittainen valittu; ryhmassa vain historia-kytkimella
       for (let k = from; k <= p.i; k++)
         if (s.level[k] != null && s.change[k] != null) pts.push([X(s.change[k]), Y(s.level[k])]);
       if (pts.length > 1) {
@@ -1685,8 +1685,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     pl.style.left = `calc(${(q * 100).toFixed(3)}% + ${((0.5 - q) * 18).toFixed(1)}px)`;
     const tb = pl.closest(".tb-hero"); tb.classList.toggle("ne", q > 0.86); tb.classList.toggle("ns", q < 0.14); }
   function renderTime() {
-    $("tailsTg").title = `Näytä pisteiden kulku ${set.tail} ${set.freq === "M" ? "kuukauden" : "neljänneksen"} ajalta`;
-    $("tailsLbl").textContent = `Kulku ${set.tail} ${set.freq === "M" ? "kk" : "nelj."}`;
+    $("tailsTg").title = `Näytä pisteiden reitti kartalla ${set.tail} ${set.freq === "M" ? "kuukauden" : "neljänneksen"} ajalta`;
+    $("tailsLbl").textContent = `${MAISEMA ? "Historia" : "Kulku"} ${set.tail} ${set.freq === "M" ? "kk" : "nelj."}`;
     const r = $("per"); r.max = set.periods.length - 1; r.value = idx;
     r.style.setProperty("--pct", (r.max > 0 ? idx / r.max * 100 : 100) + "%");
     $("perOut").textContent = fmtP(set.periods[idx]);
@@ -2915,7 +2915,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   $("chgClose").onclick = () => $("chg").close();
   $("chg").addEventListener("click", e => { if (e.target === $("chg")) $("chg").close(); });
   document.querySelectorAll(".ph2 > .xbtn").forEach(b => b.closest(".phead, .viewhead").appendChild(b));
-  if (MAISEMA) { const cc = $("clockTitle").closest(".card"), ph = cc.querySelector(".phead"), xb = ph.querySelector(":scope > .xbtn");   // suhdannekartta: selite otsikon perään, kulku oikeaan yläkulmaan, aikavalitsin kartan alle
+  if (MAISEMA) { const cc = $("clockTitle").closest(".card"), ph = cc.querySelector(".phead"), xb = ph.querySelector(":scope > .xbtn");   // suhdannekartta: selite otsikon perään, historia-kytkin oikeaan yläkulmaan, aikavalitsin kartan alle
     if (xb) ph.querySelector(".ph2").appendChild(xb); ph.appendChild($("tailsTg"));
     cc.querySelector(".cfoot").innerHTML = `<div class="timebar tb-k"><button class="step" id="prevK" type="button" aria-label="Edellinen jakso"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pertrk"><input type="range" id="perK" min="0" max="0" value="0" aria-label="Ajankohta"></div><button class="step" id="nextK" type="button" aria-label="Seuraava jakso"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><output id="perOutK" for="perK"></output></div>`;
     $("perK").addEventListener("input", e => { const r = $("per"); r.value = e.target.value; r.dispatchEvent(new Event("input")); });   // sama ajankohta kuin yläosan aikavalitsimessa
