@@ -1187,7 +1187,7 @@ html.luonnos:not([data-theme="vapor"]) .hero.wvon.hyo .wvb { color: rgba(255,255
 @property --s1 { syntax: "<color>"; inherits: true; initial-value: transparent; } @property --s2 { syntax: "<color>"; inherits: true; initial-value: transparent; } @property --s3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
 html.luonnos:not([data-theme="vapor"]) .wvsky > .wsg { left: -900px; top: -620px; width: 1800px; height: 1240px;
   background: radial-gradient(closest-side, color-mix(in oklab, var(--s1) 55%, transparent) 0, color-mix(in oklab, var(--s2) 48%, transparent) 9%, color-mix(in oklab, var(--s2) 36%, transparent) 22%, color-mix(in oklab, var(--s3) 24%, transparent) 40%, color-mix(in oklab, var(--s3) 10%, transparent) 62%, transparent 84%); }
-html.luonnos .wvsky { --k1: color-mix(in oklch, var(--a1), var(--b1) calc(var(--e, 0) * 100%)); --k2: color-mix(in oklch, var(--a2), var(--b2) calc(var(--e, 0) * 100%)); --k3: color-mix(in oklch, var(--a3), var(--b3) calc(var(--e, 0) * 100%)); --k4: color-mix(in oklch, var(--a4), var(--b4) calc(var(--e, 0) * 100%)); --k5: color-mix(in oklch, var(--a5), var(--b5) calc(var(--e, 0) * 100%)); --s1: color-mix(in oklch, var(--a6), var(--b6) calc(var(--e, 0) * 100%)); --s2: color-mix(in oklch, var(--a7), var(--b7) calc(var(--e, 0) * 100%)); --s3: color-mix(in oklch, var(--a8), var(--b8) calc(var(--e, 0) * 100%)); }   /* taivaan ja auringon värit kahden vaiheen paletista (wvTint) */
+html.luonnos .wvsky { --phc: initial; } html.luonnos .wvsky > :is(.wsl, .wsg, .wsh, .va) { --k1: color-mix(in oklch, var(--a1), var(--b1) calc(var(--e, 0) * 100%)); --k2: color-mix(in oklch, var(--a2), var(--b2) calc(var(--e, 0) * 100%)); --k3: color-mix(in oklch, var(--a3), var(--b3) calc(var(--e, 0) * 100%)); --k4: color-mix(in oklch, var(--a4), var(--b4) calc(var(--e, 0) * 100%)); --k5: color-mix(in oklch, var(--a5), var(--b5) calc(var(--e, 0) * 100%)); --s1: color-mix(in oklch, var(--a6), var(--b6) calc(var(--e, 0) * 100%)); --s2: color-mix(in oklch, var(--a7), var(--b7) calc(var(--e, 0) * 100%)); --s3: color-mix(in oklch, var(--a8), var(--b8) calc(var(--e, 0) * 100%)); }   /* taivaan ja auringon värit kahden vaiheen paletista (wvTint) */
 html.luonnos .wvsky > .pil { position: absolute; left: 0; right: 0; top: 0; height: var(--gH, 300px); z-index: 2; pointer-events: none; opacity: var(--cl, 0); }   /* auringonlaskun pilvijuovat, alta valaistut; näkyvät vain hidastumisessa (--cl) */
 html[data-theme="vapor"] .wvsky > .pil { display: none; }
 html.luonnos .wvsky > .pil > i { position: absolute; opacity: .7;
@@ -1202,8 +1202,7 @@ html.luonnos .wvsky > .pil > i:nth-child(5) { left: -6%; top: calc(var(--gH, 300
 @media (max-width: 699px) { html.luonnos .wvsky > .pil > i:nth-child(1) { left: 40%; top: calc(var(--gH, 300px) * .44); width: 60%; } }   /* kapealla hidastumisen ylin pilvi otsikon alle, ei navigaation päälle */
 html.luonnos .wvsky > :is(.maa, .pil) { --k1: color-mix(in oklch, var(--a1), var(--b1) calc(var(--e, 0) * 100%)); --k2: color-mix(in oklch, var(--a2), var(--b2) calc(var(--e, 0) * 100%)); --k3: color-mix(in oklch, var(--a3), var(--b3) calc(var(--e, 0) * 100%)); --s2: color-mix(in oklch, var(--a7), var(--b7) calc(var(--e, 0) * 100%)); --s3: color-mix(in oklch, var(--a8), var(--b8) calc(var(--e, 0) * 100%)); }   /* maan ja pilvien omat sävyt omalla porrastuksella */
 html.luonnos .wvsky > .va { position: absolute; top: calc(var(--wvH, 300px) + var(--maaD, 0px)); left: -900px; width: 1800px; height: 420px; z-index: 5; pointer-events: none; will-change: transform, opacity; background: radial-gradient(50% 42% at 50% 0, color-mix(in oklab, var(--s2) 42%, transparent), color-mix(in oklab, var(--s2) 12%, transparent) 55%, transparent); }   /* auringon valo mäillä, siirtyy auringon mukana */
-html.luonnos .wvsky > .maa { will-change: opacity; opacity: 0; z-index: 3; } html.luonnos .wvsky > .maa.ed { opacity: 1; } html.luonnos .wvsky > .maa.on { opacity: 1; z-index: 4; transition: opacity .5s ease; }   /* kaksi maata: uusi sävy häivytetään vanhan päälle */
-@media (prefers-reduced-motion: reduce) { html.luonnos .wvsky > .maa.on { transition: none; } }
+html.luonnos .wvsky > .maa { will-change: opacity; z-index: 3; } html.luonnos .wvsky > .maa + .maa { z-index: 4; opacity: 0; }   /* kaksi maata, kumpikin yhden vaiheen sävyssä: välisävy pelkällä läpinäkyvyydellä (ei uudelleenpiirtoa animaation aikana) */
 html[data-theme="vapor"] .wvsky > .va { display: none; }
 html.luonnos .wvsky > .wsh { z-index: 6; } html.luonnos .hero.wvon > .wvsky::after { z-index: 7; } html.luonnos .wvsky::before { will-change: transform; }   /* maa ja rae omina kerroksinaan: taivaan muutos ei piirrä niitä uudelleen */
 html.luonnos:not([data-theme="vapor"]) .wvsky > .wsl { transition: none; } html.luonnos:not([data-theme="vapor"]) .wvsky > .wsl:first-child { opacity: 1; z-index: 1; } html.luonnos:not([data-theme="vapor"]) .wvsky > .wsl:not(:first-child) { display: none; }   /* kerrokset samanväriset: yksi pysyvä kerros, ei vaihtoa vaiheen vaihtuessa */
@@ -1446,6 +1445,10 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   /* ---------- liike (pois, jos käyttäjä on vähentänyt liikettä) ---------- */
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)"), motion = () => !RMQ.matches;
   let scrubbing = false, scrubT = 0, scrubRaf = 0;   // aikavalitsimen veto käynnissä
+  let wvAnim = false, heavyQ = false, heavyT = 0;    // aallon liike käynnissä: aikasarja ja lämpökartta vasta liikkeen pysähdyttyä (raskas piirto ei katkaise animaatiota)
+  const heavyRun = () => { heavyQ = false; clearTimeout(heavyT); heavyT = 0; if (set.view !== "charts") { renderTS(); renderHM(); } };   // välilehti on voinut vaihtua odotuksen aikana
+  const heavy = () => { if (!wvAnim) return heavyRun(); heavyQ = true; if (!heavyT) heavyT = setTimeout(heavyRun, 2500); };   // varmistus, jos liike ei pysähdy (esim. toisto)
+  const wvSettle = () => { wvAnim = false; if (heavyQ && !scrubbing) heavyRun(); };
   const KOKEILU = new URLSearchParams(location.search).has("luonnos");   // ?luonnos (html.luonnos); eri asia kuin LUONNOS (= ei ?vanha)
   if (KOKEILU) document.documentElement.classList.add("luonnos");   // ?luonnos: kokeiltavat ulkoasumuutokset (nyt avainlukukortit ja kuviot kevyin reunuksin)
   const LUONNOS = !new URLSearchParams(location.search).has("vanha"),   /* suhdanneaalto käyttöön 24.11.2026; ?vanha näyttää edellisen etusivun */ VAIHEET = new URLSearchParams(location.search).has("vaiheet"); let PHMAP = null;   // luonnos (?luonnos): kokonaisindikaattorin laskuvaiheiden varjostus aikasarjoihin, ei vielä käytössä
@@ -1730,7 +1733,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   const wvAt = (u, off) => { const dy = -Math.sin(TAU * u) * TAU * WV.amp / WV.w, L = Math.hypot(dy, 1); return [wvX(u) + dy / L * off, wvY(u) - off / L, Math.atan(dy) * 180 / Math.PI]; };   // off > 0: käyrän yläpuolelle
   const wvR = s => Math.max(12, 24 * Math.sqrt(Math.min(s, 2) / 2)) / WV.k;   // pinta-ala ~ etäisyys (katto 2); koko näyttöpikseleinä, ei kuvan yksiköissä
   const fmt2 = v => (v > 0.005 ? "+" : v < -0.005 ? "−" : "") + Math.abs(v).toFixed(2).replace(".", ",");
-  let wvArc = null, wvCur = null, wvRaf = 0, wvMt = 0, wvGeo = null;
+  let wvArc = null, wvCur = null, wvRaf = 0, wvMt = 0, wvGeo = null, wvIntro = false;
   function wvArcLen() { if (wvArc) return wvArc; const N = 1200, S = new Float64Array(N + 1);
     for (let i = 1; i <= N; i++) S[i] = S[i - 1] + Math.hypot(wvX(i / N) - wvX((i - 1) / N), wvY(i / N) - wvY((i - 1) / N));
     return wvArc = { s: u => S[Math.round(Math.max(0, Math.min(1, u)) * N)], u: t => { let lo = 0, hi = N; while (lo < hi) { const m = (lo + hi) >> 1; if (S[m] < t) lo = m + 1; else hi = m; } return lo / N; } }; }
@@ -1782,29 +1785,26 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   // ?luonnos: taivas, auringon valo ja maa jatkuvasti auringon paikasta käyrällä (vaiheiden keskikohdissa vaiheen oma paletti, rajoilla pehmeä siirtymä)
   const SKYP = { rec: ["#7b8dcd", "#c2c1e9", "#fbe3cf", "#c8c4e1", "#f1eef7", "#fff1dc", "#ffbe92", "#ee92b2", 6, 1.2, .2, 0, "#ff9a74", "#ffbc90", "#f58760", 0, 0, 0], up: ["#3f86c9", "#8cc2e8", "#eef7fb", "#b8dbc9", "#eef6f1", "#ffffff", "#fff2c8", "#c4e4fb", 0, 1, 0, 0, "#ffc933", "#ffd968", "#f5ac2e", 0, 0, 1],
     turn: ["#3e3870", "#9a5f98", "#f3ac78", "#e19a86", "#f0e4e9", "#ffd9a8", "#ff9a52", "#c9567a", 30, 1.9, .55, 1, "#ee5533", "#f49168", "#e8512e", 1, 0, 0], down: ["#121831", "#283157", "#4a537e", "#5f6690", "#e4e2ec", "#f4f6ff", "#b4c0e6", "#5c6899", 55, 1, 0, 0, "#e4e8f2", "#fbfcff", "#bfc6da", 1, 1, 0] };   // lasku: yö ja kuunvalo; lisäkentät: hehkun vaakavenytys, horisontin valo, pilvet, aurinko (3 sävyä), tumma yläosa, yö, raikas vihreä
-  function wvMaa(sk) { const n = sk.__gn, ms = sk.querySelectorAll(":scope > .maa"); if (!n || n.gk === sk.__gk || ms.length !== 2) return;
-    const first = !sk.__gk, cur = sk.__ma || ms[0], nx = first ? ms[0] : (cur === ms[0] ? ms[1] : ms[0]), { A, B, eg } = n, G = j => A[j] + (B[j] - A[j]) * eg;
+  function wvMaa(sk, pa, pb, e) {                                    // maa: kumpikin kopio yhden vaiheen sävyssä (piirretään kerran), välisävy ylemmän kopion läpinäkyvyydellä
+    const ms = sk.querySelectorAll(":scope > .maa"); if (ms.length !== 2) return; const [lo, hi] = ms;
     const put = (el, k, v) => { const c = el.__wv || (el.__wv = {}); if (c[k] !== v) { c[k] = v; el.style.setProperty(k, v); } };
-    for (const j of [0, 1, 2, 6]) { put(nx, "--a" + (j + 1), A[j]); put(nx, "--b" + (j + 1), B[j]); } put(nx, "--e", String(eg)); put(nx, "--ky", G(8).toFixed(1) + "%"); put(nx, "--gv", G(17).toFixed(3)); put(nx, "--lo", (.35 + .65 * G(10)).toFixed(2));
-    sk.__gk = n.gk; sk.__ma = nx;
-    if (first) { nx.classList.add("ed"); return; }
-    sk.__gf = true; cur.classList.remove("on"); cur.classList.add("ed"); nx.classList.remove("ed");   // edellinen häivytys on aina valmis (__gf), joten cur on täysin näkyvä
-    let ok = false; const te = e => { if (e.target === nx && e.propertyName === "opacity") done(); }, done = () => { if (ok) return; ok = true; nx.removeEventListener("transitionend", te); cur.classList.remove("ed"); sk.__gf = false; if (sk.__gn && sk.__gn.gk !== sk.__gk) wvMaa(sk); };   // valmis: vanha pois, sitten mahdollinen seuraava sävy
-    requestAnimationFrame(() => requestAnimationFrame(() => { nx.addEventListener("transitionend", te); nx.classList.add("on");   // häivytys alkaa seuraavassa ruudussa (ei pakotettua asettelua)
-      if (!motion()) done(); else setTimeout(done, 1500); })); }   // varmistus, jos transitionend ei tule
+    const paint = (el, ph) => { if (el.__ph === ph) return; el.__ph = ph; const P = SKYP[ph];
+      for (const j of [0, 1, 2, 6]) { put(el, "--a" + (j + 1), P[j]); put(el, "--b" + (j + 1), P[j]); } put(el, "--e", "0"); put(el, "--ky", P[8].toFixed(1) + "%"); put(el, "--gv", P[17].toFixed(3)); put(el, "--lo", (.35 + .65 * P[10]).toFixed(2)); };
+    const has = el => el.__ph === pa || el.__ph === pb;
+    if (!has(lo) && !has(hi)) { paint(lo, pa); paint(hi, pb); } else if (!has(lo)) paint(lo, hi.__ph === pa ? pb : pa); else if (!has(hi)) paint(hi, lo.__ph === pa ? pb : pa);   // vaiheen vaihtuessa vain tarpeeton kopio piirretään, kun se on näkymätön
+    const w = Math.max(.002, hi.__ph === pb ? e : 1 - e); put(hi, "opacity", w.toFixed(3)); put(lo, "opacity", w > .997 ? ".002" : "1"); }   // alempi peittävä siirtymän aikana, levossa lähes näkymätön (ei kuulsi reunoista); pieni vähimmäisarvo pitää kopion valmiiksi piirrettynä
   function wvTint(hero, p) { const sk = hero.querySelector(":scope > .wvsky"); if (!sk || document.documentElement.dataset.theme === "vapor") return;
     const R = ["rec", "up", "turn", "down"], u = p.u ?? Math.max(0, Math.min(1, p.x / WV.w)), q = pmod(u * 4 - .5, 4), i = Math.floor(q), f = Math.max(0, Math.min(1, (q - Math.floor(q) - .15) / .7)), e = f * f * f * (f * (6 * f - 15) + 10);   // vaiheen oma paletti suurimman osan vaihetta, siirtymä vain rajan molemmin puolin
     const A = SKYP[R[i]], B = SKYP[R[(i + 1) % 4]];
     const lo = (1 + Math.cos(TAU * u)) / 2, x = wvGeo.x + p.x * wvGeo.k;   // lo: 0 korkealla, 1 matalalla
     const put = (el, k, v) => { const c = el.__wv || (el.__wv = {}); if (c[k] !== v) { c[k] = v; el.style.setProperty(k, v); } };   // vain muuttuneet arvot: raskaita kerroksia ei piirretä uudelleen turhaan
-    const eq = Math.round(e * 24) / 24, eg = Math.round(e * 8) / 8;   // siirtymä portaittain: taivas 24, maa 8 porrasta (ei uutta piirtoa joka ruudulla)
-    for (let j = 0; j < 8; j++) { put(sk, "--a" + (j + 1), A[j]); put(sk, "--b" + (j + 1), B[j]); } put(sk, "--e", String(eq));   // sekoitus CSS:ssä (oklch: sininen vaihtuu oranssiksi punertavan kautta, ei harmaan)
-    const L = j => A[j] + (B[j] - A[j]) * eq, lt = Math.max(lo, L(10));  put(sk, "--cl", L(11).toFixed(3)); 
-    { const gk = i + "|" + eg; if (sk.__gk !== gk) { sk.__gn = { A, B, eg, gk };   // maan sävy: uusi sävy piilossa olevaan kopioon, joka häivytetään esiin; enintään kerran 0,65 s:ssa ja lopuksi lopulliseen sävyyn (häivytykset eivät mene päällekkäin)
-        if (!sk.__gk) wvMaa(sk); else if (!sk.__gt && !sk.__gf) sk.__gt = setTimeout(() => { sk.__gt = 0; wvMaa(sk); }, 120); } }
-    { const pl = sk.querySelector(":scope > .pil"); if (pl) { for (const j of [0, 1, 6, 7]) { put(pl, "--a" + (j + 1), A[j]); put(pl, "--b" + (j + 1), B[j]); } put(pl, "--e", String(eg)); } }   // pilvet karkeammin portain
+    const eq = Math.round(e * 24) / 24, eg = Math.round(e * 8) / 8;   // siirtymä portaittain: taivas 24, pilvet 8 porrasta (ei uutta piirtoa joka ruudulla)
+    for (const el of sk.querySelectorAll(":scope > :is(.wsl:first-child, .wsg, .wsh, .va)")) { for (let j = 0; j < 8; j++) { put(el, "--a" + (j + 1), A[j]); put(el, "--b" + (j + 1), B[j]); } put(el, "--e", String(eq)); }   // sekoitus CSS:ssä (oklch: sininen vaihtuu oranssiksi punertavan kautta, ei harmaan); arvot suoraan käyttäville kerroksille, ei taivaselementille: perityt muutokset piirtäisivät maan SVG-kuvat uudelleen
+    const L = j => A[j] + (B[j] - A[j]) * eq, lt = Math.max(lo, L(10));
+    wvMaa(sk, R[i], R[(i + 1) % 4], e);
+    { const pl = sk.querySelector(":scope > .pil"); if (pl) { for (const j of [0, 1, 6, 7]) { put(pl, "--a" + (j + 1), A[j]); put(pl, "--b" + (j + 1), B[j]); } put(pl, "--e", String(eg)); put(pl, "--cl", L(11).toFixed(3)); } }   // pilvet karkeammin portain
     { const sg = hero.querySelector(".wv .wvsun"), cm = j => eq <= 0 ? A[j] : eq >= 1 ? B[j] : `color-mix(in oklch, ${A[j]}, ${B[j]} ${(eq * 100).toFixed(1)}%)`; if (sg) { put(sg, "--sun", cm(12)); put(sg, "--sunC", cm(13)); put(sg, "--sunE", cm(14)); } }   // auringon (laskussa kuun) väri taivaan tahdissa
-    hero.classList.toggle("htumma", L(15) >= .5); hero.classList.toggle("hyo", L(16) >= .5); { const pl = sk.querySelector(":scope > .pil"); if (pl) pl.hidden = L(11) < .005; }   // tekstien väri ja tähdet vaihtuvat taivaan mukana; pilvet pois, kun ne eivät näy
+    hero.classList.toggle("htumma", L(15) >= .5); hero.classList.toggle("hyo", L(16) >= .5); { const pl = sk.querySelector(":scope > .pil"), h = L(11) < .005; if (pl && pl.hidden !== h) pl.hidden = h; }   // tekstien väri ja tähdet vaihtuvat taivaan mukana; pilvet pois, kun ne eivät näy
     { const va = sk.querySelector(":scope > .va"); if (va) { va.style.transform = `translateX(${x.toFixed(0)}px)`; va.style.opacity = lt.toFixed(2); } }   // auringon valo mäillä: siirretään, ei piirretä uudelleen
     const g = sk.querySelector(":scope > .wsg"); if (g) { const sc = .8 + .5 * lo; g.style.transform += ` scale(${(sc * L(9)).toFixed(3)}, ${sc.toFixed(3)})`; }   // matala aurinko: laajempi kehä; auringonlaskussa venytetty horisontin suuntaan
     const hz = sk.querySelector(":scope > .wsh"); if (hz) { hz.style.transform = `translateX(${x.toFixed(1)}px)`; hz.style.opacity = Math.min(1, .35 + .65 * lt).toFixed(2); } }   // horisontin hehku auringon alla, matalalla voimakkaampi
@@ -1840,7 +1840,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       const p = wvSunAt(st.sun.u, st.sun.s); el.sg.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
       el.h1.setAttribute("r", (p.r * 1.9).toFixed(1)); el.d1.setAttribute("r", p.r.toFixed(1)); el.d1.setAttribute("stroke-width", p.r < 8 ? 2 : 3); wvGlow(p);
       wvCur = { set, w: WV.w, idx, sun: { u: st.sun.u, s: st.sun.s, q: o.cq }, sq: new Map(st.sq), tr: st.tr.map(q => ({ u: q.u, s: q.s })) }; };
-    if (o.fast && wvFol) { Object.assign(wvFol, { to, el, draw }); draw(wvFol.st); return; }   // toisto käynnissä: vain uusi tavoite, silmukka jatkuu katkeamatta
+    if (o.fast && wvFol) { wvAnim = true; Object.assign(wvFol, { to, el, draw }); draw(wvFol.st); return; }   // toisto käynnissä: vain uusi tavoite, silmukka jatkuu katkeamatta
     cancelAnimationFrame(wvRaf);
     if (o.fast) {                                                      // toisto: näkyvä tila jahtaa tavoitetta tasaisesti, ei pysähdystä joka kuukausi
       wvFol = { to, st: from, el, draw, t: performance.now() }; draw(from);
@@ -1850,16 +1850,17 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
         F.st.sun = { u: mv(F.st.sun.u, F.to.sun.u), s: F.st.sun.s + (F.to.sun.s - F.st.sun.s) * k };
         F.to.sq.forEach((t, id) => F.st.sq.set(id, mv(F.st.sq.has(id) ? F.st.sq.get(id) : t, t))); [...F.st.sq.keys()].forEach(id => { if (!F.to.sq.has(id)) F.st.sq.delete(id); });
         F.st.tr = F.to.tr.map((t, j) => { const a = F.st.tr[j] || t; return { u: mv(a.u, t.u), s: a.s + (t.s - a.s) * k }; });
-        F.draw(F.st); if (playT || scrubbing || mx > 2e-4) wvRaf = requestAnimationFrame(loop); else wvFol = null; };
-      wvRaf = requestAnimationFrame(loop); return;
+        F.draw(F.st); if (wvAnim && !playT && !scrubbing && mx < 2e-3) wvSettle();   // liike lähes pysähtynyt: raskaat kuviot nyt
+        if (playT || scrubbing || mx > 2e-4) wvRaf = requestAnimationFrame(loop); else { wvFol = null; wvSettle(); } };
+      wvAnim = true; wvRaf = requestAnimationFrame(loop); return;
     }
     wvFol = null;
     const L = (a, b, e) => a + (b - a) * e, mix = e => ({ sun: { u: wvLu(from.sun.u, to.sun.u, e), s: L(from.sun.s, to.sun.s, e) },
       sq: new Map([...to.sq].map(([id, t]) => [id, wvLu(from.sq.get(id), t, e)])), tr: to.tr.map((t, j) => ({ u: wvLu(from.tr[j].u, t.u, e), s: L(from.tr[j].s, t.s, e) })) });
-    if (!o.move) { draw(to); return; }
+    if (!o.move) { wvAnim = false; draw(to); return; }
     const t0 = performance.now(), D = 900;
-    const step = now => { const t = Math.min(1, (now - t0) / D); draw(mix(1 - Math.pow(1 - t, 3))); if (t < 1) wvRaf = requestAnimationFrame(step); };
-    draw(from); wvRaf = requestAnimationFrame(step);
+    const step = now => { const t = Math.min(1, (now - t0) / D); draw(mix(1 - Math.pow(1 - t, 3))); if (t < 1) wvRaf = requestAnimationFrame(step); else wvSettle(); };
+    wvAnim = true; draw(from); wvRaf = requestAnimationFrame(step);
   }
   const wvCw = () => { const sm = $("summary"); return sm && sm.clientWidth || Math.min(1180, document.documentElement.clientWidth - 32); };
   const wvWant = () => { const cw = wvCw(); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
@@ -1877,7 +1878,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     const mot = motion(), prev = wvCur && wvCur.set === set && wvCur.w === WV.w && $("summary").querySelector("svg.wv") ? wvCur : null;
     let sunF = { u: wvU(cp.l, cp.c), s, q: cq }, move = false;
     if (prev) { move = mot && prev.idx !== idx; if (move) sunF = prev.sun; }
-    else if (mot && trail.length) { const tl = trail[trail.length - 1]; sunF = { u: tl.u, s: tl.s, q: quad(C.level[cp.i - 1] ?? cp.l, C.change[cp.i - 1] ?? cp.c) }; move = true; }   // ensimmäinen piirto: edellisestä kuukaudesta
+    else if (mot && trail.length && !wvIntro) { const tl = trail[trail.length - 1]; sunF = { u: tl.u, s: tl.s, q: quad(C.level[cp.i - 1] ?? cp.l, C.change[cp.i - 1] ?? cp.c) }; move = true; }   // ensimmäinen piirto: edellisestä kuukaudesta
+    wvIntro = true;   // avausliike edellisestä kuukaudesta vain kerran, ei välilehdeltä palatessa (näytti väärältä kuukaudelta)
     const sun = { u: wvU(cp.l, cp.c), s, q: cq, per: fmtP(P[cp.i]),
       sub: `${Q[cq].short}\nTaso ${fmt2(cp.l)}, muutos ${fmt2(cp.c)}` };
     return { items, counts, cq, sun, trail, sunF, move, prev, step: prev ? idx - prev.idx : 0, fast: !!playT || scrubbing, anim: mot && !prev, qf };
@@ -1914,7 +1916,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     $("summary").innerHTML = WV_ON ? `<div class="phx wvx${qf ? " f" : ""}">${hdr}${waveBlock(wvd)}</div>` : `<div class="phx${qf ? " f" : ""}${QORDER.some(q => stay[q].concat(mv[q]).some(x => picked.has(x.s.id))) ? " pk" : ""}">${hdr}<div class="phrs">${QORDER.map(q => `<button type="button" class="phr${q === cq ? " cur" : ""}${qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)};--N:${Math.max(1, ...Object.values(counts))}" aria-pressed="${qf === q}" aria-label="${Q[q].name}: ${counts[q]}. Klikkaa suodattaaksesi."><span class="nm">${Q[q].short}</span><span class="sq">${stay[q].map(x => `<i data-id="${x.s.id}" data-tip="${escH(x.s.label)}"${x.st >= 0 ? ` data-sub="${fmtP(set.periods[x.st])}"` : ""}${picked.has(x.s.id) || x.st >= 0 ? ` class="${[picked.has(x.s.id) ? "pk" : "", x.st >= 0 ? "st" : ""].filter(Boolean).join(" ")}"` : ""}></i>`).join("")}${mv[q].map(x => `<i class="new${picked.has(x.s.id) ? " pk" : ""}" data-id="${x.s.id}" data-tip="${escH(x.s.label)}" data-sub="${Q[x.q0].short} → ${Q[q].short.toLowerCase()} ${fmtP(set.periods[idx])}"></i>`).join("")}</span><span class="n">${counts[q]}</span></button>`).join("")}</div><div class="phn"><button type="button" class="phleg" aria-expanded="${phLeg}" aria-controls="phLegB" aria-label="Selitteet" title="Selitteet"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button><span class="phlb${phLeg ? "" : " off"}" id="phLegB"><span><i></i>muutos edellisestä ${set.freq === "M" ? "kuukaudesta" : "neljänneksestä"}</span><span><i class="st"></i>ei julkaistu</span></span></div></div>`;   // rivi aina paikallaan, ettei sivu hypi   // yksi neliö = yksi sarja
     { const sqA = motion() && !playT && (!panLast || panLast.set !== set || panLast.idx !== idx); panLast = { set, idx };   // neliöt syttyvät porrastetusti, kun kuukausi vaihtuu (ei suodatuksessa eikä toistossa)
       const x = $("summary").querySelector(".phx"); if (sqA && x) { x.querySelectorAll(".sq i").forEach((e, k) => e.style.setProperty("--k", k)); x.classList.add("anim"); } }
-    wvLayout(); if (!WV_ON) wvSky(null); if (WV_ON) { wvPlay(wvd); $("summary").querySelectorAll(".wvq").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; });
+    wvLayout(); if (!WV_ON) { wvSky(null); wvAnim = false; } if (WV_ON) { wvPlay(wvd); $("summary").querySelectorAll(".wvq").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; });
       $("summary").querySelectorAll(".wvq").forEach(r => r.onclick = () => { const id = r.dataset.id;
         if (sel === id && picked.size === 1) { clearPicks(); return; } qf = null; picked.clear(); sel = null; pick(id); }); }
     { const lb = $("summary").querySelector(".phleg");                 // selitteet nuolen takana; tila sailyy kuukautta vaihdettaessa
@@ -2384,8 +2386,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     $("charts").hidden = !charts || !!set.growth;
     if (charts) { renderTiles(); if (set.growth) renderGrowth(); if (set.summary) renderSummary(); renderKpis(); drawCharts(); renderFc(); return; }
     renderKpis();
-    if (scrubbing) { clearTimeout(scrubT); scrubT = setTimeout(() => { scrubbing = false; renderTS(); renderHM(); }, 160); return; }   // vedon aikana raskaat kuviot vasta, kun liike pysähtyy
-    renderTS(); renderHM();
+    if (scrubbing) { clearTimeout(scrubT); scrubT = setTimeout(() => { scrubbing = false; heavy(); }, 160); return; }   // vedon aikana raskaat kuviot vasta, kun liike pysähtyy
+    heavy();
   }
 
   /* ---------- kasvutaulukko (kansantalous) ---------- */
