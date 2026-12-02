@@ -1488,8 +1488,7 @@
         ],
         "from": 2019,
         "max_age": 120,
-        "note": "Volyymin muutos, %. Keskiarvo ja vaihteluväli alle neljä kuukautta vanhoista ennusteista. Lähteet: Tilastokeskus, ennustelaitokset (koonti: Finanssiala).",
-        "src_url": "https://finanssiala.fi/en/publications/latest-forecasts-for-the-finnish-economy",
+        "note": "Volyymin muutos, %. Keskiarvo ja vaihteluväli alle neljä kuukautta vanhoista ennusteista. Lähteet: Tilastokeskus, ennustelaitokset.",
         "rows": [
           {
             "who": "Euroopan komissio",

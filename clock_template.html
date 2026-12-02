@@ -1128,7 +1128,8 @@ html.maisema .hero.wvon .phl::before { content: ""; display: inline-block; width
 /* etusivu: maisema trenditason alla */
 html.maisema .hero.wvon { isolation: auto; }   /* taivas body-tason pinoon (body on eristetty): kapealla horisontin alle jatkuva taivas jää suhdannekartan alle, ei sen päälle */
 html.maisema #topSec .cfoot { display: block; margin-top: 10px; } html.maisema #topSec .phead > .tg { align-self: center; } html.maisema #tailsLbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* suhdannekartta: historia-kytkin yläkulmassa ilman näkyvää tekstiä (nimi ruudunlukijalle, selitys vihjeenä), aikavalitsin alla */
-html.maisema .timebar.tb-k { width: min(100%, max(56%, 270px)); margin: 0 auto; flex-wrap: nowrap; gap: 6px; } html.maisema .timebar.tb-k .pertrk { flex: 1; } html.maisema .timebar.tb-k output { min-width: 7ch; }
+html.maisema .timebar.tb-k { position: relative; width: min(100% - 80px, max(46%, 210px)); margin: 0 auto; transform: translateX(var(--kx, 0px)); flex-wrap: nowrap; gap: 6px; } html.maisema .timebar.tb-k .pertrk { flex: 1; }
+html.maisema .timebar.tb-k output { position: absolute; left: 100%; top: 0; bottom: 0; display: flex; align-items: center; margin-left: 8px; min-width: 0; text-align: left; white-space: nowrap; }   /* kuukausi uran oikealla: nuolet ja ura keskitetään pystyakselin kohdalle (kAlign) */
 html.maisema .wvsky::before { -webkit-mask-image: linear-gradient(#000 calc(100% - 220px), transparent); mask-image: linear-gradient(#000 calc(100% - 220px), transparent); }   /* rae häipyy taivaan alareunaan: ei rajaa taivaan ja sivun taustan välille */
 html.maisema .wvsky > .maa { position: absolute; left: 0; right: 0; top: calc(var(--wvH, 300px) + var(--maaD, 0px)); bottom: 0; z-index: 2; pointer-events: none; --yo: 0%; }
 html[data-theme="vapor"] .wvsky > .maa, html[data-theme="vapor"] .wvsky::before { display: none; }
@@ -1639,7 +1640,16 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     declutter(placed);
     if (mv.length) { svg.getBoundingClientRect(); const tr = playT ? "transform .15s linear" : "transform .4s cubic-bezier(.3, .7, .3, 1)";
       requestAnimationFrame(() => mv.forEach(e => { e.style.transition = tr; e.style.transform = ""; })); }
+    if (MAISEMA) kAlign();
   }
+  function kAlign() {                                                  // kartan alla olevan aikavalitsimen ura pystyakselin kohdalle (kuukausi uran oikealla, ei mukana keskityksessä)
+    const tb = document.querySelector(".timebar.tb-k"), svg = $("clock"); if (!tb || !svg.clientWidth) return;
+    const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, sc = Math.min(r.width / vb.width, r.height / vb.height), xs = r.left + (r.width - vb.width * sc) / 2 + (W / 2 - vb.x) * sc;
+    const f = tb.parentElement.getBoundingClientRect(), o = tb.querySelector("output").offsetWidth + 8, half = f.width / 2, c = xs - f.left;
+    if (tb.style.width) tb.style.width = ""; let w = tb.offsetWidth; const hw = Math.min(c, f.width - c - o);
+    if (w / 2 > hw) { w = Math.max(150, Math.floor(2 * hw)); tb.style.width = w + "px"; }   // kapealla ura lyhyemmäksi, jotta keskitys ja kuukausi mahtuvat
+    const kx = Math.round(Math.max(w / 2 - half, Math.min(half - w / 2 - o, c - half)));   // pysyy kortin sisällä
+    if (tb.__kx !== kx) { tb.__kx = kx; tb.style.setProperty("--kx", kx + "px"); } }
   // nimien tormaysten esto: ylhaalta alas, paallekkainen nimi siirtyy rivin alemmas (alkuperainen paikka talteen)
   function declutter(labels, fixed) {
     if (!labels.length) return;
@@ -1703,7 +1713,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     if (!ys.length || !n || !w) { ax.innerHTML = ""; return; }
     ax.innerHTML = ys.map(([y, i]) => `<i${y % 10 === 0 ? ' class="l"' : ""} style="left:${(i / n * 100).toFixed(2)}%"></i>` + (y % 5 === 0 ? `<b style="left:${(i / n * 100).toFixed(2)}%">${y}</b>` : "")).join("") + `<b class="ae s">${P[0].slice(0, 4)}</b><b class="ae e">${P[n].slice(0, 4)}</b>`;   // alku ja loppu (etusivun aikavalitsin)
   }
-  addEventListener("resize", () => renderAx());
+  addEventListener("resize", () => { renderAx(); if (MAISEMA) kAlign(); });
   $("tails").addEventListener("change", e => { showTails = e.target.checked; update(); });
   const minIdx = () => { const C = set.composite && set.indicators ? comp() : null; if (!C) return 0; const k = set.periods.findIndex((_, i) => C.level[i] != null && C.change[i] != null); return Math.max(0, k); };   // alku: kokonaisindikaattorin muutos puuttuu ensimmäiseltä jaksolta
   $("per").addEventListener("input", e => { stopPlay(); idx = Math.max(minIdx(), +e.target.value); e.target.value = idx; e.target.style.setProperty("--pct", idx / e.target.max * 100 + "%");
@@ -2681,8 +2691,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     const dd = d => +d.slice(0, 4) === now.getFullYear() ? `${+d.slice(8, 10)}.${+d.slice(5, 7)}.` : fmtD(d);
     tc.innerHTML = `<div class="fhead"><h3>Ennustajat</h3></div><table class="snap fct"><thead><tr><th><span class="vh">Ennustaja</span></th><th>Julkaistu</th>${FY.map(y => `<th>${y}</th>`).join("")}</tr></thead><tbody>` +
       inc.map(r => `<tr><th>${nm(r)}</th><td class="d">${dd(r.date)}</td>${r.v.map(v => `<td>${v == null ? "–" : pc(v)}</td>`).join("")}</tr>`).join("") +
-      `<tr class="avg"><th>Keskiarvo</th><td></td>${st.map(s => `<td>${s ? pc(s.mean) : "–"}</td>`).join("")}</tr></tbody></table>` +
-      (F.src_url ? `<p class="fnote"><a href="${F.src_url}" target="_blank" rel="noopener">Finanssialan ennustekoonti</a></p>` : "");
+      `<tr class="avg"><th>Keskiarvo</th><td></td>${st.map(s => `<td>${s ? pc(s.mean) : "–"}</td>`).join("")}</tr></tbody></table>`;
     box.appendChild(tc);
     menuize(card);
   }
