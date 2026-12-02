@@ -24,7 +24,7 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 ## Kieli ja tyyli
 - Sivun tekstit ja commit-viestit suomeksi, neutraali asiatyyli (VM-rekisteri): ei ajatusviivoja, ei emojeja, ei puhekieltä. Ääkköset aina oikein.
 - Sivun Muutokset-osioon tulevat vain sisältöä koskevat ja isot, olennaiset ulkoasumuutokset. Merkitse ne commit-viestiin trailerilla `Muutosloki: <käyttäjälle näkyvä teksti>` (tai `Muutosloki: kyllä`, jolloin näytetään otsikkorivi). Vanhat valinnat ja tekstien korjaukset: `muutosloki.tsv`. Muut commitit eivät näy sivulla.
-- Ennen isompia ulkoasumuutoksia luonnos: kuvakaappaukset vaihtoehdoista tai kokeilu `?luonnos`-parametrin taakse (`html.luonnos`-luokka). `?vanha` näyttää edellisen etusivun.
+- Ennen isompia ulkoasumuutoksia luonnos: kuvakaappaukset vaihtoehdoista tai kokeilu `?luonnos`-parametrin taakse (`html.luonnos`-luokka). Etusivun maisema on `html.maisema`-luokan takana; `?vanha` näyttää edellisen etusivun.
 
 ## Ulkoasun periaatteet
 - Korteton ulkoasu: osiot erotetaan viivoilla, ei laatikoilla. Pastelliväripaletti `:root`-muuttujissa (`--q-up/turn/down/rec`, `--g1..--g8`).
