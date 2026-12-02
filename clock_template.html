@@ -1127,6 +1127,8 @@ html.maisema:not([data-theme="vapor"]) .wv .wvsun.sp-turn { --sun: #ee5533; } ht
 html.maisema .hero.wvon .phl::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; vertical-align: middle; background: var(--phc, var(--accent)); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
 /* etusivu: maisema trenditason alla */
 html.maisema .hero.wvon { isolation: auto; }   /* taivas body-tason pinoon (body on eristetty): kapealla horisontin alle jatkuva taivas jää suhdannekartan alle, ei sen päälle */
+html.maisema #topSec .cfoot { display: block; margin-top: 10px; } html.maisema #topSec .phead > .tg { align-self: center; }   /* suhdannekartta: kulku yläkulmassa, aikavalitsin alla */
+html.maisema .timebar.tb-k { margin-top: 0; flex-wrap: nowrap; gap: 6px; } html.maisema .timebar.tb-k .pertrk { flex: 1; } html.maisema .timebar.tb-k output { min-width: 7ch; }
 html.maisema .wvsky::before { -webkit-mask-image: linear-gradient(#000 calc(100% - 220px), transparent); mask-image: linear-gradient(#000 calc(100% - 220px), transparent); }   /* rae häipyy taivaan alareunaan: ei rajaa taivaan ja sivun taustan välille */
 html.maisema .wvsky > .maa { position: absolute; left: 0; right: 0; top: calc(var(--wvH, 300px) + var(--maaD, 0px)); bottom: 0; z-index: 2; pointer-events: none; --yo: 0%; }
 html[data-theme="vapor"] .wvsky > .maa, html[data-theme="vapor"] .wvsky::before { display: none; }
@@ -1200,13 +1202,14 @@ html[data-theme="vapor"] .wvsky > .wsh { display: none; }
   html.maisema .hero.wvon { --wx: clamp(0px, min((100vw - 1180px) / 2 - 56px, (100svh - 820px) * 1.2), 300px); }   /* lisäleveys aallolle isolla näytöllä (puoliksi kumpaankin suuntaan), rajattu korkeuden mukaan */
   html.maisema .hero.wvon > .hsum { grid-column: 1 / -1; justify-self: end; width: calc(62% + var(--wx)); margin-right: calc(-.5 * var(--wx)); display: flex; flex-direction: column; }
   html.maisema .hero.wvon #summary { flex: 1; display: flex; flex-direction: column; }
-  html.maisema .hero.wvon .phx.wvx { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  html.maisema .hero.wvon { --nosto: 30px; }   /* aalto ja vaihenimet ylemmäs, aikavalitsin ja maa paikallaan */
+  html.maisema .hero.wvon .phx.wvx { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: calc(2 * var(--nosto)); }
   html.maisema .hero.wvon .phx.wvx > .phl { position: absolute; left: 0; top: 4px; margin: 0; }
   html.maisema .hero.wvon .phx.wvx > .phb { position: absolute; left: 0; top: 28px; margin: 0; max-width: 36%; flex-direction: column; align-items: flex-start; gap: 8px; }
   html.maisema .hero.wvon .phx.wvx > .phb b { font-size: 3.9rem; letter-spacing: -0.035em; }
   html.maisema .hero.wvon .phx.wvx > .phb em { font-size: 0.95rem; }
   html.maisema .hero.wvon .ubox { left: 0; right: auto; top: 164px; width: 28%; max-width: 330px; }
-  html.maisema .hero.wvon > .tb-hero { position: absolute; top: calc(var(--wvT, 0px) + var(--wvH, 0px) + var(--tbY, 0px)); left: 69%; transform: translateX(-50%); margin: 0; }   /* vaihenimien alle taivaalle, aallon keskelle (--tbY: wvLayout) */
+  html.maisema .hero.wvon > .tb-hero { position: absolute; top: calc(var(--wvT, 0px) + var(--wvH, 0px) + var(--tbY, 0px) + var(--nosto, 0px)); left: 69%; transform: translateX(-50%); margin: 0; }   /* vaihenimien alle taivaalle, aallon keskelle (--tbY: wvLayout) */
   html.maisema .hero.wvon > .wvsky { height: 100svh; }
   html.maisema .hero.wvon > .wvsky::after { top: calc(var(--wvH, 300px) - 1px); bottom: auto;
     -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 46%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 46%, #000 88%, transparent); }   /* trenditaso vain aallon kohdalla */
@@ -1687,6 +1690,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     const r = $("per"); r.max = set.periods.length - 1; r.value = idx;
     r.style.setProperty("--pct", (r.max > 0 ? idx / r.max * 100 : 100) + "%");
     $("perOut").textContent = fmtP(set.periods[idx]);
+    { const k = $("perK"); if (k) { k.max = r.max; k.value = idx; k.style.setProperty("--pct", r.style.getPropertyValue("--pct")); $("perOutK").textContent = fmtP(set.periods[idx]); } }   // kartan alla oleva aikavalitsin
     updPill();
     renderAx();
   }
@@ -1898,7 +1902,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     $("hlead").innerHTML = "";
 
     const WV_ON = LUONNOS && cp; if (WV_ON) { document.querySelector(".hero").classList.add("wvon"); document.body.classList.add("bwv");
-    const tb = document.querySelector("#topSec .timebar"); if (tb) { tb.classList.replace("tb-top", "tb-hero"); { const pl = document.createElement("span"); pl.className = "perpill"; pl.setAttribute("aria-hidden", "true"); tb.querySelector(".pertrk").appendChild(pl); updPill(); } document.querySelector(".hero").insertBefore(tb, $("ubox")); } }   // aikavalitsin aallon alle: ohjaa koko näkymää   // asettelu ennen leveyden mittausta
+    const tb = document.querySelector("#topSec .timebar.tb-top"); if (tb) { tb.classList.replace("tb-top", "tb-hero"); { const pl = document.createElement("span"); pl.className = "perpill"; pl.setAttribute("aria-hidden", "true"); tb.querySelector(".pertrk").appendChild(pl); updPill(); } document.querySelector(".hero").insertBefore(tb, $("ubox")); } }   // aikavalitsin aallon alle: ohjaa koko näkymää   // asettelu ennen leveyden mittausta
     const wvd = WV_ON ? waveData(stay, mv, counts, cq, cp) : null;   // luonnos: suhdanneaalto neliörivien tilalle
     $("summary").innerHTML = WV_ON ? `<div class="phx wvx${qf ? " f" : ""}">${hdr}${waveBlock(wvd)}</div>` : `<div class="phx${qf ? " f" : ""}${QORDER.some(q => stay[q].concat(mv[q]).some(x => picked.has(x.s.id))) ? " pk" : ""}">${hdr}<div class="phrs">${QORDER.map(q => `<button type="button" class="phr${q === cq ? " cur" : ""}${qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)};--N:${Math.max(1, ...Object.values(counts))}" aria-pressed="${qf === q}" aria-label="${Q[q].name}: ${counts[q]}. Klikkaa suodattaaksesi."><span class="nm">${Q[q].short}</span><span class="sq">${stay[q].map(x => `<i data-id="${x.s.id}" data-tip="${escH(x.s.label)}"${x.st >= 0 ? ` data-sub="${fmtP(set.periods[x.st])}"` : ""}${picked.has(x.s.id) || x.st >= 0 ? ` class="${[picked.has(x.s.id) ? "pk" : "", x.st >= 0 ? "st" : ""].filter(Boolean).join(" ")}"` : ""}></i>`).join("")}${mv[q].map(x => `<i class="new${picked.has(x.s.id) ? " pk" : ""}" data-id="${x.s.id}" data-tip="${escH(x.s.label)}" data-sub="${Q[x.q0].short} → ${Q[q].short.toLowerCase()} ${fmtP(set.periods[idx])}"></i>`).join("")}</span><span class="n">${counts[q]}</span></button>`).join("")}</div><div class="phn"><button type="button" class="phleg" aria-expanded="${phLeg}" aria-controls="phLegB" aria-label="Selitteet" title="Selitteet"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button><span class="phlb${phLeg ? "" : " off"}" id="phLegB"><span><i></i>muutos edellisestä ${set.freq === "M" ? "kuukaudesta" : "neljänneksestä"}</span><span><i class="st"></i>ei julkaistu</span></span></div></div>`;   // rivi aina paikallaan, ettei sivu hypi   // yksi neliö = yksi sarja
     { const sqA = motion() && !playT && (!panLast || panLast.set !== set || panLast.idx !== idx); panLast = { set, idx };   // neliöt syttyvät porrastetusti, kun kuukausi vaihtuu (ei suodatuksessa eikä toistossa)
@@ -2911,6 +2915,11 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   $("chgClose").onclick = () => $("chg").close();
   $("chg").addEventListener("click", e => { if (e.target === $("chg")) $("chg").close(); });
   document.querySelectorAll(".ph2 > .xbtn").forEach(b => b.closest(".phead, .viewhead").appendChild(b));
+  if (MAISEMA) { const cc = $("clockTitle").closest(".card"), ph = cc.querySelector(".phead"), xb = ph.querySelector(":scope > .xbtn");   // suhdannekartta: selite otsikon perään, kulku oikeaan yläkulmaan, aikavalitsin kartan alle
+    if (xb) ph.querySelector(".ph2").appendChild(xb); ph.appendChild($("tailsTg"));
+    cc.querySelector(".cfoot").innerHTML = `<div class="timebar tb-k"><button class="step" id="prevK" type="button" aria-label="Edellinen jakso"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pertrk"><input type="range" id="perK" min="0" max="0" value="0" aria-label="Ajankohta"></div><button class="step" id="nextK" type="button" aria-label="Seuraava jakso"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><output id="perOutK" for="perK"></output></div>`;
+    $("perK").addEventListener("input", e => { const r = $("per"); r.value = e.target.value; r.dispatchEvent(new Event("input")); });   // sama ajankohta kuin yläosan aikavalitsimessa
+    $("prevK").onclick = () => $("prev").click(); $("nextK").onclick = () => $("next").click(); }
   function openInfo(k) { $("infoT").textContent = INFO[k].t; $("infoB").innerHTML = INFO[k].h;
     if (k === "met") { const f = valFig(); if (f) { const p = [...$("infoB").querySelectorAll("p")].find(p => /trendipoikkeamaan/.test(p.textContent)); p ? p.after(f) : $("infoB").appendChild(f); } }
     $("info").showModal(); $("infoClose").focus(); }
