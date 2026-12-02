@@ -1178,6 +1178,17 @@ html.luonnos .wvsky::before { content: ""; position: absolute; inset: 0; z-index
 @media (min-width: 861px) { html.luonnos .hero.wvon > .tb-hero { --fg: #f4f1ea; } html.luonnos .hero.wvon > .tb-hero .perax b { color: rgba(244,241,234,.75); } }   /* aikavalitsin tummalla etualalla */
 @media (max-width: 860px) { html.luonnos .wvsky > .maa { -webkit-mask-image: linear-gradient(#000 0, #000 60px, transparent 150px); mask-image: linear-gradient(#000 0, #000 60px, transparent 150px); } html.luonnos .wvsky > .maa > :is(.m4, .m5) { display: none; } }   /* kapealla maisema häivytetään ennen julkaisulistaa */
 @media (min-width: 861px) { html.luonnos:not([data-theme="vapor"]) .hero.wvon.hdown .ubox, html.luonnos:not([data-theme="vapor"]) .hero.wvon.hdown .ubox * { color: var(--fg); border-color: rgba(22,27,34,.18); text-shadow: none; } html.luonnos:not([data-theme="vapor"]) .hero.wvon.hdown .ubox li.sep ~ li * { color: var(--muted); } }   /* julkaisut tummina myös laskussa: lista on horisontin vaalealla taivaalla */
+/* ?luonnos, auringon valo: monisävyinen hehku auringon kohdalta (ydin, vaiheen lämmin sävy, ulompana punertava) ja horisontin hehku auringon alla, voimakkaampi auringon ollessa matalalla */
+@property --s1 { syntax: "<color>"; inherits: true; initial-value: transparent; } @property --s2 { syntax: "<color>"; inherits: true; initial-value: transparent; } @property --s3 { syntax: "<color>"; inherits: true; initial-value: transparent; }
+html.luonnos:not([data-theme="vapor"]) .wvsky > .wp-rec { --s1: #fff1dc; --s2: #ffbe92; --s3: #ee92b2; } html.luonnos:not([data-theme="vapor"]) .wvsky > .wp-up { --s1: #ffffff; --s2: #fff2c8; --s3: #c4e4fb; }
+html.luonnos:not([data-theme="vapor"]) .wvsky > .wp-turn { --s1: #fff2c2; --s2: #ffb15c; --s3: #f07a76; } html.luonnos:not([data-theme="vapor"]) .wvsky > .wp-down { --s1: #ffd2a4; --s2: #ff8a5e; --s3: #b44f80; }
+html.luonnos:not([data-theme="vapor"]) .wvsky > :is(.wsg, .wsh) { transition: --s1 .8s, --s2 .8s, --s3 .8s, opacity .8s; }
+html.luonnos:not([data-theme="vapor"]) .wvsky > .wsg { left: -900px; top: -620px; width: 1800px; height: 1240px;
+  background: radial-gradient(closest-side, var(--s1) 0, color-mix(in oklab, var(--s1) 80%, transparent) 4%, color-mix(in oklab, var(--s2) 72%, transparent) 12%, color-mix(in oklab, var(--s2) 42%, transparent) 24%, color-mix(in oklab, var(--s3) 34%, transparent) 40%, color-mix(in oklab, var(--s3) 13%, transparent) 60%, transparent 84%); }
+html.luonnos .wvsky > .wsh { position: absolute; left: -1000px; width: 2000px; top: calc(var(--gH, 300px) - 200px); height: 400px; z-index: 3; pointer-events: none; will-change: transform; mix-blend-mode: screen; -webkit-mask-image: linear-gradient(#000 50%, transparent 72%); mask-image: linear-gradient(#000 50%, transparent 72%);   /* ulottuu vain vähän maan puolelle */
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--s2) 60%, transparent), color-mix(in oklab, var(--s3) 22%, transparent) 50%, transparent); }
+html[data-theme="vapor"] .wvsky > .wsh { display: none; }
+@media (max-width: 699px) { html.luonnos:not([data-theme="vapor"]) .wvsky > .wsg { left: -480px; top: -330px; width: 960px; height: 660px; } html.luonnos .wvsky > .wsh { left: -500px; width: 1000px; top: calc(var(--gH, 300px) - 120px); height: 240px; } }   /* kapealla pienempi valokehä */
 /* ?luonnos, etusivu leveällä: koko ensimmäinen ruutu, tekstit vasemmalla ja aalto oikealla (kapeampi palsta, joten käyrä jyrkempi) */
 @media (min-width: 861px) {
   html.luonnos .hero.wvon { position: relative; min-height: calc(100svh - 128px); grid-template-rows: 1fr auto; align-items: stretch; }
@@ -1742,7 +1753,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     wvGeo = { x: r.left, y: r.top - top, k }; wvGlow();
   }
   function wvGlow(p) { const hero = document.querySelector(".hero"); p = p || wvGlow.p; if (!hero || !wvGeo || !p) return; wvGlow.p = p;
-    const g = hero.querySelector(":scope > .wvsky > .wsg"); if (g) g.style.transform = `translate(${(wvGeo.x + p.x * wvGeo.k).toFixed(1)}px, ${(wvGeo.y + p.y * wvGeo.k).toFixed(1)}px)`; }
+    const g = hero.querySelector(":scope > .wvsky > .wsg"); if (g) g.style.transform = `translate(${(wvGeo.x + p.x * wvGeo.k).toFixed(1)}px, ${(wvGeo.y + p.y * wvGeo.k).toFixed(1)}px)`;
+    const hz = hero.querySelector(":scope > .wvsky > .wsh"); if (hz) { hz.style.transform = `translateX(${(wvGeo.x + p.x * wvGeo.k).toFixed(1)}px)`; hz.style.opacity = (.35 + .65 * Math.min(1, Math.max(0, (p.y - WV.mid + WV.amp) / (2 * WV.amp)))).toFixed(2); } }   // ?luonnos: horisontin hehku auringon alla, matalalla voimakkaampi
   { let q = 0; const ro = new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(() => { const hero = document.querySelector(".hero"); if (hero && hero.classList.contains("wvon") && wvWant() !== WV.w) update(); else wvLayout(); }); });
     const obs = () => { const hero = document.querySelector(".hero"), ub = $("ubox"); if (hero) ro.observe(hero); if (ub) ro.observe(ub); };
     if (document.readyState === "loading") addEventListener("DOMContentLoaded", obs); else obs(); }
@@ -1753,14 +1765,14 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       sk.innerHTML = QORDER.map(q => `<div class="wsl wp-${q}" data-q="${q}"></div>`).join("") + `<div class="wsg"></div>`; hero.prepend(sk);
       { let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // tähdet, näkyvät laskuvaiheessa (.hdown)
         sk.insertAdjacentHTML("beforeend", `<div class="wst">${Array.from({ length: 18 }, () => `<i style="left:${(r() * 100).toFixed(1)}%;top:${(3 + r() * 80).toFixed(1)}%;--s:${(1.2 + r() * 1.6).toFixed(1)}px;--d:${(2.5 + r() * 4).toFixed(1)}s;--t:-${(r() * 6).toFixed(1)}s"></i>`).join("")}</div>`); }
-      if (KOKEILU) { sk.insertAdjacentHTML("beforeend", `<div class="maa">${["m1", "mb", "m2", "m3", "m4", "m5"].map(c => `<i class="${c}"></i>`).join("")}</div>`);   // ?luonnos: maisema trenditason alla
+      if (KOKEILU) { sk.insertAdjacentHTML("beforeend", `<div class="wsh"></div><div class="maa">${["m1", "mb", "m2", "m3", "m4", "m5"].map(c => `<i class="${c}"></i>`).join("")}</div>`);   // ?luonnos: maisema trenditason alla
         const maaM = (seed, B, hmin, hvar) => { let s = seed; const r = () => (s = s * 16807 % 2147483647) / 2147483647, ph = [r() * 6, r() * 6, r() * 6];   // heinikon reuna
           const tup = x => .55 + .25 * Math.sin(x / 97 + ph[0]) + .15 * Math.sin(x / 31 + ph[1]) + .05 * Math.sin(x / 13 + ph[2]); let d = `M0 120V${B}`, x = 0;
           while (x < 1440) { const w = 1.5 + r() * 3.5, h = hmin + hvar * tup(x) * (.45 + r() * .55), l = (r() - .5) * 14; d += `Q${(x + w * .3 + l * .3).toFixed(1)} ${(B - h * .5).toFixed(0)} ${(x + w * .5 + l).toFixed(1)} ${(B - h).toFixed(0)}Q${(x + w * .7 + l * .3).toFixed(1)} ${(B - h * .5).toFixed(0)} ${(x + w).toFixed(1)} ${(B - r() * 3).toFixed(0)}`; x += w * (.45 + r() * .4); }
           return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'><path d='${d}V120Z'/></svg>`)}")`; };
         const mi = c => sk.querySelector(".maa > ." + c); mi("m4").style.setProperty("--m", maaM(7, 100, 6, 26)); mi("m5").style.setProperty("--m", maaM(11, 100, 12, 60)); }
       sk.querySelector(`.wsl[data-q="${cq}"]`).classList.add("on"); sk.offsetWidth; wvGlow(); }
-    sk.querySelectorAll(".wsl").forEach(l => l.classList.toggle("on", l.dataset.q === cq)); sk.querySelector(".wsg").className = "wsg wp-" + cq; { const ma = sk.querySelector(".maa"); if (ma) ma.className = "maa wp-" + cq; } hero.classList.toggle("hdown", cq === "down"); document.documentElement.style.setProperty("--phc", qcol(cq));   // kartan hehku vaiheen värissä
+    sk.querySelectorAll(".wsl").forEach(l => l.classList.toggle("on", l.dataset.q === cq)); sk.querySelector(".wsg").className = "wsg wp-" + cq; { const h = sk.querySelector(".wsh"); if (h) h.className = "wsh wp-" + cq; } { const ma = sk.querySelector(".maa"); if (ma) ma.className = "maa wp-" + cq; } hero.classList.toggle("hdown", cq === "down"); document.documentElement.style.setProperty("--phc", qcol(cq));   // kartan hehku vaiheen värissä
   }
   let wvFol = null;
   function wvPlay(o) {                                                // aurinko, valo, neliöt ja jälki liukuvat edellisestä kohdasta uuteen
