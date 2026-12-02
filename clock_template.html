@@ -1782,6 +1782,16 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   // ?luonnos: taivas, auringon valo ja maa jatkuvasti auringon paikasta käyrällä (vaiheiden keskikohdissa vaiheen oma paletti, rajoilla pehmeä siirtymä)
   const SKYP = { rec: ["#7b8dcd", "#c2c1e9", "#fbe3cf", "#c8c4e1", "#f1eef7", "#fff1dc", "#ffbe92", "#ee92b2", 6, 1.2, .2, 0, "#ff9a74", "#ffbc90", "#f58760", 0, 0, 0], up: ["#3f86c9", "#8cc2e8", "#eef7fb", "#b8dbc9", "#eef6f1", "#ffffff", "#fff2c8", "#c4e4fb", 0, 1, 0, 0, "#ffc933", "#ffd968", "#f5ac2e", 0, 0, 1],
     turn: ["#3e3870", "#9a5f98", "#f3ac78", "#e19a86", "#f0e4e9", "#ffd9a8", "#ff9a52", "#c9567a", 30, 1.9, .55, 1, "#ee5533", "#f49168", "#e8512e", 1, 0, 0], down: ["#121831", "#283157", "#4a537e", "#5f6690", "#e4e2ec", "#f4f6ff", "#b4c0e6", "#5c6899", 55, 1, 0, 0, "#e4e8f2", "#fbfcff", "#bfc6da", 1, 1, 0] };   // lasku: yö ja kuunvalo; lisäkentät: hehkun vaakavenytys, horisontin valo, pilvet, aurinko (3 sävyä), tumma yläosa, yö, raikas vihreä
+  function wvMaa(sk) { const n = sk.__gn, ms = sk.querySelectorAll(":scope > .maa"); if (!n || n.gk === sk.__gk || ms.length !== 2) return;
+    const first = !sk.__gk, cur = sk.__ma || ms[0], nx = first ? ms[0] : (cur === ms[0] ? ms[1] : ms[0]), { A, B, eg } = n, G = j => A[j] + (B[j] - A[j]) * eg;
+    const put = (el, k, v) => { const c = el.__wv || (el.__wv = {}); if (c[k] !== v) { c[k] = v; el.style.setProperty(k, v); } };
+    for (const j of [0, 1, 2, 6]) { put(nx, "--a" + (j + 1), A[j]); put(nx, "--b" + (j + 1), B[j]); } put(nx, "--e", String(eg)); put(nx, "--ky", G(8).toFixed(1) + "%"); put(nx, "--gv", G(17).toFixed(3)); put(nx, "--lo", (.35 + .65 * G(10)).toFixed(2));
+    sk.__gk = n.gk; sk.__ma = nx;
+    if (first) { nx.classList.add("ed"); return; }
+    sk.__gf = true; cur.classList.remove("on"); cur.classList.add("ed"); nx.classList.remove("ed");   // edellinen häivytys on aina valmis (__gf), joten cur on täysin näkyvä
+    let ok = false; const te = e => { if (e.target === nx && e.propertyName === "opacity") done(); }, done = () => { if (ok) return; ok = true; nx.removeEventListener("transitionend", te); cur.classList.remove("ed"); sk.__gf = false; if (sk.__gn && sk.__gn.gk !== sk.__gk) wvMaa(sk); };   // valmis: vanha pois, sitten mahdollinen seuraava sävy
+    requestAnimationFrame(() => requestAnimationFrame(() => { nx.addEventListener("transitionend", te); nx.classList.add("on");   // häivytys alkaa seuraavassa ruudussa (ei pakotettua asettelua)
+      if (!motion()) done(); else setTimeout(done, 1500); })); }   // varmistus, jos transitionend ei tule
   function wvTint(hero, p) { const sk = hero.querySelector(":scope > .wvsky"); if (!sk || document.documentElement.dataset.theme === "vapor") return;
     const R = ["rec", "up", "turn", "down"], u = p.u ?? Math.max(0, Math.min(1, p.x / WV.w)), q = pmod(u * 4 - .5, 4), i = Math.floor(q), f = Math.max(0, Math.min(1, (q - Math.floor(q) - .15) / .7)), e = f * f * f * (f * (6 * f - 15) + 10);   // vaiheen oma paletti suurimman osan vaihetta, siirtymä vain rajan molemmin puolin
     const A = SKYP[R[i]], B = SKYP[R[(i + 1) % 4]];
@@ -1790,11 +1800,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     const eq = Math.round(e * 24) / 24, eg = Math.round(e * 8) / 8;   // siirtymä portaittain: taivas 24, maa 8 porrasta (ei uutta piirtoa joka ruudulla)
     for (let j = 0; j < 8; j++) { put(sk, "--a" + (j + 1), A[j]); put(sk, "--b" + (j + 1), B[j]); } put(sk, "--e", String(eq));   // sekoitus CSS:ssä (oklch: sininen vaihtuu oranssiksi punertavan kautta, ei harmaan)
     const L = j => A[j] + (B[j] - A[j]) * eq, lt = Math.max(lo, L(10));  put(sk, "--cl", L(11).toFixed(3)); 
-    { const ms = sk.querySelectorAll(":scope > .maa"), gk = i + "|" + eg;   // maan sävy: uusi sävy piilossa olevaan kopioon, joka häivytetään esiin (ei raskasta uudelleenpiirtoa kesken animaation)
-      if (ms.length === 2 && sk.__gk !== gk) { const first = !sk.__gk, cur = sk.__ma || ms[0], nx = first ? ms[0] : (cur === ms[0] ? ms[1] : ms[0]), G = j => A[j] + (B[j] - A[j]) * eg; sk.__gk = gk;
-        for (const j of [0, 1, 2, 6]) { put(nx, "--a" + (j + 1), A[j]); put(nx, "--b" + (j + 1), B[j]); } put(nx, "--e", String(eg)); put(nx, "--ky", G(8).toFixed(1) + "%"); put(nx, "--gv", G(17).toFixed(3)); put(nx, "--lo", (.35 + .65 * G(10)).toFixed(2));
-        if (first) nx.classList.add("ed"); else { clearTimeout(sk.__mt); cur.classList.remove("on"); cur.classList.add("ed"); nx.classList.remove("ed"); void nx.offsetWidth; nx.classList.add("on"); sk.__mt = setTimeout(() => cur.classList.remove("ed"), 520); }
-        sk.__ma = nx; } }
+    { const gk = i + "|" + eg; if (sk.__gk !== gk) { sk.__gn = { A, B, eg, gk };   // maan sävy: uusi sävy piilossa olevaan kopioon, joka häivytetään esiin; enintään kerran 0,65 s:ssa ja lopuksi lopulliseen sävyyn (häivytykset eivät mene päällekkäin)
+        if (!sk.__gk) wvMaa(sk); else if (!sk.__gt && !sk.__gf) sk.__gt = setTimeout(() => { sk.__gt = 0; wvMaa(sk); }, 120); } }
     { const pl = sk.querySelector(":scope > .pil"); if (pl) { for (const j of [0, 1, 6, 7]) { put(pl, "--a" + (j + 1), A[j]); put(pl, "--b" + (j + 1), B[j]); } put(pl, "--e", String(eg)); } }   // pilvet karkeammin portain
     { const sg = hero.querySelector(".wv .wvsun"), cm = j => eq <= 0 ? A[j] : eq >= 1 ? B[j] : `color-mix(in oklch, ${A[j]}, ${B[j]} ${(eq * 100).toFixed(1)}%)`; if (sg) { put(sg, "--sun", cm(12)); put(sg, "--sunC", cm(13)); put(sg, "--sunE", cm(14)); } }   // auringon (laskussa kuun) väri taivaan tahdissa
     hero.classList.toggle("htumma", L(15) >= .5); hero.classList.toggle("hyo", L(16) >= .5); { const pl = sk.querySelector(":scope > .pil"); if (pl) pl.hidden = L(11) < .005; }   // tekstien väri ja tähdet vaihtuvat taivaan mukana; pilvet pois, kun ne eivät näy
