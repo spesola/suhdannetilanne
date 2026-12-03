@@ -1125,6 +1125,16 @@ html.maisema:not([data-theme="vapor"]) .wv .wvh { fill: url(#wvHaloG); opacity: 
 html.maisema:not([data-theme="vapor"]) .wv .wvsun.sp-rec { --sun: #ff9a74; } html.maisema:not([data-theme="vapor"]) .wv .wvsun.sp-up { --sun: #ffc933; }
 html.maisema:not([data-theme="vapor"]) .wv .wvsun.sp-turn { --sun: #ee5533; } html.maisema:not([data-theme="vapor"]) .wv .wvsun.sp-down { --sun: #e4e8f2; --sunC: #fbfcff; --sunE: #bfc6da; }   /* laskussa kuu */   /* aamu, päivä, auringonlasku; laskussa kuu (yö) */
 html.maisema .hero.wvon .phl::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; vertical-align: middle; background: var(--phc, var(--accent)); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
+/* ?luonnos: valopallot taivaalla ja lasimainen vaiheen nimi (hahmotelma). Pallot staattisina kerroksina, hidas liike vain siirtona (ei uudelleenpiirtoa) */
+html.luonnos.maisema .wvsky > .bok { position: absolute; inset: -40px; z-index: 2; pointer-events: none; will-change: transform; }
+html.luonnos.maisema .wvsky > .bok > i { position: absolute; border-radius: 50%; transform: translate(-50%, -50%); }
+html.luonnos.maisema .wvsky > .bok.b1 { animation: bokA 38s ease-in-out infinite alternate; } html.luonnos.maisema .wvsky > .bok.b2 { animation: bokB 52s ease-in-out infinite alternate; }   /* ei sekoitustilaa eikä suodinta: ne laskettaisiin koostamisessa joka ruudulla koko taivaan kokoiselle kerrokselle */
+@keyframes bokA { to { transform: translate(-26px, 12px); } } @keyframes bokB { to { transform: translate(30px, -16px); } }
+@media (prefers-reduced-motion: reduce) { html.luonnos.maisema .wvsky > .bok { animation: none; } }
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
+  background: linear-gradient(176deg, #ffffff 0%, #eef4fa 28%, #b9c9d8 46%, #8fa5b8 52%, #e9f0f6 64%, #ffffff 80%, #cfdbe6 100%); -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 0 .5px rgba(255,255,255,.95)) drop-shadow(0 -1px 0 rgba(255,255,255,.5)) drop-shadow(0 3px 6px rgba(20,10,30,.35)) drop-shadow(0 0 18px rgba(255,190,140,.4)); }   /* lasimainen teksti: vaalea reuna varjolla (ei ääriviivaa: kirjainten päällekkäiset ääriviivat näkyisivät) */
+html[data-theme="vapor"] .wvsky > .bok { display: none; }
 /* etusivu: maisema trenditason alla */
 html.maisema .hero.wvon { isolation: auto; }   /* taivas body-tason pinoon (body on eristetty): kapealla horisontin alle jatkuva taivas jää suhdannekartan alle, ei sen päälle */
 html.maisema #topSec .cfoot { display: block; margin-top: 10px; } html.maisema #topSec .phead > .tg { align-self: center; } html.maisema #tailsLbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* suhdannekartta: historia-kytkin yläkulmassa ilman näkyvää tekstiä (nimi ruudunlukijalle, selitys vihjeenä), aikavalitsin alla */
@@ -1819,6 +1829,13 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       sk.innerHTML = QORDER.map(q => `<div class="wsl wp-${q}" data-q="${q}"></div>`).join("") + `<div class="wsg"></div>`; hero.prepend(sk);
       { let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // tähdet, näkyvät laskuvaiheessa (.hdown)
         sk.insertAdjacentHTML("beforeend", `<div class="wst">${Array.from({ length: MAISEMA ? 46 : 18 }, () => `<i style="left:${(r() * 100).toFixed(1)}%;top:${(3 + r() * 80).toFixed(1)}%;--s:${(1.2 + r() * 1.6).toFixed(1)}px;--d:${(2.5 + r() * 4).toFixed(1)}s;--t:-${(r() * 6).toFixed(1)}s"></i>`).join("")}</div>`); }
+      if (KOKEILU && MAISEMA) { let s = 29; const r = () => (s = s * 16807 % 2147483647) / 2147483647, C = ["255,92,60", "255,170,70", "255,214,102", "46,196,182", "230,57,70", "255,126,182", "120,200,255", "244,162,97"];   // ?luonnos: valopallot (bokeh), piirretään kerran omaan kerrokseensa
+        const ball = big => { const z = r(), d = Math.round(big ? 40 + z * 80 : 8 + z * 34), c = C[Math.floor(r() * C.length)], k = r(), a = (big ? .3 + r() * .35 : .55 + r() * .45).toFixed(2);   // big: suuret pehmeät taustapallot, muuten terävät
+          const bg = big ? `radial-gradient(circle, rgba(${c},.6) 0, rgba(${c},.35) 35%, rgba(${c},.12) 55%, rgba(${c},0) 70%)`
+            : k < .35 ? `radial-gradient(circle, rgba(${c},.3) 0, rgba(${c},.45) 52%, rgba(${c},.95) 63%, rgba(${c},0) 70%)`   // rengas (linssin bokeh)
+            : `radial-gradient(circle at 38% 34%, rgba(255,255,255,.7), rgba(255,255,255,0) 30%), radial-gradient(circle, rgba(${c},1) 0, rgba(${c},.9) 60%, rgba(${c},0) 70%)`;
+          return `<i style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 92).toFixed(1)}%;width:${d}px;height:${d}px;opacity:${a};background:${bg}${big ? "" : `;box-shadow:0 0 ${Math.round(d * .6)}px ${Math.round(d * .12)}px rgba(${c},.45)`}"></i>`; };
+        sk.insertAdjacentHTML("beforeend", `<div class="bok b2">${Array.from({ length: 18 }, () => ball(true)).join("")}</div><div class="bok b1">${Array.from({ length: 46 }, () => ball(false)).join("")}</div>`); }
       if (MAISEMA) { sk.insertAdjacentHTML("beforeend", `<div class="pil"><i></i><i></i><i></i><i></i><i></i></div><div class="wsh"></div>${[0, 1].map(() => `<div class="maa">${["m1", "mb", "m2", "m3", "m4", "m5"].map(c => `<i class="${c}"></i>`).join("")}</div>`).join("")}<div class="va"></div>`);   // ?luonnos: maisema trenditason alla
         const maaM = (seed, B, hmin, hvar) => { let s = seed; const r = () => (s = s * 16807 % 2147483647) / 2147483647, ph = [r() * 6, r() * 6, r() * 6];   // heinikon reuna
           const tup = x => .55 + .25 * Math.sin(x / 97 + ph[0]) + .15 * Math.sin(x / 31 + ph[1]) + .05 * Math.sin(x / 13 + ph[2]); let d = `M0 120V${B}`, x = 0;
