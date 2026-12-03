@@ -1202,8 +1202,8 @@ html[data-theme="vapor"] .wvsky > .va { display: none; }
 html.maisema .wvsky > .wsh { z-index: 6; } html.maisema .hero.wvon > .wvsky::after { z-index: 7; } html.maisema .wvsky::before { will-change: transform; }   /* maa ja rae omina kerroksinaan: taivaan muutos ei piirrä niitä uudelleen */
 html.maisema:not([data-theme="vapor"]) .wvsky > .wsl { transition: none; } html.maisema:not([data-theme="vapor"]) .wvsky > .wsl:first-child { opacity: 1; z-index: 1; } html.maisema:not([data-theme="vapor"]) .wvsky > .wsl:not(:first-child) { display: none; }   /* kerrokset samanväriset: yksi pysyvä kerros, ei vaihtoa vaiheen vaihtuessa */
 html.maisema .wvsky > .pil { will-change: opacity; }
-html.maisema .wvsky > .wsh { position: absolute; left: -1000px; width: 2000px; top: calc(var(--gH, 300px) - 200px); height: 400px; z-index: 3; pointer-events: none; will-change: transform; mix-blend-mode: screen; -webkit-mask-image: linear-gradient(#000 50%, transparent 72%); mask-image: linear-gradient(#000 50%, transparent 72%);   /* ulottuu vain vähän maan puolelle */
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--s2) 60%, transparent), color-mix(in oklab, var(--s3) 22%, transparent) 50%, transparent); }
+html.maisema .wvsky > .wsh { position: absolute; left: -1000px; width: 2000px; top: calc(var(--gH, 300px) - 200px); height: 400px; z-index: 3; pointer-events: none; will-change: transform; -webkit-mask-image: linear-gradient(#000 50%, transparent 72%); mask-image: linear-gradient(#000 50%, transparent 72%);   /* ulottuu vain vähän maan puolelle */
+  background: radial-gradient(closest-side, color-mix(in oklab, color-mix(in oklab, var(--s2), #fff 65%) 60%, transparent), color-mix(in oklab, color-mix(in oklab, var(--s3), #fff 65%) 22%, transparent) 50%, transparent); }   /* tavallinen sekoitus vaalennetulla sävyllä (ennen mix-blend-mode: screen, joka pakotti liikkuvan kerroksen erilliseen piirtoon joka ruudulla; puhelimissa raskas) */
 html[data-theme="vapor"] .wvsky > .wsh { display: none; }
 @media (max-width: 699px) { html.maisema:not([data-theme="vapor"]) .wvsky > .wsg { left: -480px; top: -330px; width: 960px; height: 660px; } html.maisema .wvsky > .wsh { left: -500px; width: 1000px; top: calc(var(--gH, 300px) - 120px); height: 240px; } }   /* kapealla pienempi valokehä */
 /* etusivu leveällä: koko ensimmäinen ruutu, tekstit vasemmalla ja aalto oikealla (kapeampi palsta, joten käyrä jyrkempi) */
@@ -1739,7 +1739,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   const wvAt = (u, off) => { const dy = -Math.sin(TAU * u) * TAU * WV.amp / WV.w, L = Math.hypot(dy, 1); return [wvX(u) + dy / L * off, wvY(u) - off / L, Math.atan(dy) * 180 / Math.PI]; };   // off > 0: käyrän yläpuolelle
   const wvR = s => Math.max(12, 24 * Math.sqrt(Math.min(s, 2) / 2)) / WV.k;   // pinta-ala ~ etäisyys (katto 2); koko näyttöpikseleinä, ei kuvan yksiköissä
   const fmt2 = v => (v > 0.005 ? "+" : v < -0.005 ? "−" : "") + Math.abs(v).toFixed(2).replace(".", ",");
-  let wvArc = null, wvCur = null, wvRaf = 0, wvMt = 0, wvGeo = null, wvIntro = false;
+  let wvArc = null, wvCur = null, wvRaf = 0, wvGen = 0, wvMt = 0, wvGeo = null, wvIntro = false;
   function wvArcLen() { if (wvArc) return wvArc; const N = 1200, S = new Float64Array(N + 1);
     for (let i = 1; i <= N; i++) S[i] = S[i - 1] + Math.hypot(wvX(i / N) - wvX((i - 1) / N), wvY(i / N) - wvY((i - 1) / N));
     return wvArc = { s: u => S[Math.round(Math.max(0, Math.min(1, u)) * N)], u: t => { let lo = 0, hi = N; while (lo < hi) { const m = (lo + hi) >> 1; if (S[m] < t) lo = m + 1; else hi = m; } return lo / N; } }; }
@@ -1850,7 +1850,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       el.h1.setAttribute("r", (p.r * 1.9).toFixed(1)); el.d1.setAttribute("r", p.r.toFixed(1)); el.d1.setAttribute("stroke-width", p.r < 8 ? 2 : 3); wvGlow(p);
       wvCur = { set, w: WV.w, idx, sun: { u: st.sun.u, s: st.sun.s, q: o.cq }, sq: new Map(st.sq), tr: st.tr.map(q => ({ u: q.u, s: q.s })) }; };
     if (o.fast && wvFol) { wvAnim = true; Object.assign(wvFol, { to, el, draw }); draw(wvFol.st); return; }   // toisto käynnissä: vain uusi tavoite, silmukka jatkuu katkeamatta
-    cancelAnimationFrame(wvRaf);
+    cancelAnimationFrame(wvRaf); const gen = ++wvGen, settle = () => setTimeout(() => { if (gen === wvGen) wvSettle(); }, 0);   // raskas piirto vasta, kun viimeinen ruutu on näytöllä (ei viivästytä sitä); uusi liike ohittaa vanhan
     if (o.fast) {                                                      // toisto: näkyvä tila jahtaa tavoitetta tasaisesti, ei pysähdystä joka kuukausi
       wvFol = { to, st: from, el, draw, t: performance.now() }; draw(from);
       const TAU = 300, du = (a, b) => pmod(b - a + .5, 1) - .5;
@@ -1860,15 +1860,15 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
         F.to.sq.forEach((t, id) => F.st.sq.set(id, mv(F.st.sq.has(id) ? F.st.sq.get(id) : t, t))); [...F.st.sq.keys()].forEach(id => { if (!F.to.sq.has(id)) F.st.sq.delete(id); });
         F.st.tr = F.to.tr.map((t, j) => { const a = F.st.tr[j] || t; return { u: mv(a.u, t.u), s: a.s + (t.s - a.s) * k }; });
         F.draw(F.st); if (wvAnim && !playT && !scrubbing && mx < 2e-3) wvSettle();   // liike lähes pysähtynyt: raskaat kuviot nyt
-        if (playT || scrubbing || mx > 2e-4) wvRaf = requestAnimationFrame(loop); else { wvFol = null; wvSettle(); } };
+        if (playT || scrubbing || mx > 2e-4) wvRaf = requestAnimationFrame(loop); else { wvFol = null; settle(); } };
       wvAnim = true; wvRaf = requestAnimationFrame(loop); return;
     }
     wvFol = null;
     const L = (a, b, e) => a + (b - a) * e, mix = e => ({ sun: { u: wvLu(from.sun.u, to.sun.u, e), s: L(from.sun.s, to.sun.s, e) },
       sq: new Map([...to.sq].map(([id, t]) => [id, wvLu(from.sq.get(id), t, e)])), tr: to.tr.map((t, j) => ({ u: wvLu(from.tr[j].u, t.u, e), s: L(from.tr[j].s, t.s, e) })) });
     if (!o.move) { wvAnim = false; draw(to); return; }
-    const t0 = performance.now(), D = 900;
-    const step = now => { const t = Math.min(1, (now - t0) / D); draw(mix(1 - Math.pow(1 - t, 3))); if (t < 1) wvRaf = requestAnimationFrame(step); else wvSettle(); };
+    const D = 900; let el0 = -1, last = 0;   // kello käynnistyy ensimmäisestä ruudusta ja etenee enintään 34 ms ruutua kohden: raskas päivitys ennen liikettä tai hidas ruutu hidastaa liikettä hetkeksi eikä hyppää (loivenevassa liikkeessä alun viive näkyi isona hyppynä); pehmeä alku ja loppu: nopein kohta keskellä, ei alussa
+    const step = now => { el0 = el0 < 0 ? 0 : el0 + Math.min(34, now - last); last = now; const t = Math.min(1, el0 / D); draw(mix(t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2)); if (t < 1) wvRaf = requestAnimationFrame(step); else settle(); };
     wvAnim = true; draw(from); wvRaf = requestAnimationFrame(step);
   }
   const wvCw = () => { const sm = $("summary"); return sm && sm.clientWidth || Math.min(1180, document.documentElement.clientWidth - 32); };
