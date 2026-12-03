@@ -503,7 +503,7 @@ footer#foot .yo i { position: absolute; width: var(--s); height: var(--s); borde
 .hero .timebar.tb-hero .perax { left: 10px; right: 10px; top: 20px; }
 .hero .timebar.tb-hero .perax i { height: 4px; opacity: .35; } .hero .timebar.tb-hero .perax i.l { height: 6px; opacity: .55; }
 .hero .timebar.tb-hero .perax b { display: block; position: absolute; top: 9px; transform: translateX(-50%); font: 500 0.68rem/1 var(--font-data); color: var(--muted); letter-spacing: .02em; }
-.hero .timebar.tb-hero .perax i, .hero .timebar.tb-hero .perax b:not(.ae) { display: none; }   /* vain alku- ja loppuvuosi */
+.hero .timebar.tb-hero .perax b:not(.ae) { display: block; }   /* vuodet viiden vuoden välein */
 .hero .timebar.tb-hero .perax b.ae { transform: none; } .hero .timebar.tb-hero .perax b.s { left: -10px; } .hero .timebar.tb-hero .perax b.e { right: -10px; }
 .perax b.ae { display: none; }
 /* aikavalitsin: pehmeä ura, pyöreä nuppi, päivämäärä kuplassa nupin yllä */
@@ -1159,6 +1159,8 @@ html.maisema .wvsky::before { content: ""; position: absolute; inset: 0; z-index
 @media (max-width: 860px) { html.maisema .wvsky > :is(.maa, .va) { -webkit-mask-image: linear-gradient(#000 0, #000 60px, transparent 150px); mask-image: linear-gradient(#000 0, #000 60px, transparent 150px); } html.maisema .wvsky > .maa > :is(.m4, .m5) { display: none; } }   /* kapealla maisema häivytetään ennen julkaisulistaa */
 @media (min-width: 861px) { html.maisema:not([data-theme="vapor"]) .hero.wvon.htumma .ubox, html.maisema:not([data-theme="vapor"]) .hero.wvon.htumma .ubox * { color: rgba(255,255,255,.92) !important; border-color: rgba(255,255,255,.3); text-shadow: none; } html.maisema:not([data-theme="vapor"]) .hero.wvon.htumma .ubox li.sep ~ li * { color: rgba(255,255,255,.65) !important; } }   /* tumma yläosa (hidastuminen, lasku): julkaisut vaaleina */
 @media (min-width: 861px) { html.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .ubox, html.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .ubox * { color: var(--fg) !important; border-color: rgba(22,27,34,.18); text-shadow: none; } html.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .ubox li.sep ~ li * { color: var(--muted) !important; } }   /* muuten tummina */
+@media (min-width: 861px) { html.maisema:not([data-theme="vapor"]) .hero.wvon .ubox .ubl.ubm .ubr { font-size: 0.8125rem; } html.maisema:not([data-theme="vapor"]) .hero.wvon .ubox .ubl.ubm li .d { opacity: .8; } html.maisema:not([data-theme="vapor"]) .hero.wvon .ubox .ubl.ubm .ubr .t { font-weight: 500; }
+  html.maisema:not([data-theme="vapor"]) .hero.wvon.htumma .ubox * { text-shadow: 0 1px 3px rgba(40,18,40,.45), 0 0 12px rgba(40,18,40,.2) !important; } html.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .ubox * { text-shadow: 0 0 10px rgba(255,255,255,.4) !important; } }   /* julkaisut erottuvat taivaasta: hieman isompi teksti ja pehmeä varjo */
 html.maisema:not([data-theme="vapor"]) .hero.wvon.hyo > .tb-hero { --fg: #f1f2f8; } html.maisema:not([data-theme="vapor"]) .hero.wvon.hyo > .tb-hero .perax b { color: rgba(241,242,248,.7); }   /* aikavalitsin vaaleana yössä */
 /* vaihepainikkeet läpikuultavina pillereinä taivaalla, tummalla taivaalla tummat ja kirkkaalla vaaleat (ei taustan sumennusta: laskettaisiin uudelleen joka ruudulla taivaan muuttuessa) */
 html.maisema:not([data-theme="vapor"]) .hero.wvon .wvlr { --ul: 26px; --gp: 10px; } html.maisema:not([data-theme="vapor"]) .hero.wvon .wvlr > .phleg { right: 0; color: rgba(255,255,255,.8); }
@@ -1219,7 +1221,7 @@ html[data-theme="vapor"] .wvsky > .wsh { display: none; }
   html.maisema .hero.wvon > .tb-hero { position: absolute; top: calc(var(--wvT, 0px) + var(--wvH, 0px) + var(--tbY, 0px) + var(--nosto, 0px)); left: 69%; transform: translateX(-50%); margin: 0; }   /* vaihenimien alle taivaalle, aallon keskelle (--tbY: wvLayout) */
   html.maisema .hero.wvon > .wvsky { height: 100svh; }
   html.maisema .hero.wvon > .wvsky::after { top: calc(var(--wvH, 300px) - 1px); bottom: auto;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 46%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent 0, transparent 36%, #000 46%, #000 88%, transparent); }   /* trenditaso vain aallon kohdalla */
+    --hzm: linear-gradient(90deg, transparent calc(var(--hzA, 40%) - 40px), #000 calc(var(--hzA, 40%) + 90px), #000 88%, transparent); -webkit-mask-image: var(--hzm); mask-image: var(--hzm); }   /* trenditaso alkaa aallon vasemmasta reunasta, ei vasemman palstan tekstien kohdalla */
   html.maisema:not([data-theme="vapor"]) .hero.wvon > .wvsky > .wsl { background: linear-gradient(var(--k1) 0, var(--k2) calc(var(--gH) * .5), var(--k3) calc(var(--gH) * .93),
       var(--k4) calc(var(--gH) + 60px), var(--k5) calc(100% - 110px), var(--bg) 100%); }
 }
@@ -1717,7 +1719,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     const P = set.periods, n = P.length - 1, w = ax.clientWidth, key = set.id + "|" + n + "|" + w; if (key === axKey) return; axKey = key;
     const ys = P.map((p, i) => [p, i]).filter(([p]) => /-01$|Q1$/.test(p)).map(([p, i]) => [+p.slice(0, 4), i]);
     if (!ys.length || !n || !w) { ax.innerHTML = ""; return; }
-    ax.innerHTML = ys.map(([y, i]) => `<i${y % 10 === 0 ? ' class="l"' : ""} style="left:${(i / n * 100).toFixed(2)}%"></i>` + (y % 5 === 0 ? `<b style="left:${(i / n * 100).toFixed(2)}%">${y}</b>` : "")).join("") + `<b class="ae s">${P[0].slice(0, 4)}</b><b class="ae e">${P[n].slice(0, 4)}</b>`;   // alku ja loppu (etusivun aikavalitsin)
+    ax.innerHTML = ys.map(([y, i]) => `<i${y % 10 === 0 ? ' class="l"' : ""} style="left:${(i / n * 100).toFixed(2)}%"></i>` + (y % 5 === 0 ? `<b style="left:${(i / n * 100).toFixed(2)}%">${y}</b>` : "")).join("")
+      + (ys.some(([y, i]) => y % 5 === 0 && i / n < .12) ? "" : `<b class="ae s">${P[0].slice(0, 4)}</b>`) + (ys.some(([y, i]) => y % 5 === 0 && i / n > .88) ? "" : `<b class="ae e">${P[n].slice(0, 4)}</b>`);   // alku ja loppu (etusivun aikavalitsin), jos lähin viisivuotismerkki ei ole vieressä
   }
   addEventListener("resize", () => { renderAx(); if (MAISEMA) kAlign(); });
   $("tails").addEventListener("change", e => { showTails = e.target.checked; update(); });
@@ -1779,7 +1782,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       if (Math.abs(m2 - wvMt) > 1) { wvMt = m2; wrap.style.marginTop = m2 + "px"; return wvLayout(depth + 1); } }
     const h = hero.getBoundingClientRect(), T = Math.max(64, h.top + scrollY), top = h.top - T;   // taivas sivun yläreunaan asti (yläpalkki läpinäkyvä)
     hero.style.setProperty("--wvL", -h.left + "px"); hero.style.setProperty("--wvW", document.documentElement.clientWidth + "px");
-    hero.style.setProperty("--wvT", -T + "px"); hero.style.setProperty("--wvH", (hz - top) + "px");
+    hero.style.setProperty("--wvT", -T + "px"); hero.style.setProperty("--hzA", Math.round(r.left) + "px"); hero.style.setProperty("--wvH", (hz - top) + "px");
     if (MAISEMA) { const lr = sm.querySelector(".wvlr"), tb = hero.querySelector(":scope > .tb-hero"); let d = lr ? lr.getBoundingClientRect().bottom + 14 - hz : 0;   // ?luonnos: kuvio, vaihenimet ja aikavalitsin taivaalla, maa niiden alta
       if (lr) hero.style.setProperty("--tbY", Math.round(lr.getBoundingClientRect().bottom + 12 - hz) + "px");
       if (tb && tb.offsetHeight) d = Math.max(d, tb.getBoundingClientRect().bottom + 18 - hz);
