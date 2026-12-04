@@ -321,6 +321,7 @@ footer#foot .ngd { position: absolute; top: -23px; width: 8px; height: 8px; marg
 footer#foot .yo { position: absolute; z-index: -1; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: 40px; bottom: -64px; overflow: hidden; }
 footer#foot .yo i { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff4d8; box-shadow: 0 0 8px 2px rgba(255,236,190,.35); opacity: .2; animation: tuike var(--d) ease-in-out var(--t) infinite alternate; }
 @keyframes tuike { to { opacity: .8; } }
+html.veto .wvsky > .wst i { animation-play-state: paused; }   /* vedon aikana tähdet eivät tuiki: kiireisenä pääsäie päivitti niitä joka ruudulla */
 @media (prefers-reduced-motion: reduce) { footer#foot .yo i, .wvsky > .wst i { animation: none; opacity: .55; } }
 @media (max-width: 699px) { footer#foot .yo i:nth-child(2n) { display: none; } }
 :root[data-theme="vapor"] footer#foot::before { background: linear-gradient(transparent 0, transparent 170px, #140b26 320px, #3a1442 420px, #9a3474 474px, #ff8fbf 481px, #3a1650 493px, #170c2c 590px, #07050d 100%); }
@@ -1439,6 +1440,10 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   /* ---------- liike (pois, jos käyttäjä on vähentänyt liikettä) ---------- */
   const RMQ = matchMedia("(prefers-reduced-motion: reduce)"), motion = () => !RMQ.matches;
   let scrubbing = false, scrubT = 0, scrubRaf = 0;   // aikavalitsimen veto käynnissä
+  const scrubVis = new Map(), scrubDirty = new Set();   // vedon aikana piirretään vain näkyvissä olevat kartta ja luettelo, muut vasta vedon pysähdyttyä (puhelimissa koko sivun uudelleenrakennus joka ruudulla nyki)
+  const scrubIO = new IntersectionObserver(es => es.forEach(e => scrubVis.set(e.target.id, e.intersectionRect.height > 100)), { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });   // näkyvissä: yli 100 px ruudulla (pelkkä yläreuna ei riitä)
+  { const o = () => ["clock", "list"].forEach(id => { const e = document.getElementById(id); if (e) scrubIO.observe(e); }); if (document.readyState === "loading") addEventListener("DOMContentLoaded", o); else o(); }
+  const lazy = id => { if (!scrubbing || scrubVis.get(id) !== false) return true; scrubDirty.add(id); return false; };   // tuntematon näkyvyys: piirretään
   let wvAnim = false, heavyQ = false, heavyT = 0;    // aallon liike käynnissä: aikasarja ja lämpökartta vasta liikkeen pysähdyttyä (raskas piirto ei katkaise animaatiota)
   const heavyRun = () => { heavyQ = false; clearTimeout(heavyT); heavyT = 0; if (set.view !== "charts") { renderTS(); renderHM(); } };   // välilehti on voinut vaihtua odotuksen aikana
   const heavy = () => { if (!wvAnim) return heavyRun(); heavyQ = true; if (!heavyT) heavyT = setTimeout(heavyRun, 2500); };   // varmistus, jos liike ei pysähdy (esim. toisto)
@@ -1563,12 +1568,13 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   const W = 600, M = 40, S = (W - 2 * M) / (2 * LIM);
   const X = c => M + (clip(c) + LIM) * S, Y = l => M + (LIM - clip(l)) * S;
 
-  let clkLast = null;                                               // edellinen piirto: pisteet liukuvat, kun kuukausi vaihtuu
+  let clkLast = null, clkW = 0;                                     // edellinen piirto: pisteet liukuvat, kun kuukausi vaihtuu
   function renderClock() {
     const svg = $("clock"), prevP = {}; svg.querySelectorAll(".pt").forEach(g => { if (g._hd) prevP[g.dataset.id] = g._hd; });
     const glide = motion() && clkLast && clkLast.set === set && clkLast.idx !== idx, mv = []; clkLast = { set, idx };
+    const cw = scrubbing && clkW ? clkW : (clkW = svg.clientWidth);   // vedon aikana leveys välimuistista (lukeminen pakotti asettelun joka ruudulla)
     svg.innerHTML = "";
-    const K = svg.clientWidth && svg.clientWidth < 420 ? 1.6 : 1;   // kapealla naytolla pisteet suuremmiksi
+    const K = cw && cw < 420 ? 1.6 : 1;   // kapealla naytolla pisteet suuremmiksi
     const mid = W / 2, inner = W - 2 * M;
     // tausta: valkoinen ruudukko ilman vaihesavyja; pisteiden vari kertoo vaiheen
     const selMode = picked.size > 0 || (!!sel && sel !== "comp");      // valintatila: vain valituilla vaihevari
@@ -1584,7 +1590,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     el("text", { x: W - M - 2, y: mid - 6, "text-anchor": "end", "font-size": 11, fill: "var(--muted)" }, svg).textContent = "Muutos →";
     // vaiheiden nimet kulmiin
     // vaiheen piste samankokoinen kuin listassa ja jakaumaselitteessa (8 px naytolla)
-    const pxu = 548 / (svg.clientWidth || 548), dr = 4 * pxu;
+    const pxu = 548 / (cw || 548), dr = 4 * pxu;
     [["turn", M + 12, M + 22, "start"], ["up", W - M - 12, M + 22, "end"], ["down", M + 12, W - M - 14, "start"], ["rec", W - M - 12, W - M - 14, "end"]].forEach(([q, x, y, a]) => {
       const tx = a === "start" && !selMode ? x + 2 * dr + 5 * pxu : x;
       const t = el("text", { x: tx, y, "text-anchor": a, "font-size": 12, "font-weight": 600, fill: "var(--fg)" }, svg); t.textContent = Q[q].short;
@@ -1648,7 +1654,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     declutter(placed);
     if (mv.length) { svg.getBoundingClientRect(); const tr = playT ? "transform .15s linear" : "transform .4s cubic-bezier(.3, .7, .3, 1)";
       requestAnimationFrame(() => mv.forEach(e => { e.style.transition = tr; e.style.transform = ""; })); }
-    if (MAISEMA) kAlign();
+    if (MAISEMA && !scrubbing) kAlign();
   }
   function kAlign() {                                                  // kartan alla olevan aikavalitsimen ura pystyakselin kohdalle (kuukausi uran oikealla, ei mukana keskityksessä)
     const tb = document.querySelector(".timebar.tb-k"), svg = $("clock"); if (!tb || !svg.clientWidth) return;
@@ -1710,7 +1716,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     $("perOut").textContent = fmtP(set.periods[idx]);
     { const k = $("perK"); if (k) { k.max = r.max; k.value = idx; k.style.setProperty("--pct", r.style.getPropertyValue("--pct")); $("perOutK").textContent = fmtP(set.periods[idx]); } }   // kartan alla oleva aikavalitsin
     updPill();
-    renderAx();
+    if (!scrubbing) renderAx();   // vedon aikana leveys ei muutu (lukeminen pakotti asettelun joka ruudulla)
   }
   // vuosimerkit aikajanan alle, vuosikymmenet pidempinä
   let axKey = "";
@@ -1725,7 +1731,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   $("tails").addEventListener("change", e => { showTails = e.target.checked; update(); });
   const minIdx = () => { const C = set.composite && set.indicators ? comp() : null; if (!C) return 0; const k = set.periods.findIndex((_, i) => C.level[i] != null && C.change[i] != null); return Math.max(0, k); };   // alku: kokonaisindikaattorin muutos puuttuu ensimmäiseltä jaksolta
   $("per").addEventListener("input", e => { stopPlay(); idx = Math.max(minIdx(), +e.target.value); e.target.value = idx; e.target.style.setProperty("--pct", idx / e.target.max * 100 + "%");
-    updPill(); scrubbing = true; if (!scrubRaf) scrubRaf = requestAnimationFrame(() => { scrubRaf = 0; update(); }); });   // nuppi ja kupla heti, muu näkymä kerran ruudunpäivityksessä
+    updPill(); scrubbing = true; document.documentElement.classList.add("veto"); if (!scrubRaf) scrubRaf = requestAnimationFrame(() => { scrubRaf = 0; update(); }); });   // nuppi ja kupla heti, muu näkymä kerran ruudunpäivityksessä
   document.querySelectorAll(".xbtn[data-x]").forEach(b => b.onclick = () => { const p = $(b.dataset.x); p.hidden = !p.hidden;
     b.setAttribute("aria-expanded", String(!p.hidden)); b.title = p.hidden ? "Näytä selite" : "Piilota selite"; b.setAttribute("aria-label", b.title); });
   $("prev").onclick = () => { stopPlay(); if (idx > minIdx()) { idx--; update(); } };
@@ -1871,7 +1877,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     const step = now => { el0 = el0 < 0 ? 0 : el0 + Math.min(34, now - last); last = now; const t = Math.min(1, el0 / D); draw(mix(t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2)); if (t < 1) wvRaf = requestAnimationFrame(step); else settle(); };
     wvAnim = true; draw(from); wvRaf = requestAnimationFrame(step);
   }
-  const wvCw = () => { const sm = $("summary"); return sm && sm.clientWidth || Math.min(1180, document.documentElement.clientWidth - 32); };
+  let wvCwC = 0; const wvCw = () => { if (scrubbing && wvCwC) return wvCwC; const sm = $("summary"); return wvCwC = sm && sm.clientWidth || Math.min(1180, document.documentElement.clientWidth - 32); };   // vedon aikana välimuistista (lukeminen pakotti asettelun)
   const wvWant = () => { const cw = wvCw(); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
   function waveData(stay, mv, counts, cq, cp) {
     { const nw = wvWant(); if (nw !== WV.w) { WV.w = nw; wvArc = null; } WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
@@ -1905,6 +1911,13 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       const fb = b.querySelector(".gbody.fly"); if (on && fb) fb.classList.toggle("vas", b.getBoundingClientRect().right + 14 + fb.offsetWidth > document.documentElement.clientWidth - 8); const h = b.querySelector(":scope > .gh"); if (h && b.querySelector(".gbody.fly")) h.setAttribute("aria-expanded", on); }); };
   if (KOKEILU) { FLYMQ.addEventListener("change", () => { flySet(null); update(); });
     document.addEventListener("pointerdown", e => { if (flyG && !(e.target.closest && e.target.closest("#list .grp.fon"))) flySet(null); }); }
+  const morphKids = (a, b) => { const A = a.childNodes, B = [...b.childNodes];   // a: sivulla, b: uusi; samanmuotoiset solmut päivitetään paikallaan, muut vaihdetaan
+    if (A.length !== B.length) { a.replaceChildren(...B); return; }
+    B.forEach((y, i) => { const x = A[i]; if (x.isEqualNode(y)) return;
+      if (x.nodeType !== 1 || x.nodeName !== y.nodeName) { x.replaceWith(y); return; }
+      for (const n of [...x.attributes]) if (!y.hasAttribute(n.name)) x.removeAttribute(n.name);
+      for (const n of y.attributes) if (x.getAttribute(n.name) !== n.value) x.setAttribute(n.name, n.value);
+      morphKids(x, y); }); };
   function renderPanel() {
     const counts = { up: 0, turn: 0, down: 0, rec: 0 }; let n = 0;
     const mv = { up: [], turn: [], down: [], rec: [] }, stay = { up: [], turn: [], down: [], rec: [] };   // valittuun kuukauteen vaihetta vaihtaneet
@@ -1922,7 +1935,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     const WV_ON = LUONNOS && cp; if (WV_ON) { document.querySelector(".hero").classList.add("wvon"); document.body.classList.add("bwv");
     const tb = document.querySelector("#topSec .timebar.tb-top"); if (tb) { tb.classList.replace("tb-top", "tb-hero"); { const pl = document.createElement("span"); pl.className = "perpill"; pl.setAttribute("aria-hidden", "true"); tb.querySelector(".pertrk").appendChild(pl); updPill(); } document.querySelector(".hero").insertBefore(tb, $("ubox")); } }   // aikavalitsin aallon alle: ohjaa koko näkymää   // asettelu ennen leveyden mittausta
     const wvd = WV_ON ? waveData(stay, mv, counts, cq, cp) : null;   // luonnos: suhdanneaalto neliörivien tilalle
-    $("summary").innerHTML = WV_ON ? `<div class="phx wvx${qf ? " f" : ""}">${hdr}${waveBlock(wvd)}</div>` : `<div class="phx${qf ? " f" : ""}${QORDER.some(q => stay[q].concat(mv[q]).some(x => picked.has(x.s.id))) ? " pk" : ""}">${hdr}<div class="phrs">${QORDER.map(q => `<button type="button" class="phr${q === cq ? " cur" : ""}${qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)};--N:${Math.max(1, ...Object.values(counts))}" aria-pressed="${qf === q}" aria-label="${Q[q].name}: ${counts[q]}. Klikkaa suodattaaksesi."><span class="nm">${Q[q].short}</span><span class="sq">${stay[q].map(x => `<i data-id="${x.s.id}" data-tip="${escH(x.s.label)}"${x.st >= 0 ? ` data-sub="${fmtP(set.periods[x.st])}"` : ""}${picked.has(x.s.id) || x.st >= 0 ? ` class="${[picked.has(x.s.id) ? "pk" : "", x.st >= 0 ? "st" : ""].filter(Boolean).join(" ")}"` : ""}></i>`).join("")}${mv[q].map(x => `<i class="new${picked.has(x.s.id) ? " pk" : ""}" data-id="${x.s.id}" data-tip="${escH(x.s.label)}" data-sub="${Q[x.q0].short} → ${Q[q].short.toLowerCase()} ${fmtP(set.periods[idx])}"></i>`).join("")}</span><span class="n">${counts[q]}</span></button>`).join("")}</div><div class="phn"><button type="button" class="phleg" aria-expanded="${phLeg}" aria-controls="phLegB" aria-label="Selitteet" title="Selitteet"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button><span class="phlb${phLeg ? "" : " off"}" id="phLegB"><span><i></i>muutos edellisestä ${set.freq === "M" ? "kuukaudesta" : "neljänneksestä"}</span><span><i class="st"></i>ei julkaistu</span></span></div></div>`;   // rivi aina paikallaan, ettei sivu hypi   // yksi neliö = yksi sarja
+    const smH = WV_ON ? `<div class="phx wvx${qf ? " f" : ""}">${hdr}${waveBlock(wvd)}</div>` : `<div class="phx${qf ? " f" : ""}${QORDER.some(q => stay[q].concat(mv[q]).some(x => picked.has(x.s.id))) ? " pk" : ""}">${hdr}<div class="phrs">${QORDER.map(q => `<button type="button" class="phr${q === cq ? " cur" : ""}${qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)};--N:${Math.max(1, ...Object.values(counts))}" aria-pressed="${qf === q}" aria-label="${Q[q].name}: ${counts[q]}. Klikkaa suodattaaksesi."><span class="nm">${Q[q].short}</span><span class="sq">${stay[q].map(x => `<i data-id="${x.s.id}" data-tip="${escH(x.s.label)}"${x.st >= 0 ? ` data-sub="${fmtP(set.periods[x.st])}"` : ""}${picked.has(x.s.id) || x.st >= 0 ? ` class="${[picked.has(x.s.id) ? "pk" : "", x.st >= 0 ? "st" : ""].filter(Boolean).join(" ")}"` : ""}></i>`).join("")}${mv[q].map(x => `<i class="new${picked.has(x.s.id) ? " pk" : ""}" data-id="${x.s.id}" data-tip="${escH(x.s.label)}" data-sub="${Q[x.q0].short} → ${Q[q].short.toLowerCase()} ${fmtP(set.periods[idx])}"></i>`).join("")}</span><span class="n">${counts[q]}</span></button>`).join("")}</div><div class="phn"><button type="button" class="phleg" aria-expanded="${phLeg}" aria-controls="phLegB" aria-label="Selitteet" title="Selitteet"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button><span class="phlb${phLeg ? "" : " off"}" id="phLegB"><span><i></i>muutos edellisestä ${set.freq === "M" ? "kuukaudesta" : "neljänneksestä"}</span><span><i class="st"></i>ei julkaistu</span></span></div></div>`;   // rivi aina paikallaan, ettei sivu hypi   // yksi neliö = yksi sarja
+    { const sm = $("summary"); if (scrubbing && WV_ON && sm.querySelector("svg.wv")) { const t = document.createElement("template"); t.innerHTML = smH; morphKids(sm, t.content); } else sm.innerHTML = smH; }   // vedon aikana vain muuttuneet osat: käyrä, maskit ja liukuvärit säilyvät (koko aallon uudelleenluonti joka ruudulla nyki puhelimissa)
     { const sqA = motion() && !playT && (!panLast || panLast.set !== set || panLast.idx !== idx); panLast = { set, idx };   // neliöt syttyvät porrastetusti, kun kuukausi vaihtuu (ei suodatuksessa eikä toistossa)
       const x = $("summary").querySelector(".phx"); if (sqA && x) { x.querySelectorAll(".sq i").forEach((e, k) => e.style.setProperty("--k", k)); x.classList.add("anim"); } }
     wvLayout(); if (!WV_ON) { wvSky(null); wvAnim = false; } if (WV_ON) { wvPlay(wvd); $("summary").querySelectorAll(".wvq").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; });
@@ -1934,6 +1948,9 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       const sq = e.target.closest("i[data-id]");                       // yksittainen neliö: vain se sarja valituksi
       if (sq) { const id = sq.dataset.id; if (sel === id && picked.size === 1) { clearPicks(); return; } qf = null; picked.clear(); sel = null; pick(id); return; }
       qf = qf === b.dataset.q ? null : b.dataset.q; update(); });   // muu rivi: vaiheen suodatus
+    if (lazy("list")) renderList();
+  }
+  function renderList() {                                            // indikaattoriluettelo (vedon aikana vain näkyvissä ollessaan)
     const pass = s => { if (!qf) return true; if (!s.comp && !s.in_composite) return false; const p = at(s, idx); return !!p && quad(p.l, p.c) === qf; };
 
     { const chip = $("clrSel"), on = picked.size || (sel && sel !== "comp");   // valinta sirulla otsikkorivilla
@@ -2386,8 +2403,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     syncHash();
     const charts = set.view === "charts", clock = !!(set.indicators && set.indicators.length) && !set.growth;   // kasvunakyma: taulukko ja kuviot kartan sijaan
     $("topSec").hidden = !clock; $("tsSec").hidden = !clock; $("detail").hidden = charts; $("charts").hidden = !charts;
-    if (clock) { renderMeta(); renderTime(); renderClock(); renderPanel(); } else { $("summary").innerHTML = ""; $("hlead").innerHTML = ""; }
-    renderUbox(clock);
+    if (clock) { renderMeta(); renderTime(); if (lazy("clock")) renderClock(); renderPanel(); } else { $("summary").innerHTML = ""; $("hlead").innerHTML = ""; }
+    if (!scrubbing || !clock) renderUbox(clock);   // julkaisulista ei riipu ajankohdasta: ei uudelleen vedon aikana
     $("tiles").hidden = !(charts && set.tiles && set.tiles.length);
     $("growthSec").hidden = !(charts && set.growth); $("grMore").hidden = true;
     $("finSum").hidden = !(charts && set.summary && set.summary.length);
@@ -2395,7 +2412,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     $("charts").hidden = !charts || !!set.growth;
     if (charts) { renderTiles(); if (set.growth) renderGrowth(); if (set.summary) renderSummary(); renderKpis(); drawCharts(); renderFc(); return; }
     renderKpis();
-    if (scrubbing) { clearTimeout(scrubT); scrubT = setTimeout(() => { scrubbing = false; heavy(); }, 160); return; }   // vedon aikana raskaat kuviot vasta, kun liike pysähtyy
+    if (scrubbing) { clearTimeout(scrubT); scrubT = setTimeout(() => { scrubbing = false; document.documentElement.classList.remove("veto"); const d = $("topSec").hidden ? [] : [...scrubDirty]; scrubDirty.clear(); if (d.includes("clock")) renderClock(); else if (MAISEMA) kAlign(); if (d.includes("list")) renderList(); heavy(); }, 160); return; }   // vedon aikana raskaat kuviot vasta, kun liike pysähtyy
     heavy();
   }
 
