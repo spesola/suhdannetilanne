@@ -1756,19 +1756,19 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   function wvArcLen() { if (wvArc) return wvArc; const N = 1200, S = new Float64Array(N + 1);
     for (let i = 1; i <= N; i++) S[i] = S[i - 1] + Math.hypot(wvX(i / N) - wvX((i - 1) / N), wvY(i / N) - wvY((i - 1) / N));
     return wvArc = { s: u => S[Math.round(Math.max(0, Math.min(1, u)) * N)], u: t => { let lo = 0, hi = N; while (lo < hi) { const m = (lo + hi) >> 1; if (S[m] < t) lo = m + 1; else hi = m; } return lo / N; } }; }
-  const wvTrP = t => { const r = Math.max(2 / WV.k, .42 * wvR(t.s)); let off = 16 / WV.k + .5 * wvR(t.s);
-    if (KOKEILU && Math.cos(TAU * t.u) > 0) { const dy = -Math.sin(TAU * t.u) * TAU * WV.amp / WV.w; off = Math.min(off, Math.max(0, (wvY(t.u) - WV.mid - 2 / WV.k) * Math.hypot(dy, 1))); }   // ?luonnos: trenditason alapuolinen piste ei nouse siirtymän takia viivan yläpuolelle
-    const [x, y] = wvAt(t.u, off); return { x, y, r }; };
+  const wvTrP = t => { const r = Math.max(2 / WV.k, .42 * wvR(t.s)), [x, y] = wvAt(t.u, 16 / WV.k + .5 * wvR(t.s)); return { x, y, r }; };
+  const wvTlOff = (u, ss) => { const o = 16 / WV.k + wvR(ss); if (Math.cos(TAU * u) <= 0) return o;   // ?luonnos: jälki käyrän suuntaisena auringon korkeudella; trenditason alapuolella pehmeästi lähemmäs käyrää, ettei nouse viivan yläpuolelle
+    const dy = -Math.sin(TAU * u) * TAU * WV.amp / WV.w, lim = Math.max(0, (wvY(u) - WV.mid - 2 / WV.k) * Math.hypot(dy, 1)); return o * Math.tanh(lim / o); };
+  const wvTrQ = (q, ss) => { if (!KOKEILU) return wvTrP(q); const [x, y] = wvAt(q.u, wvTlOff(q.u, ss)); return { x, y, r: Math.max(2 / WV.k, .42 * wvR(q.s)) }; };   // jäljen pisteet (vihjeet) janan kohdalle
   const wvLu = (a, b, e) => pmod(a + (pmod(b - a + .5, 1) - .5) * e, 1);   // lyhin reitti syklin ympäri: laskusta elpymiseen eteenpäin reunan yli
   const wvMixW = (h, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - t) + 255 * t).toString(16).padStart(2, "0")).join("");   // sävy kohti valkoista
   const WVTB = 12;   // ?luonnos: jälki janana; läpinäkyvyys ja paksuus kasvavat 12 portaassa vanhimmasta aurinkoon
   function wvTlDs(T, sun) {                                          // T: jäljen tilat {u, s} vanhimmasta; palauttaa kunkin portaan polun
     const n = T.length; if (!n) return null; const U = new Array(n + 1); U[n] = sun.u;
     for (let j = n - 1; j >= 0; j--) U[j] = U[j + 1] + pmod(T[j].u - U[j + 1] + .5, 1) - .5;   // auki kierretty: syklin reunan yli jatkuu yhtenäisenä (ei viivaa kuvion poikki)
-    const P = T.map((t, j) => wvTrP({ u: U[j], s: t.s })).concat([wvSunAt(sun.u, sun.s)]), Q = j => P[Math.max(0, Math.min(n, j))], S = 6, pts = [];
-    for (let j = 0; j < n; j++) { const a = Q(j - 1), b = Q(j), c = Q(j + 1), e = Q(j + 2), c1 = [b.x + (c.x - a.x) / 6, b.y + (c.y - a.y) / 6], c2 = [c.x - (e.x - b.x) / 6, c.y - (e.y - b.y) / 6];   // Catmull-Rom näytteinä
-      for (let i = 0; i < S; i++) { const t = i / S, m = 1 - t, A = m * m * m, B = 3 * m * m * t, C = 3 * m * t * t, D = t * t * t; pts.push([A * b.x + B * c1[0] + C * c2[0] + D * c.x, A * b.y + B * c1[1] + C * c2[1] + D * c.y]); } }
-    pts.push([P[n].x, P[n].y]);
+    const S = 10, M = n * S, pts = [], o = 16 / WV.k + wvR(sun.s);
+    for (let i = 0; i <= M; i++) { const j = Math.min(n - 1, Math.floor(i / S)), u = U[j] + (U[j + 1] - U[j]) * (i / S - j), w = Math.max(0, (i / M - .8) / .2);   // käyrää pitkin kuukaudesta toiseen; loppu nousee auringon keskelle
+      let off = wvTlOff(u, sun.s); off += (o - off) * w * w; pts.push(wvAt(u, off)); }
     const N = pts.length - 1, sh = [0], d = Array(WVTB).fill(""), f = v => v.toFixed(1); if (Math.min(...U) < 0) sh.push(WV.w); if (Math.max(...U) > 1) sh.push(-WV.w);   // reunan yli menevä osa myös toiselle laidalle
     for (const dx of sh) { let cur = -1; for (let i = 0; i < N; i++) { const b = Math.min(WVTB - 1, Math.floor(i / N * WVTB));
         if (b !== cur) { d[b] += `M${f(pts[i][0] + dx)} ${f(pts[i][1])}`; cur = b; } d[b] += `L${f(pts[i + 1][0] + dx)} ${f(pts[i + 1][1])}`; } }
@@ -1794,7 +1794,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     if (KOKEILU && o.trail.length) { const c = wvMixW(SKYP[cq][12], .3), D = wvTlDs(o.trail.map((tt, j, T) => src && src[j + src.length - T.length] || tt), o.sunF); let h = "";   // ?luonnos: jälki janana, häivyy menneisyyteen päin; väri auringon sävystä vaalennettuna
       for (const gl of [1, 0]) for (let b = 0; b < WVTB; b++) { const t = (b + .5) / WVTB, op = .85 * Math.pow(t, 1.6); h += `<path class="${gl ? "wvtlg" : "wvtlc"}" style="stroke:${c};stroke-opacity:${(gl ? op * .3 : op).toFixed(3)};stroke-width:${gl ? 7 : (1.2 + t).toFixed(2)}px" d="${D[b]}"/>`; }   // hehku ja ohut jana
       g += `<g class="wvtl">${h}</g>`; }
-    o.trail.forEach((tt, j, T) => { const t = { u: tt.u, s: tt.s }, f = src && src[j + src.length - T.length] || t, p = wvTrP(f); plan.tr.push({ f, t });
+    o.trail.forEach((tt, j, T) => { const t = { u: tt.u, s: tt.s }, f = src && src[j + src.length - T.length] || t, p = wvTrQ(f, o.sunF.s); plan.tr.push({ f, t });
       g += `<circle class="wvt" data-tip="Kokonaisindikaattori ${tt.per}" data-sub="${Q[tt.q].short}" data-qc="${qcol(tt.q)}" style="--k:${k + j};opacity:${(.2 + .55 * (j + 1) / T.length).toFixed(2)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}"/>`; });
     g += `<g class="wvsun sp-${cq}" data-tip="Kokonaisindikaattori ${escH(o.sun.per)}" data-sub="${escH(o.sun.sub)}" data-qc="${qcol(cq)}" transform="translate(${f0.x.toFixed(1)} ${f0.y.toFixed(1)})">${document.documentElement.classList.contains("maisema") ? `<radialGradient id="wvSunG"><stop offset="0" style="stop-color:var(--sunC, color-mix(in srgb, var(--sun) 62%, #fff3bf))"/><stop offset=".6" style="stop-color:var(--sun)"/><stop offset="1" style="stop-color:var(--sunE, color-mix(in srgb, var(--sun) 78%, #d2451a))"/></radialGradient><radialGradient id="wvHaloG"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset=".75" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` : ""}<circle class="wvh" r="${(f0.r * 1.9).toFixed(1)}"/><circle class="wvd" r="${f0.r.toFixed(1)}" stroke-width="${f0.r < 8 ? 2 : 3}"/></g></g>`;
     const lbl = `Suhdanneaalto ${o.sun.per}: kokonaisindikaattori vaiheessa ${Q[cq].short.toLowerCase()}, etäisyys trendistä ${o.sun.s.toFixed(2).replace(".", ",")}. Indikaattoreita vaiheittain: ${QORDER.map(q => Q[q].short.toLowerCase() + " " + o.counts[q]).join(", ")}.`;
@@ -1877,7 +1877,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     const to = { sun: { u: o.sun.u, s: o.sun.s }, sq: new Map(P.sq.map(z => [z.id, z.t])), tr: P.tr.map(z => z.t) };
     const draw = st => {                                               // tila (paikat käyrällä) -> DOM; tila talteen seuraavan päivityksen lähtökohdaksi
       st.sq.forEach((u, id) => { const r = el.sq.get(id); if (!r) return; const [x, y, a] = wvAt(u, WV.so); r.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(1)})`); });
-      st.tr.forEach((q, j) => { const c = el.tr[j]; if (!c) return; const p = wvTrP(q); c.setAttribute("cx", p.x.toFixed(1)); c.setAttribute("cy", p.y.toFixed(1)); c.setAttribute("r", p.r.toFixed(1)); });
+      st.tr.forEach((q, j) => { const c = el.tr[j]; if (!c) return; const p = wvTrQ(q, st.sun.s); c.setAttribute("cx", p.x.toFixed(1)); c.setAttribute("cy", p.y.toFixed(1)); c.setAttribute("r", p.r.toFixed(1)); });
       const p = wvSunAt(st.sun.u, st.sun.s); el.sg.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`);
       if (el.tl.length) { const D = wvTlDs(st.tr, st.sun); if (D) el.tl.forEach((e, i) => e.setAttribute("d", D[i % WVTB])); }
       el.h1.setAttribute("r", (p.r * 1.9).toFixed(1)); el.d1.setAttribute("r", p.r.toFixed(1)); el.d1.setAttribute("stroke-width", p.r < 8 ? 2 : 3); wvGlow(p);
