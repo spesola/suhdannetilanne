@@ -1757,8 +1757,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
     for (let i = 1; i <= N; i++) S[i] = S[i - 1] + Math.hypot(wvX(i / N) - wvX((i - 1) / N), wvY(i / N) - wvY((i - 1) / N));
     return wvArc = { s: u => S[Math.round(Math.max(0, Math.min(1, u)) * N)], u: t => { let lo = 0, hi = N; while (lo < hi) { const m = (lo + hi) >> 1; if (S[m] < t) lo = m + 1; else hi = m; } return lo / N; } }; }
   const wvTrP = t => { const r = Math.max(2 / WV.k, .42 * wvR(t.s)), [x, y] = wvAt(t.u, 16 / WV.k + .5 * wvR(t.s)); return { x, y, r }; };
-  const wvTlOff = (u, ss) => { const o = 16 / WV.k + wvR(ss); if (Math.cos(TAU * u) <= 0) return o;   // ?luonnos: jälki käyrän suuntaisena auringon korkeudella; trenditason alapuolella pehmeästi lähemmäs käyrää, ettei nouse viivan yläpuolelle
-    const dy = -Math.sin(TAU * u) * TAU * WV.amp / WV.w, lim = Math.max(0, (wvY(u) - WV.mid - 2 / WV.k) * Math.hypot(dy, 1)); return o * Math.tanh(lim / o); };
+  const wvTlOff = (u, ss) => { const o = 16 / WV.k + wvR(ss), dy = -Math.sin(TAU * u) * TAU * WV.amp / WV.w, h = (wvY(u) - WV.mid) * Math.hypot(dy, 1);   // ?luonnos: jälki käyrän suuntaisena auringon korkeudella
+    return h > 0 ? o * Math.tanh(Math.max(0, h - 2 / WV.k) / o) : o * Math.tanh(-2.5 * h / o); };   // trenditason alapuolella ei nouse viivan yläpuolelle; rajan yläpuolella nousee jyrkemmin: jatkuva, ei hyppyä vaiheen rajalla
   const wvTrQ = (q, ss) => { if (!KOKEILU) return wvTrP(q); const [x, y] = wvAt(q.u, wvTlOff(q.u, ss)); return { x, y, r: Math.max(2 / WV.k, .42 * wvR(q.s)) }; };   // jäljen pisteet (vihjeet) janan kohdalle
   const wvLu = (a, b, e) => pmod(a + (pmod(b - a + .5, 1) - .5) * e, 1);   // lyhin reitti syklin ympäri: laskusta elpymiseen eteenpäin reunan yli
   const wvMixW = (h, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - t) + 255 * t).toString(16).padStart(2, "0")).join("");   // sävy kohti valkoista
@@ -1766,9 +1766,10 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   function wvTlDs(T, sun) {                                          // T: jäljen tilat {u, s} vanhimmasta; palauttaa kunkin portaan polun
     const n = T.length; if (!n) return null; const U = new Array(n + 1); U[n] = sun.u;
     for (let j = n - 1; j >= 0; j--) U[j] = U[j + 1] + pmod(T[j].u - U[j + 1] + .5, 1) - .5;   // auki kierretty: syklin reunan yli jatkuu yhtenäisenä (ei viivaa kuvion poikki)
-    const S = 10, M = n * S, pts = [], o = 16 / WV.k + wvR(sun.s);
-    for (let i = 0; i <= M; i++) { const j = Math.min(n - 1, Math.floor(i / S)), u = U[j] + (U[j + 1] - U[j]) * (i / S - j), w = Math.max(0, (i / M - .8) / .2);   // käyrää pitkin kuukaudesta toiseen; loppu nousee auringon keskelle
-      let off = wvTlOff(u, sun.s); off += (o - off) * w * w; pts.push(wvAt(u, off)); }
+    const S = 10, M = n * S, us = [], pts = [], o = 16 / WV.k + wvR(sun.s), D = 120 / WV.k;
+    for (let i = 0; i <= M; i++) { const j = Math.min(n - 1, Math.floor(i / S)); us.push(U[j] + (U[j + 1] - U[j]) * (i / S - j)); }   // käyrää pitkin kuukaudesta toiseen
+    let dist = 0; for (let i = M; i >= 0; i--) { if (i < M) { const a = wvAt(us[i], 0), b = wvAt(us[i + 1], 0); dist += Math.hypot(a[0] - b[0], a[1] - b[1]); }
+      const e = Math.max(0, 1 - dist / D), w = e * e * (3 - 2 * e), l = wvTlOff(us[i], sun.s); pts[i] = wvAt(us[i], l + (o - l) * w); }   // ~120 px ennen aurinkoa sekoittuu pehmeästi auringon korkeuteen, vanhemmat trenditason rajoituksella: ei kulmaa vaiheen rajalla
     const N = pts.length - 1, sh = [0], d = Array(WVTB).fill(""), f = v => v.toFixed(1); if (Math.min(...U) < 0) sh.push(WV.w); if (Math.max(...U) > 1) sh.push(-WV.w);   // reunan yli menevä osa myös toiselle laidalle
     for (const dx of sh) { let cur = -1; for (let i = 0; i < N; i++) { const b = Math.min(WVTB - 1, Math.floor(i / N * WVTB));
         if (b !== cur) { d[b] += `M${f(pts[i][0] + dx)} ${f(pts[i][1])}`; cur = b; } d[b] += `L${f(pts[i + 1][0] + dx)} ${f(pts[i + 1][1])}`; } }
