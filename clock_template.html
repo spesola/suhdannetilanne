@@ -1238,6 +1238,54 @@ html.maisema .hero .ubox .ubh0 { display: flex; align-items: center; justify-con
 html.maisema .hero .ubox .ubl.ubm .ubr .t { white-space: normal; }   /* kolme riviä: nimi kokonaan */
 @media (max-width: 860px) { html.maisema .hero.wvon .ubox { width: auto; } }   /* kapealla koko levyinen */
 html.maisema .hero .ubox .ubh0 > b { font: 600 0.75rem/1 var(--font-body); letter-spacing: .09em; text-transform: uppercase; color: var(--fg); }
+/* ?luonnos: näyttävämpi etusivun maisema. Hämärässä lähimmät kummut tummuvat siluetiksi ja kaukaisimmat vaalenevat usvaan (voimakkuus maan hämäryydestä --yo: nousu 0, elpyminen 6, hidastuminen 30, lasku 55 %); auringon hehku laajemmin ja pilvien päälle; vaihenimet tekstinä; ohut aikavalitsin; pilvet vaihtelevina ja hitaasti liikkuvina; vaiheen nimi valkoisena; julkaisut alas vasemmalle; hämärässä himmeitä tähtiä */
+html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > i::after { content: ""; position: absolute; inset: 0; background: var(--sil, transparent); opacity: var(--so, 0); }
+html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .mb { --sil: color-mix(in oklab, var(--k4), var(--k2) 22%); --so: min(70%, calc(var(--yo) * 1.8)); }   /* kaukaisin kumpu usvaan: horisontin sävy */
+html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m2 { --sil: color-mix(in oklab, var(--k1), var(--k3) 22%); --so: min(85%, calc(var(--yo) * 1.9)); }
+html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m3 { --sil: color-mix(in oklab, var(--k1), #0b0816 34%); --so: min(92%, calc(var(--yo) * 2.7)); }
+html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > :is(.m4, .m5) { --sil: color-mix(in oklab, var(--k1), #0b0816 52%); --so: min(95%, calc(var(--yo) * 3.2)); }   /* etuala lähes siluetiksi */
+html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .wsg { z-index: 3; left: -1150px; top: -800px; width: 2300px; height: 1600px; }   /* hehku laajemmin ja pilvien päälle: auringon puoleiset pilvet valaistuvat */
+html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .wsg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, color-mix(in oklab, var(--s1) 70%, transparent) 0, color-mix(in oklab, var(--s2) 38%, transparent) 7%, color-mix(in oklab, var(--s2) 12%, transparent) 18%, transparent 30%); }   /* kirkas ydin auringon ympärillä */
+html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa { z-index: 4; }
+@media (max-width: 699px) { html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .wsg { left: -560px; top: -390px; width: 1120px; height: 780px; } }   /* kapealla pienempi kehä (kuten ennen) */
+/* pilvet: eri paksuisia ja läpinäkyviä, hidas vaakaliike */
+html.luonnos.maisema .wvsky > .pil > i { animation: pilvi var(--pd, 90s) ease-in-out var(--pt, 0s) infinite alternate; }
+html.luonnos.maisema .wvsky > .pil > i:nth-child(1) { height: 64px; opacity: .78; --pd: 110s; }
+html.luonnos.maisema .wvsky > .pil > i:nth-child(2) { height: 24px; opacity: .5; --pd: 80s; --pt: -30s; }
+html.luonnos.maisema .wvsky > .pil > i:nth-child(3) { height: 42px; opacity: .32; --pd: 95s; --pt: -60s; }
+html.luonnos.maisema .wvsky > .pil > i:nth-child(4) { height: 18px; opacity: .62; --pd: 70s; --pt: -15s; }
+html.luonnos.maisema .wvsky > .pil > i:nth-child(5) { height: 40px; opacity: .38; --pd: 120s; --pt: -45s; }
+@keyframes pilvi { from { translate: -2.5vw 0; } to { translate: 2.5vw 0; } }
+html.veto.luonnos .wvsky > .pil > i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { html.luonnos.maisema .wvsky > .pil > i { animation: none; } }
+/* hämärässä (hidastuminen) himmeitä tähtiä ylätaivaalla */
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.htumma:not(.hyo) .wvsky > .wst { opacity: .75; -webkit-mask-image: linear-gradient(#000, transparent 42%); mask-image: linear-gradient(#000, transparent 42%); }
+/* vaiheen nimi: valkoinen, pehmeä varjo (ei lasipintaa) */
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: #fff; background: none; -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 1px 2px rgba(30,16,40,.18), 0 4px 24px rgba(30,16,40,.22); }
+/* vaihenimet tekstinä: valittu lihavoituna ja ohuella viivalla, suodatettu reunuksella; horisontin vaalealla taivaalla tummat, yössä vaaleat */
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb { position: relative; background: none; border: 1px solid transparent; box-shadow: none; color: rgba(22,27,34,.68); text-shadow: 0 0 10px rgba(255,255,255,.55); }
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb b, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb b { color: rgba(22,27,34,.45); }
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb:hover, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb.cur, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb:hover, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb.cur { background: none; border-color: transparent; color: var(--fg); }
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb.cur::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 28px; height: 2px; margin-left: -14px; border-radius: 1px; background: currentColor; }
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb.on, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb.on { border-color: currentColor; box-shadow: none; }
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb { color: rgba(255,255,255,.75); text-shadow: 0 1px 3px rgba(10,12,30,.5); } html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb b { color: rgba(255,255,255,.5); }
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb:hover, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb.cur { color: #fff; }
+html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvlr > .phleg { color: rgba(22,27,34,.6); } html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvlr > .phleg { color: rgba(255,255,255,.8); }
+/* julkaisut leveällä alas vasemmalle aikavalitsimen tasolle: vaiheen nimi yksin yläkulmassa; horisontin vaalealla taivaalla tummat */
+@media (min-width: 861px) {
+  html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .ubox { top: calc(var(--wvT, 0px) + var(--wvH, 0px) + var(--tbY, 0px) + var(--nosto, 0px) - 64px); }
+  html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.htumma:not(.hyo) .ubox, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.htumma:not(.hyo) .ubox * { color: var(--fg) !important; border-color: rgba(22,27,34,.18); text-shadow: 0 0 10px rgba(255,255,255,.35) !important; }
+  html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.htumma:not(.hyo) .ubox li.sep ~ li * { color: var(--muted) !important; } }
+/* aikavalitsin: ohut ura ja pieni nuppi (yössä valkoinen, ks. hyo) */
+html.luonnos .hero .timebar.tb-hero input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 80%, transparent) var(--pct, 100%), color-mix(in srgb, var(--fg) 22%, transparent) var(--pct, 100%)); }
+html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 22%, transparent); }
+html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-progress { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 80%, transparent); }
+html.luonnos .hero .timebar.tb-hero input[type=range]::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5.5px; background: var(--fg); box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg) 18%, transparent), 0 1px 6px rgba(20,25,45,.25); }
+html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-thumb { width: 14px; height: 14px; background: var(--fg); box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg) 18%, transparent), 0 1px 6px rgba(20,25,45,.25); }
+html.luonnos .hero .timebar.tb-hero input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg) 18%, transparent), 0 0 0 7px var(--accent); }
+/* indikaattorit aallolla: ohut puolikirkas reuna ja pehmeä hehku vaiheen värissä */
+html.luonnos.maisema:not([data-theme="vapor"]) .wv .wvq > rect:first-child { stroke: rgba(255,255,255,.55); stroke-width: 1px; }
+html.luonnos.maisema:not([data-theme="vapor"]) .wv .wvq { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--qc) 75%, #fff)); }
 html.maisema .hero .ubox .nuo { display: inline-flex; gap: 4px; margin-right: -6px; }
 html.maisema .hero .ubox .nuo button { width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--fg); padding: 0; }
 html.maisema .hero .ubox .nuo button:hover:not(:disabled) { background: rgba(255,255,255,.45); }
