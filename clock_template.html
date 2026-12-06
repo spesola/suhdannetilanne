@@ -1188,7 +1188,6 @@ html.luonnos .topbar .sets { margin-left: 0; }
 .hko .t { font-size: 0.875rem; color: var(--fg); } .hko .t b { font-weight: 650; } .hko .s { font-size: 0.75rem; color: var(--muted); }
 .hko[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .hkh { margin: 0; padding: 10px; font-size: 0.82rem; color: var(--muted); }
-.hkh button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkp { color: #fff; border-color: rgba(255,255,255,.45); }   /* taivaan päällä valkoinen kuten muu yläpalkki */
 :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkp:hover { background: rgba(255,255,255,.12); }
 @media (max-width: 860px) { html.luonnos .hk { order: 2; flex: none; margin: 0; align-self: flex-start; position: static; }   /* kapealla oikeaan yläkulmaan; avattuna koko rivin levyinen */
@@ -4142,9 +4141,8 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
     const setAct = k => { act = k; res.querySelectorAll(".hko").forEach((o, j) => o.setAttribute("aria-selected", j === k));
       const o = res.querySelector(`#hko${k}`); inp.setAttribute("aria-activedescendant", o ? o.id : ""); if (o) o.scrollIntoView({ block: "nearest" }); };
     const draw = () => { const q = nz(inp.value).trim();
-      if (!q) { res.innerHTML = `<p class="hkh">Esimerkiksi <button type="button">inflaatio</button>, <button type="button">asuntohinnat</button> tai <button type="button">velka</button></p>`;
-        res.querySelectorAll(".hkh button").forEach(b => b.onclick = () => { inp.value = b.textContent; draw(); inp.focus(); }); hits = []; }
-      else { hits = IX.map(e => ({ e, s: score(e, q) })).filter(x => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 8).map(x => x.e);
+      if (!q) { hits = []; res.hidden = true; res.innerHTML = ""; inp.setAttribute("aria-expanded", "false"); setAct(-1); return; }   // tyhjä kenttä: ei paneelia
+      { hits = IX.map(e => ({ e, s: score(e, q) })).filter(x => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 8).map(x => x.e);
         res.innerHTML = hits.length ? hits.map((e, k) => `<div class="hko" id="hko${k}" role="option" aria-selected="false"><span class="t">${mark(e.t, q)}</span><span class="s">${escH(e.sub)}</span></div>`).join("") : `<p class="hkh">Ei osumia.</p>`;
         res.querySelectorAll(".hko").forEach((o, k) => { o.onmousemove = () => { if (act !== k) setAct(k); }; o.onmousedown = e => e.preventDefault(); o.onclick = () => choose(k); }); }
       res.hidden = false; inp.setAttribute("aria-expanded", "true"); setAct(hits.length ? 0 : -1); };
