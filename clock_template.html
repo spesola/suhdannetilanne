@@ -1158,7 +1158,11 @@ html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky { view-tr
 html.luonnos .kpiv { font-size: 2.125rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 12px; }
 html.luonnos .kpiv .ku { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; margin-left: 4px; }
 @media (max-width: 860px) { html.luonnos .kpiv { font-size: 1.625rem; } }
-html.luonnos #topSec > .card:first-child { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; padding: 18px 0 14px; }   /* korteton kuten muut osiot */
+html.luonnos #topSec > .card:first-child { border-color: color-mix(in srgb, var(--phc, var(--fg)) 16%, color-mix(in srgb, var(--fg) 7%, transparent));   /* kortti kuten ennen, hiotumpana: reuna vaiheen sävyssä */
+  background: linear-gradient(color-mix(in srgb, var(--phc, var(--fg)) 6%, var(--surface)), var(--surface) 160px);   /* vaiheen väri hennosti yläreunassa */
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 2px rgba(20,25,40,.05), 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 10%, transparent),
+    0 8px 24px -6px color-mix(in srgb, var(--phc, var(--fg)) 22%, transparent), 0 28px 70px -18px color-mix(in srgb, var(--phc, var(--fg)) 30%, transparent); }   /* lähivarjo ja kaksikerroksinen hehku: syvyys ilman sameaa reunaa */
+:root[data-theme="vapor"].luonnos #topSec > .card:first-child { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 16%, transparent), 0 10px 40px -8px color-mix(in srgb, var(--phc, var(--fg)) 28%, transparent); }
 html.luonnos .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
 html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
   background: linear-gradient(176deg, #ffffff 0%, #eef4fa 28%, #b9c9d8 46%, #8fa5b8 52%, #e9f0f6 64%, #ffffff 80%, #cfdbe6 100%); -webkit-background-clip: text; background-clip: text;
