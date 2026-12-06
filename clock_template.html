@@ -1163,11 +1163,10 @@ html.luonnos #topSec > .card:first-child { border-color: color-mix(in srgb, var(
   box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 2px rgba(20,25,40,.05), 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 10%, transparent),
     0 8px 24px -6px color-mix(in srgb, var(--phc, var(--fg)) 22%, transparent), 0 28px 70px -18px color-mix(in srgb, var(--phc, var(--fg)) 30%, transparent); }   /* lähivarjo ja kaksikerroksinen hehku: syvyys ilman sameaa reunaa */
 :root[data-theme="vapor"].luonnos #topSec > .card:first-child { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 16%, transparent), 0 10px 40px -8px color-mix(in srgb, var(--phc, var(--fg)) 28%, transparent); }
-/* ?luonnos: haku yläpalkin keskellä. Pyöreä nappi laajenee kentäksi; tulokset paneelissa kentän alla. Valikkonappi pois (päivitys ja julkaisut alatunnisteessa) */
+/* ?luonnos: välilehdet yläpalkin keskellä, hakuikoni oikeassa reunassa. Ikoni laajenee vasemmalle kentäksi; tulokset paneelissa kentän alla. Valikkonappi pois (päivitys ja julkaisut alatunnisteessa) */
 html.luonnos .topbar .smw { display: none; }
 .hk { display: none; }
-html.luonnos .hk { display: flex; flex: 1; justify-content: center; align-self: center; position: relative; min-width: 0; margin-inline: 12px; }
-html.luonnos .topbar .sets { margin-left: 0; }
+html.luonnos .hk { display: flex; align-self: center; position: relative; }
 .hkp { position: relative; display: flex; align-items: center; width: 36px; max-width: 100%; height: 36px; border-radius: 18px; border: 1px solid var(--line); background: transparent; color: var(--fg);
   transition: width var(--t-m) var(--e-out), background-color var(--t-m), border-color var(--t-m), box-shadow var(--t-m); }
 .hk.on .hkp { width: 380px; background: var(--surface); border-color: color-mix(in srgb, var(--fg) 16%, transparent); box-shadow: 0 6px 22px -10px rgba(20, 25, 40, .28); }
@@ -1194,13 +1193,12 @@ html.luonnos .topbar .sets { margin-left: 0; }
   html.luonnos .hk.on .hkp { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: 12px; width: auto; z-index: 71; }
   html.luonnos .hk .hkr { left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); top: 56px; translate: none; width: auto; max-width: none; }
   html.luonnos .hkk { display: none; } html.luonnos .topbar.hkon .brandw { visibility: hidden; } }   /* kenttä peittää nimen: nimi piiloon, ettei logon kulma pilkistä */
-@media (min-width: 1100px) { html.luonnos .hk:not(.on) .hkp { width: 168px; cursor: text; } html.luonnos .hk:not(.on) :is(.hki, .hkk) { opacity: 1; }   /* leveällä kiinni pilleri: Hae ja pikanäppäin */
-  :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkp { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.32); }
-  :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkp:hover { background: rgba(255,255,255,.16); }
-  :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hki::placeholder { color: rgba(255,255,255,.8); }
-  :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkk { color: rgba(255,255,255,.72); border-color: rgba(255,255,255,.35); } }
-@media (min-width: 1280px) { html.luonnos .hk { position: absolute; left: 50%; top: 50%; translate: -50% -50%; flex: none; margin: 0; }   /* leveällä tarkalleen keskellä; auki 280 px mahtuu välilehtien ja nimen väliin */
-  html.luonnos .topbar .sets { margin-left: auto; } html.luonnos .hk.on .hkp { width: 280px; } }
+@media (min-width: 861px) { html.luonnos .hk { order: 9; flex: none; width: 36px; height: 36px; }   /* ikoni oikeassa reunassa; kenttä laajenee sen päältä vasemmalle siirtämättä muuta palkkia */
+  html.luonnos .hk .hkp { position: absolute; right: 0; top: 0; max-width: none; overflow: hidden; } html.luonnos .hk.on .hkp { width: 280px; }
+  html.luonnos .hk .hkr { left: auto; right: 0; translate: none; width: 420px; }
+  html.luonnos .topbar .sets { transition: opacity var(--t-s); } html.luonnos .topbar.hkon .sets { opacity: 0; pointer-events: none; } }   /* välilehdet väistyvät, jos kenttä ulottuu niiden päälle */
+@media (min-width: 1100px) { html.luonnos .topbar .sets { position: absolute; left: 50%; top: 0; bottom: 0; translate: -50% 0; margin: 0; }   /* välilehdet tarkalleen keskellä */
+  html.luonnos .hk { margin-left: auto; } html.luonnos .topbar.hkon .sets { opacity: 1; pointer-events: auto; } }
 @media (prefers-reduced-motion: reduce) { .hkp, .hki, .hkk { transition: none; } .hkr { animation: none; } }
 html.luonnos .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
 html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
@@ -4103,7 +4101,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         const pgTop = () => { const h = document.querySelector("header"); if (h) ps.style.top = (h.offsetHeight - 30) + "px"; }; pgTop(); addEventListener("resize", pgTop); phFavicon(q); }   // pgTop: taivas alkaa ylätunnisteen alta
       const C0 = comp(); PHMAP = {}; s0.periods.forEach((per, k) => { if (C0.level[k] != null && C0.change[k] != null) PHMAP[per] = quad(C0.level[k], C0.change[k]); }); set = sv; } }
   addEventListener("resize", () => { placeUL($("sets"), $("sets").querySelector('button[aria-pressed="true"]')); const nv = document.querySelector("#charts .secnav"); if (nv) placeUL(nv, nv.querySelector("button.on")); });
-  function hakuInit() {                                                // ?luonnos: hakunappi yläpalkin keskellä, laajenee kentäksi; kuviot, rivit, indikaattorit ja osiot kaikilta välilehdiltä
+  function hakuInit() {                                                // ?luonnos: hakuikoni yläpalkin oikeassa reunassa, laajenee kentäksi; kuviot, rivit, indikaattorit ja osiot kaikilta välilehdiltä
     const bar = document.querySelector(".topbar"), bw = bar && bar.querySelector(".brandw"); if (!bw) return;
     const w = document.createElement("div"); w.className = "hk"; w.setAttribute("role", "search");
     w.innerHTML = `<div class="hkp"><button type="button" class="hkb" aria-label="Hae (Ctrl+K)" title="Hae"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg></button>` +
