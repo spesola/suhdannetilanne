@@ -1194,7 +1194,7 @@ html.luonnos .hk { display: flex; align-self: center; position: relative; }
   html.luonnos .hk .hkr { left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); top: 56px; translate: none; width: auto; max-width: none; }
   html.luonnos .hkk { display: none; } html.luonnos .topbar.hkon .brandw { visibility: hidden; } }   /* kenttä peittää nimen: nimi piiloon, ettei logon kulma pilkistä */
 @media (min-width: 861px) { html.luonnos .hk { order: 9; flex: none; width: 36px; height: 36px; }   /* ikoni oikeassa reunassa; kenttä laajenee sen päältä vasemmalle siirtämättä muuta palkkia */
-  html.luonnos .hk .hkp { position: absolute; right: 0; top: 0; max-width: none; overflow: hidden; } html.luonnos .hk.on .hkp { width: 256px; }
+  html.luonnos .hk .hkp { position: absolute; right: 0; top: 0; max-width: none; overflow: hidden; } html.luonnos .hk.on .hkp { width: 204px; }
   html.luonnos .hk .hkr { left: auto; right: 0; translate: none; width: 420px; }
   html.luonnos .topbar .sets { margin-inline: auto; transition: opacity var(--t-s); }   /* välilehdet nimen ja hakuikonin välissä keskellä: yhtä paljon tilaa kummallakin puolella */
   html.luonnos .topbar.hkon.hkcover .sets { opacity: 0; pointer-events: none; } }   /* välilehdet väistyvät vain, jos kenttä ulottuu niiden päälle */
@@ -4114,7 +4114,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
       `<kbd class="hkk" aria-hidden="true"></kbd></div><div class="hkr" id="hkList" role="listbox" aria-label="Hakutulokset" hidden></div>`;
     bw.after(w);
     const btn = w.querySelector(".hkb"), inp = w.querySelector(".hki"), res = w.querySelector(".hkr"), kbd = w.querySelector(".hkk"), pill = w.querySelector(".hkp");
-    const KEY = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K", txt = on => { inp.placeholder = on ? "Hae kuviota tai sarjaa" : "Hae"; kbd.textContent = on ? "Esc" : KEY; }; txt(false);   // kiinni: pilleri "Hae" ja pikanäppäin
+    const KEY = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K", txt = on => { kbd.textContent = on ? "Esc" : KEY; }; txt(false);   // auki: Esc sulkee
     const nz = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");   // ä = a: haku toimii ilman ääkkösiä
     let IX = null, hits = [], act = -1;
     const build = () => { const out = [], seen = new Set(), add = (t, sub, h, kw) => { if (!t || seen.has(h + "|" + t)) return; seen.add(h + "|" + t); out.push({ t, sub, h, n: nz(t), ns: nz(sub) + " " + nz(kw).replace(/_/g, " ") }); };   // kw: rivin tunnus hakusanaksi (esim. asuntohinnat)
@@ -4149,7 +4149,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         res.innerHTML = hits.length ? hits.map((e, k) => `<div class="hko" id="hko${k}" role="option" aria-selected="false"><span class="t">${mark(e.t, q)}</span><span class="s">${escH(e.sub)}</span></div>`).join("") : `<p class="hkh">Ei osumia.</p>`;
         res.querySelectorAll(".hko").forEach((o, k) => { o.onmousemove = () => { if (act !== k) setAct(k); }; o.onmousedown = e => e.preventDefault(); o.onclick = () => choose(k); }); }
       res.hidden = false; inp.setAttribute("aria-expanded", "true"); setAct(hits.length ? 0 : -1); };
-    const open = () => { if (w.classList.contains("on")) return inp.focus(); if (!IX) IX = build(); const st = bar.querySelector(".sets"); bar.classList.toggle("hkcover", !!st && st.getBoundingClientRect().right > w.getBoundingClientRect().right - 256 - 12);   // kenttä (256 px) välilehtien päällä?
+    const open = () => { if (w.classList.contains("on")) return inp.focus(); if (!IX) IX = build(); const st = bar.querySelector(".sets"); bar.classList.toggle("hkcover", !!st && st.getBoundingClientRect().right > w.getBoundingClientRect().right - 204 - 12);   // kenttä (204 px) välilehtien päällä?
       w.classList.add("on"); bar.classList.add("hkon"); txt(true); inp.tabIndex = 0; btn.tabIndex = -1; inp.focus({ preventScroll: true }); draw(); };
     const close = (keep) => { w.classList.remove("on"); bar.classList.remove("hkon"); txt(false); res.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.value = ""; inp.tabIndex = -1; btn.tabIndex = 0; if (keep) btn.focus({ preventScroll: true }); };
     const choose = k => { const e = hits[k]; if (!e) return; close(false); inp.blur(); goTo(e.h); };
