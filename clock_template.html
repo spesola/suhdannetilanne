@@ -1194,11 +1194,16 @@ html.luonnos .hk { display: flex; align-self: center; position: relative; }
   html.luonnos .hk .hkr { left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); top: 56px; translate: none; width: auto; max-width: none; }
   html.luonnos .hkk { display: none; } html.luonnos .topbar.hkon .brandw { visibility: hidden; } }   /* kenttä peittää nimen: nimi piiloon, ettei logon kulma pilkistä */
 @media (min-width: 861px) { html.luonnos .hk { order: 9; flex: none; width: 36px; height: 36px; }   /* ikoni oikeassa reunassa; kenttä laajenee sen päältä vasemmalle siirtämättä muuta palkkia */
-  html.luonnos .hk .hkp { position: absolute; right: 0; top: 0; max-width: none; overflow: hidden; } html.luonnos .hk.on .hkp { width: 280px; }
+  html.luonnos .hk .hkp { position: absolute; right: 0; top: 0; max-width: none; overflow: hidden; } html.luonnos .hk.on .hkp { width: 256px; }
   html.luonnos .hk .hkr { left: auto; right: 0; translate: none; width: 420px; }
-  html.luonnos .topbar .sets { transition: opacity var(--t-s); } html.luonnos .topbar.hkon .sets { opacity: 0; pointer-events: none; } }   /* välilehdet väistyvät, jos kenttä ulottuu niiden päälle */
-@media (min-width: 1100px) { html.luonnos .topbar .sets { position: absolute; left: 50%; top: 0; bottom: 0; translate: -50% 0; margin: 0; }   /* välilehdet tarkalleen keskellä */
-  html.luonnos .hk { margin-left: auto; } html.luonnos .topbar.hkon .sets { opacity: 1; pointer-events: auto; } }
+  html.luonnos .topbar .sets { margin-inline: auto; transition: opacity var(--t-s); }   /* välilehdet nimen ja hakuikonin välissä keskellä: yhtä paljon tilaa kummallakin puolella */
+  html.luonnos .topbar.hkon.hkcover .sets { opacity: 0; pointer-events: none; } }   /* välilehdet väistyvät vain, jos kenttä ulottuu niiden päälle */
+/* auki oleva kenttä läpikuultava kuten ikoni; tulospaneeli peittävä luettavuuden vuoksi */
+html.luonnos .hk.on .hkp, html.luonnos .hk.on .hkp:hover { background: color-mix(in srgb, var(--fg) 5%, transparent); border-color: color-mix(in srgb, var(--fg) 18%, transparent); box-shadow: none;
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
+:root body:is(.bwv, .bpg) .topbar:not(.scr) .hk.on .hkp { color: #fff; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.45); }
+:root body:is(.bwv, .bpg) .topbar:not(.scr) .hk.on .hki::placeholder { color: rgba(255,255,255,.72); }
+:root body:is(.bwv, .bpg) .topbar:not(.scr) .hk.on .hkk { color: rgba(255,255,255,.72); border-color: rgba(255,255,255,.38); }
 @media (prefers-reduced-motion: reduce) { .hkp, .hki, .hkk { transition: none; } .hkr { animation: none; } }
 html.luonnos .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
 html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
@@ -4144,7 +4149,8 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         res.innerHTML = hits.length ? hits.map((e, k) => `<div class="hko" id="hko${k}" role="option" aria-selected="false"><span class="t">${mark(e.t, q)}</span><span class="s">${escH(e.sub)}</span></div>`).join("") : `<p class="hkh">Ei osumia.</p>`;
         res.querySelectorAll(".hko").forEach((o, k) => { o.onmousemove = () => { if (act !== k) setAct(k); }; o.onmousedown = e => e.preventDefault(); o.onclick = () => choose(k); }); }
       res.hidden = false; inp.setAttribute("aria-expanded", "true"); setAct(hits.length ? 0 : -1); };
-    const open = () => { if (w.classList.contains("on")) return inp.focus(); if (!IX) IX = build(); w.classList.add("on"); bar.classList.add("hkon"); txt(true); inp.tabIndex = 0; btn.tabIndex = -1; inp.focus({ preventScroll: true }); draw(); };
+    const open = () => { if (w.classList.contains("on")) return inp.focus(); if (!IX) IX = build(); const st = bar.querySelector(".sets"); bar.classList.toggle("hkcover", !!st && st.getBoundingClientRect().right > w.getBoundingClientRect().right - 256 - 12);   // kenttä (256 px) välilehtien päällä?
+      w.classList.add("on"); bar.classList.add("hkon"); txt(true); inp.tabIndex = 0; btn.tabIndex = -1; inp.focus({ preventScroll: true }); draw(); };
     const close = (keep) => { w.classList.remove("on"); bar.classList.remove("hkon"); txt(false); res.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.value = ""; inp.tabIndex = -1; btn.tabIndex = 0; if (keep) btn.focus({ preventScroll: true }); };
     const choose = k => { const e = hits[k]; if (!e) return; close(false); inp.blur(); goTo(e.h); };
     btn.onclick = open; pill.addEventListener("click", e => { if (!w.classList.contains("on") && e.target !== btn && !btn.contains(e.target)) open(); });   // koko pilleri avaa
