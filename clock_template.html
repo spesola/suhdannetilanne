@@ -1890,14 +1890,10 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
   function wvTlDs(T, sun) {                                          // T: jäljen tilat {u, s} vanhimmasta; palauttaa kunkin portaan polun
     const n = T.length; if (!n) return null; const U = new Array(n + 1); U[n] = sun.u;
     for (let j = n - 1; j >= 0; j--) U[j] = U[j + 1] + pmod(T[j].u - U[j + 1] + .5, 1) - .5;   // auki kierretty: syklin reunan yli jatkuu yhtenäisenä (ei viivaa kuvion poikki)
-    const S = 10, M = n * S, us = [], pts = [], o = 16 / WV.k + wvR(sun.s), D = 120 / WV.k;
+    const S = 10, M = n * S, us = [], pts = [], o = 16 / WV.k + wvR(sun.s), D = 220 / WV.k;
     for (let i = 0; i <= M; i++) { const j = Math.min(n - 1, Math.floor(i / S)); us.push(U[j] + (U[j + 1] - U[j]) * (i / S - j)); }   // käyrää pitkin kuukaudesta toiseen
-    let dist = 0, jI = 0; for (let i = M; i >= 0; i--) { if (i < M) { const a = wvAt(us[i], 0), b = wvAt(us[i + 1], 0); dist += Math.hypot(a[0] - b[0], a[1] - b[1]); }
-      pts[i] = wvAt(us[i], wvTlOff(us[i], sun.s)); if (dist <= D) jI = i; }   // trenditason rajoituksella; ~120 px ennen aurinkoa kaari (alla)
-    if (jI < M) { const J = pts[jI], P = wvAt(us[M], o), nv = (x, y) => { const L = Math.hypot(x, y) || 1; return [x / L, y / L]; }, q = pts[Math.max(0, jI - 1)], r = pts[Math.min(M, jI + 1)];
-      const tJ = nv(r[0] - q[0], r[1] - q[1]), sg = Math.sign(us[M] - us[jI]) || 1, tc = nv(sg, sg * -Math.sin(TAU * us[M]) * TAU * WV.amp / WV.w), ch = nv(P[0] - J[0], P[1] - J[1]), tS = nv(tc[0] + ch[0], tc[1] + ch[1]);
-      const L = Math.hypot(P[0] - J[0], P[1] - J[1]) * .4, c1 = [J[0] + tJ[0] * L, J[1] + tJ[1] * L], c2 = [P[0] - tS[0] * L, P[1] - tS[1] * L];
-      for (let i = jI + 1; i <= M; i++) { const t = (i - jI) / (M - jI), m = 1 - t; pts[i] = [0, 1].map(k => m * m * m * J[k] + 3 * m * m * t * c1[k] + 3 * m * t * t * c2[k] + t * t * t * P[k]); } }   // ?luonnos: viimeinen osa kaarena aurinkoon: lähtee jäljen suunnassa, saapuu käyrän ja suoran välisessä suunnassa (ei mutkaa, kun jälki on vaiherajalla käyrän tuntumassa ja aurinko irti käyrästä)
+    let dist = 0; for (let i = M; i >= 0; i--) { if (i < M) { const a = wvAt(us[i], 0), b = wvAt(us[i + 1], 0); dist += Math.hypot(a[0] - b[0], a[1] - b[1]); }
+      const t = Math.max(0, 1 - dist / D), w = t * t * (3 - 2 * t); pts[i] = wvAt(us[i], wvTlOff(us[i], sun.s) * (1 - w) + o * w); }   // ?luonnos: trenditason rajoitus kauempana; ~220 px ennen aurinkoa etäisyys käyrästä liukuu tasaisesti auringon etäisyyteen: jälki seuraa käyrän muotoa aurinkoon asti (ei vinoa nousua, kun aurinko on juuri ylittänyt trenditason)
     const N = pts.length - 1, sh = [0], d = Array(WVTB).fill(""), f = v => v.toFixed(1); if (Math.min(...U) < 0) sh.push(WV.w); if (Math.max(...U) > 1) sh.push(-WV.w);   // reunan yli menevä osa myös toiselle laidalle
     for (const dx of sh) { let cur = -1; for (let i = 0; i < N; i++) { const b = Math.min(WVTB - 1, Math.floor(i / N * WVTB));
         if (b !== cur) { d[b] += `M${f(pts[i][0] + dx)} ${f(pts[i][1])}`; cur = b; } d[b] += `L${f(pts[i + 1][0] + dx)} ${f(pts[i + 1][1])}`; } }
