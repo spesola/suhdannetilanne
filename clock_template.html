@@ -1195,6 +1195,8 @@ html.luonnos .topbar .sets { margin-left: 0; }
   html.luonnos .hk.on .hkp { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: 12px; width: auto; z-index: 71; }
   html.luonnos .hk .hkr { left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); top: 56px; translate: none; width: auto; max-width: none; }
   html.luonnos .hkk { display: none; } html.luonnos .topbar.hkon .brandw { visibility: hidden; } }   /* kenttä peittää nimen: nimi piiloon, ettei logon kulma pilkistä */
+@media (min-width: 1280px) { html.luonnos .hk { position: absolute; left: 50%; top: 50%; translate: -50% -50%; flex: none; margin: 0; }   /* leveällä tarkalleen keskellä; auki 280 px mahtuu välilehtien ja nimen väliin */
+  html.luonnos .topbar .sets { margin-left: auto; } html.luonnos .hk.on .hkp { width: 280px; } }
 @media (prefers-reduced-motion: reduce) { .hkp, .hki, .hkk { transition: none; } .hkr { animation: none; } }
 html.luonnos .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
 html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
