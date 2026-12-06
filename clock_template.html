@@ -1322,23 +1322,23 @@ html.luonnos #list.flym .gh .chev { display: none; }
 html.luonnos #list.flym .gh .garr { justify-self: end; align-self: center; width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid currentColor; border-right: 0; opacity: .55; }
 html.luonnos #list.flym .grp.fon > .gh { background: color-mix(in srgb, var(--fc, var(--accent)) 22%, var(--surface)); }
 html.luonnos #list.flym .grp.fon > .gh .garr { opacity: .9; }
-html.luonnos #list .gbody.fly { position: absolute; z-index: 20; top: -2px; left: calc(100% + 14px); width: 280px; padding: 6px; display: none;
+html.luonnos #list .gbody.fly { position: absolute; z-index: 20; top: -2px; left: calc(100% + 14px); width: max-content; min-width: 220px; max-width: 360px; padding: 6px; display: none;
   background: var(--surface); border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); border-radius: 12px; box-shadow: 0 10px 30px rgba(30,25,40,.14);
   }
 html.luonnos #list .grp.fon > .gbody.fly { display: block; animation: flyIn .14s ease-out; }   /* piilossa display: none, ettei vie tilaa (vaakavieritys) */
 @keyframes flyIn { from { opacity: 0; transform: translateX(-4px); } }
+html.luonnos #list .grp.fon > .gbody.fly.pysy { animation: none; }   /* valinta piirtää listan uudelleen: valikko ei välähdä */
 @media (prefers-reduced-motion: reduce) { html.luonnos #list .grp.fon > .gbody.fly { animation: none; } }
 html.luonnos #list .gbody.fly.vas { left: auto; right: calc(100% + 14px); }   /* ei tilaa oikealla: vasemmalle */
 html.luonnos #list .gbody.fly .ind { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 0; border-radius: 8px; }
 html.luonnos #list .gbody.fly .ind:hover, html.luonnos #list .gbody.fly .ind:focus-visible { background: color-mix(in srgb, var(--fg) 6%, transparent); outline: none; }
-html.luonnos #list .gbody.fly .ind[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-html.luonnos #list .gbody.fly .ind .nm { padding-left: 0; font-size: 0.875rem; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html.luonnos #list .gbody.fly .ind .strip { order: -1; gap: 0; }
-html.luonnos #list .gbody.fly .ind .strip i:not(.last) { display: none; }
-html.luonnos #list .gbody.fly .ind .strip i.last { width: 8px; height: 8px; margin: 0; border-radius: 50%; }
+html.luonnos #list .gbody.fly .ind[aria-pressed="true"] { background: none; }   /* valinta näkyy ruudusta, ei taustasta */
+html.luonnos #list .gbody.fly .ind::before { content: ""; flex: none; width: 15px; height: 15px; box-sizing: border-box; border-radius: 4px; border: 1.5px solid color-mix(in srgb, var(--fg) 30%, transparent); background: var(--surface) center / 11px no-repeat; transition: background-color var(--t-s), border-color var(--t-s); }
+html.luonnos #list .gbody.fly .ind[aria-pressed="true"]::before { border-color: var(--accent); background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6 9.6 3.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+html.luonnos #list .gbody.fly .ind .nm { padding-left: 0; font-size: 0.875rem; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+html.luonnos #list .gbody.fly .ind .strip { display: none; }   /* ei vaihepalloa eikä -tekstiä: vaihe näkyy kuviossa valinnan jälkeen */
 html.luonnos #list .gbody.fly .ind .fresh, html.luonnos #list .gbody.fly .ind .nm sup, html.luonnos #list .gbody.fly .ind .nm .inv { display: none; }
 html.luonnos #list .phn { display: none; }
-html.luonnos #list .gbody.fly .phn { display: inline; font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
 html.luonnos #list .gbody.fly .gall { font-weight: 600; border-bottom: 1px solid color-mix(in srgb, var(--fg) 8%, transparent); border-radius: 8px 8px 0 0; margin-bottom: 4px; }
 html.luonnos #list .gsel { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 10px 19px; }
 html.luonnos #list .gsel button { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.78rem; color: var(--fg); background: color-mix(in srgb, var(--accent) 10%, transparent); border: 0; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
@@ -2001,7 +2001,7 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
   // ?luonnos: ryhmän sarjat valikossa rivin vieressä (leveällä, ei vaihesuodatusta)
   const FLYMQ = matchMedia("(min-width: 861px)"); let flyG = null, flyPin = false, flyT = 0;
   const flyMode = () => KOKEILU && FLYMQ.matches && !qf;
-  let flyQuiet = 0;
+  let flyQuiet = 0, flyKeep = null;   // flyKeep: valikon rivi, jolle kohdistus palautetaan uudelleenpiirron jälkeen
   const flySet = (g, pin) => { clearTimeout(flyT); flyG = g; flyPin = !!(g && pin);
     document.querySelectorAll("#list .grp").forEach(b => { const on = !!g && b.dataset.g === g; b.classList.toggle("fon", on);
       const fb = b.querySelector(".gbody.fly"); if (on && fb) fb.classList.toggle("vas", b.getBoundingClientRect().right + 14 + fb.offsetWidth > document.documentElement.clientWidth - 8); const h = b.querySelector(":scope > .gh"); if (h && b.querySelector(".gbody.fly")) h.setAttribute("aria-expanded", on); }); };
@@ -2079,8 +2079,10 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
       b.dataset.id = s.id;
       b.setAttribute("aria-label", `${s.label}${q ? ", " + Q[q].name : ""}${p ? `, taso ${fmtN(p.l)}, muutos ${fmtN(p.c)}` : ""}`);
       b.innerHTML = `<span class="nm" title="${s.label}">${s.list || s.label}${s.invert ? ` <span class="inv" title="Käännetty sarja: nousu näkyy negatiivisena">käänt.</span>` : ""}${out ? `<sup title="Ei mukana kokonaisindikaattorissa">*</sup>` : ""}${s.comp ? compCnt() : dotFor(seenD(s), "Uusi havainto")}</span>` +
-        strip(s) + (KOKEILU && q ? `<span class="phn">${Q[q].short}</span>` : "");
-      b.onclick = () => { if (fly) { flySet(null); flyQuiet = Date.now() + 700; } s.comp ? select(s.id) : pick(s.id); };
+        strip(s);
+      b.onclick = () => { if (fly && b.closest(".gbody.fly")) { flyPin = true; flyKeep = s.id; }   // valikko pysyy auki: useamman sarjan valinta peräkkäin
+        else if (fly) { flySet(null); flyQuiet = Date.now() + 700; }
+        s.comp ? select(s.id) : pick(s.id); };
       b.onmouseenter = () => hlPoints([s.id]); b.onmouseleave = () => hlPoints([]);
       return b;
     };
@@ -2121,7 +2123,8 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
         h.title = "Näytä ryhmän sarjat"; h.setAttribute("aria-haspopup", "true"); h.insertAdjacentHTML("beforeend", `<span class="garr" aria-hidden="true"></span>`); if (gq) h.style.setProperty("--fc", qcol(gq)); h.setAttribute("aria-expanded", flyG === g);
         const body = document.createElement("div"); body.className = "gbody fly"; body.setAttribute("role", "group"); body.setAttribute("aria-label", g);
         if (all.length > 1) { const a = document.createElement("button"); a.type = "button"; a.className = "ind gall"; a.setAttribute("aria-pressed", fullG.includes(g));
-          a.innerHTML = `<span class="nm">Koko ryhmä</span>`; a.onclick = () => { flySet(null); flyQuiet = Date.now() + 700; openG.clear(); picked.clear(); all.forEach(x => picked.add(x.id)); sel = "g:" + g; setTab("ts"); update(); };
+          a.dataset.id = "_all"; a.innerHTML = `<span class="nm">Koko ryhmä</span>`; a.onclick = () => { flyPin = true; flyKeep = "_all"; openG.clear();   // valinta päälle tai pois, valikko pysyy auki
+            if (fullG.includes(g)) { all.forEach(x => picked.delete(x.id)); sel = [...picked].pop() || null; } else { picked.clear(); all.forEach(x => picked.add(x.id)); sel = "g:" + g; setTab("ts"); } update(); };
           a.onmouseenter = () => hlPoints(all.map(x => x.id)); a.onmouseleave = () => hlPoints([]); body.appendChild(a); }
         mem.forEach(s => body.appendChild(mk(s))); box.appendChild(body);
         const items = () => [...body.querySelectorAll("button")], flyFocus = () => { void body.offsetWidth; items()[0].focus(); };
@@ -2132,17 +2135,18 @@ html.luonnos #list .gsel button .x { color: var(--muted); }
         body.onkeydown = e => { const it = items(), k = it.indexOf(document.activeElement);
           if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); it[(k + (e.key === "ArrowDown" ? 1 : it.length - 1)) % it.length].focus(); }
           else if (e.key === "Escape") { e.preventDefault(); flySet(null); h.focus(); } };
-        box.addEventListener("focusout", e => { if (flyG === g && !box.contains(e.relatedTarget)) flySet(null); });
+        box.addEventListener("focusout", e => { if (e.relatedTarget && flyG === g && !box.contains(e.relatedTarget)) flySet(null); });   // ilman kohdetta (uudelleenpiirto) ei suljeta
         const P = all.filter(x => picked.has(x.id));
         if (P.length && !fullG.includes(g)) { const c = document.createElement("div"); c.className = "gsel";   // valinta näkyvissä ryhmän alla
           P.forEach(x => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `${escH(x.list || x.label)}<span class="x" aria-hidden="true">✕</span>`;
             b.setAttribute("aria-label", `Poista valinta: ${x.list || x.label}`); b.onclick = () => pick(x.id); c.appendChild(b); });
           box.appendChild(c); }
-        if (flyG === g) box.classList.add("fon");
+        if (flyG === g) { box.classList.add("fon"); body.classList.add("pysy"); }   // jo auki: ei avausliikettä uudelleenpiirrossa
       }
       if (open) { const body = document.createElement("div"); body.className = "gbody"; mem.forEach(s => body.appendChild(mk(s))); box.appendChild(body); }
       list.appendChild(box);
     });
+    if (flyKeep) { const f = list.querySelector(`.grp.fon .gbody.fly [data-id="${flyKeep}"]`); flyKeep = null; if (f) f.focus({ preventScroll: true }); }
     if (!list.children.length) list.insertAdjacentHTML("beforeend", `<div class="empty">Ei indikaattoreita vaiheessa ${Q[qf].name.toLowerCase()}.</div>`);
     const pa = set.periods[k0], pb = set.periods[idx];
     const span = `${fmtP(pa)}–${fmtP(pb)}`;
