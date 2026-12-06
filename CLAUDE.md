@@ -11,7 +11,7 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 - `.github/workflows/update.yml`: täysajo tai pikajulkaisu. `valvonta.yml`: issue, jos julkaistu data on yli 26 h vanha.
 
 ## Komennot
-- Muutokset pushataan suoraan mainiin (ei erillisiä haaroja eikä PR:iä). Push ei julkaise sivua: julkaisu pikajulkaisulla tai täysajolla (alla).
+- Muutokset pushataan suoraan mainiin (ei erillisiä haaroja eikä PR:iä). Push ei julkaise sivua: julkaisu pikajulkaisulla tai täysajolla (alla). Pelkät `?luonnos`-muutokset julkaistaan pikajulkaisulla heti pushin jälkeen kysymättä.
 - Paikallinen sivu julkaistulla datalla:
   `curl -s https://suhdannetilanne.fi/clock.json -o /tmp/r/clock.json && python3 tools/kokoa_sivu.py clock_template.html /tmp/r/clock.json /tmp/r/index.html`, sitten `python3 -m http.server` hakemistossa `/tmp/r`.
 - Testit: `node tests/smoke.js <html>` (estää julkaisun, jos sivu on rikki) ja `node tests/visual.js` (kiinteä aineisto `tests/visual/fixture.json.gz`). Tarkoituksellisen muutoksen jälkeen `node tests/visual.js --update`.
