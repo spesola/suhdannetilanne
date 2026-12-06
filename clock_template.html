@@ -1174,7 +1174,7 @@ html.luonnos .topbar .sets { margin-left: 0; }
 .hkb { flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
 .hkb svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 .hkp:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); } .hk.on .hkp:hover { background: var(--surface); }
-.hkb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hkb:focus-visible { outline: none; } .hk:not(.on) .hkp:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }   /* kohdistusrengas pillerin muotoisena */
 .hki { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 0.9rem; padding: 0 4px 0 0; opacity: 0; pointer-events: none; transition: opacity var(--t-s) ease; }
 .hk.on .hki { opacity: 1; pointer-events: auto; transition-delay: .08s; }
 .hki::placeholder { color: var(--muted); }
@@ -1195,6 +1195,11 @@ html.luonnos .topbar .sets { margin-left: 0; }
   html.luonnos .hk.on .hkp { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: 12px; width: auto; z-index: 71; }
   html.luonnos .hk .hkr { left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); top: 56px; translate: none; width: auto; max-width: none; }
   html.luonnos .hkk { display: none; } html.luonnos .topbar.hkon .brandw { visibility: hidden; } }   /* kenttä peittää nimen: nimi piiloon, ettei logon kulma pilkistä */
+@media (min-width: 1100px) { html.luonnos .hk:not(.on) .hkp { width: 168px; cursor: text; } html.luonnos .hk:not(.on) :is(.hki, .hkk) { opacity: 1; }   /* leveällä kiinni pilleri: Hae ja pikanäppäin */
+  :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkp { background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.32); }
+  :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkp:hover { background: rgba(255,255,255,.16); }
+  :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hki::placeholder { color: rgba(255,255,255,.8); }
+  :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkk { color: rgba(255,255,255,.72); border-color: rgba(255,255,255,.35); } }
 @media (min-width: 1280px) { html.luonnos .hk { position: absolute; left: 50%; top: 50%; translate: -50% -50%; flex: none; margin: 0; }   /* leveällä tarkalleen keskellä; auki 280 px mahtuu välilehtien ja nimen väliin */
   html.luonnos .topbar .sets { margin-left: auto; } html.luonnos .hk.on .hkp { width: 280px; } }
 @media (prefers-reduced-motion: reduce) { .hkp, .hki, .hkk { transition: none; } .hkr { animation: none; } }
@@ -4103,10 +4108,11 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
     const bar = document.querySelector(".topbar"), bw = bar && bar.querySelector(".brandw"); if (!bw) return;
     const w = document.createElement("div"); w.className = "hk"; w.setAttribute("role", "search");
     w.innerHTML = `<div class="hkp"><button type="button" class="hkb" aria-label="Hae (Ctrl+K)" title="Hae"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg></button>` +
-      `<input type="text" class="hki" placeholder="Hae kuviota tai sarjaa" autocomplete="off" spellcheck="false" tabindex="-1" role="combobox" aria-expanded="false" aria-controls="hkList" aria-autocomplete="list" aria-label="Hae kuviota tai sarjaa">` +
-      `<kbd class="hkk" aria-hidden="true">Esc</kbd></div><div class="hkr" id="hkList" role="listbox" aria-label="Hakutulokset" hidden></div>`;
+      `<input type="text" class="hki" placeholder="Hae" autocomplete="off" spellcheck="false" tabindex="-1" role="combobox" aria-expanded="false" aria-controls="hkList" aria-autocomplete="list" aria-label="Hae kuviota tai sarjaa">` +
+      `<kbd class="hkk" aria-hidden="true"></kbd></div><div class="hkr" id="hkList" role="listbox" aria-label="Hakutulokset" hidden></div>`;
     bw.after(w);
-    const btn = w.querySelector(".hkb"), inp = w.querySelector(".hki"), res = w.querySelector(".hkr");
+    const btn = w.querySelector(".hkb"), inp = w.querySelector(".hki"), res = w.querySelector(".hkr"), kbd = w.querySelector(".hkk"), pill = w.querySelector(".hkp");
+    const KEY = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K", txt = on => { inp.placeholder = on ? "Hae kuviota tai sarjaa" : "Hae"; kbd.textContent = on ? "Esc" : KEY; }; txt(false);   // kiinni: pilleri "Hae" ja pikanäppäin
     const nz = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");   // ä = a: haku toimii ilman ääkkösiä
     let IX = null, hits = [], act = -1;
     const build = () => { const out = [], seen = new Set(), add = (t, sub, h, kw) => { if (!t || seen.has(h + "|" + t)) return; seen.add(h + "|" + t); out.push({ t, sub, h, n: nz(t), ns: nz(sub) + " " + nz(kw).replace(/_/g, " ") }); };   // kw: rivin tunnus hakusanaksi (esim. asuntohinnat)
@@ -4142,10 +4148,10 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         res.innerHTML = hits.length ? hits.map((e, k) => `<div class="hko" id="hko${k}" role="option" aria-selected="false"><span class="t">${mark(e.t, q)}</span><span class="s">${escH(e.sub)}</span></div>`).join("") : `<p class="hkh">Ei osumia.</p>`;
         res.querySelectorAll(".hko").forEach((o, k) => { o.onmousemove = () => { if (act !== k) setAct(k); }; o.onmousedown = e => e.preventDefault(); o.onclick = () => choose(k); }); }
       res.hidden = false; inp.setAttribute("aria-expanded", "true"); setAct(hits.length ? 0 : -1); };
-    const open = () => { if (w.classList.contains("on")) return inp.focus(); if (!IX) IX = build(); w.classList.add("on"); bar.classList.add("hkon"); inp.tabIndex = 0; btn.tabIndex = -1; inp.focus({ preventScroll: true }); draw(); };
-    const close = (keep) => { w.classList.remove("on"); bar.classList.remove("hkon"); res.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.value = ""; inp.tabIndex = -1; btn.tabIndex = 0; if (keep) btn.focus({ preventScroll: true }); };
+    const open = () => { if (w.classList.contains("on")) return inp.focus(); if (!IX) IX = build(); w.classList.add("on"); bar.classList.add("hkon"); txt(true); inp.tabIndex = 0; btn.tabIndex = -1; inp.focus({ preventScroll: true }); draw(); };
+    const close = (keep) => { w.classList.remove("on"); bar.classList.remove("hkon"); txt(false); res.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.value = ""; inp.tabIndex = -1; btn.tabIndex = 0; if (keep) btn.focus({ preventScroll: true }); };
     const choose = k => { const e = hits[k]; if (!e) return; close(false); inp.blur(); goTo(e.h); };
-    btn.onclick = open;
+    btn.onclick = open; pill.addEventListener("click", e => { if (!w.classList.contains("on") && e.target !== btn && !btn.contains(e.target)) open(); });   // koko pilleri avaa
     inp.oninput = draw;
     inp.onkeydown = e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (hits.length) setAct((act + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length); }
       else if (e.key === "Enter") { e.preventDefault(); choose(act); } else if (e.key === "Escape") { e.preventDefault(); close(true); } };
