@@ -249,7 +249,7 @@ body { font-variant-numeric: tabular-nums; background: var(--bg); min-height: 10
 .hero.wvon .ubox { position: absolute; top: 4px; right: 0; width: 250px; max-width: 250px; }
 /* luonnos: pelkistetty julkaisuaikajana; yksi fonttikoko, ei pisteitä eikä jaksosaraketta */
 .ubl.ubm { padding: 0; } .ubl.ubm::before, .ubl.ubm > li::before { display: none; }
-.ubl.ubm .ubr .dn { min-width: 0; text-align: left; }   /* luonnos: pelkkä päivämäärä vasemmalle tasattuna */
+.ubl.ubm .ubr .dn { min-width: 0; text-align: left; }   /* pelkkä päivämäärä vasemmalle tasattuna */
 .ubl.ubm .ubr { grid-template-columns: 3.6em minmax(0, 1fr) auto; gap: 8px; padding: 0; font-size: 0.75rem; line-height: 1.6; }
 .ubhb { font-family: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; align-self: flex-start; } .ubhb:hover { color: var(--fg); }
 .ubl.ubm .ubr .d { font-size: inherit; }
@@ -303,10 +303,10 @@ body.bwv #topSec { margin-top: 14px; }   /* kartta hieman alemmas taivaan alta *
 .wv .wvq.dim { opacity: .18; } .wv .wvq.st.dim { opacity: .1; }
 :root[data-theme="vapor"] .wv .wvq.dim, :root[data-theme="vapor"] .wv.hlon .wvq:not(.hl) { opacity: .42; } :root[data-theme="vapor"] .wv .wvq.st.dim { opacity: .28; }   /* tummalla taustalla himmennetyt neliöt jäävät näkyviin */
 .wv .wvt { fill: var(--sun); }
-html.luonnos .wv .wvt { fill-opacity: 0; }   /* ?luonnos: jälki janana; pisteet näkymättöminä vihjettä varten */
+html:root .wv .wvt { fill-opacity: 0; }   /* jälki janana; pisteet näkymättöminä vihjettä varten */
 .wv .wvtl { pointer-events: none; } .wv .wvtl > path { fill: none; stroke-linecap: butt; stroke-linejoin: round; vector-effect: non-scaling-stroke; }   /* portaat jatkuvat saumattomasti */
 .wv.anim .wvtl { animation: wvIn .6s ease both; animation-delay: 300ms; }
-html.luonnos .wvx .phn i.wl-tr { width: 18px; height: 2px; border-radius: 1px; box-shadow: none; margin-right: 6px; vertical-align: 3px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sun) 80%, #fff)); }
+html:root .wvx .phn i.wl-tr { width: 18px; height: 2px; border-radius: 1px; box-shadow: none; margin-right: 6px; vertical-align: 3px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--sun) 80%, #fff)); }
  .wv .wvq.hl > rect:first-child { stroke: var(--fg); stroke-width: 2px; vector-effect: non-scaling-stroke; } .wv.hlon .wvq:not(.hl) { opacity: .25; }   /* kytketty korostus kartan ja luettelon kanssa */
 .pgsky { position: absolute; left: 0; right: 0; top: 0; height: 300px; z-index: -1; pointer-events: none; opacity: .75; background: linear-gradient(var(--wvA), var(--wvB) 55%, var(--wvC));
   -webkit-mask: linear-gradient(transparent 30px, #000 90px, #000 40%, transparent); mask: linear-gradient(transparent 30px, #000 90px, #000 40%, transparent); }   /* muilla välilehdillä hento vaiheen taivas */
@@ -755,20 +755,20 @@ dialog.updd .zbar button:hover::before, dialog.updd .zbar button:hover::after { 
 .updd .updg .ui span:last-child { font-size: 0.76rem; }
 .updd .updg .ui .pm { color: var(--muted); font-family: inherit; font-size: inherit; }
 .updd .updg .ui .tm { color: var(--accent); }
-/* ?luonnos: julkaisu-, muutos- ja infoikkunat tummina kuten hakuikkuna */
-html.luonnos dialog.updd, html.luonnos dialog.infod { --bg: rgba(23, 25, 34, .86); --plot: transparent; --fg: #eceef4; --muted: #8e94a6; --line: rgba(255, 255, 255, .1); --grid: rgba(255, 255, 255, .07); --rule: rgba(255, 255, 255, .22); --pt: #c9cede; --accent: #a9bde3;
+/* julkaisu-, muutos- ja infoikkunat tummina kuten hakuikkuna */
+html:root dialog.updd, html:root dialog.infod { --bg: rgba(23, 25, 34, .86); --plot: transparent; --fg: #eceef4; --muted: #8e94a6; --line: rgba(255, 255, 255, .1); --grid: rgba(255, 255, 255, .07); --rule: rgba(255, 255, 255, .22); --pt: #c9cede; --accent: #a9bde3;
   border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; box-shadow: 0 30px 80px -20px rgba(5, 6, 12, .7), inset 0 1px 0 rgba(255, 255, 255, .06);
   -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3); }
-html.luonnos dialog.updd::backdrop, html.luonnos dialog.infod::backdrop { background: rgba(14, 16, 24, .38); -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1); }
-html.luonnos dialog.infod { scrollbar-width: thin; } html.luonnos .updd .updg > section, html.luonnos dialog.infod { scrollbar-color: rgba(255, 255, 255, .18) transparent; }
+html:root dialog.updd::backdrop, html:root dialog.infod::backdrop { background: rgba(14, 16, 24, .38); -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1); }
+html:root dialog.infod { scrollbar-width: thin; } html:root .updd .updg > section, html:root dialog.infod { scrollbar-color: rgba(255, 255, 255, .18) transparent; }
 /* infoikkunan sulkeminen ×-merkillä kuten julkaisuikkunassa; pysyy oikeassa yläkulmassa vieritettäessä */
-html.luonnos dialog.infod .zbar { position: sticky; top: 0; z-index: 2; height: 0; margin: 0; }
-html.luonnos dialog.infod .zbar button { position: relative; top: -4px; right: -8px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; font-size: 0; background: none; }
-html.luonnos dialog.infod .zbar button::before, html.luonnos dialog.infod .zbar button::after { content: ""; position: absolute; left: 8px; top: 14px; width: 14px; height: 1.5px; background: var(--muted); transform: rotate(45deg); }
-html.luonnos dialog.infod .zbar button::after { transform: rotate(-45deg); }
-html.luonnos dialog.infod .zbar button:hover { background: rgba(255, 255, 255, .08); } html.luonnos dialog.infod .zbar button:hover::before, html.luonnos dialog.infod .zbar button:hover::after { background: var(--fg); }
-html.luonnos dialog.infod h2 { padding-right: 36px; }
-html.luonnos .utabs button { white-space: nowrap; } @media (max-width: 420px) { html.luonnos .utabs { gap: 16px; } html.luonnos .utabs button { font-size: 0.88rem; } }   /* välilehtien nimet yhdelle riville */
+html:root dialog.infod .zbar { position: sticky; top: 0; z-index: 2; height: 0; margin: 0; }
+html:root dialog.infod .zbar button { position: relative; top: -4px; right: -8px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 6px; font-size: 0; background: none; }
+html:root dialog.infod .zbar button::before, html:root dialog.infod .zbar button::after { content: ""; position: absolute; left: 8px; top: 14px; width: 14px; height: 1.5px; background: var(--muted); transform: rotate(45deg); }
+html:root dialog.infod .zbar button::after { transform: rotate(-45deg); }
+html:root dialog.infod .zbar button:hover { background: rgba(255, 255, 255, .08); } html:root dialog.infod .zbar button:hover::before, html:root dialog.infod .zbar button:hover::after { background: var(--fg); }
+html:root dialog.infod h2 { padding-right: 36px; }
+html:root .utabs button { white-space: nowrap; } @media (max-width: 420px) { html:root .utabs { gap: 16px; } html:root .utabs button { font-size: 0.88rem; } }   /* välilehtien nimet yhdelle riville */
 .updg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; padding: 0 4px 6px; }
 @media (max-width: 700px) { .updg { grid-template-columns: minmax(0, 1fr); } }
 .updg .ud { font-size: 0.78rem; color: var(--muted); margin: 14px 0 2px; }
@@ -1147,30 +1147,30 @@ html.maisema:not([data-theme="vapor"]) .wv .wvsun.sp-turn { --sun: #ee5533; } ht
 html.maisema .hero.wvon .phx.wvx > .phl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }   /* minimalistinen etusivu: tunniste vain ruudunlukijalle */
 html.maisema .hero.wvon .phx.wvx > .phb b { font-size: 2.65rem; } @media (max-width: 560px) { html.maisema .hero.wvon .phx.wvx > .phb b { font-size: 2.125rem; } }   /* vaiheen nimi 15 % pienempi */
 html.maisema .hero.wvon .phl::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 1px 0; border-radius: 50%; vertical-align: middle; background: var(--phc, var(--accent)); box-shadow: 0 0 0 2px rgba(255,255,255,.85); }
-/* ?luonnos: lasimainen vaiheen nimi, maiseman syväterävyys (kaukaiset kummut sumeina, lähimmät terävinä) ja sumea tausta avautuvien ikkunoiden takana (hahmotelma) */
-html.luonnos.maisema .wvsky > .maa > :is(.m1, .mb, .m2) { left: -12px; right: -12px; } html.luonnos.maisema .wvsky > .maa > .m1 { filter: blur(3.4px); } html.luonnos.maisema .wvsky > .maa > .mb { filter: blur(2.2px); } html.luonnos.maisema .wvsky > .maa > .m2 { filter: blur(1.2px); } html.luonnos.maisema .wvsky > .maa > .m3 { filter: blur(.5px); }   /* sumeat kerrokset reunojen yli: sumennus ei vaalenna reunoja */   /* maa piirretään kerran: sumennus ei maksa animaation aikana */
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m1 { --hz: color-mix(in oklch, var(--k3), var(--k4) 45%); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V12H1440V120Z' fill='%23000'/%3E%3C/svg%3E"); filter: none; background-blend-mode: normal;   /* ?luonnos: ylin maakaistale kapeana merenä: taivaan horisonttisävy (vrt. taivaan liukuma: k3 78 %:ssa, k4 80 px horisontin alla), hieman tummempana: horisontti erottuu sävyerosta (ei erillistä viivaa) */
+/* lasimainen vaiheen nimi, maiseman syväterävyys (kaukaiset kummut sumeina, lähimmät terävinä) ja sumea tausta avautuvien ikkunoiden takana (hahmotelma) */
+html:root.maisema .wvsky > .maa > :is(.m1, .mb, .m2) { left: -12px; right: -12px; } html:root.maisema .wvsky > .maa > .m1 { filter: blur(3.4px); } html:root.maisema .wvsky > .maa > .mb { filter: blur(2.2px); } html:root.maisema .wvsky > .maa > .m2 { filter: blur(1.2px); } html:root.maisema .wvsky > .maa > .m3 { filter: blur(.5px); }   /* sumeat kerrokset reunojen yli: sumennus ei vaalenna reunoja */   /* maa piirretään kerran: sumennus ei maksa animaation aikana */
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m1 { --hz: color-mix(in oklch, var(--k3), var(--k4) 45%); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V12H1440V120Z' fill='%23000'/%3E%3C/svg%3E"); filter: none; background-blend-mode: normal;   /* ylin maakaistale kapeana merenä: taivaan horisonttisävy (vrt. taivaan liukuma: k3 78 %:ssa, k4 80 px horisontin alla), hieman tummempana: horisontti erottuu sävyerosta (ei erillistä viivaa) */
   background: linear-gradient(color-mix(in oklab, var(--hz), #3a3450 7%) 12px, color-mix(in oklab, var(--hz), #3a3450 14%) 40px); }
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .mb { top: 5%; } @media (max-width: 699px) { html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .mb { top: 8px; } }   /* mäet lähemmäs horisonttia: merta vain kapea kaistale */
-html.luonnos:not([data-theme="vapor"]) .pgsky.wp-turn { --g1: #7468a6; --g2: #d8a3a4; --g3: #fae6d8; }   /* ?luonnos: hidastumisen alasivujen taivas laventelista lämpimään hehkuun kuten etusivulla; valkoinen teksti erottuu (kontrasti 4,9:1, persikalla 2,4:1) */
-/* ?luonnos: ilmaperspektiivi hämärässä. Päivällä mäet vihreinä kuten ennen; illan ja yön mukana (--yo) kaukaiset mäet sulautuvat taivaan horisonttisävyyn ja lähimmät tummuvat */
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa { --hz2: color-mix(in oklab, var(--k4), var(--k2) 35%); }
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .mb { background-color: color-mix(in oklab, color-mix(in oklab, color-mix(in oklab, #a1b593, #8fc074 calc(var(--gv, 0) * 60%)), var(--hz2) clamp(0%, calc(30% + var(--yo) * 1.5), 85%)), #2a2136 min(calc(var(--yo) * .9), 88%)); }
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m2 { background-color: color-mix(in oklab, color-mix(in oklab, color-mix(in oklab, #86a07f, #6eab5e calc(var(--gv, 0) * 60%)), var(--hz2) clamp(0%, calc(16% + var(--yo) * 1.15), 70%)), #2a2136 min(calc(var(--yo) * 1.6), 88%)); }
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m3 { background-color: color-mix(in oklab, color-mix(in oklab, color-mix(in oklab, #5a7a5c, #4a8a4e calc(var(--gv, 0) * 60%)), var(--hz2) clamp(0%, calc(12% + var(--yo) * .6), 45%)), #2a2136 min(calc(var(--yo) * 2.2), 88%)); }
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m4 { background-color: color-mix(in oklab, color-mix(in oklab, #3c5a44, #386e40 calc(var(--gv, 0) * 60%)), #2a2136 min(calc(var(--yo) * 2.2), 88%)); }
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m5 { background-color: color-mix(in oklab, color-mix(in oklab, #3a5843, #31623b calc(var(--gv, 0) * 60%)), #2a2136 min(calc(var(--yo) * 2.4), 90%)); }
-/* ?luonnos: vaihtelevammat mäet (kullakin kerroksella oma rytmi: kaukana loivat harjanteet, keskellä pyöreä kumpu, lähimpänä nousu oikealla) */
-html.luonnos.maisema .wvsky > .maa > .mb { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V46C130 34 250 20 390 24S620 50 780 46S1030 14 1200 18S1380 40 1440 38V120Z' fill='%23000'/%3E%3C/svg%3E"); }
-html.luonnos.maisema .wvsky > .maa > .m2 { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V62C150 56 270 26 440 22S690 50 860 64S1120 52 1270 42S1400 48 1440 52V120Z' fill='%23000'/%3E%3C/svg%3E"); }
-html.luonnos.maisema .wvsky > .maa > .m3 { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V90C200 82 400 72 600 78S900 94 1060 78S1300 34 1440 38V120Z' fill='%23000'/%3E%3C/svg%3E"); }
-/* ?luonnos: usva horisontissa: meren yläreuna pehmeänä ja kaukaisten harjanteiden yläosa taivaan sävyssä */
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m1 { background: linear-gradient(var(--hz) 12px, color-mix(in oklab, var(--hz), #3a3450 14%) 52px); filter: blur(1px); }   /* peittävä: läpinäkyvä yläreuna paljasti taivaan horisonttiliukuman kaistaleena; reuna pehmenee taivaan sävystä alkavalla liukumalla */
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > :is(.mb, .m2)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(color-mix(in oklab, var(--hz2) var(--usva, 55%), transparent), transparent 46px); }
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m2::after { --usva: 28%; }
-/* ?luonnos: viimeistely. Yhteiset liikemuuttujat, välilehden vaihto yhtenä liikkeenä (View Transitions), maiseman syvyys vierittäessä, isommat tunnusluvut, kortiton suhdannekartta */
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .mb { top: 5%; } @media (max-width: 699px) { html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .mb { top: 8px; } }   /* mäet lähemmäs horisonttia: merta vain kapea kaistale */
+html:root:not([data-theme="vapor"]) .pgsky.wp-turn { --g1: #7468a6; --g2: #d8a3a4; --g3: #fae6d8; }   /* hidastumisen alasivujen taivas laventelista lämpimään hehkuun kuten etusivulla; valkoinen teksti erottuu (kontrasti 4,9:1, persikalla 2,4:1) */
+/* ilmaperspektiivi hämärässä. Päivällä mäet vihreinä kuten ennen; illan ja yön mukana (--yo) kaukaiset mäet sulautuvat taivaan horisonttisävyyn ja lähimmät tummuvat */
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa { --hz2: color-mix(in oklab, var(--k4), var(--k2) 35%); }
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .mb { background-color: color-mix(in oklab, color-mix(in oklab, color-mix(in oklab, #a1b593, #8fc074 calc(var(--gv, 0) * 60%)), var(--hz2) clamp(0%, calc(30% + var(--yo) * 1.5), 85%)), #2a2136 min(calc(var(--yo) * .9), 88%)); }
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m2 { background-color: color-mix(in oklab, color-mix(in oklab, color-mix(in oklab, #86a07f, #6eab5e calc(var(--gv, 0) * 60%)), var(--hz2) clamp(0%, calc(16% + var(--yo) * 1.15), 70%)), #2a2136 min(calc(var(--yo) * 1.6), 88%)); }
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m3 { background-color: color-mix(in oklab, color-mix(in oklab, color-mix(in oklab, #5a7a5c, #4a8a4e calc(var(--gv, 0) * 60%)), var(--hz2) clamp(0%, calc(12% + var(--yo) * .6), 45%)), #2a2136 min(calc(var(--yo) * 2.2), 88%)); }
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m4 { background-color: color-mix(in oklab, color-mix(in oklab, #3c5a44, #386e40 calc(var(--gv, 0) * 60%)), #2a2136 min(calc(var(--yo) * 2.2), 88%)); }
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m5 { background-color: color-mix(in oklab, color-mix(in oklab, #3a5843, #31623b calc(var(--gv, 0) * 60%)), #2a2136 min(calc(var(--yo) * 2.4), 90%)); }
+/* vaihtelevammat mäet (kullakin kerroksella oma rytmi: kaukana loivat harjanteet, keskellä pyöreä kumpu, lähimpänä nousu oikealla) */
+html:root.maisema .wvsky > .maa > .mb { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V46C130 34 250 20 390 24S620 50 780 46S1030 14 1200 18S1380 40 1440 38V120Z' fill='%23000'/%3E%3C/svg%3E"); }
+html:root.maisema .wvsky > .maa > .m2 { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V62C150 56 270 26 440 22S690 50 860 64S1120 52 1270 42S1400 48 1440 52V120Z' fill='%23000'/%3E%3C/svg%3E"); }
+html:root.maisema .wvsky > .maa > .m3 { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath d='M0 120V90C200 82 400 72 600 78S900 94 1060 78S1300 34 1440 38V120Z' fill='%23000'/%3E%3C/svg%3E"); }
+/* usva horisontissa: meren yläreuna pehmeänä ja kaukaisten harjanteiden yläosa taivaan sävyssä */
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m1 { background: linear-gradient(var(--hz) 12px, color-mix(in oklab, var(--hz), #3a3450 14%) 52px); filter: blur(1px); }   /* peittävä: läpinäkyvä yläreuna paljasti taivaan horisonttiliukuman kaistaleena; reuna pehmenee taivaan sävystä alkavalla liukumalla */
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > :is(.mb, .m2)::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(color-mix(in oklab, var(--hz2) var(--usva, 55%), transparent), transparent 46px); }
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa > .m2::after { --usva: 28%; }
+/* viimeistely. Yhteiset liikemuuttujat, välilehden vaihto yhtenä liikkeenä (View Transitions), maiseman syvyys vierittäessä, isommat tunnusluvut, kortiton suhdannekartta */
 :root { --e-out: cubic-bezier(.2, .7, .3, 1); --e-io: cubic-bezier(.45, 0, .25, 1); --t-s: .15s; --t-m: .32s; --t-l: .5s; }
-html.luonnos .zoom[open] { animation-timing-function: var(--e-out); } html.luonnos .wipe.go { transition-timing-function: var(--e-out); } html.luonnos .sul.mv { transition-timing-function: var(--e-out); } html.luonnos .topbar::after { animation-timing-function: var(--e-out); }
+html:root .zoom[open] { animation-timing-function: var(--e-out); } html:root .wipe.go { transition-timing-function: var(--e-out); } html:root .sul.mv { transition-timing-function: var(--e-out); } html:root .topbar::after { animation-timing-function: var(--e-out); }
 html.vtx .topbar { view-transition-name: ylapalkki; } html.vtx main { view-transition-name: sisalto; }   /* nimet vain siirtymän ajaksi: nimetty elementti estäisi yläpalkin lasisumennuksen (backdrop root) */
 html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky { view-transition-name: taivas; }   /* etusivun maisema ja aihesivun taivasnauha ovat sama elementti siirtymässä */
 ::view-transition-group(*) { animation-duration: var(--t-l); animation-timing-function: var(--e-io); }
@@ -1182,61 +1182,32 @@ html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky { view-tr
 @keyframes vtOut { to { opacity: 0; } } @keyframes vtIn { from { opacity: 0; transform: translateY(10px); } }
 @keyframes syv { to { transform: translateY(var(--py, 0px)); } }
 @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {   /* lähimmät kerrokset nousevat vierittäessä nopeammin kuin kaukaiset: syvyys ilman JavaScriptiä */
-  html.luonnos.maisema .hero.wvon > .wvsky > .maa > :is(.m2, .m3, .m4, .m5) { bottom: -140px; animation: syv linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }   /* jatke alas: nouseva kerros ei paljasta reunaa */
-  html.luonnos.maisema .hero.wvon > .wvsky > .maa > .m2 { --py: -14px; } html.luonnos.maisema .hero.wvon > .wvsky > .maa > .m3 { --py: -34px; }
-  html.luonnos.maisema .hero.wvon > .wvsky > .maa > .m4 { --py: -60px; } html.luonnos.maisema .hero.wvon > .wvsky > .maa > .m5 { --py: -100px; }
-  html.luonnos.maisema .hero.wvon > .wvsky > .pil { --py: 50px; animation: syv linear both; animation-timeline: scroll(root); animation-range: 0 100vh; } } }   /* pilvet jäävät jälkeen */
-html.luonnos .kpiv { font-size: 2.125rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 12px; }
-html.luonnos .kpiv .ku { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; margin-left: 4px; }
-@media (max-width: 860px) { html.luonnos .kpiv { font-size: 1.625rem; } }
-html.luonnos #topSec > .card:first-child { border-color: color-mix(in srgb, var(--phc, var(--fg)) 16%, color-mix(in srgb, var(--fg) 7%, transparent));   /* kortti kuten ennen, hiotumpana: reuna vaiheen sävyssä */
+  html:root.maisema .hero.wvon > .wvsky > .maa > :is(.m2, .m3, .m4, .m5) { bottom: -140px; animation: syv linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }   /* jatke alas: nouseva kerros ei paljasta reunaa */
+  html:root.maisema .hero.wvon > .wvsky > .maa > .m2 { --py: -14px; } html:root.maisema .hero.wvon > .wvsky > .maa > .m3 { --py: -34px; }
+  html:root.maisema .hero.wvon > .wvsky > .maa > .m4 { --py: -60px; } html:root.maisema .hero.wvon > .wvsky > .maa > .m5 { --py: -100px; }
+  html:root.maisema .hero.wvon > .wvsky > .pil { --py: 50px; animation: syv linear both; animation-timeline: scroll(root); animation-range: 0 100vh; } } }   /* pilvet jäävät jälkeen */
+html:root .kpiv { font-size: 2.125rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 12px; }
+html:root .kpiv .ku { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; margin-left: 4px; }
+@media (max-width: 860px) { html:root .kpiv { font-size: 1.625rem; } }
+html:root #topSec > .card:first-child { border-color: color-mix(in srgb, var(--phc, var(--fg)) 16%, color-mix(in srgb, var(--fg) 7%, transparent));   /* kortti kuten ennen, hiotumpana: reuna vaiheen sävyssä */
   background: linear-gradient(color-mix(in srgb, var(--phc, var(--fg)) 6%, var(--surface)), var(--surface) 160px);   /* vaiheen väri hennosti yläreunassa */
   box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 2px rgba(20,25,40,.05), 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 10%, transparent),
     0 8px 24px -6px color-mix(in srgb, var(--phc, var(--fg)) 22%, transparent), 0 28px 70px -18px color-mix(in srgb, var(--phc, var(--fg)) 30%, transparent); }   /* lähivarjo ja kaksikerroksinen hehku: syvyys ilman sameaa reunaa */
-:root[data-theme="vapor"].luonnos #topSec > .card:first-child { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 16%, transparent), 0 10px 40px -8px color-mix(in srgb, var(--phc, var(--fg)) 28%, transparent); }
-/* ?luonnos: välilehdet yläpalkin keskellä, hakuikoni oikeassa reunassa. Ikoni laajenee vasemmalle kentäksi; tulokset paneelissa kentän alla. Valikkonappi pois (päivitys ja julkaisut alatunnisteessa) */
-html.luonnos .topbar .smw { display: none; }
-.hk { display: none; }
-html.luonnos .hk { display: flex; align-self: center; position: relative; }
-.hkp { position: relative; display: flex; align-items: center; width: 36px; max-width: 100%; height: 36px; border-radius: 18px; border: 1px solid var(--line); background: transparent; color: var(--fg);
-  transition: width var(--t-m) var(--e-out), background-color var(--t-m), border-color var(--t-m), box-shadow var(--t-m); }
-.hk.on .hkp { width: 380px; background: var(--surface); border-color: color-mix(in srgb, var(--fg) 16%, transparent); box-shadow: 0 6px 22px -10px rgba(20, 25, 40, .28); }
+:root[data-theme="vapor"]:root #topSec > .card:first-child { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 16%, transparent), 0 10px 40px -8px color-mix(in srgb, var(--phc, var(--fg)) 28%, transparent); }
+/* yläpalkki: välilehdet keskellä, hakuikoni oikeassa reunassa avaa hakuikkunan. Valikkonappi pois (päivitys ja julkaisut alatunnisteessa) */
+html:root .topbar .smw { display: none; }
+.hk { display: flex; align-self: center; position: relative; }
+.hkp { position: relative; display: flex; align-items: center; width: 36px; height: 36px; border-radius: 18px; border: 1px solid var(--line); background: transparent; color: var(--fg); transition: background-color var(--t-m), border-color var(--t-m); }
 .hkb { flex: none; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
 .hkb svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
-.hkp:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); } .hk.on .hkp:hover { background: var(--surface); }
-.hkb:focus-visible { outline: none; } .hk:not(.on) .hkp:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }   /* kohdistusrengas pillerin muotoisena */
-.hki { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 0.9rem; padding: 0 4px 0 0; opacity: 0; pointer-events: none; transition: opacity var(--t-s) ease; }
-.hk.on .hki { opacity: 1; pointer-events: auto; transition-delay: .08s; }
-.hki::placeholder { color: var(--muted); }
-.hkk { flex: none; margin-right: 10px; font: inherit; font-size: 0.68rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; opacity: 0; transition: opacity var(--t-s); }
-.hk.on .hkk { opacity: 1; transition-delay: .12s; }
-.hkr { position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; width: max(100%, 420px); max-width: calc(100vw - 24px); max-height: min(60vh, 460px); overflow-y: auto; z-index: 70; padding: 6px;
-  background: var(--bg); border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); border-radius: 12px; box-shadow: 0 16px 40px -12px rgba(20, 25, 40, .3); animation: hkIn .16s var(--e-out); }
-.hkr[hidden] { display: none; }
-@keyframes hkIn { from { opacity: 0; transform: translateY(-4px); } }
-.hko { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
-.hko .t { font-size: 0.875rem; color: var(--fg); } .hko .t b { font-weight: 650; } .hko .s { font-size: 0.75rem; color: var(--muted); }
-.hko[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-.hkh { margin: 0; padding: 10px; font-size: 0.82rem; color: var(--muted); }
-:root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkp { color: #fff; border-color: rgba(255,255,255,.45); }   /* taivaan päällä valkoinen kuten muu yläpalkki */
-:root body:is(.bwv, .bpg) .topbar:not(.scr) .hk:not(.on) .hkp:hover { background: rgba(255,255,255,.12); }
-@media (max-width: 860px) { html.luonnos .hk { order: 2; flex: none; margin: 0; align-self: flex-start; position: static; }   /* kapealla oikeaan yläkulmaan; avattuna koko rivin levyinen */
-  html.luonnos .hk.on .hkp { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); top: 12px; width: auto; z-index: 71; }
-  html.luonnos .hk .hkr { left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); top: 56px; translate: none; width: auto; max-width: none; }
-  html.luonnos .hkk { display: none; } html.luonnos .topbar.hkon .brandw { visibility: hidden; } }   /* kenttä peittää nimen: nimi piiloon, ettei logon kulma pilkistä */
-@media (min-width: 861px) { html.luonnos .hk { order: 9; flex: none; width: 36px; height: 36px; }   /* ikoni oikeassa reunassa; kenttä laajenee sen päältä vasemmalle siirtämättä muuta palkkia */
-  html.luonnos .hk .hkp { position: absolute; right: 0; top: 0; max-width: none; overflow: hidden; } html.luonnos .hk.on .hkp { width: 204px; }
-  html.luonnos .hk .hkr { left: auto; right: 0; translate: none; width: 420px; }
-  html.luonnos .topbar .sets { margin-inline: auto; transition: opacity var(--t-s); }   /* välilehdet nimen ja hakuikonin välissä keskellä: yhtä paljon tilaa kummallakin puolella */
-  html.luonnos .topbar.hkon.hkcover .sets { opacity: 0; pointer-events: none; } }   /* välilehdet väistyvät vain, jos kenttä ulottuu niiden päälle */
-/* auki oleva kenttä läpikuultava kuten ikoni; tulospaneeli peittävä luettavuuden vuoksi */
-html.luonnos .hk.on .hkp, html.luonnos .hk.on .hkp:hover { background: color-mix(in srgb, var(--fg) 5%, transparent); border-color: color-mix(in srgb, var(--fg) 18%, transparent); box-shadow: none;
-  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); }
-:root body:is(.bwv, .bpg) .topbar:not(.scr) .hk.on .hkp { color: #fff; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.45); }
-:root body:is(.bwv, .bpg) .topbar:not(.scr) .hk.on .hki::placeholder { color: rgba(255,255,255,.72); }
-:root body:is(.bwv, .bpg) .topbar:not(.scr) .hk.on .hkk { color: rgba(255,255,255,.72); border-color: rgba(255,255,255,.38); }
-@media (prefers-reduced-motion: reduce) { .hkp, .hki, .hkk { transition: none; } .hkr { animation: none; } }
-/* ?luonnos: hakuikkuna yläosassa keskellä: kenttä, tulokset ryhmittäin (tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet), näppäinvihjeet alareunassa */
+.hkp:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+.hkb:focus-visible { outline: none; } .hkp:has(.hkb:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }   /* kohdistusrengas pyöreänä, vain näppäimistöllä */
+:root body:is(.bwv, .bpg) .topbar:not(.scr) .hkp { color: #fff; border-color: rgba(255,255,255,.45); }   /* taivaan päällä valkoinen kuten muu yläpalkki */
+:root body:is(.bwv, .bpg) .topbar:not(.scr) .hkp:hover { background: rgba(255,255,255,.12); }
+@media (max-width: 860px) { html:root .hk { order: 2; flex: none; margin: 0; align-self: flex-start; } }   /* kapealla oikeaan yläkulmaan */
+@media (min-width: 861px) { html:root .hk { order: 9; flex: none; width: 36px; height: 36px; } html:root .topbar .sets { margin-inline: auto; } }   /* välilehdet nimen ja hakuikonin välissä keskellä */
+@media (prefers-reduced-motion: reduce) { .hkp { transition: none; } }
+/* hakuikkuna yläosassa keskellä: kenttä, tulokset ryhmittäin (tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet), näppäinvihjeet alareunassa */
 .kp { width: min(620px, calc(100vw - 24px)); max-height: min(580px, calc(100dvh - 96px)); margin: 12vh auto auto; padding: 0; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 14px;
   background: var(--surface); color: var(--fg); box-shadow: 0 24px 64px -16px rgba(20, 25, 40, .38), 0 2px 8px rgba(20, 25, 40, .08); overflow: hidden; }
 .kp[open] { transform-origin: 50% 0; animation: kpIn .28s var(--e-out) both; } .kp[open]::backdrop { animation: kpBg .28s ease both; }   /* avautuu: nousee ja kasvaa, tausta himmenee; sulkeutuu (kpx): nopea häivytys */
@@ -1275,8 +1246,8 @@ html.luonnos .hk.on .hkp, html.luonnos .hk.on .hkp:hover { background: color-mix
 @media (max-width: 600px) { .kp { margin-top: 8px; max-height: calc(100dvh - 16px); } .kpf { display: none; }   /* kapealla tarkenne omalle rivilleen */
   .kpo { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; } .kpo .ic { grid-row: span 2; } .kpo .t { max-width: none; } .kpo .s { grid-column: 2 / -1; grid-row: 2; } }
 @media (prefers-reduced-motion: reduce) { .kp[open], .kp[open]::backdrop, .kp.kpx, .kp.kpx::backdrop, .kpl.kpin .kpg { animation: none; } }
-html.luonnos .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
+html:root .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
   background: linear-gradient(176deg, #ffffff 0%, #eef4fa 28%, #b9c9d8 46%, #8fa5b8 52%, #e9f0f6 64%, #ffffff 80%, #cfdbe6 100%); -webkit-background-clip: text; background-clip: text;
   filter: drop-shadow(0 0 .5px rgba(255,255,255,.95)) drop-shadow(0 -1px 0 rgba(255,255,255,.5)) drop-shadow(0 3px 6px rgba(20,10,30,.35)) drop-shadow(0 0 18px rgba(255,190,140,.4)); }   /* lasimainen teksti: vaalea reuna varjolla (ei ääriviivaa: kirjainten päällekkäiset ääriviivat näkyisivät) */
 /* etusivu: maisema trenditason alla */
@@ -1376,41 +1347,41 @@ html.maisema .hero .ubox .ubh0 { display: flex; align-items: center; justify-con
 html.maisema .hero .ubox .ubl.ubm .ubr .t { white-space: normal; }   /* kolme riviä: nimi kokonaan */
 @media (max-width: 860px) { html.maisema .hero.wvon .ubox { width: auto; } }   /* kapealla koko levyinen */
 html.maisema .hero .ubox .ubh0 > b { font: 600 0.75rem/1 var(--font-body); letter-spacing: .09em; text-transform: uppercase; color: var(--fg); }
-/* ?luonnos: näyttävämpi etusivun maisema. Auringon hehku laajemmin ja pilvien päälle; vaihenimet tekstinä; ohut aikavalitsin; pilvet vaihtelevina ja hitaasti liikkuvina; vaiheen nimi valkoisena; hämärässä himmeitä tähtiä */
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .wsg { z-index: 3; left: -1150px; top: -800px; width: 2300px; height: 1600px; }   /* hehku laajemmin ja pilvien päälle: auringon puoleiset pilvet valaistuvat */
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .wsg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, color-mix(in oklab, var(--s1) 70%, transparent) 0, color-mix(in oklab, var(--s2) 38%, transparent) 7%, color-mix(in oklab, var(--s2) 12%, transparent) 18%, transparent 30%); }   /* kirkas ydin auringon ympärillä */
-html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .maa { z-index: 4; }
-@media (max-width: 699px) { html.luonnos.maisema:not([data-theme="vapor"]) .wvsky > .wsg { left: -560px; top: -390px; width: 1120px; height: 780px; } }   /* kapealla pienempi kehä (kuten ennen) */
+/* näyttävämpi etusivun maisema. Auringon hehku laajemmin ja pilvien päälle; vaihenimet tekstinä; ohut aikavalitsin; pilvet vaihtelevina ja hitaasti liikkuvina; vaiheen nimi valkoisena; hämärässä himmeitä tähtiä */
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .wsg { z-index: 3; left: -1150px; top: -800px; width: 2300px; height: 1600px; }   /* hehku laajemmin ja pilvien päälle: auringon puoleiset pilvet valaistuvat */
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .wsg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, color-mix(in oklab, var(--s1) 70%, transparent) 0, color-mix(in oklab, var(--s2) 38%, transparent) 7%, color-mix(in oklab, var(--s2) 12%, transparent) 18%, transparent 30%); }   /* kirkas ydin auringon ympärillä */
+html:root.maisema:not([data-theme="vapor"]) .wvsky > .maa { z-index: 4; }
+@media (max-width: 699px) { html:root.maisema:not([data-theme="vapor"]) .wvsky > .wsg { left: -560px; top: -390px; width: 1120px; height: 780px; } }   /* kapealla pienempi kehä (kuten ennen) */
 /* pilvet: eri paksuisia ja läpinäkyviä, hidas vaakaliike */
-html.luonnos.maisema .wvsky > .pil > i { animation: pilvi var(--pd, 90s) ease-in-out var(--pt, 0s) infinite alternate; }
-html.luonnos.maisema .wvsky > .pil > i:nth-child(1) { height: 64px; opacity: .78; --pd: 110s; }
-html.luonnos.maisema .wvsky > .pil > i:nth-child(2) { height: 24px; opacity: .5; --pd: 80s; --pt: -30s; }
-html.luonnos.maisema .wvsky > .pil > i:nth-child(3) { height: 42px; opacity: .32; --pd: 95s; --pt: -60s; }
-html.luonnos.maisema .wvsky > .pil > i:nth-child(4) { height: 18px; opacity: .62; --pd: 70s; --pt: -15s; }
-html.luonnos.maisema .wvsky > .pil > i:nth-child(5) { height: 40px; opacity: .38; --pd: 120s; --pt: -45s; }
+html:root.maisema .wvsky > .pil > i { animation: pilvi var(--pd, 90s) ease-in-out var(--pt, 0s) infinite alternate; }
+html:root.maisema .wvsky > .pil > i:nth-child(1) { height: 64px; opacity: .78; --pd: 110s; }
+html:root.maisema .wvsky > .pil > i:nth-child(2) { height: 24px; opacity: .5; --pd: 80s; --pt: -30s; }
+html:root.maisema .wvsky > .pil > i:nth-child(3) { height: 42px; opacity: .32; --pd: 95s; --pt: -60s; }
+html:root.maisema .wvsky > .pil > i:nth-child(4) { height: 18px; opacity: .62; --pd: 70s; --pt: -15s; }
+html:root.maisema .wvsky > .pil > i:nth-child(5) { height: 40px; opacity: .38; --pd: 120s; --pt: -45s; }
 @keyframes pilvi { from { translate: -2.5vw 0; } to { translate: 2.5vw 0; } }
-html.veto.luonnos .wvsky > .pil > i { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { html.luonnos.maisema .wvsky > .pil > i { animation: none; } }
+html.veto:root .wvsky > .pil > i { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { html:root.maisema .wvsky > .pil > i { animation: none; } }
 /* hämärässä (hidastuminen) himmeitä tähtiä ylätaivaalla */
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.htumma:not(.hyo) .wvsky > .wst { opacity: .75; -webkit-mask-image: linear-gradient(#000, transparent 42%); mask-image: linear-gradient(#000, transparent 42%); }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon.htumma:not(.hyo) .wvsky > .wst { opacity: .75; -webkit-mask-image: linear-gradient(#000, transparent 42%); mask-image: linear-gradient(#000, transparent 42%); }
 /* vaiheen nimi: valkoinen, pehmeä varjo (ei lasipintaa) */
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: #fff; background: none; -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 1px 2px rgba(30,16,40,.18), 0 4px 24px rgba(30,16,40,.22); }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: #fff; background: none; -webkit-background-clip: border-box; background-clip: border-box; filter: none; text-shadow: 0 1px 2px rgba(30,16,40,.18), 0 4px 24px rgba(30,16,40,.22); }
 /* vaihenimet tekstinä: valittu lihavoituna ja ohuella viivalla, suodatettu reunuksella; horisontin vaalealla taivaalla tummat, yössä vaaleat */
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb { position: relative; background: none; border: 1px solid transparent; box-shadow: none; color: rgba(22,27,34,.68); text-shadow: 0 0 10px rgba(255,255,255,.55); }
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb b, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb b { color: rgba(22,27,34,.45); }
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb:hover, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb.cur, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb:hover, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb.cur { background: none; border-color: transparent; color: var(--fg); }
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb.cur::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 28px; height: 2px; margin-left: -14px; border-radius: 1px; background: currentColor; }
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvb.on, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb.on { border-color: currentColor; box-shadow: none; }
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb { color: rgba(255,255,255,.75); text-shadow: 0 1px 3px rgba(10,12,30,.5); } html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb b { color: rgba(255,255,255,.5); }
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb:hover, html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb.cur { color: #fff; }
-html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wvlr > .phleg { color: rgba(22,27,34,.6); } html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvlr > .phleg { color: rgba(255,255,255,.8); }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon .wvb, html:root.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb { position: relative; background: none; border: 1px solid transparent; box-shadow: none; color: rgba(22,27,34,.68); text-shadow: 0 0 10px rgba(255,255,255,.55); }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon .wvb b, html:root.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb b { color: rgba(22,27,34,.45); }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon .wvb:hover, html:root.maisema:not([data-theme="vapor"]) .hero.wvon .wvb.cur, html:root.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb:hover, html:root.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb.cur { background: none; border-color: transparent; color: var(--fg); }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon .wvb.cur::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 28px; height: 2px; margin-left: -14px; border-radius: 1px; background: currentColor; }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon .wvb.on, html:root.maisema:not([data-theme="vapor"]) .hero.wvon:not(.htumma) .wvb.on { border-color: currentColor; box-shadow: none; }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb { color: rgba(255,255,255,.75); text-shadow: 0 1px 3px rgba(10,12,30,.5); } html:root.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb b { color: rgba(255,255,255,.5); }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb:hover, html:root.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvb.cur { color: #fff; }
+html:root.maisema:not([data-theme="vapor"]) .hero.wvon .wvlr > .phleg { color: rgba(22,27,34,.6); } html:root.maisema:not([data-theme="vapor"]) .hero.wvon.hyo .wvlr > .phleg { color: rgba(255,255,255,.8); }
 /* aikavalitsin: ohut ura ja pieni nuppi (yössä valkoinen, ks. hyo) */
-html.luonnos .hero .timebar.tb-hero input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 80%, transparent) var(--pct, 100%), color-mix(in srgb, var(--fg) 22%, transparent) var(--pct, 100%)); }
-html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 22%, transparent); }
-html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-progress { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 80%, transparent); }
-html.luonnos .hero .timebar.tb-hero input[type=range]::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5.5px; background: var(--fg); box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg) 18%, transparent), 0 1px 6px rgba(20,25,45,.25); }
-html.luonnos .hero .timebar.tb-hero input[type=range]::-moz-range-thumb { width: 14px; height: 14px; background: var(--fg); box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg) 18%, transparent), 0 1px 6px rgba(20,25,45,.25); }
-html.luonnos .hero .timebar.tb-hero input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg) 18%, transparent), 0 0 0 7px var(--accent); }
+html:root .hero .timebar.tb-hero input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 80%, transparent) var(--pct, 100%), color-mix(in srgb, var(--fg) 22%, transparent) var(--pct, 100%)); }
+html:root .hero .timebar.tb-hero input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 22%, transparent); }
+html:root .hero .timebar.tb-hero input[type=range]::-moz-range-progress { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 80%, transparent); }
+html:root .hero .timebar.tb-hero input[type=range]::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5.5px; background: var(--fg); box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg) 18%, transparent), 0 1px 6px rgba(20,25,45,.25); }
+html:root .hero .timebar.tb-hero input[type=range]::-moz-range-thumb { width: 14px; height: 14px; background: var(--fg); box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg) 18%, transparent), 0 1px 6px rgba(20,25,45,.25); }
+html:root .hero .timebar.tb-hero input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 5px color-mix(in srgb, var(--fg) 18%, transparent), 0 0 0 7px var(--accent); }
 html.maisema .hero .ubox .nuo { display: inline-flex; gap: 4px; margin-right: -6px; }
 html.maisema .hero .ubox .nuo button { width: 26px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; color: var(--fg); padding: 0; }
 html.maisema .hero .ubox .nuo button:hover:not(:disabled) { background: rgba(255,255,255,.45); }
@@ -1425,43 +1396,43 @@ html.maisema .hero .ubox .ubl.ubm > li.past .p { display: inline; opacity: .55; 
 html.maisema .hero .ubox .ubl.ubm { margin-bottom: 10px; }
 html.maisema .hero .ubox #ubAll { align-self: flex-start; margin: 0; font: 500 0.78rem/1 var(--font-body); letter-spacing: 0; text-transform: none; opacity: .75; }
 html.maisema .hero .ubox #ubAll:hover { opacity: 1; }
-/* ?luonnos, indikaattorit leveällä: ryhmän sarjat pienessä valikossa ryhmän rivin vieressä (ei kartan päällä), vaiheen nimi, valinta ryhmän alla */
-html.luonnos #topSec > .card:nth-child(2) { overflow: visible; }
-html.luonnos #list.flym .grp { position: relative; }
-html.luonnos #list.flym .gh { grid-template-columns: minmax(0, 1fr) auto 18px; border-radius: 10px; padding-inline: 8px; margin-inline: -8px; width: calc(100% + 16px); border-bottom: 0; }
-html.luonnos #list.flym .ind.comp { grid-template-columns: minmax(0, 1fr) auto 18px; }   /* sama sarakejako kuin ryhmärivillä (tyhjä nuolisarake): nauhat päättyvät samaan kohtaan */
-html.luonnos #list.flym .grp:not(.gtop) { border-bottom: 1px solid var(--line); }   /* väliviiva ryhmän alle suorana, korostus omana pyöristettynä taustanaan */
-@media (min-width: 861px) { html.luonnos #topSec.flyr { padding-right: max(0px, calc(316px - (100vw - 100%) / 2)); } }
-html.luonnos #list.flym .gn, html.luonnos #list.flym .ind .nm, html.luonnos #list.flym .cnt { white-space: nowrap; }
-@media (max-width: 1199px) { html.luonnos #list.flym .strip { gap: 1px; } html.luonnos #list.flym .strip i { width: 6px; } html.luonnos #list.flym .strip i.last { width: 12px; height: 12px; margin-left: 3px; } }   /* kapeampi nauha, kun valikolle on varattu tilaa */   /* tilaa valikolle listan oikealla puolella (sivun reunus lasketaan mukaan) */
-html.luonnos #list.flym .gh .chev { display: none; }
-html.luonnos #list.flym .gh .garr { justify-self: end; align-self: center; width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid currentColor; border-right: 0; opacity: .55; }
-html.luonnos #list.flym .grp.fon > .gh { background: color-mix(in srgb, var(--fc, var(--accent)) 22%, var(--surface)); }
-html.luonnos #list.flym .grp.fon > .gh .garr { opacity: .9; }
-html.luonnos #list .gbody.fly { position: absolute; z-index: 20; top: -2px; left: calc(100% + 12px); width: max-content; min-width: 220px; max-width: 360px; padding: 6px; display: none;
+/* indikaattorit leveällä: ryhmän sarjat pienessä valikossa ryhmän rivin vieressä (ei kartan päällä), vaiheen nimi, valinta ryhmän alla */
+html:root #topSec > .card:nth-child(2) { overflow: visible; }
+html:root #list.flym .grp { position: relative; }
+html:root #list.flym .gh { grid-template-columns: minmax(0, 1fr) auto 18px; border-radius: 10px; padding-inline: 8px; margin-inline: -8px; width: calc(100% + 16px); border-bottom: 0; }
+html:root #list.flym .ind.comp { grid-template-columns: minmax(0, 1fr) auto 18px; }   /* sama sarakejako kuin ryhmärivillä (tyhjä nuolisarake): nauhat päättyvät samaan kohtaan */
+html:root #list.flym .grp:not(.gtop) { border-bottom: 1px solid var(--line); }   /* väliviiva ryhmän alle suorana, korostus omana pyöristettynä taustanaan */
+@media (min-width: 861px) { html:root #topSec.flyr { padding-right: max(0px, calc(316px - (100vw - 100%) / 2)); } }
+html:root #list.flym .gn, html:root #list.flym .ind .nm, html:root #list.flym .cnt { white-space: nowrap; }
+@media (max-width: 1199px) { html:root #list.flym .strip { gap: 1px; } html:root #list.flym .strip i { width: 6px; } html:root #list.flym .strip i.last { width: 12px; height: 12px; margin-left: 3px; } }   /* kapeampi nauha, kun valikolle on varattu tilaa */   /* tilaa valikolle listan oikealla puolella (sivun reunus lasketaan mukaan) */
+html:root #list.flym .gh .chev { display: none; }
+html:root #list.flym .gh .garr { justify-self: end; align-self: center; width: 0; height: 0; border: 4px solid transparent; border-left: 5px solid currentColor; border-right: 0; opacity: .55; }
+html:root #list.flym .grp.fon > .gh { background: color-mix(in srgb, var(--fc, var(--accent)) 22%, var(--surface)); }
+html:root #list.flym .grp.fon > .gh .garr { opacity: .9; }
+html:root #list .gbody.fly { position: absolute; z-index: 20; top: -2px; left: calc(100% + 12px); width: max-content; min-width: 220px; max-width: 360px; padding: 6px; display: none;
   background: var(--surface); border: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); border-radius: 12px; box-shadow: 0 10px 30px rgba(30,25,40,.14);
   }
-html.luonnos #list .grp.fon > .gbody.fly { display: block; animation: flyIn .14s ease-out; }   /* piilossa display: none, ettei vie tilaa (vaakavieritys) */
+html:root #list .grp.fon > .gbody.fly { display: block; animation: flyIn .14s ease-out; }   /* piilossa display: none, ettei vie tilaa (vaakavieritys) */
 @keyframes flyIn { from { opacity: 0; transform: translateX(-4px); } }
-html.luonnos #list .grp.fon > .gbody.fly.pysy { animation: none; }   /* valinta piirtää listan uudelleen: valikko ei välähdä */
-@media (prefers-reduced-motion: reduce) { html.luonnos #list .grp.fon > .gbody.fly { animation: none; } }
-html.luonnos #list .gbody.fly.vas { left: auto; right: calc(100% + 12px); }   /* ei tilaa oikealla: vasemmalle */
-html.luonnos #list .gbody.fly .ind { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 0; border-radius: 8px; }
-html.luonnos #list .gbody.fly .ind:hover, html.luonnos #list .gbody.fly .ind:focus-visible { background: color-mix(in srgb, var(--fg) 6%, transparent); outline: none; }
-html.luonnos #list .gbody.fly .ind[aria-pressed="true"] { background: none; }   /* valinta näkyy ruudusta, ei taustasta */
-html.luonnos #list .gbody.fly .ind::before { content: ""; flex: none; width: 15px; height: 15px; box-sizing: border-box; border-radius: 4px; border: 1.5px solid color-mix(in srgb, var(--fg) 30%, transparent); background: var(--surface) center / 11px no-repeat; transition: background-color var(--t-s), border-color var(--t-s); }
-html.luonnos #list .gbody.fly .ind[aria-pressed="true"]::before { border-color: var(--accent); background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6 9.6 3.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
-html.luonnos #list .gbody.fly .ind .nm { padding-left: 0; font-size: 0.875rem; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
-html.luonnos #list .gbody.fly .ind .strip { display: none; }   /* ei vaihepalloa eikä -tekstiä: vaihe näkyy kuviossa valinnan jälkeen */
-html.luonnos #list .gbody.fly .ind .fresh, html.luonnos #list .gbody.fly .ind .nm sup, html.luonnos #list .gbody.fly .ind .nm .inv { display: none; }
-html.luonnos #list .phn { display: none; }
-html.luonnos #list .gbody.fly .fhd { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 6px 10px 9px; margin-bottom: 4px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 8%, transparent); }   /* otsikkorivi: ryhmän nimi ja valitse kaikki */
-html.luonnos #list .gbody.fly .fhd b { font-size: 0.875rem; font-weight: 600; }
-html.luonnos #list .gbody.fly .gall { font: inherit; font-size: 0.78rem; color: var(--accent); background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
-html.luonnos #list .gbody.fly .gall:hover { text-decoration: underline; text-underline-offset: 3px; } html.luonnos #list .gbody.fly .gall:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-html.luonnos #list.flym .gh .cnt.sel { color: var(--accent); font-weight: 600; }   /* valittujen määrä rivillä */
-html.luonnos #list .gbody.fly::before { content: ""; position: absolute; top: 17px; left: -6px; width: 10px; height: 10px; background: var(--surface); border-left: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); transform: rotate(45deg); }   /* nuoli kohti riviä */
-html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rotate(225deg); }
+html:root #list .grp.fon > .gbody.fly.pysy { animation: none; }   /* valinta piirtää listan uudelleen: valikko ei välähdä */
+@media (prefers-reduced-motion: reduce) { html:root #list .grp.fon > .gbody.fly { animation: none; } }
+html:root #list .gbody.fly.vas { left: auto; right: calc(100% + 12px); }   /* ei tilaa oikealla: vasemmalle */
+html:root #list .gbody.fly .ind { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 0; border-radius: 8px; }
+html:root #list .gbody.fly .ind:hover, html:root #list .gbody.fly .ind:focus-visible { background: color-mix(in srgb, var(--fg) 6%, transparent); outline: none; }
+html:root #list .gbody.fly .ind[aria-pressed="true"] { background: none; }   /* valinta näkyy ruudusta, ei taustasta */
+html:root #list .gbody.fly .ind::before { content: ""; flex: none; width: 15px; height: 15px; box-sizing: border-box; border-radius: 4px; border: 1.5px solid color-mix(in srgb, var(--fg) 30%, transparent); background: var(--surface) center / 11px no-repeat; transition: background-color var(--t-s), border-color var(--t-s); }
+html:root #list .gbody.fly .ind[aria-pressed="true"]::before { border-color: var(--accent); background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.6 9.6 3.6' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+html:root #list .gbody.fly .ind .nm { padding-left: 0; font-size: 0.875rem; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+html:root #list .gbody.fly .ind .strip { display: none; }   /* ei vaihepalloa eikä -tekstiä: vaihe näkyy kuviossa valinnan jälkeen */
+html:root #list .gbody.fly .ind .fresh, html:root #list .gbody.fly .ind .nm sup, html:root #list .gbody.fly .ind .nm .inv { display: none; }
+html:root #list .phn { display: none; }
+html:root #list .gbody.fly .fhd { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 6px 10px 9px; margin-bottom: 4px; border-bottom: 1px solid color-mix(in srgb, var(--fg) 8%, transparent); }   /* otsikkorivi: ryhmän nimi ja valitse kaikki */
+html:root #list .gbody.fly .fhd b { font-size: 0.875rem; font-weight: 600; }
+html:root #list .gbody.fly .gall { font: inherit; font-size: 0.78rem; color: var(--accent); background: none; border: 0; padding: 2px 4px; margin: -2px -4px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+html:root #list .gbody.fly .gall:hover { text-decoration: underline; text-underline-offset: 3px; } html:root #list .gbody.fly .gall:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+html:root #list.flym .gh .cnt.sel { color: var(--accent); font-weight: 600; }   /* valittujen määrä rivillä */
+html:root #list .gbody.fly::before { content: ""; position: absolute; top: 17px; left: -6px; width: 10px; height: 10px; background: var(--surface); border-left: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--fg) 10%, transparent); transform: rotate(45deg); }   /* nuoli kohti riviä */
+html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rotate(225deg); }
 </style>
 
 <header class="topbar">
@@ -1542,7 +1513,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
   <section class="card" id="finSum" hidden></section>
   <section class="fgrid" id="charts" hidden></section>
   <dialog class="zoom updd" id="upd" aria-label="Julkaisut" tabindex="-1"><div class="zbar"><button type="button" id="updClose" aria-label="Sulje" title="Sulje">Sulje</button></div>
-    <div class="updg"><div class="utabs" role="tablist" aria-label="Julkaisut"><button type="button" role="tab" id="updT1" aria-controls="updS1">Tulevat julkaisut</button><button type="button" role="tab" id="updT2" aria-controls="updS2">Loki</button></div>
+    <div class="updg"><div class="utabs" role="tablist" aria-label="Julkaisut"><button type="button" role="tab" id="updT1" aria-controls="updS1">Tulevat julkaisut</button><button type="button" role="tab" id="updT2" aria-controls="updS2">Menneet julkaisut</button></div>
       <section id="updS1" role="tabpanel" aria-labelledby="updT1"><div id="updNext"></div></section><section id="updS2" role="tabpanel" aria-labelledby="updT2" hidden><div id="updLog"></div></section></div></dialog>
   <dialog class="zoom updd" id="chg" aria-labelledby="chgT" tabindex="-1"><div class="zbar"><button type="button" id="chgClose" aria-label="Sulje" title="Sulje">Sulje</button></div>
     <div class="updg"><div class="utabs"><h2 id="chgT">Sivuston muutokset</h2></div><section><div id="chgList"></div></section></div></dialog>
@@ -1633,7 +1604,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
   const heavyRun = () => { heavyQ = false; clearTimeout(heavyT); heavyT = 0; if (set.view !== "charts") { renderTS(); renderHM(); } };   // välilehti on voinut vaihtua odotuksen aikana
   const heavy = () => { if (!wvAnim) return heavyRun(); heavyQ = true; if (!heavyT) heavyT = setTimeout(heavyRun, 2500); };   // varmistus, jos liike ei pysähdy (esim. toisto)
   const wvSettle = () => { wvAnim = false; if (heavyQ && !scrubbing) heavyRun(); };
-  const KOKEILU = new URLSearchParams(location.search).has("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset, nyt indikaattorilistan valikko
+  const KOKEILU = new URLSearchParams(location.search).has("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset; nyt ei kokeiltavia
   if (KOKEILU) document.documentElement.classList.add("luonnos");
   const MAISEMA = !new URLSearchParams(location.search).has("vanha");   // etusivun maisema (html.maisema), käyttöön 2.12.2026; ?vanha näyttää edellisen etusivun (aalto ilman maisemaa)
   if (MAISEMA) document.documentElement.classList.add("maisema");
@@ -1729,7 +1700,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         const go = () => { stopPlay(); set = s; idx = defIdx(s); sel = null; picked.clear(); qf = null;
           if (s.growth) grSel = "bkt";
           writeHash(); renderAll(); thColor(); };
-        if (!KOKEILU || !document.startViewTransition || !motion()) return go();   // ?luonnos: vaihto yhtenä liikkeenä; muuten suoraan. wvLayout heti: taivaan luokat valmiina ennen uuden tilan kuvaa (muuten myöhempi vaihto keskeyttää siirtymän)
+        if (!document.startViewTransition || !motion()) return go();   // vaihto yhtenä liikkeenä, ilman tukea suoraan. wvLayout heti: taivaan luokat valmiina ennen uuden tilan kuvaa (muuten myöhempi vaihto keskeyttää siirtymän)
         const R = document.documentElement; R.classList.add("vtx");
         try { document.startViewTransition(() => { go(); wvLayout(); }).finished.finally(() => R.classList.remove("vtx")); } catch (e) { R.classList.remove("vtx"); go(); } };
       box.insertBefore(b, box.querySelector(":scope > .sul")); });
@@ -1938,20 +1909,19 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
   function wvArcLen() { if (wvArc) return wvArc; const N = 1200, S = new Float64Array(N + 1);
     for (let i = 1; i <= N; i++) S[i] = S[i - 1] + Math.hypot(wvX(i / N) - wvX((i - 1) / N), wvY(i / N) - wvY((i - 1) / N));
     return wvArc = { s: u => S[Math.round(Math.max(0, Math.min(1, u)) * N)], u: t => { let lo = 0, hi = N; while (lo < hi) { const m = (lo + hi) >> 1; if (S[m] < t) lo = m + 1; else hi = m; } return lo / N; } }; }
-  const wvTrP = t => { const r = Math.max(2 / WV.k, .42 * wvR(t.s)), [x, y] = wvAt(t.u, 16 / WV.k + .5 * wvR(t.s)); return { x, y, r }; };
-  const wvTlOff = (u, ss) => { const o = 16 / WV.k + wvR(ss), dy = -Math.sin(TAU * u) * TAU * WV.amp / WV.w, h = (wvY(u) - WV.mid) * Math.hypot(dy, 1);   // ?luonnos: jälki käyrän suuntaisena auringon korkeudella
+  const wvTlOff = (u, ss) => { const o = 16 / WV.k + wvR(ss), dy = -Math.sin(TAU * u) * TAU * WV.amp / WV.w, h = (wvY(u) - WV.mid) * Math.hypot(dy, 1);   // jälki käyrän suuntaisena auringon korkeudella
     return h > 0 ? o * Math.tanh(Math.max(0, h - 2 / WV.k) / o) : o * Math.tanh(-2.5 * h / o); };   // trenditason alapuolella ei nouse viivan yläpuolelle; rajan yläpuolella nousee jyrkemmin: jatkuva, ei hyppyä vaiheen rajalla
-  const wvTrQ = (q, ss) => { if (!KOKEILU) return wvTrP(q); const [x, y] = wvAt(q.u, wvTlOff(q.u, ss)); return { x, y, r: Math.max(2 / WV.k, .42 * wvR(q.s)) }; };   // jäljen pisteet (vihjeet) janan kohdalle
+  const wvTrQ = (q, ss) => { const [x, y] = wvAt(q.u, wvTlOff(q.u, ss)); return { x, y, r: Math.max(2 / WV.k, .42 * wvR(q.s)) }; };   // jäljen pisteet (vihjeet) janan kohdalle
   const wvLu = (a, b, e) => pmod(a + (pmod(b - a + .5, 1) - .5) * e, 1);   // lyhin reitti syklin ympäri: laskusta elpymiseen eteenpäin reunan yli
   const wvMixW = (h, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - t) + 255 * t).toString(16).padStart(2, "0")).join("");   // sävy kohti valkoista
-  const WVTB = 12;   // ?luonnos: jälki janana; läpinäkyvyys ja paksuus kasvavat 12 portaassa vanhimmasta aurinkoon
+  const WVTB = 12;   // jälki janana; läpinäkyvyys ja paksuus kasvavat 12 portaassa vanhimmasta aurinkoon
   function wvTlDs(T, sun) {                                          // T: jäljen tilat {u, s} vanhimmasta; palauttaa kunkin portaan polun
     const n = T.length; if (!n) return null; const U = new Array(n + 1); U[n] = sun.u;
     for (let j = n - 1; j >= 0; j--) U[j] = U[j + 1] + pmod(T[j].u - U[j + 1] + .5, 1) - .5;   // auki kierretty: syklin reunan yli jatkuu yhtenäisenä (ei viivaa kuvion poikki)
     const S = 10, M = n * S, us = [], pts = [], o = 16 / WV.k + wvR(sun.s), D = 220 / WV.k;
     for (let i = 0; i <= M; i++) { const j = Math.min(n - 1, Math.floor(i / S)); us.push(U[j] + (U[j + 1] - U[j]) * (i / S - j)); }   // käyrää pitkin kuukaudesta toiseen
     let dist = 0; for (let i = M; i >= 0; i--) { if (i < M) { const a = wvAt(us[i], 0), b = wvAt(us[i + 1], 0); dist += Math.hypot(a[0] - b[0], a[1] - b[1]); }
-      const t = Math.max(0, 1 - dist / D), w = t * t * (3 - 2 * t); pts[i] = wvAt(us[i], wvTlOff(us[i], sun.s) * (1 - w) + o * w); }   // ?luonnos: trenditason rajoitus kauempana; ~220 px ennen aurinkoa etäisyys käyrästä liukuu tasaisesti auringon etäisyyteen: jälki seuraa käyrän muotoa aurinkoon asti (ei vinoa nousua, kun aurinko on juuri ylittänyt trenditason)
+      const t = Math.max(0, 1 - dist / D), w = t * t * (3 - 2 * t); pts[i] = wvAt(us[i], wvTlOff(us[i], sun.s) * (1 - w) + o * w); }   // trenditason rajoitus kauempana; ~220 px ennen aurinkoa etäisyys käyrästä liukuu tasaisesti auringon etäisyyteen: jälki seuraa käyrän muotoa aurinkoon asti (ei vinoa nousua, kun aurinko on juuri ylittänyt trenditason)
     const N = pts.length - 1, sh = [0], d = Array(WVTB).fill(""), f = v => v.toFixed(1); if (Math.min(...U) < 0) sh.push(WV.w); if (Math.max(...U) > 1) sh.push(-WV.w);   // reunan yli menevä osa myös toiselle laidalle
     for (const dx of sh) { let cur = -1; for (let i = 0; i < N; i++) { const b = Math.min(WVTB - 1, Math.floor(i / N * WVTB));
         if (b !== cur) { d[b] += `M${f(pts[i][0] + dx)} ${f(pts[i][1])}`; cur = b; } d[b] += `L${f(pts[i + 1][0] + dx)} ${f(pts[i + 1][1])}`; } }
@@ -1974,7 +1944,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         const gp = 2.2 / WV.k, ring = / new/.test(x.cls) ? `<rect class="wvr" x="${(-sq / 2 - gp).toFixed(2)}" y="${(-sq / 2 - gp).toFixed(2)}" width="${(sq + 2 * gp).toFixed(2)}" height="${(sq + 2 * gp).toFixed(2)}" rx="${(2.6 / WV.k).toFixed(2)}"/>` : "";   // vaihe vaihtunut: rengas raon päähän
         g += `<g class="wvq${x.cls}${fin ? " fin" : ""}" data-id="${x.id}" data-tip="${escH(x.label)}" data-sub="${escH(x.sub)}" data-qc="${qcol(q)}" style="--qc:${qcol(q)};--k:${k++}" transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${ang.toFixed(1)})"><rect fill="${qcol(q)}" x="${(-sq / 2).toFixed(2)}" y="${(-sq / 2).toFixed(2)}" width="${sq.toFixed(2)}" height="${sq.toFixed(2)}" rx="${(1.6 / WV.k).toFixed(2)}"/>${ring}</g>`; }); });
     const src = o.move && pv && o.step === 1 ? pv.tr.concat([{ u: pv.sun.u, s: pv.sun.s }]) : null;   // kuukausi eteenpäin: pisteet liukuvat yhden pykälän, vanha aurinko jäljen uusimmaksi
-    if (KOKEILU && o.trail.length) { const c = wvMixW(SKYP[cq][12], .3), D = wvTlDs(o.trail.map((tt, j, T) => src && src[j + src.length - T.length] || tt), o.sunF); let h = "";   // ?luonnos: jälki janana, häivyy menneisyyteen päin; väri auringon sävystä vaalennettuna
+    if (o.trail.length) { const c = wvMixW(SKYP[cq][12], .3), D = wvTlDs(o.trail.map((tt, j, T) => src && src[j + src.length - T.length] || tt), o.sunF); let h = "";   // jälki janana, häivyy menneisyyteen päin; väri auringon sävystä vaalennettuna
       for (const gl of [1, 0]) for (let b = 0; b < WVTB; b++) { const t = (b + .5) / WVTB, op = .85 * Math.pow(t, 1.6); h += `<path class="${gl ? "wvtlg" : "wvtlc"}" style="stroke:${c};stroke-opacity:${(gl ? op * .3 : op).toFixed(3)};stroke-width:${gl ? 7 : (1.2 + t).toFixed(2)}px" d="${D[b]}"/>`; }   // hehku ja ohut jana
       g += `<g class="wvtl">${h}</g>`; }
     o.trail.forEach((tt, j, T) => { const t = { u: tt.u, s: tt.s }, f = src && src[j + src.length - T.length] || t, p = wvTrQ(f, o.sunF.s); plan.tr.push({ f, t });
@@ -1996,7 +1966,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
     const h = hero.getBoundingClientRect(), T = Math.max(64, h.top + scrollY), top = h.top - T;   // taivas sivun yläreunaan asti (yläpalkki läpinäkyvä)
     hero.style.setProperty("--wvL", -h.left + "px"); hero.style.setProperty("--wvW", document.documentElement.clientWidth + "px");
     hero.style.setProperty("--wvT", -T + "px"); hero.style.setProperty("--hzA", Math.round(r.left) + "px"); hero.style.setProperty("--wvH", (hz - top) + "px");
-    if (MAISEMA) { const lr = sm.querySelector(".wvlr"), tb = hero.querySelector(":scope > .tb-hero"); let d = lr ? lr.getBoundingClientRect().bottom + 14 - hz : 0;   // ?luonnos: kuvio, vaihenimet ja aikavalitsin taivaalla, maa niiden alta
+    if (MAISEMA) { const lr = sm.querySelector(".wvlr"), tb = hero.querySelector(":scope > .tb-hero"); let d = lr ? lr.getBoundingClientRect().bottom + 14 - hz : 0;   // kuvio, vaihenimet ja aikavalitsin taivaalla, maa niiden alta
       if (lr) hero.style.setProperty("--tbY", Math.round(lr.getBoundingClientRect().bottom + 12 - hz) + "px");
       if (tb && tb.offsetHeight) d = Math.max(d, tb.getBoundingClientRect().bottom + 18 - hz);
       hero.style.setProperty("--maaD", Math.max(0, Math.round(d)) + "px"); }
@@ -2005,7 +1975,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
   function wvGlow(p, pc) { const hero = document.querySelector(".hero"); if (p) wvGlow.pc = pc || null; p = p || wvGlow.p; if (!hero || !wvGeo || !p) return; wvGlow.p = p;   // pc: taivaan värin paikka, jos eri kuin auringon (avausliike)
     const g = hero.querySelector(":scope > .wvsky > .wsg"); if (g) g.style.transform = `translate(${(wvGeo.x + p.x * wvGeo.k).toFixed(1)}px, ${(wvGeo.y + p.y * wvGeo.k).toFixed(1)}px)`;
     if (MAISEMA) wvTint(hero, p, wvGlow.pc); }
-  // ?luonnos: taivas, auringon valo ja maa jatkuvasti auringon paikasta käyrällä (vaiheiden keskikohdissa vaiheen oma paletti, rajoilla pehmeä siirtymä)
+  // taivas, auringon valo ja maa jatkuvasti auringon paikasta käyrällä (vaiheiden keskikohdissa vaiheen oma paletti, rajoilla pehmeä siirtymä)
   const SKYP = { rec: ["#7b8dcd", "#c2c1e9", "#fbe3cf", "#c8c4e1", "#f1eef7", "#fff1dc", "#ffbe92", "#ee92b2", 6, 1.2, .2, 0, "#ff9a74", "#ffbc90", "#f58760", 0, 0, 0], up: ["#3f86c9", "#8cc2e8", "#eef7fb", "#b8dbc9", "#eef6f1", "#ffffff", "#fff2c8", "#c4e4fb", 0, 1, 0, 0, "#ffc933", "#ffd968", "#f5ac2e", 0, 0, 1],
     turn: ["#3e3870", "#9a5f98", "#f3ac78", "#e19a86", "#f0e4e9", "#ffd9a8", "#ff9a52", "#c9567a", 30, 1.9, .55, 1, "#ee5533", "#f49168", "#e8512e", 1, 0, 0], down: ["#121831", "#283157", "#4a537e", "#5f6690", "#e4e2ec", "#f4f6ff", "#b4c0e6", "#5c6899", 55, 1, 0, 0, "#e4e8f2", "#fbfcff", "#bfc6da", 1, 1, 0] };   // lasku: yö ja kuunvalo; lisäkentät: hehkun vaakavenytys, horisontin valo, pilvet, aurinko (3 sävyä), tumma yläosa, yö, raikas vihreä
   function wvMaa(sk, pa, pb, e) {                                    // maa: kumpikin kopio yhden vaiheen sävyssä (piirretään kerran), välisävy ylemmän kopion läpinäkyvyydellä
@@ -2041,7 +2011,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
       sk.innerHTML = QORDER.map(q => `<div class="wsl wp-${q}" data-q="${q}"></div>`).join("") + `<div class="wsg"></div>`; hero.prepend(sk);
       { let s = 11; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // tähdet, näkyvät laskuvaiheessa (.hdown)
         sk.insertAdjacentHTML("beforeend", `<div class="wst">${Array.from({ length: MAISEMA ? 46 : 18 }, () => `<i style="left:${(r() * 100).toFixed(1)}%;top:${(3 + r() * 80).toFixed(1)}%;--s:${(1.2 + r() * 1.6).toFixed(1)}px;--d:${(2.5 + r() * 4).toFixed(1)}s;--t:-${(r() * 6).toFixed(1)}s"></i>`).join("")}</div>`); }
-      if (MAISEMA) { sk.insertAdjacentHTML("beforeend", `<div class="pil"><i></i><i></i><i></i><i></i><i></i></div><div class="wsh"></div>${[0, 1].map(() => `<div class="maa">${["m1", "mb", "m2", "m3", "m4", "m5"].map(c => `<i class="${c}"></i>`).join("")}</div>`).join("")}<div class="va"></div>`);   // ?luonnos: maisema trenditason alla
+      if (MAISEMA) { sk.insertAdjacentHTML("beforeend", `<div class="pil"><i></i><i></i><i></i><i></i><i></i></div><div class="wsh"></div>${[0, 1].map(() => `<div class="maa">${["m1", "mb", "m2", "m3", "m4", "m5"].map(c => `<i class="${c}"></i>`).join("")}</div>`).join("")}<div class="va"></div>`);   // maisema trenditason alla
         const maaM = (seed, B, hmin, hvar) => { let s = seed; const r = () => (s = s * 16807 % 2147483647) / 2147483647, ph = [r() * 6, r() * 6, r() * 6];   // heinikon reuna
           const tup = x => .55 + .25 * Math.sin(x / 97 + ph[0]) + .15 * Math.sin(x / 31 + ph[1]) + .05 * Math.sin(x / 13 + ph[2]); let d = `M0 120V${B}`, x = 0;
           while (x < 1440) { const w = 1.5 + r() * 3.5, h = hmin + hvar * tup(x) * (.45 + r() * .55), l = (r() - .5) * 14; d += `Q${(x + w * .3 + l * .3).toFixed(1)} ${(B - h * .5).toFixed(0)} ${(x + w * .5 + l).toFixed(1)} ${(B - h).toFixed(0)}Q${(x + w * .7 + l * .3).toFixed(1)} ${(B - h * .5).toFixed(0)} ${(x + w).toFixed(1)} ${(B - r() * 3).toFixed(0)}`; x += w * (.45 + r() * .4); }
@@ -2112,15 +2082,15 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
 
   /* ---------- yhteenveto ja luettelo ---------- */
   let phLeg = false, panLast = null;
-  // ?luonnos: ryhmän sarjat valikossa rivin vieressä (leveällä, ei vaihesuodatusta)
+  // ryhmän sarjat valikossa rivin vieressä (leveällä, ei vaihesuodatusta)
   const FLYMQ = matchMedia("(min-width: 861px)"); let flyG = null, flyPin = false, flyT = 0;
-  const flyMode = () => KOKEILU && FLYMQ.matches && !qf;
+  const flyMode = () => FLYMQ.matches && !qf;
   let flyQuiet = 0, flyKeep = null;   // flyKeep: valikon rivi, jolle kohdistus palautetaan uudelleenpiirron jälkeen
   const flySet = (g, pin) => { clearTimeout(flyT); flyG = g; flyPin = !!(g && pin);
     document.querySelectorAll("#list .grp").forEach(b => { const on = !!g && b.dataset.g === g; b.classList.toggle("fon", on);
       const fb = b.querySelector(".gbody.fly"); if (on && fb) fb.classList.toggle("vas", b.getBoundingClientRect().right + 12 + fb.offsetWidth > document.documentElement.clientWidth - 8); const h = b.querySelector(":scope > .gh"); if (h && b.querySelector(".gbody.fly")) h.setAttribute("aria-expanded", on); }); };
-  if (KOKEILU) { FLYMQ.addEventListener("change", () => { flySet(null); update(); });
-    document.addEventListener("pointerdown", e => { if (flyG && !(e.target.closest && e.target.closest("#list .grp.fon"))) flySet(null); }); }
+  FLYMQ.addEventListener("change", () => { flySet(null); update(); });
+  document.addEventListener("pointerdown", e => { if (flyG && !(e.target.closest && e.target.closest("#list .grp.fon"))) flySet(null); });
   const morphKids = (a, b) => { const A = a.childNodes, B = [...b.childNodes];   // a: sivulla, b: uusi; samanmuotoiset solmut päivitetään paikallaan, muut vaihdetaan
     if (A.length !== B.length) { a.replaceChildren(...B); return; }
     B.forEach((y, i) => { const x = A[i]; if (x.isEqualNode(y)) return;
@@ -2231,7 +2201,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
       h.dataset.g = g;
       h.onmouseenter = () => hlPoints(all.map(x => x.id)); h.onmouseleave = () => hlPoints([]);
       box.dataset.g = g; box.appendChild(h);
-      if (fly) {                                                         // ?luonnos: valikko rivin vieressä
+      if (fly) {                                                         // valikko rivin vieressä
         h.removeAttribute("title"); h.setAttribute("aria-haspopup", "true");   // ei työkaluvihjettä: valikko avautuu jo osoitettaessa
         const P = all.filter(x => picked.has(x.id));
         if (P.length) { const c = h.querySelector(".cnt"); if (c) { c.textContent = `${P.length}/${all.length}`; c.classList.add("sel"); } h.setAttribute("aria-label", `${h.getAttribute("aria-label") || g}, valittuna ${P.length}/${all.length}`); }   // valinta rivillä, ei siruina rivin alla h.insertAdjacentHTML("beforeend", `<span class="garr" aria-hidden="true"></span>`); if (gq) h.style.setProperty("--fc", qcol(gq)); h.setAttribute("aria-expanded", flyG === g);
@@ -2289,8 +2259,8 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
     declutter([...svg.querySelectorAll(".pt.hl .lbl, .pt.sel .lbl")]);   // nakyvat nimet eivat mene paallekkain
     hlWave(ids);
   }
-  function thColor() {                                                 // ?luonnos: selaimen osoiterivi taivaan yläreunan värissä (theme-color; Android Chrome)
-    if (!KOKEILU) return; requestAnimationFrame(() => {
+  function thColor() {                                                 // selaimen osoiterivi taivaan yläreunan värissä (theme-color; Android Chrome)
+    requestAnimationFrame(() => {
       const bgOf = e => getComputedStyle(e).backgroundImage, sk = document.body.classList.contains("bwv") ? [...document.querySelectorAll(".hero > .wvsky > .wsl")].find(e => bgOf(e) !== "none") : document.querySelector("body > .pgsky");   // maisemassa liukuma on yhdellä kerroksella
       const bg = sk ? bgOf(sk) : "", a = bg.indexOf("gradient(") + 9; if (a < 9) return;   // liukuman ensimmäinen väri (laskettu arvo)
       let d = 0, k = a; for (; k < bg.length; k++) { const ch = bg[k]; if (ch === "(") d++; else if (ch === ")") { if (!d) break; d--; } else if (!d && (ch === " " || ch === ",") && k > a) break; }
@@ -2592,7 +2562,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
   function renderUbox(on) {
     const el = $("ubox"); el.hidden = !on; if (!on) { el.innerHTML = ""; return; }
     const W = LUONNOS ? ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"] : ["su", "ma", "ti", "ke", "to", "pe", "la"], NP = 3, NF = MAISEMA ? 3 : 5, td = new Date(), today = td.toDateString();
-    const dt = d => `${W[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`, dl = d => `${LUONNOS ? "" : `<span class="wd">${W[d.getDay()]}</span>`}<span class="dn">${d.getDate()}.${d.getMonth() + 1}.</span>`;   // viikonpäivä ja päivämäärä omiin sarakkeisiinsa (luonnos: pelkkä päivämäärä)
+    const dt = d => `${W[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`, dl = d => `<span class="dn">${d.getDate()}.${d.getMonth() + 1}.</span>`;   // pelkkä päivämäärä
     const past = [];                                                   // uusimmat ensin lokista, nimi kerran; näytetään vanhin ylimpänä
     for (const e of D.meta.log || []) { const d = new Date(e.date + "T12:00:00"), nm = new Set();
       for (const u of e.upd || []) { let n = u.src.includes(": ") ? u.src.slice(u.src.indexOf(": ") + 2) : u.src; n = n.charAt(0).toUpperCase() + n.slice(1);
@@ -2612,7 +2582,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
       h += `<li class="fu"><a class="ubr" href="${r.url}" target="_blank" rel="noopener" title="${escH(r.title)}"><span class="d">${k !== pk ? dl(d) : ""}</span><span class="t">${escH((m ? m[1] : r.title).replace(/\s*\(.*$/, ""))}</span><span class="p tm">${LUONNOS || tm === "08.00" ? "" : "klo " + tm.replace(".00", "")}</span></a></li>`; pk = k; });
     if (!fut.length) h += `<li class="fu"><div class="ubr"><span class="d"></span><span class="t" style="color:var(--muted)">Ei tiedossa olevia julkaisuja</span><span></span></div></li>`;
     const chv = d => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg>`;
-    if (MAISEMA) el.innerHTML = `<div class="ubh0"><b aria-live="polite"></b><span class="nuo"><button type="button" class="v" aria-label="Menneet julkaisut">${chv("M7.5 2.5L4 6l3.5 3.5")}</button><button type="button" class="o" aria-label="Tulevat julkaisut">${chv("M4.5 2.5L8 6l-3.5 3.5")}</button></span></div><ol class="ubl ubm">${h}</ol><button type="button" id="ubAll" class="ubh ubhb">Kaikki julkaisut →</button>`;   // ?luonnos: tulevat tai päivittyneet nuolilla
+    if (MAISEMA) el.innerHTML = `<div class="ubh0"><b aria-live="polite"></b><span class="nuo"><button type="button" class="v" aria-label="Menneet julkaisut">${chv("M7.5 2.5L4 6l3.5 3.5")}</button><button type="button" class="o" aria-label="Tulevat julkaisut">${chv("M4.5 2.5L8 6l-3.5 3.5")}</button></span></div><ol class="ubl ubm">${h}</ol><button type="button" id="ubAll" class="ubh ubhb">Kaikki julkaisut →</button>`;   // tulevat tai päivittyneet nuolilla
     else if (LUONNOS) el.innerHTML = `<button type="button" id="ubAll" class="ubh ubhb" title="Kaikki julkaisut">Julkaisut →</button><ol class="ubl ubm">${h}</ol>`;   // otsikko on linkki: ei erillistä alariviä   // luonnos: pelkistetty aikajana
     else el.innerHTML = `<p class="ubh">Julkaisut</p><ol class="ubl">${h}</ol><div class="ubf"><button type="button" id="ubAll">Kaikki julkaisut →</button></div>`;
     el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => goTo(b.dataset.go));
@@ -2622,7 +2592,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
       el.querySelector(".nuo .v").onclick = () => { ubMen = true; sync(); el.querySelector(".nuo .o").focus(); };
       el.querySelector(".nuo .o").onclick = () => { ubMen = false; sync(); el.querySelector(".nuo .v").focus(); }; sync(); }
   }
-  var ubMen = false;   // (var: luetaan jo ennen tätä riviä) ?luonnos: julkaisulistassa päivittyneet (true) vai tulevat
+  var ubMen = false;   // (var: luetaan jo ennen tätä riviä) julkaisulistassa päivittyneet (true) vai tulevat
 
   function update() {
     syncHash();
@@ -2843,7 +2813,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
       return `<div class="kpi"><div class="kpih"><span class="kpil">${t.label}</span><span class="kpip">${r ? fmtDay(r.date) : t.q ? "Q" + Math.ceil(+P[k].slice(5, 7) / 3) + "/" + P[k].slice(0, 4) : fmtP(P[k])}</span></div>
         <div class="kpiv">${vt}</div><div class="kpic">${ct}</div>${svg}<div class="kpiy"><span>${P[f0].slice(0, 4)}</span><span>${P[k].slice(0, 4)}</span></div></div>`; }).join("");
     if (!ANIM.has("kpi|" + set.id)) { ANIM.set("kpi|" + set.id, "done"); $("kpiRow").querySelectorAll(".kpi > svg").forEach(s => wipeIn(s, 0));   // kipinät piirtyvät kerran
-      if (KOKEILU && motion()) $("kpiRow").querySelectorAll(".kpiv").forEach((e, k) => countIn(e, k * 70)); }   // ?luonnos: luvut liukuvat arvoonsa kipinän tahdissa
+      if (motion()) $("kpiRow").querySelectorAll(".kpiv").forEach((e, k) => countIn(e, k * 70)); }   // luvut liukuvat arvoonsa kipinän tahdissa
   }
   function countIn(e, delay) {                                           // luku nollasta arvoonsa (0,7 s, hidastuva); sama muotoilu kuin lopullisessa
     const t = e.firstChild; if (!t || t.nodeType !== 3) return;
@@ -3136,7 +3106,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         sets.map(l => `<p class="us">${escH(l || "Muut")}</p>` +
           (e.upd || []).filter(u => u.set === l).map(u => logRow(u, escH(u.src), u.period)).join("") +
           (e.phase || []).filter(p => p.set === l).map(p => logRow(p, escH(p.label), `${qn(p.from)} → ${qn(p.to)}`)).join("")).join("") + "</div></div>"; }).join("")
-      : `<p class="none">${KOKEILU ? "Menneet julkaisut näkyvät" : "Loki täyttyy"} seuraavista päivityksistä alkaen.</p>`;
+      : `<p class="none">Menneet julkaisut näkyvät seuraavista päivityksistä alkaen.</p>`;
     $("updLog").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { $("upd").close(); goTo(b.dataset.go); });
     $("upd").showModal(); updTab(updK); $("upd").focus();   // kohdistus ikkunaan: ei korostusrengasta painikkeeseen hiirellä avattaessa
   }
@@ -3144,7 +3114,6 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
   function updTab(k) { updK = k; [1, 2].forEach(i => { const b = $("updT" + i); b.classList.toggle("on", i === k); b.setAttribute("aria-selected", i === k); b.tabIndex = i === k ? 0 : -1; $("updS" + i).hidden = i !== k; });
     placeUL(document.querySelector("#upd .utabs"), $("updT" + k)); }
   $("updT1").onclick = () => updTab(1); $("updT2").onclick = () => updTab(2);
-  if (KOKEILU) $("updT2").textContent = "Menneet julkaisut";   // ?luonnos: välilehden nimi
   document.querySelector("#upd .utabs").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { updTab(updK === 1 ? 2 : 1); $("updT" + updK).focus(); } });
   // lokirivi linkiksi: sarjan tunnuksesta nakyma, osio ja kuvio
   const logRow = (r, name, right) => { const h = r.id ? targetOf(r.set, r.id) : null;
@@ -3771,14 +3740,14 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
       h.onclick = tog;   // painikkeen click kuplii otsikolle; koko rivi klikattava
       box.appendChild(w); return (smc[sec] = w.lastChild); };
     let mHooks = null;
-    if (KOKEILU && MSET) { mHooks = [];                                   // silta: neljännes <-> sen viimeinen kuukausi; kumpikin silta ohittaa toisen (ei kehää)
+    if (MSET) { mHooks = [];                                   // silta: neljännes <-> sen viimeinen kuukausi; kumpikin silta ohittaa toisen (ei kehää)
       const q2m = h => { const p = SET.periods[h]; if (!p || !/-Q\d$/.test(p)) return null; const k = MSET.periods.indexOf(p.slice(0, 5) + String(3 * +p.slice(-1)).padStart(2, "0")); return k < 0 ? null : k; };
       const m2q = h => { const p = MSET.periods[h]; if (!p) return null; const k = SET.periods.indexOf(p.slice(0, 5) + "Q" + Math.ceil(+p.slice(5, 7) / 3)); return k < 0 ? null : k; };
       const bq = h => mHooks.forEach(f => f !== bm && f(h == null ? null : q2m(h))), bm = h => chartHooks.forEach(f => f !== bq && f(h == null ? null : m2q(h)));
       chartHooks.push(bq); mHooks.push(bm); }
     charts.forEach(c0 => {
       const mon = !!(c0.monthly && MSET), set = mon ? MSET : SET, ser = mon ? (id => set.series.find(x => x.id === id)) : SER;
-      const hooks = mon ? (mHooks || []) : chartHooks;                   // kuukausikuvio: oma hover (?luonnos: kuukausikuviot keskenään ja neljänneksen kautta muiden tahdissa)
+      const hooks = mon ? (mHooks || []) : chartHooks;                   // kuukausikuvio: oma hover (kuukausikuviot keskenään ja neljänneksen kautta muiden tahdissa)
       if (col && nth > 0) tgt = more;                                    // valitun rivin lisakuviot ylaparin alle
       if (c0.section && c0.section !== lastSec) {                        // valiotsikko osioiden valiin
         const h = document.createElement("h2"); h.className = "fsec"; h.textContent = c0.section; box.appendChild(h); lastSec = c0.section; }
@@ -4173,7 +4142,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         const pgTop = () => { const h = document.querySelector("header"); if (h) ps.style.top = (h.offsetHeight - 30) + "px"; }; pgTop(); addEventListener("resize", pgTop); phFavicon(q); }   // pgTop: taivas alkaa ylätunnisteen alta
       const C0 = comp(); PHMAP = {}; s0.periods.forEach((per, k) => { if (C0.level[k] != null && C0.change[k] != null) PHMAP[per] = quad(C0.level[k], C0.change[k]); }); set = sv; } }
   addEventListener("resize", () => { placeUL($("sets"), $("sets").querySelector('button[aria-pressed="true"]')); const nv = document.querySelector("#charts .secnav"); if (nv) placeUL(nv, nv.querySelector("button.on")); });
-  function hakuInit() {                                                // ?luonnos: hakuikoni yläpalkin oikeassa reunassa avaa hakuikkunan (myös Ctrl+K ja /); tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet, kirjoittaessa kuviot, rivit, indikaattorit ja osiot välilehdittäin
+  function hakuInit() {                                                // hakuikoni yläpalkin oikeassa reunassa avaa hakuikkunan (myös Ctrl+K ja /); tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet, kirjoittaessa kuviot, rivit, indikaattorit ja osiot välilehdittäin
     const bar = document.querySelector(".topbar"), bw = bar && bar.querySelector(".brandw"); if (!bw) return;
     const KEY = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
     const sv = d => `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
@@ -4257,7 +4226,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
     document.addEventListener("keydown", e => { const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
       if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) { e.preventDefault(); open(); } });
   }
-  if (KOKEILU) hakuInit();
+  hakuInit();
   applyHash(); renderFoot(); renderAll(); thColor();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (set.growth && set.view === "charts") drawCharts(); goCard(); }); else goCard();   // fontin latauksen jalkeen korkeudet uudelleen
 })();
