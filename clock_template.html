@@ -333,7 +333,7 @@ html.veto .wvsky > .wst i { animation-play-state: paused; }   /* vedon aikana t�
 :root[data-theme="vapor"] footer#foot .ngd { box-shadow: 0 0 14px 6px rgba(255,143,191,.45); }
 :root footer { color: #c3c8d8; border-top-color: transparent; } :root footer .fh { color: #9198b2; } :root footer .fbrand { color: #fff; }
 :root footer .flinks .lnk, :root footer a { color: #fff; text-decoration-color: rgba(255,255,255,.35); }
-/* ?luonnos: alatunniste kahdessa kerroksessa: nimi ja kuvaus sekä otsikoidut linkkisarakkeet, ohuen viivan alla huomautus ja lähteet pienellä */
+/* ?luonnos: alatunniste: nimi ja kuvaus sekä otsikoidut linkkisarakkeet, ohuen viivan alla tyhjää yötaivasta */
 html.luonnos footer#foot.fnew { display: block; padding-top: 54px; padding-bottom: 36px; }
 html.luonnos footer.fnew .ftop { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, max-content)); gap: 32px clamp(40px, 6vw, 96px); align-items: start; }
 html.luonnos footer.fnew .fbrand { font-size: 1.375rem; font-weight: 600; gap: 11px; margin-bottom: 14px; } html.luonnos footer.fnew .fbrand svg { width: 28px; height: 28px; }
@@ -343,10 +343,9 @@ html.luonnos footer.fnew ul { list-style: none; margin: 0; padding: 0; display: 
 html.luonnos footer.fnew .fcol a, html.luonnos footer.fnew .fcol button { font: inherit; font-size: 0.875rem; color: #b9bfd0; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; white-space: nowrap; transition: color var(--t-s); }
 html.luonnos footer.fnew .fcol a:hover, html.luonnos footer.fnew .fcol button:hover { color: #fff; }
 html.luonnos footer.fnew .fcol a:focus-visible, html.luonnos footer.fnew .fcol button:focus-visible { outline: 2px solid rgba(255,255,255,.7); outline-offset: 3px; border-radius: 2px; }
-html.luonnos footer.fnew .fbot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.16); font-size: 0.78rem; line-height: 1.55; color: #9198b2; }
-html.luonnos footer.fnew .fbot p { margin: 0 0 6px; max-width: 78ch; } html.luonnos footer.fnew .fbot > div p:last-child { margin: 0; } html.luonnos footer.fnew .fown { flex: none; margin: 0; }
-@media (max-width: 860px) { html.luonnos footer.fnew .ftop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } html.luonnos footer.fnew .fintro { grid-column: 1 / -1; } }
-@media (max-width: 600px) { html.luonnos footer.fnew .fbot { flex-direction: column; align-items: flex-start; } }
+html.luonnos footer.fnew .fbot { height: 120px; margin-top: 44px; border-top: 1px solid rgba(255,255,255,.16); }
+@media (max-width: 860px) { html.luonnos footer.fnew .ftop { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; } html.luonnos footer.fnew .fintro { grid-column: 1 / -1; } } 
+@media (max-width: 600px) { html.luonnos footer.fnew .fbot { height: 72px; } }
 /* yläpalkki taivaan päällä: läpinäkyvä ja valkoinen teksti, vierittäessä vaalea lasi */
 :root body:is(.bwv, .bpg) .topbar:not(.scr)::before { background: transparent; border-bottom-color: transparent; border-image: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 :root body:is(.bwv, .bpg) .topbar:not(.scr) .brand { color: #fff; }
@@ -2544,7 +2543,7 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     $("foot").innerHTML = yo + (NGU != null ? `<i class="ngd" aria-hidden="true" style="left:${(NGU * 100).toFixed(1)}%"></i>` : "") + `<div><div class="fbrand">${logo ? logo.outerHTML : ""}Suhdannetilanne</div><nav class="flinks" aria-label="Sivuston tiedot"><button type="button" class="lnk" data-info="about">Tietoa sivusta</button><button type="button" class="lnk" data-info="met">Menetelmä</button><button type="button" class="lnk" data-info="src">Lähteet</button><button type="button" class="lnk" id="updOpen2">Julkaisut</button><button type="button" class="lnk" id="chgOpen">Muutokset</button></nav></div>
       <div><p class="fh">Huomioitavaa</p><p>Suomen talouden suhdannetilanne avoimista tilastoista. Päivittyy arkisin. Data päivitetty ${genTxt()}.</p><p>Luvut haetaan automaattisesti avoimista tilastolähteistä, eikä niitä ole tarkoitettu sijoitusneuvoiksi. Tilastot tarkentuvat jälkikäteen, joten aiemmin esitetyt luvut voivat muuttua.</p></div>
       <div><p class="fh">Tietolähteet</p><p>${(D.meta.sources || []).map(x => x.name).join(", ")}.</p><p>Laskelmat ja esitystapa ovat omia.</p></div>`;
-    if (KOKEILU) {                                                     // ?luonnos: nimi ja kuvaus vasemmalla, linkit otsikoiduissa sarakkeissa, viivan alla huomautus ja lähteet
+    if (KOKEILU) {                                                     // ?luonnos: nimi ja kuvaus vasemmalla, linkit otsikoiduissa sarakkeissa, viivan alla tyhjää
       const tab = S => `<li><a href="#${HASH[S.id] || S.id}" data-go="#${HASH[S.id] || S.id}">${escH(S.id === "suhdanne" ? "Suhdanne" : S.label)}</a></li>`, bt = (a, t) => `<li><button type="button" ${a}>${t}</button></li>`;
       $("foot").classList.add("fnew");
       $("foot").innerHTML = yo + (NGU != null ? `<i class="ngd" aria-hidden="true" style="left:${(NGU * 100).toFixed(1)}%"></i>` : "") +
@@ -2552,8 +2551,7 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
         `<nav class="fcol" aria-labelledby="fhT"><p class="fh" id="fhT">Välilehdet</p><ul>${D.sets.map(tab).join("")}</ul></nav>` +
         `<nav class="fcol" aria-labelledby="fhJ"><p class="fh" id="fhJ">Julkaisut</p><ul>${bt('data-upd="1"', "Tulevat julkaisut")}${bt('data-upd="2"', "Menneet julkaisut")}</ul></nav>` +
         `<nav class="fcol" aria-labelledby="fhS"><p class="fh" id="fhS">Sivusta</p><ul>${bt('data-info="about"', "Tietoa sivusta")}${bt('data-info="met"', "Menetelmä")}${bt('data-info="src"', "Lähteet")}${bt('id="chgOpen"', "Muutokset")}</ul></nav></div>` +
-        `<div class="fbot"><div><p>Luvut haetaan automaattisesti avoimista tilastolähteistä, eikä niitä ole tarkoitettu sijoitusneuvoiksi. Tilastot tarkentuvat jälkikäteen, joten aiemmin esitetyt luvut voivat muuttua.</p>` +
-        `<p>Tietolähteet: ${(D.meta.sources || []).map(x => x.name).join(", ")}.</p></div><p class="fown">Laskelmat ja esitystapa ovat omia.</p></div>`;
+        `<div class="fbot" aria-hidden="true"></div>`;   // viivan alla tyhjää yötaivasta; huomautukset ja lähteet Tietoa sivusta- ja Lähteet-ikkunoissa
       $("foot").querySelectorAll("[data-go]").forEach((a, k) => a.onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: "auto" });   // sivun alkuun ja välilehti kuten yläpalkista
         const b = $("sets").querySelectorAll(":scope > button")[k]; if (b) b.click(); });
       $("foot").querySelectorAll("[data-upd]").forEach(b => b.onclick = () => { updK = +b.dataset.upd; openUpd(); }); }
