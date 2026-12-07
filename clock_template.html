@@ -1192,15 +1192,13 @@ html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky { view-tr
   html:root.maisema .hero.wvon > .wvsky > .maa > .m2 { --py: -14px; } html:root.maisema .hero.wvon > .wvsky > .maa > .m3 { --py: -34px; }
   html:root.maisema .hero.wvon > .wvsky > .maa > .m4 { --py: -60px; } html:root.maisema .hero.wvon > .wvsky > .maa > .m5 { --py: -100px; }
   html:root.maisema .hero.wvon > .wvsky > .pil { --py: 50px; animation: syv linear both; animation-timeline: scroll(root); animation-range: 0 100vh; } } }   /* pilvet jäävät jälkeen */
-/* luonnos (?luonnos): yläosa pysyy paikallaan vierityksen alussa, ja 200 px:n aikana tekstit, vaiherajat ja trenditaso häipyvät; jäljelle jäävät aaltokäyrä, aurinko ja neliöt */
+/* luonnos (?luonnos): vierittäessä 200 px:n aikana etusivun tekstit, vaiherajat ja trenditaso häipyvät; jäljelle jäävät aaltokäyrä, aurinko ja neliöt */
 @keyframes hvHaivy { to { opacity: 0; } } @keyframes hvTasaa { from { opacity: .58; } }   /* pelkkä opacity: häivytys näytönohjaimella (visibility pakotti pääsäikeelle) */
-@keyframes hvPin { 42.857% { translate: 0 150px; animation-timing-function: cubic-bezier(.333, .667, .667, 1); } to { translate: 0 250px; } }   /* paikallaan 150 px, sitten liike kiihtyy tasaisesti normaaliin vauhtiin 200 px:n matkalla (ei nykäystä) */
 @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
   html.luonnos.maisema .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn, .wv .wvph), html.luonnos.maisema .hero.wvon > .tb-hero, html.luonnos.maisema .hero.wvon > .wvsky::after { animation: hvHaivy linear both; animation-timeline: scroll(root); animation-range: 0 200px; }
-  html.luonnos.maisema .hero.wvon { margin-bottom: 250px; animation: hvPin linear both; animation-timeline: scroll(root); animation-range: 0 350px; }   /* siirtyy vierityksen verran alas: näyttää pysyvän paikallaan; marginaali pitää sisällön alla */
-  html.luonnos.maisema #topSec { position: relative; z-index: 0; }   /* siirto eristää yläosan omaksi pinokseen: kartta pysyy taivaan päällä */
+  html.luonnos.maisema .hero.wvon .phx.wvx > .phb { animation-range: 0 90px; }   /* vaiheen nimi on ylimpänä: häipyy ennen kuin ehtii yläpalkin alle */
   html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wv .wvc:not(.hi) { stroke-opacity: .95; animation: hvTasaa linear both; animation-timeline: scroll(root); animation-range: 0 200px; }   /* käyrä tasavahvaksi, kun trenditaso on poissa: alussa .58 × .95 = .55 kuten ennen */
-  html.luonnos body.bwv .topbar.hvp ~ .wrap .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn, .wv .wvph), html.luonnos body.bwv .topbar.hvp ~ .wrap .hero.wvon > .tb-hero { visibility: hidden; }   /* häivytetyt eivät ota klikkauksia eikä kohdistusta */
+  html.luonnos body.bwv .topbar.scr ~ .wrap .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn, .wv .wvph), html.luonnos body.bwv .topbar.scr ~ .wrap .hero.wvon > .tb-hero { visibility: hidden; }   /* häivytetyt eivät ota klikkauksia eikä kohdistusta */
   html.luonnos body.bwv .topbar::before { transition: box-shadow .2s, background-color .35s, border-color .35s, -webkit-backdrop-filter .35s, backdrop-filter .35s; } } }   /* lasipinta tulee pehmeästi */
 html:root .kpiv { font-size: 2.125rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 12px; }
 html:root .kpiv .ku { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; margin-left: 4px; }
@@ -1979,7 +1977,7 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     const ub = hero.querySelector(".ubox:not([hidden]) .ubf") || hero.querySelector(".ubox:not([hidden]) .ubl"), wrap = svg.parentElement;
     if (depth < 4) { let m2 = 0; if (ub) { const u = ub.getBoundingClientRect(); if (u.left >= r.right - 1) m2 = Math.max(0, wvMt + u.bottom + 18 - hz); }
       if (Math.abs(m2 - wvMt) > 1) { wvMt = m2; wrap.style.marginTop = m2 + "px"; return wvLayout(depth + 1); } }
-    const h = hero.getBoundingClientRect(), pin = parseFloat(getComputedStyle(hero).translate.split(" ")[1]) || 0, T = Math.max(64, h.top - pin + scrollY), top = h.top - T;   // pin: luonnoksen siirto vierittäessä (hvPin), ei sivun asettelua   // taivas sivun yläreunaan asti (yläpalkki läpinäkyvä)
+    const h = hero.getBoundingClientRect(), T = Math.max(64, h.top + scrollY), top = h.top - T;   // taivas sivun yläreunaan asti (yläpalkki läpinäkyvä)
     hero.style.setProperty("--wvL", -h.left + "px"); hero.style.setProperty("--wvW", document.documentElement.clientWidth + "px");
     hero.style.setProperty("--wvT", -T + "px"); hero.style.setProperty("--hzA", Math.round(r.left) + "px"); hero.style.setProperty("--wvH", (hz - top) + "px");
     if (MAISEMA) { const lr = sm.querySelector(".wvlr"), tb = hero.querySelector(":scope > .tb-hero"); let d = lr ? lr.getBoundingClientRect().bottom + 14 - hz : 0;   // kuvio, vaihenimet ja aikavalitsin taivaalla, maa niiden alta
@@ -4088,8 +4086,8 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     const f = () => { const t = innerWidth <= 860 ? -s.offsetTop : 0; h.style.top = t + "px";
       document.documentElement.style.setProperty("--barv", (h.offsetHeight + t) + "px"); };
     if (window.ResizeObserver) new ResizeObserver(f).observe(h); addEventListener("resize", f); f();
-    const pin = KOKEILU && MAISEMA && CSS.supports("animation-timeline: scroll()") && !matchMedia("(prefers-reduced-motion: reduce)").matches;   // luonnos: etusivun yläosa paikallaan vierittäessä (hvPin, 0–350 px)
-    const sc = () => { const pw = pin && document.body.classList.contains("bwv"); h.classList.toggle("scr", scrollY > (pw ? 350 : 4)); h.classList.toggle("hvp", pw && scrollY >= 200); }; addEventListener("scroll", sc, { passive: true }); sc();   // varjo vain vieritettaessa; luonnoksessa vasta kun yläosa liikkuu täyttä vauhtia
+    const hv = KOKEILU && MAISEMA && CSS.supports("animation-timeline: scroll()") && !matchMedia("(prefers-reduced-motion: reduce)").matches;   // luonnos: etusivun häivytys vierittäessä (hvHaivy, 0–200 px)
+    const sc = () => h.classList.toggle("scr", scrollY > (hv && document.body.classList.contains("bwv") ? 200 : 4)); addEventListener("scroll", sc, { passive: true }); sc();   // varjo vain vieritettaessa; luonnoksessa vasta häivytyksen jälkeen
   })();
   [["tsHead", "tsSec", "aikasarjat", true, () => renderTS()], ["hmHead", "detail", "taulukko", false, null]].forEach(([hid, sid, key, def, onOpen]) => {
     const h = $(hid), d = $(sid); let on = def;                     // taittuvat osiot: aikasarjat oletuksena auki, taulukko kiinni; tila muistetaan selaimessa
