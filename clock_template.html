@@ -1225,9 +1225,12 @@ html.luonnos .hk.on .hkp, html.luonnos .hk.on .hkp:hover { background: color-mix
 /* ?luonnos: hakuikkuna yläosassa keskellä: kenttä, tulokset ryhmittäin (tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet), näppäinvihjeet alareunassa */
 .kp { width: min(620px, calc(100vw - 24px)); max-height: min(580px, calc(100dvh - 96px)); margin: 12vh auto auto; padding: 0; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 14px;
   background: var(--surface); color: var(--fg); box-shadow: 0 24px 64px -16px rgba(20, 25, 40, .38), 0 2px 8px rgba(20, 25, 40, .08); overflow: hidden; }
-.kp[open] { animation: kpIn .18s var(--e-out); }
+.kp[open] { transform-origin: 50% 0; animation: kpIn .28s var(--e-out) both; } .kp[open]::backdrop { animation: kpBg .28s ease both; }   /* avautuu: nousee ja kasvaa, tausta himmenee; sulkeutuu (kpx): nopea häivytys */
+.kp.kpx { animation: kpOut .16s ease-in both; } .kp.kpx::backdrop { animation: kpBgOut .16s ease-in both; }
+.kpl.kpin .kpg { animation: kpRow .34s var(--e-out) both; } .kpl.kpin .kpg:nth-child(2) { animation-delay: .05s; } .kpl.kpin .kpg:nth-child(3) { animation-delay: .1s; }   /* ryhmät porrastetusti vain avattaessa */
 .kp::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1); }
-@keyframes kpIn { from { opacity: 0; transform: translateY(-8px) scale(.985); } }
+@keyframes kpIn { from { opacity: 0; transform: translateY(-16px) scale(.95); } } @keyframes kpOut { to { opacity: 0; transform: translateY(-8px) scale(.97); } }
+@keyframes kpBg { from { opacity: 0; } } @keyframes kpBgOut { to { opacity: 0; } } @keyframes kpRow { from { opacity: 0; transform: translateY(6px); } }
 .kpb { display: flex; flex-direction: column; max-height: inherit; }
 .kph { flex: none; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line); }
 .kp svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -1257,7 +1260,7 @@ html.luonnos .hk.on .hkp, html.luonnos .hk.on .hkp:hover { background: color-mix
 .kpo .t b { color: #fff; }
 @media (max-width: 600px) { .kp { margin-top: 8px; max-height: calc(100dvh - 16px); } .kpf { display: none; }   /* kapealla tarkenne omalle rivilleen */
   .kpo { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; } .kpo .ic { grid-row: span 2; } .kpo .t { max-width: none; } .kpo .s { grid-column: 2 / -1; grid-row: 2; } }
-@media (prefers-reduced-motion: reduce) { .kp[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .kp[open], .kp[open]::backdrop, .kp.kpx, .kp.kpx::backdrop, .kpl.kpin .kpg { animation: none; } }
 html.luonnos .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
 html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
   background: linear-gradient(176deg, #ffffff 0%, #eef4fa 28%, #b9c9d8 46%, #8fa5b8 52%, #e9f0f6 64%, #ffffff 80%, #cfdbe6 100%); -webkit-background-clip: text; background-clip: text;
@@ -1403,6 +1406,8 @@ html.maisema .hero .ubox .nuo svg { width: 13px; height: 13px; fill: none; strok
 html.maisema .hero .ubox:not(.men) .ubl.ubm > li.past, html.maisema .hero .ubox.men .ubl.ubm > li.fu { display: none; }
 html.maisema .hero .ubox .ubl.ubm > li.past .t { opacity: 1; color: var(--fg); }
 html.maisema .hero .ubox .ubl.ubm > li.past .p { display: inline; opacity: .55; font-size: .92em; }
+@media (max-width: 860px) { html.maisema .hero .ubox .ubl.ubm li .d, html.maisema .hero .ubox .ubl.ubm > li.past .p, html.maisema .hero .ubox #ubAll { opacity: 1; color: var(--fg); } }   /* kapealla maisema vaaleampi: harmaa läpikuultava teksti hukkui, nyt tumma sävy */
+@media (max-width: 860px) { html.maisema:not([data-theme="vapor"]) .hero:not(.hyo) .ubox { text-shadow: 0 0 5px rgba(255, 238, 228, .6), 0 0 12px rgba(255, 238, 228, .4) !important; } html.maisema:not([data-theme="vapor"]) .hero.hyo .ubox { text-shadow: 0 0 5px rgba(12, 14, 30, .6), 0 0 12px rgba(12, 14, 30, .4) !important; } }   /* kapealla kevyt hehku tekstin takana: erottuu keskisävyisestä maisemasta ilman laatikkoa */
 html.maisema .hero .ubox .ubl.ubm { margin-bottom: 10px; }
 html.maisema .hero .ubox #ubAll { align-self: flex-start; margin: 0; font: 500 0.78rem/1 var(--font-body); letter-spacing: 0; text-transform: none; opacity: .75; }
 html.maisema .hero .ubox #ubAll:hover { opacity: 1; }
@@ -4202,10 +4207,10 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         for (const u of e.upd || []) { let n = u.src.includes(": ") ? u.src.slice(u.src.indexOf(": ") + 2) : u.src; n = n.charAt(0).toUpperCase() + n.slice(1);
           if (nm.has(n)) continue; nm.add(n);
           out.push({ t: escH(n), r: dl(d), ic: "jul", go: u.id ? targetOf(u.set, u.id) : null });   // pelkkä nimi ja päivämäärä
-          if (out.length >= 6) return out; } }
+          if (out.length >= 2) return out; } }
       return out; };
     const coming = () => { const now = Date.now() - 6 * 36e5;            // tulevat julkaisut kalenterista: pelkkä nimi ja päivämäärä
-      return (D.meta.upcoming || []).filter(r => new Date(r.date).getTime() >= now).slice(0, 3).map(r => { const m = r.title.match(/^(.*?)\s\d{4},/);
+      return (D.meta.upcoming || []).filter(r => new Date(r.date).getTime() >= now).slice(0, 4).map(r => { const m = r.title.match(/^(.*?)\s\d{4},/);
         return { t: escH((m ? m[1] : r.title).replace(/\s*\(.*$/, "")), r: dl(new Date(r.date)), ic: "tul", url: r.url }; }); };
     const tabs = () => D.sets.map(S => ({ t: escH(S.id === "suhdanne" ? "Suhdanne" : S.label), s: "", ic: "tab", go: "#" + (HASH[S.id] || S.id) }));
     const row = (x, k) => `<div class="kpo" id="kpo${k}" role="option" aria-selected="false" data-k="${k}"${x.url ? ' title="Avautuu lähteen sivulle"' : ""}><span class="ic">${IC[x.ic]}</span><span class="t">${x.t}</span>` +
@@ -4221,12 +4226,16 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
       list.innerHTML = h || `<p class="kpe">Ei osumia haulle ”${escH(inp.value.trim())}”.</p>`;
       list.querySelectorAll(".kpo").forEach(o => { const k = +o.dataset.k; o.onmousemove = () => { if (act !== k) setAct(k); }; o.onclick = () => choose(k); });
       list.scrollTop = 0; setAct(items.length ? 0 : -1); };
-    const open = () => { if (dlg.open) return inp.focus(); if (!IX) IX = build(); inp.value = ""; draw(); dlg.showModal(); inp.focus(); };
-    const close = () => { if (dlg.open) dlg.close(); };
+    const RM = matchMedia("(prefers-reduced-motion: reduce)"); let shut = 0, tin = 0;   // sulkeminen animoidaan ennen close()-kutsua
+    const done = () => { clearTimeout(shut); shut = 0; dlg.classList.remove("kpx"); };
+    const open = () => { if (shut) { done(); return inp.focus(); } if (dlg.open) return inp.focus(); if (!IX) IX = build(); inp.value = ""; draw();
+      list.classList.add("kpin"); clearTimeout(tin); tin = setTimeout(() => list.classList.remove("kpin"), 500); dlg.showModal(); inp.focus(); };
+    const close = () => { if (!dlg.open || shut) return; if (RM.matches) return dlg.close(); dlg.classList.add("kpx"); shut = setTimeout(() => { done(); dlg.close(); }, 160); };
     const choose = k => { const x = items[k]; if (!x) return; if (x.url) { window.open(x.url, "_blank", "noopener"); return; } close(); if (x.go) goTo(x.go); };
     btn.onclick = open; inp.oninput = draw;
     dlg.addEventListener("click", e => { if (e.target === dlg) close(); });   // klikkaus ikkunan ulkopuolelle sulkee
-    dlg.addEventListener("close", () => btn.focus({ preventScroll: true }));
+    dlg.addEventListener("close", () => { done(); btn.focus({ preventScroll: true }); });
+    dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });   // Esc: animoitu sulkeminen
     inp.onkeydown = e => { const n = items.length;
       if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (n) setAct((act + (e.key === "ArrowDown" ? 1 : n - 1)) % n); }
       else if (e.key === "Enter") { e.preventDefault(); choose(act); } };
