@@ -755,12 +755,12 @@ dialog.updd .zbar button:hover::before, dialog.updd .zbar button:hover::after { 
 .updd .updg .ui span:last-child { font-size: 0.76rem; }
 .updd .updg .ui .pm { color: var(--muted); font-family: inherit; font-size: inherit; }
 .updd .updg .ui .tm { color: var(--accent); }
-/* ?luonnos: julkaisu- ja muutosikkunat tummina kuten hakuikkuna */
-html.luonnos dialog.updd { --bg: rgba(23, 25, 34, .86); --fg: #eceef4; --muted: #8e94a6; --line: rgba(255, 255, 255, .1); --grid: rgba(255, 255, 255, .07); --accent: #a9bde3;
+/* ?luonnos: julkaisu-, muutos- ja infoikkunat tummina kuten hakuikkuna */
+html.luonnos dialog.updd, html.luonnos dialog.infod { --bg: rgba(23, 25, 34, .86); --plot: transparent; --fg: #eceef4; --muted: #8e94a6; --line: rgba(255, 255, 255, .1); --grid: rgba(255, 255, 255, .07); --rule: rgba(255, 255, 255, .22); --pt: #c9cede; --accent: #a9bde3;
   border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; box-shadow: 0 30px 80px -20px rgba(5, 6, 12, .7), inset 0 1px 0 rgba(255, 255, 255, .06);
   -webkit-backdrop-filter: blur(24px) saturate(1.3); backdrop-filter: blur(24px) saturate(1.3); }
-html.luonnos dialog.updd::backdrop { background: rgba(14, 16, 24, .38); -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1); }
-html.luonnos .updd .updg > section { scrollbar-color: rgba(255, 255, 255, .18) transparent; }
+html.luonnos dialog.updd::backdrop, html.luonnos dialog.infod::backdrop { background: rgba(14, 16, 24, .38); -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1); }
+html.luonnos dialog.infod { scrollbar-width: thin; } html.luonnos .updd .updg > section, html.luonnos dialog.infod { scrollbar-color: rgba(255, 255, 255, .18) transparent; }
 html.luonnos .utabs button { white-space: nowrap; } @media (max-width: 420px) { html.luonnos .utabs { gap: 16px; } html.luonnos .utabs button { font-size: 0.88rem; } }   /* välilehtien nimet yhdelle riville */
 .updg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; padding: 0 4px 6px; }
 @media (max-width: 700px) { .updg { grid-template-columns: minmax(0, 1fr); } }
