@@ -1192,14 +1192,14 @@ html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky { view-tr
   html:root.maisema .hero.wvon > .wvsky > .maa > .m2 { --py: -14px; } html:root.maisema .hero.wvon > .wvsky > .maa > .m3 { --py: -34px; }
   html:root.maisema .hero.wvon > .wvsky > .maa > .m4 { --py: -60px; } html:root.maisema .hero.wvon > .wvsky > .maa > .m5 { --py: -100px; }
   html:root.maisema .hero.wvon > .wvsky > .pil { --py: 50px; animation: syv linear both; animation-timeline: scroll(root); animation-range: 0 100vh; } } }   /* pilvet jäävät jälkeen */
-/* luonnos (?luonnos): vierittäessä 200 px:n aikana etusivun tekstit, vaiherajat ja trenditaso häipyvät; jäljelle jäävät aaltokäyrä, aurinko ja neliöt */
+/* etusivu: vierittäessä 200 px:n aikana etusivun tekstit, vaiherajat ja trenditaso häipyvät; jäljelle jäävät aaltokäyrä, aurinko ja neliöt */
 @keyframes hvHaivy { to { opacity: 0; } } @keyframes hvTasaa { from { opacity: .58; } }   /* pelkkä opacity: häivytys näytönohjaimella (visibility pakotti pääsäikeelle) */
 @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
-  html.luonnos.maisema .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn, .wv .wvph), html.luonnos.maisema .hero.wvon > .tb-hero, html.luonnos.maisema .hero.wvon > .wvsky::after { animation: hvHaivy linear both; animation-timeline: scroll(root); animation-range: 0 200px; }
-  html.luonnos.maisema .hero.wvon .phx.wvx > .phb { animation-range: 0 90px; }   /* vaiheen nimi on ylimpänä: häipyy ennen kuin ehtii yläpalkin alle */
-  html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .wv .wvc:not(.hi) { stroke-opacity: .95; animation: hvTasaa linear both; animation-timeline: scroll(root); animation-range: 0 200px; }   /* käyrä tasavahvaksi, kun trenditaso on poissa: alussa .58 × .95 = .55 kuten ennen */
-  html.luonnos body.bwv .topbar.scr ~ .wrap .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn, .wv .wvph), html.luonnos body.bwv .topbar.scr ~ .wrap .hero.wvon > .tb-hero { visibility: hidden; }   /* häivytetyt eivät ota klikkauksia eikä kohdistusta */
-  html.luonnos body.bwv .topbar::before { transition: box-shadow .2s, background-color .35s, border-color .35s, -webkit-backdrop-filter .35s, backdrop-filter .35s; } } }   /* lasipinta tulee pehmeästi */
+  html.maisema .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn, .wv .wvph), html.maisema .hero.wvon > .tb-hero, html.maisema .hero.wvon > .wvsky::after { animation: hvHaivy linear both; animation-timeline: scroll(root); animation-range: 0 200px; }
+  html.maisema .hero.wvon .phx.wvx > .phb { animation-range: 0 90px; }   /* vaiheen nimi on ylimpänä: häipyy ennen kuin ehtii yläpalkin alle */
+  html.maisema:not([data-theme="vapor"]) .hero.wvon .wv .wvc:not(.hi) { stroke-opacity: .95; animation: hvTasaa linear both; animation-timeline: scroll(root); animation-range: 0 200px; }   /* käyrä tasavahvaksi, kun trenditaso on poissa: alussa .58 × .95 = .55 kuten ennen */
+  html.maisema body.bwv .topbar.scr ~ .wrap .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn, .wv .wvph), html.maisema body.bwv .topbar.scr ~ .wrap .hero.wvon > .tb-hero { visibility: hidden; }   /* häivytetyt eivät ota klikkauksia eikä kohdistusta */
+  html.maisema body.bwv .topbar::before { transition: box-shadow .2s, background-color .35s, border-color .35s, -webkit-backdrop-filter .35s, backdrop-filter .35s; } } }   /* lasipinta tulee pehmeästi */
 html:root .kpiv { font-size: 2.125rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 12px; }
 html:root .kpiv .ku { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; margin-left: 4px; }
 @media (max-width: 860px) { html:root .kpiv { font-size: 1.625rem; } }
@@ -1618,7 +1618,7 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
   const heavyRun = () => { heavyQ = false; clearTimeout(heavyT); heavyT = 0; if (set.view !== "charts") { renderTS(); renderHM(); } };   // välilehti on voinut vaihtua odotuksen aikana
   const heavy = () => { if (!wvAnim) return heavyRun(); heavyQ = true; if (!heavyT) heavyT = setTimeout(heavyRun, 2500); };   // varmistus, jos liike ei pysähdy (esim. toisto)
   const wvSettle = () => { wvAnim = false; if (heavyQ && !scrubbing) heavyRun(); };
-  const KOKEILU = new URLSearchParams(location.search).has("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset; nyt etusivun häivytys vierittäessä (hvHaivy)
+  const KOKEILU = new URLSearchParams(location.search).has("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset; nyt ei kokeiltavia
   if (KOKEILU) document.documentElement.classList.add("luonnos");
   const MAISEMA = !new URLSearchParams(location.search).has("vanha");   // etusivun maisema (html.maisema), käyttöön 2.12.2026; ?vanha näyttää edellisen etusivun (aalto ilman maisemaa)
   if (MAISEMA) document.documentElement.classList.add("maisema");
@@ -4086,8 +4086,8 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     const f = () => { const t = innerWidth <= 860 ? -s.offsetTop : 0; h.style.top = t + "px";
       document.documentElement.style.setProperty("--barv", (h.offsetHeight + t) + "px"); };
     if (window.ResizeObserver) new ResizeObserver(f).observe(h); addEventListener("resize", f); f();
-    const hv = KOKEILU && MAISEMA && CSS.supports("animation-timeline: scroll()") && !matchMedia("(prefers-reduced-motion: reduce)").matches;   // luonnos: etusivun häivytys vierittäessä (hvHaivy, 0–200 px)
-    const sc = () => h.classList.toggle("scr", scrollY > (hv && document.body.classList.contains("bwv") ? 200 : 4)); addEventListener("scroll", sc, { passive: true }); sc();   // varjo vain vieritettaessa; luonnoksessa vasta häivytyksen jälkeen
+    const hv = MAISEMA && CSS.supports("animation-timeline: scroll()") && !matchMedia("(prefers-reduced-motion: reduce)").matches;   // etusivun häivytys vierittäessä (hvHaivy, 0–200 px)
+    const sc = () => h.classList.toggle("scr", scrollY > (hv && document.body.classList.contains("bwv") ? 200 : 4)); addEventListener("scroll", sc, { passive: true }); sc();   // varjo vain vieritettaessa; etusivulla vasta häivytyksen jälkeen
   })();
   [["tsHead", "tsSec", "aikasarjat", true, () => renderTS()], ["hmHead", "detail", "taulukko", false, null]].forEach(([hid, sid, key, def, onOpen]) => {
     const h = $(hid), d = $(sid); let on = def;                     // taittuvat osiot: aikasarjat oletuksena auki, taulukko kiinni; tila muistetaan selaimessa
