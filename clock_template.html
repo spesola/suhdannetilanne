@@ -4085,7 +4085,8 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     const f = () => { const t = innerWidth <= 860 ? -s.offsetTop : 0; h.style.top = t + "px";
       document.documentElement.style.setProperty("--barv", (h.offsetHeight + t) + "px"); };
     if (window.ResizeObserver) new ResizeObserver(f).observe(h); addEventListener("resize", f); f();
-    const sc = () => h.classList.toggle("scr", scrollY > 4); addEventListener("scroll", sc, { passive: true }); sc();   // varjo vain vieritettaessa
+    const pin = KOKEILU && MAISEMA && CSS.supports("animation-timeline: scroll()") && !matchMedia("(prefers-reduced-motion: reduce)").matches;   // luonnos: etusivun yläosa paikallaan 200 px (hvPin)
+    const sc = () => h.classList.toggle("scr", scrollY > (pin && document.body.classList.contains("bwv") ? 200 : 4)); addEventListener("scroll", sc, { passive: true }); sc();   // varjo vain vieritettaessa; luonnoksessa vasta kun yläosa lähtee liikkeelle
   })();
   [["tsHead", "tsSec", "aikasarjat", true, () => renderTS()], ["hmHead", "detail", "taulukko", false, null]].forEach(([hid, sid, key, def, onOpen]) => {
     const h = $(hid), d = $(sid); let on = def;                     // taittuvat osiot: aikasarjat oletuksena auki, taulukko kiinni; tila muistetaan selaimessa
