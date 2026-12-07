@@ -1243,8 +1243,6 @@ html.luonnos .hk.on .hkp, html.luonnos .hk.on .hkp:hover { background: color-mix
 .kpo .t b { font-weight: 650; }
 .kpo .s { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; color: var(--muted); }
 .kpo .r { flex: none; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.kpo .x { display: grid; color: var(--muted); } .kpo .x svg { width: 13px; height: 13px; }
-.kpo .fresh { display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-radius: 50%; background: var(--accent); vertical-align: 2px; }
 .kpo[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); } .kpo[aria-selected="true"] .ic { color: var(--fg); }
 .kpe { margin: 0; padding: 20px 10px; font-size: 0.9rem; color: var(--muted); }
 .kpf { flex: none; display: flex; gap: 18px; padding: 9px 16px; border-top: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); }
@@ -1258,7 +1256,7 @@ html.luonnos .hk.on .hkp, html.luonnos .hk.on .hkp:hover { background: color-mix
 .kpo[aria-selected="true"] { background: rgba(255, 255, 255, .075); }
 .kpo .t b { color: #fff; }
 @media (max-width: 600px) { .kp { margin-top: 8px; max-height: calc(100dvh - 16px); } .kpf { display: none; }   /* kapealla tarkenne omalle rivilleen */
-  .kpo { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; } .kpo .ic { grid-row: span 2; } .kpo .t { max-width: none; } .kpo .s { grid-column: 2 / -1; grid-row: 2; } .kpo .x { display: none; } }
+  .kpo { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; } .kpo .ic { grid-row: span 2; } .kpo .t { max-width: none; } .kpo .s { grid-column: 2 / -1; grid-row: 2; } }
 @media (prefers-reduced-motion: reduce) { .kp[open] { animation: none; } }
 html.luonnos .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
 html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
@@ -4161,7 +4159,7 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
     const sv = d => `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
     const IC = { haku: sv('<circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/>'), jul: sv('<path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9.5 2.5V5H12M6 8h4M6 10.5h4"/>'), tul: sv('<rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/>'),
       tab: sv('<path d="M3 13.5V7l5-4 5 4v6.5H3z"/>'), kuv: sv('<path d="M2.5 13.5h11"/><path d="m3.5 10.5 3-3.5 2.5 2 3.5-5"/>'), ind: sv('<rect x="3" y="3" width="4" height="4" rx="1"/><rect x="9" y="3" width="4" height="4" rx="1"/><rect x="3" y="9" width="4" height="4" rx="1"/><rect x="9" y="9" width="4" height="4" rx="1"/>'),
-      osa: sv('<path d="M3 4h10M3 8h10M3 12h6"/>'), ulk: sv('<path d="M6.5 3.5h-3v9h9v-3M9 3h4v4M13 3 7.5 8.5"/>') };
+      osa: sv('<path d="M3 4h10M3 8h10M3 12h6"/>') };
     const w = document.createElement("div"); w.className = "hk";
     w.innerHTML = `<div class="hkp"><button type="button" class="hkb" aria-label="Hae (${KEY})" title="Hae (${KEY})" aria-haspopup="dialog">${IC.haku}</button></div>`;
     bw.after(w);
@@ -4202,16 +4200,16 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
     const recent = () => { const out = [], nm = new Set();                // uusimmat julkaisut lokista, sama lähde kerran
       for (const e of D.meta.log || []) { const d = new Date(e.date + "T12:00:00");
         for (const u of e.upd || []) { let n = u.src.includes(": ") ? u.src.slice(u.src.indexOf(": ") + 2) : u.src; n = n.charAt(0).toUpperCase() + n.slice(1);
-          if (nm.has(n)) continue; nm.add(n); const s = D.sets.find(x => x.label === u.set);
-          out.push({ t: escH(n), s: [u.set, u.period].filter(Boolean).join(" · "), r: dl(d), ic: "jul", go: u.id ? targetOf(u.set, u.id) : null, fresh: !!(s && u.id && seenPeek(s.id, u.id)) });
+          if (nm.has(n)) continue; nm.add(n);
+          out.push({ t: escH(n), r: dl(d), ic: "jul", go: u.id ? targetOf(u.set, u.id) : null });   // pelkkä nimi ja päivämäärä
           if (out.length >= 6) return out; } }
       return out; };
-    const coming = () => { const now = Date.now() - 6 * 36e5;            // tulevat julkaisut kalenterista: nimi ja jakso erikseen
-      return (D.meta.upcoming || []).filter(r => new Date(r.date).getTime() >= now).slice(0, 3).map(r => { const m = r.title.match(/^(.*?)\s(\d{4}),\s*(.*)$/);
-        return { t: escH((m ? m[1] : r.title).replace(/\s*\(.*$/, "")), s: m ? `${m[3]} ${m[2]}` : "", r: dl(new Date(r.date)), ic: "tul", url: r.url }; }); };
+    const coming = () => { const now = Date.now() - 6 * 36e5;            // tulevat julkaisut kalenterista: pelkkä nimi ja päivämäärä
+      return (D.meta.upcoming || []).filter(r => new Date(r.date).getTime() >= now).slice(0, 3).map(r => { const m = r.title.match(/^(.*?)\s\d{4},/);
+        return { t: escH((m ? m[1] : r.title).replace(/\s*\(.*$/, "")), r: dl(new Date(r.date)), ic: "tul", url: r.url }; }); };
     const tabs = () => D.sets.map(S => ({ t: escH(S.id === "suhdanne" ? "Suhdanne" : S.label), s: "", ic: "tab", go: "#" + (HASH[S.id] || S.id) }));
-    const row = (x, k) => `<div class="kpo" id="kpo${k}" role="option" aria-selected="false" data-k="${k}"><span class="ic">${IC[x.ic]}</span><span class="t">${x.t}${x.fresh ? '<span class="fresh" title="Uusi edellisen käyntisi jälkeen"></span>' : ""}</span>` +
-      `<span class="s">${escH(x.s || "")}</span>${x.r ? `<span class="r">${x.r}</span>` : ""}${x.url ? `<span class="x" title="Avautuu lähteen sivulle">${IC.ulk}</span>` : ""}</div>`;
+    const row = (x, k) => `<div class="kpo" id="kpo${k}" role="option" aria-selected="false" data-k="${k}"${x.url ? ' title="Avautuu lähteen sivulle"' : ""}><span class="ic">${IC[x.ic]}</span><span class="t">${x.t}</span>` +
+      `<span class="s">${escH(x.s || "")}</span>${x.r ? `<span class="r">${x.r}</span>` : ""}</div>`;
     const setAct = k => { act = k; list.querySelectorAll(".kpo").forEach((o, j) => o.setAttribute("aria-selected", j === k));
       const o = list.querySelector(`#kpo${k}`); inp.setAttribute("aria-activedescendant", o ? o.id : ""); if (o) o.scrollIntoView({ block: "nearest" }); };
     const draw = () => { const q = nz(inp.value).trim(); let G;
