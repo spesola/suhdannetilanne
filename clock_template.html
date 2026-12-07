@@ -1192,10 +1192,12 @@ html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky { view-tr
   html:root.maisema .hero.wvon > .wvsky > .maa > .m2 { --py: -14px; } html:root.maisema .hero.wvon > .wvsky > .maa > .m3 { --py: -34px; }
   html:root.maisema .hero.wvon > .wvsky > .maa > .m4 { --py: -60px; } html:root.maisema .hero.wvon > .wvsky > .maa > .m5 { --py: -100px; }
   html:root.maisema .hero.wvon > .wvsky > .pil { --py: 50px; animation: syv linear both; animation-timeline: scroll(root); animation-range: 0 100vh; } } }   /* pilvet jäävät jälkeen */
-/* luonnos (?luonnos): vierittäessä etusivun tekstit, vaiherajat, trenditaso ja merkit häipyvät; jäljelle jää pelkkä aaltokäyrä */
-@keyframes hvHaivy { to { opacity: 0; visibility: hidden; } } @keyframes hvTasaa { to { stroke-opacity: .95; } }
+/* luonnos (?luonnos): yläosa pysyy paikallaan 200 px:n vierityksen ajan, ja sillä aikaa tekstit, vaiherajat ja trenditaso häipyvät; jäljelle jäävät aaltokäyrä, aurinko ja neliöt */
+@keyframes hvHaivy { to { opacity: 0; visibility: hidden; } } @keyframes hvTasaa { to { stroke-opacity: .95; } } @keyframes hvPin { to { translate: 0 200px; } }
 @supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
-  html.luonnos.maisema .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn, .wv .wvph, .wv .wvm), html.luonnos.maisema .hero.wvon > .tb-hero, html.luonnos.maisema .hero.wvon > .wvsky::after { animation: hvHaivy linear both; animation-timeline: scroll(root); animation-range: 0 200px; }
+  html.luonnos.maisema .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn, .wv .wvph), html.luonnos.maisema .hero.wvon > .tb-hero, html.luonnos.maisema .hero.wvon > .wvsky::after { animation: hvHaivy linear both; animation-timeline: scroll(root); animation-range: 0 200px; }
+  html.luonnos.maisema .hero.wvon { margin-bottom: 200px; animation: hvPin linear both; animation-timeline: scroll(root); animation-range: 0 200px; }   /* siirtyy vierityksen verran alas: näyttää pysyvän paikallaan; marginaali pitää sisällön alla */
+  html.luonnos.maisema #topSec { position: relative; z-index: 0; }   /* siirto eristää yläosan omaksi pinokseen: kartta pysyy taivaan päällä */
   html.luonnos.maisema .hero.wvon .wv .wvc:not(.hi) { animation: hvTasaa linear both; animation-timeline: scroll(root); animation-range: 0 200px; } } }   /* käyrä tasavahvaksi, kun trenditaso on poissa */
 html:root .kpiv { font-size: 2.125rem; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1; margin-top: 12px; }
 html:root .kpiv .ku { font-size: 0.9rem; font-weight: 400; letter-spacing: 0; margin-left: 4px; }
@@ -1945,7 +1947,6 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     let g = `<defs><linearGradient id="wvFg"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".06" stop-color="#fff"/><stop offset=".94" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="wvF" maskUnits="userSpaceOnUse" x="-20" y="-80" width="${w + 40}" height="${h + 160}"><rect y="-80" width="${w}" height="${h + 160}" fill="url(#wvFg)"/></mask><clipPath id="wvHa"><rect y="-40" width="${w}" height="${mid + 40}"/></clipPath><clipPath id="wvHb"><rect y="${mid}" width="${w}" height="${h - mid + 20}"/></clipPath></defs><g>`;
     [.25, .5, .75].forEach(u => g += `<line class="wvph" x1="${wvX(u)}" x2="${wvX(u)}" y1="0" y2="${h}"/>`);
     g += `<g mask="url(#wvF)"><path class="wvc" d="${d}" clip-path="url(#wvHb)"/><path class="wvc hi" d="${d}" clip-path="url(#wvHa)"/></g>`;   // häivytys vain käyrään, ei merkkeihin
-    g += `<g class="wvm">`;   // merkit omana ryhmänään: häivytys vierittäessä (luonnos) ei koske käyrää eikä merkkien omia tiloja
     let k = 0;   // indikaattorit käyrän alle, vaiheittain tasavälein; ryhmä keskitetään jäsenten keskikohtaan, järjestys säilyy
     [["rec", 0, .25], ["up", .25, .5], ["turn", .5, .75], ["down", .75, 1]].forEach(([q, a, b]) => {
       const L = o.items.filter(x => x.q === q).sort((x, y) => x.u - y.u); if (!L.length) return;
@@ -1962,7 +1963,6 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     o.trail.forEach((tt, j, T) => { const t = { u: tt.u, s: tt.s }, f = src && src[j + src.length - T.length] || t, p = wvTrQ(f, o.sunF.s); plan.tr.push({ f, t });
       g += `<circle class="wvt" data-tip="Kokonaisindikaattori ${tt.per}" data-sub="${Q[tt.q].short}" data-qc="${qcol(tt.q)}" style="--k:${k + j};opacity:${(.2 + .55 * (j + 1) / T.length).toFixed(2)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}"/>`; });
     g += `<g class="wvsun sp-${cq}" data-tip="Kokonaisindikaattori ${escH(o.sun.per)}" data-sub="${escH(o.sun.sub)}" data-qc="${qcol(cq)}" transform="translate(${f0.x.toFixed(1)} ${f0.y.toFixed(1)})">${document.documentElement.classList.contains("maisema") ? `<radialGradient id="wvSunG"><stop offset="0" style="stop-color:var(--sunC, color-mix(in srgb, var(--sun) 62%, #fff3bf))"/><stop offset=".6" style="stop-color:var(--sun)"/><stop offset="1" style="stop-color:var(--sunE, color-mix(in srgb, var(--sun) 78%, #d2451a))"/></radialGradient><radialGradient id="wvHaloG"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset=".75" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` : ""}<circle class="wvh" r="${(f0.r * 1.9).toFixed(1)}"/><circle class="wvd" r="${f0.r.toFixed(1)}" stroke-width="${f0.r < 8 ? 2 : 3}"/></g></g>`;
-    g += `</g>`;
     const lbl = `Suhdanneaalto ${o.sun.per}: kokonaisindikaattori vaiheessa ${Q[cq].short.toLowerCase()}, etäisyys trendistä ${o.sun.s.toFixed(2).replace(".", ",")}. Indikaattoreita vaiheittain: ${QORDER.map(q => Q[q].short.toLowerCase() + " " + o.counts[q]).join(", ")}.`;
     const fq = o.sunF.q && o.sunF.q !== cq ? o.sunF.q : null, nt = o.trail.length, per = set.freq === "M" ? "kuukautta" : "neljännestä";
     return `<div class="wvw" style="margin-top:${wvMt}px"><svg class="wv${o.anim ? " anim" : ""}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${escH(lbl)}">${g}</svg></div>`
@@ -1976,7 +1976,7 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     const ub = hero.querySelector(".ubox:not([hidden]) .ubf") || hero.querySelector(".ubox:not([hidden]) .ubl"), wrap = svg.parentElement;
     if (depth < 4) { let m2 = 0; if (ub) { const u = ub.getBoundingClientRect(); if (u.left >= r.right - 1) m2 = Math.max(0, wvMt + u.bottom + 18 - hz); }
       if (Math.abs(m2 - wvMt) > 1) { wvMt = m2; wrap.style.marginTop = m2 + "px"; return wvLayout(depth + 1); } }
-    const h = hero.getBoundingClientRect(), T = Math.max(64, h.top + scrollY), top = h.top - T;   // taivas sivun yläreunaan asti (yläpalkki läpinäkyvä)
+    const h = hero.getBoundingClientRect(), pin = parseFloat(getComputedStyle(hero).translate.split(" ")[1]) || 0, T = Math.max(64, h.top - pin + scrollY), top = h.top - T;   // pin: luonnoksen siirto vierittäessä (hvPin), ei sivun asettelua   // taivas sivun yläreunaan asti (yläpalkki läpinäkyvä)
     hero.style.setProperty("--wvL", -h.left + "px"); hero.style.setProperty("--wvW", document.documentElement.clientWidth + "px");
     hero.style.setProperty("--wvT", -T + "px"); hero.style.setProperty("--hzA", Math.round(r.left) + "px"); hero.style.setProperty("--wvH", (hz - top) + "px");
     if (MAISEMA) { const lr = sm.querySelector(".wvlr"), tb = hero.querySelector(":scope > .tb-hero"); let d = lr ? lr.getBoundingClientRect().bottom + 14 - hz : 0;   // kuvio, vaihenimet ja aikavalitsin taivaalla, maa niiden alta
