@@ -1221,6 +1221,36 @@ html.luonnos .hk.on .hkp, html.luonnos .hk.on .hkp:hover { background: color-mix
 :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk.on .hki::placeholder { color: rgba(255,255,255,.72); }
 :root body:is(.bwv, .bpg) .topbar:not(.scr) .hk.on .hkk { color: rgba(255,255,255,.72); border-color: rgba(255,255,255,.38); }
 @media (prefers-reduced-motion: reduce) { .hkp, .hki, .hkk { transition: none; } .hkr { animation: none; } }
+/* ?luonnos: hakuikkuna yläosassa keskellä: kenttä, tulokset ryhmittäin (tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet), näppäinvihjeet alareunassa */
+.kp { width: min(620px, calc(100vw - 24px)); max-height: min(580px, calc(100dvh - 96px)); margin: 12vh auto auto; padding: 0; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 14px;
+  background: var(--surface); color: var(--fg); box-shadow: 0 24px 64px -16px rgba(20, 25, 40, .38), 0 2px 8px rgba(20, 25, 40, .08); overflow: hidden; }
+.kp[open] { animation: kpIn .18s var(--e-out); }
+.kp::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(8px) saturate(1.1); backdrop-filter: blur(8px) saturate(1.1); }
+@keyframes kpIn { from { opacity: 0; transform: translateY(-8px) scale(.985); } }
+.kpb { display: flex; flex-direction: column; max-height: inherit; }
+.kph { flex: none; display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+.kp svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.kph > svg { width: 18px; height: 18px; color: var(--muted); }
+.kpq { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 1rem; }
+.kpq::placeholder { color: var(--muted); }
+.kp kbd { font: 500 0.68rem/1 var(--font-body); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; background: color-mix(in srgb, var(--fg) 3%, transparent); }
+.kpl { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px 8px 10px; }
+.kpgh { padding: 12px 10px 6px; font-size: 0.72rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
+.kpo { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
+.kpo .ic { display: grid; place-items: center; width: 18px; color: var(--muted); }
+.kpo .t { flex: none; max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kpo .t b { font-weight: 650; }
+.kpo .s { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; color: var(--muted); }
+.kpo .r { flex: none; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kpo .x { display: grid; color: var(--muted); } .kpo .x svg { width: 13px; height: 13px; }
+.kpo .fresh { display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-radius: 50%; background: var(--accent); vertical-align: 2px; }
+.kpo[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); } .kpo[aria-selected="true"] .ic { color: var(--fg); }
+.kpe { margin: 0; padding: 20px 10px; font-size: 0.9rem; color: var(--muted); }
+.kpf { flex: none; display: flex; gap: 18px; padding: 9px 16px; border-top: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); }
+.kpf kbd { padding: 1px 5px; margin-right: 3px; }
+@media (max-width: 600px) { .kp { margin-top: 8px; max-height: calc(100dvh - 16px); } .kpf { display: none; }   /* kapealla tarkenne omalle rivilleen */
+  .kpo { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; } .kpo .ic { grid-row: span 2; } .kpo .t { max-width: none; } .kpo .s { grid-column: 2 / -1; grid-row: 2; } .kpo .x { display: none; } }
+@media (prefers-reduced-motion: reduce) { .kp[open] { animation: none; } }
 html.luonnos .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
 html.luonnos.maisema:not([data-theme="vapor"]) .hero.wvon .phx.wvx > .phb b { color: transparent;
   background: linear-gradient(176deg, #ffffff 0%, #eef4fa 28%, #b9c9d8 46%, #8fa5b8 52%, #e9f0f6 64%, #ffffff 80%, #cfdbe6 100%); -webkit-background-clip: text; background-clip: text;
@@ -4116,30 +4146,38 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
         const pgTop = () => { const h = document.querySelector("header"); if (h) ps.style.top = (h.offsetHeight - 30) + "px"; }; pgTop(); addEventListener("resize", pgTop); phFavicon(q); }   // pgTop: taivas alkaa ylätunnisteen alta
       const C0 = comp(); PHMAP = {}; s0.periods.forEach((per, k) => { if (C0.level[k] != null && C0.change[k] != null) PHMAP[per] = quad(C0.level[k], C0.change[k]); }); set = sv; } }
   addEventListener("resize", () => { placeUL($("sets"), $("sets").querySelector('button[aria-pressed="true"]')); const nv = document.querySelector("#charts .secnav"); if (nv) placeUL(nv, nv.querySelector("button.on")); });
-  function hakuInit() {                                                // ?luonnos: hakuikoni yläpalkin oikeassa reunassa, laajenee kentäksi; kuviot, rivit, indikaattorit ja osiot kaikilta välilehdiltä
+  function hakuInit() {                                                // ?luonnos: hakuikoni yläpalkin oikeassa reunassa avaa hakuikkunan (myös Ctrl+K ja /); tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet, kirjoittaessa kuviot, rivit, indikaattorit ja osiot välilehdittäin
     const bar = document.querySelector(".topbar"), bw = bar && bar.querySelector(".brandw"); if (!bw) return;
-    const w = document.createElement("div"); w.className = "hk"; w.setAttribute("role", "search");
-    w.innerHTML = `<div class="hkp"><button type="button" class="hkb" aria-label="Hae (Ctrl+K)" title="Hae"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/></svg></button>` +
-      `<input type="text" class="hki" placeholder="Hae" autocomplete="off" spellcheck="false" tabindex="-1" role="combobox" aria-expanded="false" aria-controls="hkList" aria-autocomplete="list" aria-label="Hae kuviota tai sarjaa">` +
-      `<kbd class="hkk" aria-hidden="true"></kbd></div><div class="hkr" id="hkList" role="listbox" aria-label="Hakutulokset" hidden></div>`;
+    const KEY = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
+    const sv = d => `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
+    const IC = { haku: sv('<circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/>'), jul: sv('<path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9.5 2.5V5H12M6 8h4M6 10.5h4"/>'), tul: sv('<rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/>'),
+      tab: sv('<path d="M3 13.5V7l5-4 5 4v6.5H3z"/>'), kuv: sv('<path d="M2.5 13.5h11"/><path d="m3.5 10.5 3-3.5 2.5 2 3.5-5"/>'), ind: sv('<rect x="3" y="3" width="4" height="4" rx="1"/><rect x="9" y="3" width="4" height="4" rx="1"/><rect x="3" y="9" width="4" height="4" rx="1"/><rect x="9" y="9" width="4" height="4" rx="1"/>'),
+      osa: sv('<path d="M3 4h10M3 8h10M3 12h6"/>'), ulk: sv('<path d="M6.5 3.5h-3v9h9v-3M9 3h4v4M13 3 7.5 8.5"/>') };
+    const w = document.createElement("div"); w.className = "hk";
+    w.innerHTML = `<div class="hkp"><button type="button" class="hkb" aria-label="Hae (${KEY})" title="Hae (${KEY})" aria-haspopup="dialog">${IC.haku}</button></div>`;
     bw.after(w);
-    const btn = w.querySelector(".hkb"), inp = w.querySelector(".hki"), res = w.querySelector(".hkr"), kbd = w.querySelector(".hkk"), pill = w.querySelector(".hkp");
-    const KEY = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K", txt = on => { kbd.textContent = on ? "Esc" : KEY; }; txt(false);   // auki: Esc sulkee
+    const dlg = document.createElement("dialog"); dlg.className = "kp"; dlg.setAttribute("aria-label", "Haku");
+    dlg.innerHTML = `<div class="kpb"><div class="kph">${IC.haku}<input type="text" class="kpq" placeholder="Hae kuviota, sarjaa tai osiota" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kpList" aria-autocomplete="list" aria-label="Hae kuviota, sarjaa tai osiota"><kbd>Esc</kbd></div>` +
+      `<div class="kpl" id="kpList" role="listbox" aria-label="Hakutulokset"></div><div class="kpf" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> liiku</span><span><kbd>Enter</kbd> avaa</span><span><kbd>Esc</kbd> sulje</span></div></div>`;
+    document.body.appendChild(dlg);
+    const btn = w.querySelector(".hkb"), inp = dlg.querySelector(".kpq"), list = dlg.querySelector(".kpl");
     const nz = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");   // ä = a: haku toimii ilman ääkkösiä
-    let IX = null, hits = [], act = -1;
-    const build = () => { const out = [], seen = new Set(), add = (t, sub, h, kw) => { if (!t || seen.has(h + "|" + t)) return; seen.add(h + "|" + t); out.push({ t, sub, h, n: nz(t), ns: nz(sub) + " " + nz(kw).replace(/_/g, " ") }); };   // kw: rivin tunnus hakusanaksi (esim. asuntohinnat)
-      D.sets.forEach(S => { const base = "#" + (HASH[S.id] || S.id), nm = S.id === "suhdanne" ? "Suhdanne" : S.label;
-        if (S.indicators) { (S.groups || []).forEach(g => add(g, `${nm} · ryhmä`, base + "/ryhma-" + slug1(g)));
-          S.indicators.forEach(x => add(x.label, `${nm} · ${x.group || "indikaattori"}`, base + "/" + x.id)); }
+    let IX = null, items = [], act = -1;
+    const build = () => { const out = [], seen = new Set(); let G = "";
+      const add = (t, sub, h, kw, ic) => { if (!t || seen.has(h + "|" + t)) return; seen.add(h + "|" + t); const s = sub === G ? "" : sub.startsWith(G + " · ") ? sub.slice(G.length + 3) : sub;
+        out.push({ t, sub: s, g: G, h, ic: ic || "kuv", n: nz(t), ns: nz(sub) + " " + nz(kw).replace(/_/g, " ") }); };   // kw: rivin tunnus hakusanaksi (esim. asuntohinnat); g: välilehti ryhmän otsikoksi
+      D.sets.forEach(S => { const base = "#" + (HASH[S.id] || S.id), nm = G = S.id === "suhdanne" ? "Suhdanne" : S.label;
+        if (S.indicators) { (S.groups || []).forEach(g => add(g, `${nm} · ryhmä`, base + "/ryhma-" + slug1(g), "", "ind"));
+          S.indicators.forEach(x => add(x.label, `${nm} · ${x.group || "indikaattori"}`, base + "/" + x.id, "", "ind")); }
         const rows = {}; (S.growth || []).forEach(r => rows[r.id] = r.label); (S.charts || []).forEach(c => (c.rows || []).forEach(r => { if (!rows[r.id]) rows[r.id] = r.label; }));
-        if (S.growth) { S.growth.forEach(r => add(r.label, nm, base + "/" + r.id, r.id));
+        if (S.growth) { S.growth.forEach(r => add(r.label, nm, base + "/" + r.id, r.id, "osa"));
           const c0 = (S.charts || [])[0] || {}, V = c0.views || {}, CB = c0.contribs || {};
           Object.keys(V).forEach(row => [].concat(V[row]).forEach(c => c && c.title && add(c.title, `${nm} · ${rows[row] || row}`, base + "/" + row + "~" + slugAll(c.title), row)));
           Object.keys(CB).forEach(row => CB[row] && CB[row].title && add(CB[row].title, `${nm} · ${rows[row] || row}`, base + "/" + row + "~" + slugAll(CB[row].title)));
           if (c0.contrib && c0.contrib.title) add(c0.contrib.title, `${nm} · BKT`, base + "/bkt~" + slugAll(c0.contrib.title));
           (S.charts || []).slice(1).forEach(c => c.title && add(c.title, nm, base + "~" + slugAll(c.title))); }
         else if (!S.indicators) { const secs = [...new Set((S.charts || []).map(c => c.section).filter(Boolean))];
-          secs.forEach((x, k) => add(x, `${nm} · osio`, base + (k ? "/" + slug1(x) : "")));
+          secs.forEach((x, k) => add(x, `${nm} · osio`, base + (k ? "/" + slug1(x) : ""), "", "osa"));
           (S.charts || []).forEach(c => { if (!c.title) return; const k = secs.indexOf(c.section); add(c.title, nm + (c.section ? " · " + c.section : ""), base + (k > 0 ? "/" + slug1(c.section) : "") + "~" + slugAll(c.title)); }); }
         else (S.charts || []).forEach(c => c.title && add(c.title, nm, base + "~" + slugAll(c.title))); });
       return out; };
@@ -4151,23 +4189,40 @@ html.luonnos #list .gbody.fly.vas::before { left: auto; right: -6px; transform: 
     const mark = (t, q) => { const n = nz(t), toks = q.split(/\s+/).filter(Boolean), on = new Array(t.length).fill(false);
       toks.forEach(k => { let i = n.indexOf(k); if (i >= 0) for (let j = i; j < i + k.length && j < t.length; j++) on[j] = true; });
       let h = "", o = false; [...t].forEach((ch, j) => { if (on[j] !== o) { h += on[j] ? "<b>" : "</b>"; o = on[j]; } h += escH(ch); }); return h + (o ? "</b>" : ""); };
-    const setAct = k => { act = k; res.querySelectorAll(".hko").forEach((o, j) => o.setAttribute("aria-selected", j === k));
-      const o = res.querySelector(`#hko${k}`); inp.setAttribute("aria-activedescendant", o ? o.id : ""); if (o) o.scrollIntoView({ block: "nearest" }); };
-    const draw = () => { const q = nz(inp.value).trim();
-      if (!q) { hits = []; res.hidden = true; res.innerHTML = ""; inp.setAttribute("aria-expanded", "false"); setAct(-1); return; }   // tyhjä kenttä: ei paneelia
-      { hits = IX.map(e => ({ e, s: score(e, q) })).filter(x => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 8).map(x => x.e);
-        res.innerHTML = hits.length ? hits.map((e, k) => `<div class="hko" id="hko${k}" role="option" aria-selected="false"><span class="t">${mark(e.t, q)}</span><span class="s">${escH(e.sub)}</span></div>`).join("") : `<p class="hkh">Ei osumia.</p>`;
-        res.querySelectorAll(".hko").forEach((o, k) => { o.onmousemove = () => { if (act !== k) setAct(k); }; o.onmousedown = e => e.preventDefault(); o.onclick = () => choose(k); }); }
-      res.hidden = false; inp.setAttribute("aria-expanded", "true"); setAct(hits.length ? 0 : -1); };
-    const open = () => { if (w.classList.contains("on")) return inp.focus(); if (!IX) IX = build(); const st = bar.querySelector(".sets"); bar.classList.toggle("hkcover", !!st && st.getBoundingClientRect().right > w.getBoundingClientRect().right - 204 - 12);   // kenttä (204 px) välilehtien päällä?
-      w.classList.add("on"); bar.classList.add("hkon"); txt(true); inp.tabIndex = 0; btn.tabIndex = -1; inp.focus({ preventScroll: true }); draw(); };
-    const close = (keep) => { w.classList.remove("on"); bar.classList.remove("hkon"); txt(false); res.hidden = true; inp.setAttribute("aria-expanded", "false"); inp.value = ""; inp.tabIndex = -1; btn.tabIndex = 0; if (keep) btn.focus({ preventScroll: true }); };
-    const choose = k => { const e = hits[k]; if (!e) return; close(false); inp.blur(); goTo(e.h); };
-    btn.onclick = open; pill.addEventListener("click", e => { if (!w.classList.contains("on") && e.target !== btn && !btn.contains(e.target)) open(); });   // koko pilleri avaa
-    inp.oninput = draw;
-    inp.onkeydown = e => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (hits.length) setAct((act + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length); }
-      else if (e.key === "Enter") { e.preventDefault(); choose(act); } else if (e.key === "Escape") { e.preventDefault(); close(true); } };
-    w.addEventListener("focusout", e => { if (!w.contains(e.relatedTarget)) setTimeout(() => { if (!w.contains(document.activeElement)) close(false); }, 0); });
+    const W = ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"], dl = d => `${W[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`;
+    const recent = () => { const out = [], nm = new Set();                // uusimmat julkaisut lokista, sama lähde kerran
+      for (const e of D.meta.log || []) { const d = new Date(e.date + "T12:00:00");
+        for (const u of e.upd || []) { let n = u.src.includes(": ") ? u.src.slice(u.src.indexOf(": ") + 2) : u.src; n = n.charAt(0).toUpperCase() + n.slice(1);
+          if (nm.has(n)) continue; nm.add(n); const s = D.sets.find(x => x.label === u.set);
+          out.push({ t: escH(n), s: [u.set, u.period].filter(Boolean).join(" · "), r: dl(d), ic: "jul", go: u.id ? targetOf(u.set, u.id) : null, fresh: !!(s && u.id && seenPeek(s.id, u.id)) });
+          if (out.length >= 6) return out; } }
+      return out; };
+    const coming = () => { const now = Date.now() - 6 * 36e5;            // tulevat julkaisut kalenterista: nimi ja jakso erikseen
+      return (D.meta.upcoming || []).filter(r => new Date(r.date).getTime() >= now).slice(0, 3).map(r => { const m = r.title.match(/^(.*?)\s(\d{4}),\s*(.*)$/);
+        return { t: escH((m ? m[1] : r.title).replace(/\s*\(.*$/, "")), s: m ? `${m[3]} ${m[2]}` : "", r: dl(new Date(r.date)), ic: "tul", url: r.url }; }); };
+    const tabs = () => D.sets.map(S => ({ t: escH(S.id === "suhdanne" ? "Suhdanne" : S.label), s: "", ic: "tab", go: "#" + (HASH[S.id] || S.id) }));
+    const row = (x, k) => `<div class="kpo" id="kpo${k}" role="option" aria-selected="false" data-k="${k}"><span class="ic">${IC[x.ic]}</span><span class="t">${x.t}${x.fresh ? '<span class="fresh" title="Uusi edellisen käyntisi jälkeen"></span>' : ""}</span>` +
+      `<span class="s">${escH(x.s || "")}</span>${x.r ? `<span class="r">${x.r}</span>` : ""}${x.url ? `<span class="x" title="Avautuu lähteen sivulle">${IC.ulk}</span>` : ""}</div>`;
+    const setAct = k => { act = k; list.querySelectorAll(".kpo").forEach((o, j) => o.setAttribute("aria-selected", j === k));
+      const o = list.querySelector(`#kpo${k}`); inp.setAttribute("aria-activedescendant", o ? o.id : ""); if (o) o.scrollIntoView({ block: "nearest" }); };
+    const draw = () => { const q = nz(inp.value).trim(); let G;
+      if (!q) G = [["Uusimmat julkaisut", recent()], ["Tulevat julkaisut", coming()], ["Välilehdet", tabs()]];
+      else { const M = new Map(); IX.map(e => ({ e, s: score(e, q) })).filter(x => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 14)
+          .forEach(({ e }) => { if (!M.has(e.g)) M.set(e.g, []); M.get(e.g).push({ t: mark(e.t, q), s: e.sub, ic: e.ic, go: e.h }); }); G = [...M]; }   // välilehdet parhaan osuman mukaan järjestyksessä
+      items = []; let h = "";
+      G.forEach(([nm, xs]) => { if (!xs.length) return; h += `<div class="kpg" role="group" aria-label="${escH(nm)}"><div class="kpgh" aria-hidden="true">${escH(nm)}</div>`; xs.forEach(x => { h += row(x, items.length); items.push(x); }); h += "</div>"; });
+      list.innerHTML = h || `<p class="kpe">Ei osumia haulle ”${escH(inp.value.trim())}”.</p>`;
+      list.querySelectorAll(".kpo").forEach(o => { const k = +o.dataset.k; o.onmousemove = () => { if (act !== k) setAct(k); }; o.onclick = () => choose(k); });
+      list.scrollTop = 0; setAct(items.length ? 0 : -1); };
+    const open = () => { if (dlg.open) return inp.focus(); if (!IX) IX = build(); inp.value = ""; draw(); dlg.showModal(); inp.focus(); };
+    const close = () => { if (dlg.open) dlg.close(); };
+    const choose = k => { const x = items[k]; if (!x) return; if (x.url) { window.open(x.url, "_blank", "noopener"); return; } close(); if (x.go) goTo(x.go); };
+    btn.onclick = open; inp.oninput = draw;
+    dlg.addEventListener("click", e => { if (e.target === dlg) close(); });   // klikkaus ikkunan ulkopuolelle sulkee
+    dlg.addEventListener("close", () => btn.focus({ preventScroll: true }));
+    inp.onkeydown = e => { const n = items.length;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (n) setAct((act + (e.key === "ArrowDown" ? 1 : n - 1)) % n); }
+      else if (e.key === "Enter") { e.preventDefault(); choose(act); } };
     document.addEventListener("keydown", e => { const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
       if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) { e.preventDefault(); open(); } });
   }
