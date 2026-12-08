@@ -247,6 +247,34 @@
           "dec": 1,
           "from": 2010,
           "note": "Kausitasoitetut, %. Lähde: Tilastokeskus."
+        },
+        "yllatysindeksi": {
+          "id": "yl_ryhmat",
+          "title": "Yllätysindeksi: ryhmien osuudet",
+          "wide": true,
+          "unit": "",
+          "stackUnit": "",
+          "dec": 0,
+          "lines": [
+            "yl_tot"
+          ],
+          "stack": [
+            "yl_g1",
+            "yl_g2",
+            "yl_g3",
+            "yl_g4",
+            "yl_g5"
+          ],
+          "stackColors": [
+            "var(--g1)",
+            "var(--g2)",
+            "var(--g3)",
+            "var(--g4)",
+            "var(--g5)"
+          ],
+          "lineColor": "var(--fg)",
+          "from": 2013,
+          "note": "Indeksi kertoo, ovatko kuukausittaisten suhdanneindikaattorien julkaistut luvut olleet odotettua parempia (+) vai heikompia (−). Odotus on sarjan oman AR-mallin ennuste (viiveiden määrä 1–6 AIC-kriteerillä, estimoitu vain julkaisua edeltävistä havainnoista), ei ekonomistien konsensusennuste. Yllätys on ennustevirhe jaettuna sarjan ennustevirheiden keskihajonnalla, rajattuna välille ±3; käännetyissä sarjoissa (konkurssit, työttömyysaste, lomautetut) etumerkki on vaihdettu. Yllätyksen vaikutus puoliintuu 30 päivässä ja päättyy 180 päivän jälkeen. Ryhmillä on yhtä suuri paino, samoin ryhmän sarjoilla, ja ryhmien palkit summautuvat indeksiin. Taso on skaalattu niin, että päivittäisen indeksin keskihajonta vuodesta 2013 on 100; kuviossa kuukauden viimeisen päivän arvo. Laskennassa käytetään uusinta dataa eikä alkuperäisiä julkaisuja, ja julkaisupäivät ovat likiarvoja kiinteistä viiveistä. Päiväsarja ja viimeisimmät julkaisut tiedostossa yllatys.json. Lähde: omat laskelmat Tilastokeskuksen ja Eurostatin datasta."
         }
       },
       "charts": []
@@ -5350,6 +5378,21 @@
       "kname": "Google-haut",
       "raw_desc": "Google-hakujen määrä Suomesta: taantuma; YT- ja muutosneuvottelut; työttömyyskassa, -päiväraha ja -korvaus. Ryhmät standardoitu ja keskiarvoistettu. Kausitasoitus oma laskelma. Hakujen kasvu heikentää indikaattoria",
       "ts_note": "Yhdistelmä Google-hauista kolmesta aiheesta: taantuma, YT- ja muutosneuvottelut sekä työttömyysturva (työttömyyskassa, -päiväraha ja -korvaus). Lukema on käännetty: hakujen lisääntyminen heikentää sitä. Kausitasoitettu, keskihajontaa. Lähde: Google Trends"
+    },
+    {
+      "id": "yllatysindeksi",
+      "label": "Yllätysindeksi",
+      "set": "suhdanne",
+      "group": "Kokeelliset",
+      "source": "yllatys",
+      "handling": "none",
+      "kind": "level",
+      "nosmooth": true,
+      "invert": false,
+      "in_composite": false,
+      "unit": "indeksi",
+      "kname": "Yllätysindeksi",
+      "raw_desc": "Kuukausittaisten suhdanneindikaattorien julkaistujen lukujen poikkeama aikasarjamallin odotuksesta (+ parempi, − heikompi), kuukauden viimeisen päivän arvo, päiväindeksin keskihajonta 100. Lähde: omat laskelmat Tilastokeskuksen ja Eurostatin datasta"
     },
     {
       "id": "palv_vol",

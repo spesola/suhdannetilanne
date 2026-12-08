@@ -16,7 +16,8 @@ Kertoo, ovatko kuukausittaisten suhdanneindikaattorien julkaistut luvut olleet o
 
 - `yllatys.R`: funktiot `ar_ennuste()`, `yllatykset()` ja `yllatysindeksi()` sekä koko laskenta (`yllatys_laske()`)
 - `series.json`, avain `yllatys`: sarjat, ryhmät, muunnokset, julkaisuviiveet ja parametrit
-- Tulokset: `clock.json` (`yllatys`: kuukausisarja, ryhmien osuudet ja viimeisimmät julkaisut) ja `yllatys.json` (myös päiväsarja), julkaistu osoitteessa https://suhdannetilanne.fi/yllatys.json
+- Sivulla Kokeelliset-ryhmän indikaattori (`series.json`: `yllatysindeksi`, lähde `yllatys`): kuukauden viimeisen päivän arvo, ryhmien osuudet osatekijäkuviona. Kartan taso on indeksi suhteessa omaan historiaansa, ei trendiin.
+- `yllatys.json`: päivä- ja kuukausisarja, ryhmien osuudet, kunkin sarjan viimeisin julkaisu (kuukausi, julkaisupäivä, arvo, odotus, yllätys, vaikutus nyt) ja sarjojen tiedot; julkaistu osoitteessa https://suhdannetilanne.fi/yllatys.json
 - Testit: `Rscript tests/yllatys.R` (kiinteä aineisto `tests/yllatys_data.csv.gz`) tai `Rscript tests/yllatys.R cache/yllatys_data.csv` (putken tuorein lähtödata)
 
 Rajoitukset:

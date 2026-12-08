@@ -927,14 +927,8 @@ table.snap { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-v
 .hbtn { display: flex; align-items: center; gap: 8px; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }   /* avattavan otsikon painike */
 .hbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .hmsub { font-weight: 400; color: var(--muted); margin-left: 4px; }
-#detail.hmfold #hmBody, #detail.hmfold .hmctl, #detail.hmfold .hmsub, #tsSec.hmfold #tsBody, #ylSec.hmfold #ylBody { display: none; }
-#detail.hmfold .viewhead, #tsSec.hmfold .viewhead, #ylSec.hmfold .viewhead { margin-bottom: 0; }
-/* yllätysindeksi (kokeellinen): kuvio ja viimeisimmät julkaisut */
-#ylChart { grid-template-columns: minmax(0, 1fr); } #ylChart .card { border-top: 0; padding-top: 0; }
-.ylnow { font-size: 0.875rem; margin: 0 0 6px; } .yltab h3 { margin: 0; } .yltab .snap td.p { color: var(--q-up); } .yltab .snap td.n { color: var(--q-down); }
-.yltab .snap td.m { color: var(--muted); } .yltab .fnote { margin-top: 10px; } .ylwrap { overflow-x: auto; }   /* hyvin kapealla taulukko vierii omassa laatikossaan */
-@media (max-width: 860px) { .yltab { border-top: 1px solid var(--rule); padding-top: 14px; } }
-@media (max-width: 560px) { .yltab .snap thead th:nth-child(5), .yltab .snap tbody td:nth-child(5) { display: none; } .yltab .snap tbody th { overflow-wrap: normal; } }   /* kapealla ilman julkaisupäivää ja odotusta */
+#detail.hmfold #hmBody, #detail.hmfold .hmctl, #detail.hmfold .hmsub, #tsSec.hmfold #tsBody { display: none; }
+#detail.hmfold .viewhead, #tsSec.hmfold .viewhead { margin-bottom: 0; }
 .mini { display: inline-flex; gap: 14px; }
 .grsub { font-size: 0.78rem; color: var(--muted); margin: 3px 0 0; }
 .hmctl > .mini + .mini { border-left: 1px solid var(--line); padding-left: 16px; align-self: center; }   /* valintaryhmien välissä erotinviiva */
@@ -1420,21 +1414,6 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
                     <p class="fnote" id="tsSub" hidden></p>
         </div>
         <div class="fgrid" id="tsContrib"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="card" id="ylSec" hidden>
-    <div class="viewhead"><h2 class="hmhead" id="ylHead"><button type="button" class="hbtn" aria-expanded="true" aria-controls="ylBody"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Yllätysindeksi<span class="hmsub">kokeellinen</span></button></h2></div>
-    <div id="ylBody">
-      <div class="tsgrid">
-        <div class="ylmain">
-          <div class="viewhead"><span class="ph2"><h2>Julkaistut luvut odotuksiin verrattuna</h2><button type="button" class="xbtn" data-x="ylDesc" aria-expanded="false" aria-label="Näytä selite" title="Näytä selite"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button></span></div>
-          <p class="ylnow" id="ylNow"></p>
-          <p class="cdesc" id="ylDesc" hidden></p>
-          <div class="fgrid" id="ylChart"></div>
-        </div>
-        <div class="yltab" id="ylTable"></div>
       </div>
     </div>
   </section>
@@ -2545,44 +2524,10 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
   }
   var ubMen = false;   // (var: luetaan jo ennen tätä riviä) julkaisulistassa päivittyneet (true) vai tulevat
 
-  // Yllätysindeksi (kokeellinen, pipeline.R / yllatys.R): kuukausisarja ryhmien osuuksina ja kunkin sarjan viimeisin julkaisu.
-  // Kuvio piirretään yhteisellä kuviomoottorilla omalla kuukausiakselilla (set vaihdetaan piirron ajaksi); kerran, kuvio skaalautuu.
-  let ylDone = false;
-  function renderYl() {
-    const Y = D.yllatys; if (!Y || ylDone || $("ylSec").hidden || $("ylSec").classList.contains("hmfold")) return; ylDone = true;
-    const n1 = (v, d = 1) => { const r = +v.toFixed(d); return (r > 0 ? "+" : r < 0 ? "−" : "") + Math.abs(r).toFixed(d).replace(".", ","); }, dd = d => `${+d.slice(8, 10)}.${+d.slice(5, 7)}.${d.slice(0, 4)}`;
-    const cal = dd(Y.calc), nw = Math.round(Y.now);
-    $("ylNow").innerHTML = `Nyt <b>${n1(nw, 0)}</b> (${cal}): julkaistut luvut ovat viime kuukausina olleet keskimäärin ${Math.abs(nw) < 25 ? "suunnilleen odotusten mukaisia" : nw > 0 ? "odotettua parempia" : "odotettua heikompia"}.`;
-    $("ylDesc").textContent = `Indeksi kertoo, ovatko kuukausittaisten suhdanneindikaattorien julkaistut luvut olleet odotettua parempia (+) vai heikompia (−). `
-      + `Odotus on sarjan oman aikasarjamallin ennuste, ei ekonomistien konsensusennuste: AR-malli, jonka viiveiden määrä (1–${6}) valitaan AIC-kriteerillä ja joka estimoidaan vain julkaisua edeltävistä havainnoista. `
-      + `Yllätys on ennustevirhe jaettuna sarjan ennustevirheiden keskihajonnalla, rajattuna välille ±3. Käännetyissä sarjoissa (konkurssit, työttömyysaste, lomautetut) etumerkki on vaihdettu. `
-      + `Yllätyksen vaikutus puoliintuu ${Y.hl} päivässä ja päättyy ${Y.cut} päivän jälkeen. Ryhmillä on yhtä suuri paino, samoin ryhmän sarjoilla. `
-      + `Taso on skaalattu niin, että päivittäisen indeksin keskihajonta vuodesta ${Y.alku.slice(0, 4)} on 100. Laskennassa käytetään uusinta dataa eikä alkuperäisiä julkaisuja, `
-      + `ja julkaisupäivät ovat likiarvoja kiinteistä viiveistä, joten historia muuttuu hieman päivitysten myötä. Päiväsarja tiedostossa yllatys.json.`;
-    const gs = Y.groups, M = Y.months, cols = gs.map(gcol);           // samat ryhmävärit kuin kokonaisindikaattorin osuuksissa
-    const YS = { id: "yllatys", label: "Yllätysindeksi", freq: "M", periods: M.kk, groups: set.groups, colors: { __yl: "var(--fg)" },
-      series: [{ id: "__yl", label: "Yllätysindeksi", values: M.tot }, ...gs.map((g, j) => ({ id: "__yl_" + j, label: g, values: M.g[j] }))] };
-    const cc = { id: "yllatys", title: "Yllätysindeksi: ryhmien osuudet", lines: ["__yl"], stack: gs.map((g, j) => "__yl_" + j), stackColors: cols,
-      unit: "", stackUnit: "", dec: 0, from: +Y.alku.slice(0, 4), lineColor: "var(--fg)", wide: true, w: 560, height: 300,
-      note: `Kuukauden viimeisen päivän arvo, kuluvalta kuukaudelta ${cal}. Ryhmän palkki on sen sarjojen yllätysten vaikutus, ja palkit summautuvat indeksiin. Lähde: omat laskelmat Tilastokeskuksen ja Eurostatin datasta.` };
-    const sv = set, hk = chartHooks; set = YS;
-    try { renderCharts($("ylChart"), [cc]); } finally { set = sv; chartHooks = hk; }   // kuviolla omat hover-koukut, aikasarjakuvioiden koukut ennallaan
-    const TR = { lvl: "", dlog: " %", yoy: " %" };
-    let h = `<div class="fhead"><h3>Viimeisimmät julkaisut</h3></div><div class="ylwrap"><table class="snap"><thead><tr><th><span class="vh">Sarja</span></th><th>Kuukausi</th><th>Julkaistu</th><th>Arvo</th><th>Odotus</th><th>Yllätys</th><th>Vaikutus nyt</th></tr></thead><tbody>`;
-    gs.forEach(g => { h += `<tr class="g"><th colspan="7">${g}</th></tr>`;
-      Y.table.filter(r => r.group === g).forEach(r => { const u = TR[r.tr] || "", d = Math.abs(r.arvo) >= 10 || r.tr === "lvl" ? 1 : 2;
-        h += `<tr><th>${r.label}</th><td>${fmtP(r.kk)}</td><td>${r.julk === Y.calc ? "≈ " : ""}${dd(r.julk)}</td><td>${n1(r.arvo, d).replace(/^\+/, r.tr === "lvl" ? "" : "+")}${u}</td><td class="m">${n1(r.odotus, d).replace(/^\+/, r.tr === "lvl" ? "" : "+")}${u}</td>`
-          + `<td class="v ${r.yllatys >= 0.05 ? "p" : r.yllatys <= -0.05 ? "n" : ""}">${n1(r.yllatys)}</td><td>${n1(r.vaikutus)}</td></tr>`; }); });
-    h += `</tbody></table></div><p class="fnote">Arvo ja odotus: saldoluvuissa ja asteissa julkaistu luku, volyymeissa logaritminen muutos edellisestä kuukaudesta (%), rakennusluvissa, aloituksissa, konkursseissa, avoimissa työpaikoissa ja lomautetuissa muutos vuodentakaisesta (%). `
-      + `Yllätys keskihajonnan yksikköinä. Vaikutus nyt on julkaisun osuus indeksin nykyisestä arvosta; indeksiin vaikuttavat myös aiemmat julkaisut. Julkaisupäivä on arvio (viitekuukauden loppu ja sarjan tavanomainen viive); ≈: arvioitu päivä on laskentapäivä tai myöhemmin.</p>`;
-    $("ylTable").innerHTML = h;
-  }
-
   function update() {
     syncHash();
     const charts = set.view === "charts", clock = !!(set.indicators && set.indicators.length) && !set.growth;   // kasvunakyma: taulukko ja kuviot kartan sijaan
     $("topSec").hidden = !clock; $("tsSec").hidden = !clock; $("detail").hidden = charts; $("charts").hidden = !charts;
-    $("ylSec").hidden = !clock || !D.yllatys; if (clock) renderYl();
     if (clock) { renderMeta(); renderTime(); if (lazy("clock")) renderClock(); renderPanel(); } else { $("summary").innerHTML = ""; $("hlead").innerHTML = ""; }
     if (!scrubbing || !clock) renderUbox(clock);   // julkaisulista ei riipu ajankohdasta: ei uudelleen vedon aikana
     $("tiles").hidden = !(charts && set.tiles && set.tiles.length);
@@ -4088,7 +4033,7 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     const hv = MAISEMA && CSS.supports("animation-timeline: scroll()") && !matchMedia("(prefers-reduced-motion: reduce)").matches;   // etusivun häivytys vierittäessä (hvHaivy, 0–200 px)
     const sc = () => h.classList.toggle("scr", scrollY > (hv && document.body.classList.contains("bwv") ? 200 : 4)); addEventListener("scroll", sc, { passive: true }); sc();   // varjo vain vieritettaessa; etusivulla vasta häivytyksen jälkeen
   })();
-  [["tsHead", "tsSec", "aikasarjat", true, () => renderTS()], ["ylHead", "ylSec", "yllatys", true, () => renderYl()], ["hmHead", "detail", "taulukko", false, null]].forEach(([hid, sid, key, def, onOpen]) => {
+  [["tsHead", "tsSec", "aikasarjat", true, () => renderTS()], ["hmHead", "detail", "taulukko", false, null]].forEach(([hid, sid, key, def, onOpen]) => {
     const h = $(hid), d = $(sid); let on = def;                     // taittuvat osiot: aikasarjat oletuksena auki, taulukko kiinni; tila muistetaan selaimessa
     try { const v = localStorage.getItem(key); if (v) on = v === "auki"; } catch (e) {}
     const sync = () => { d.classList.toggle("hmfold", !on); h.querySelector("button").setAttribute("aria-expanded", on); };
