@@ -3934,8 +3934,9 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
           subEl.hidden = erit && c.lines.length < 2;
           if (erit && c.lines.length > 1) subEl.innerHTML = c.lines.map(id => siTag(lbl(id), colOf[id], (c.dash || []).includes(id) ? "ds" : "")).join(" ");   // erittelyn rinnalla vain viivojen selite (esim. KHI ja YKHI)
           if (!erit) {                                 // pelkka selite: nimet ja varit; arvot nakyvat hoverissa kuvion sisalla
-            subEl.innerHTML = [...(c.hideLines ? [] : c.lines).map(id => siTag(lbl(id), colOf[id], (c.dash || []).includes(id) ? "ds" : "")),
-              ...c.stack.map((id, k) => siTag(ser(id).label, stCol(c, k), isRes(id) ? "hx" : "sq"))].join(" ") + (su && !(c.title || "").includes(su.replace(/\.$/, "")) ? ` <span class="sunit">(${escH(su)})</span>` : "");   // yksikkö vain, jos se ei jo näy otsikossa
+            const one = c.hideLines && c.stack.length === 1;            // yksi pylvässarja: nimi on jo otsikossa, ei selitettä
+            subEl.innerHTML = one ? "" : [...(c.hideLines ? [] : c.lines).map(id => siTag(lbl(id), colOf[id], (c.dash || []).includes(id) ? "ds" : "")),
+              ...c.stack.map((id, k) => siTag(ser(id).label, stCol(c, k), isRes(id) ? "hx" : "sq"))].join(" ") + (!one && su && !(c.title || "").includes(su.replace(/\.$/, "")) ? ` <span class="sunit">(${escH(su)})</span>` : "");   // yksikkö vain, jos se ei jo näy otsikossa
             if (valEl) valEl.innerHTML = ""; }
         } else if (c.bars) {
           const d = B[i]; if (valEl) valEl.innerHTML = `${fP(P[i])}: ${c.barsName || "ero"} <b style="color:${c.barsNeutral ? "var(--fg)" : d >= 0 ? "var(--q-up)" : "var(--q-down)"}">${d > 0 ? "+" : ""}${fmtV(d, c.dec)} ${c.barsUnit || "%-yks."}</b>`;
