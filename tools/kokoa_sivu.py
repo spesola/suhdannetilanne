@@ -17,12 +17,19 @@ def commits():
             if ln.strip() and not ln.startswith("#"):
                 h, _, t = ln.rstrip("\n").partition("\t"); sel[h.strip()] = t.strip()
     except FileNotFoundError: pass
-    r = git("log", ref, "--no-merges", "--date=iso-strict", "--pretty=format:%x1e%H%x1f%ad%x1f%s%x1f%(trailers:key=Muutosloki,valueonly,separator=%x20)", "--numstat")
+    r = git("log", ref, "--no-merges", "--date=iso-strict", "--pretty=format:%x1e%H%x1f%ad%x1f%s", "--numstat")
     if r.returncode: return []
+    # Muutosloki-rivi mistä tahansa viestin kappaleesta: gitin trailer-haku lukee vain viimeisen kappaleen (Co-Authored-By-rivit)
+    b = git("log", ref, "--no-merges", "--pretty=format:%x1e%H%x1f%B")
+    mlog = {}
+    for rec in b.stdout.split("\x1e")[1:]:
+        h, _, body = rec.partition("\x1f")
+        v = " ".join(ln.split(":", 1)[1].strip() for ln in body.splitlines() if ln.startswith("Muutosloki:"))
+        if v: mlog[h.strip()] = v
     out = []
     for rec in r.stdout.split("\x1e")[1:]:
         head, *rows = rec.strip("\n").split("\n")
-        h, ad, s, tr = (head.split("\x1f", 3) + [""])[:4]; tr = tr.strip()
+        h, ad, s = (head.split("\x1f", 2) + [""])[:3]; tr = mlog.get(h, "")
         t = next((v for k, v in sel.items() if h.startswith(k)), None)
         if t is None and not tr: continue
         txt = t or (tr if tr.lower() not in ("kyllä", "kylla") else "") or s
