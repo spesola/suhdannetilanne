@@ -15,6 +15,7 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 - Paikallinen sivu julkaistulla datalla:
   `curl -s https://suhdannetilanne.fi/clock.json -o /tmp/r/clock.json && python3 tools/kokoa_sivu.py clock_template.html /tmp/r/clock.json /tmp/r/index.html`, sitten `python3 -m http.server` hakemistossa `/tmp/r`.
 - Testit: `node tests/smoke.js <html>` (estää julkaisun, jos sivu on rikki) ja `node tests/visual.js` (kiinteä aineisto `tests/visual/fixture.json.gz`). Tarkoituksellisen muutoksen jälkeen `node tests/visual.js --update`.
+- Yllätysindeksi (kokeellinen, `yllatys.R`, asetukset `series.json`: `yllatys`): `Rscript tests/yllatys.R` (kiinteä aineisto) tai `Rscript tests/yllatys.R cache/yllatys_data.csv`. Päiväsarja `yllatys.json` julkaistaan sivuston juureen.
 - Pikajulkaisu (vain sivupohja, data edellisestä julkaisusta, noin 2 min):
   `gh api -X POST repos/spesola/suhdannetilanne/actions/workflows/update.yml/dispatches -f ref=main -f 'inputs[pika]=true'`
 - Täysajo (tarvitaan, kun `series.json` tai `pipeline.R` muuttuu, myös pelkät kuvioasetukset; 10–30 min): sama ilman `inputs[pika]`.

@@ -17744,5 +17744,35 @@
         }
       ]
     }
-  ]
+  ],
+  "yllatys": {
+    "note": "Yllätysindeksi (yllatys.R): sarjat, ryhmät, muunnos (lvl, dlog, yoy), julkaisuviive päivinä viitekuukauden lopusta ja käännetty etumerkki. Sarjojen lähteet ja valinnat kuten series-listassa.",
+    "alku": "2013-01-01",
+    "hl": 30,
+    "cut": 180,
+    "min_obs": 36,
+    "pmax": 6,
+    "series": [
+      {"id": "ek_teol", "group": "Luottamus", "tr": "lvl", "lag": -3},
+      {"id": "ek_rak", "group": "Luottamus", "tr": "lvl", "lag": -3},
+      {"id": "ek_palv", "group": "Luottamus", "tr": "lvl", "lag": -3},
+      {"id": "ek_kau", "group": "Luottamus", "tr": "lvl", "lag": -3},
+      {"id": "kul_luot", "group": "Luottamus", "tr": "lvl", "lag": -3},
+      {"id": "ek_til", "group": "Tilaukset ja luvat", "tr": "lvl", "lag": -3},
+      {"id": "tilaukset", "group": "Tilaukset ja luvat", "tr": "dlog", "lag": 50},
+      {"id": "rak_luv", "group": "Tilaukset ja luvat", "tr": "yoy", "lag": 50},
+      {"id": "vahittais", "group": "Kulutus", "tr": "dlog", "lag": 30},
+      {"id": "ravitsemus", "group": "Kulutus", "tr": "dlog", "lag": 60},
+      {"id": "teoltuot", "group": "Tuotanto", "tr": "dlog", "lag": 40},
+      {"id": "tsk", "group": "Tuotanto", "tr": "dlog", "lag": 45},
+      {"id": "palv_vol", "group": "Tuotanto", "tr": "dlog", "lag": 60},
+      {"id": "vienti_vol", "group": "Tuotanto", "tr": "dlog", "lag": 45},
+      {"id": "rak_alo", "group": "Tuotanto", "tr": "yoy", "lag": 50},
+      {"id": "konkurssit", "group": "Tuotanto", "tr": "yoy", "lag": 25, "invert": true},
+      {"id": "tyoll", "group": "Työmarkkinat", "tr": "lvl", "lag": 24},
+      {"id": "tyottom", "group": "Työmarkkinat", "tr": "lvl", "lag": 24, "invert": true},
+      {"id": "avoimet", "group": "Työmarkkinat", "tr": "yoy", "lag": 24},
+      {"id": "lomautetut", "group": "Työmarkkinat", "tr": "yoy", "lag": 24, "invert": true}
+    ]
+  }
 }

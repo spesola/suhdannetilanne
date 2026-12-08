@@ -27,6 +27,8 @@ STALE_OLD <- character(0) # ... ja valimuisti on yli STALE_DAYS vanha: vasta sil
 STALE_DAYS <- 3
 VALID_TXT <- ""
 CHECKS   <- character(0)    # ajon tarkistusten huomiot (ks. lopun tarkistukset)
+INTERP   <- list()          # sarjat, joiden sisalla puuttuvia arvoja interpoloitiin (yllatysindeksi kayttaa vain julkaistuja lukuja)
+source("yllatys.R")         # yllatysindeksi (series.json: yllatys)
 
 STATFIN  <- "https://pxdata.stat.fi/PXWeb/api/v1/fi/StatFin/"
 EUROSTAT <- "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
@@ -773,7 +775,7 @@ fetch_series <- function(s) {
   ok <- which(!is.na(d$value))
   d <- d[min(ok):max(ok), ]
   if (anyNA(d$value)) {
-    message("  HUOM ", s$id, ": ", sum(is.na(d$value)), " puuttuvaa interpoloitu")
+    message("  HUOM ", s$id, ": ", sum(is.na(d$value)), " puuttuvaa interpoloitu"); INTERP[[s$id]] <<- d$date[is.na(d$value)]
     d$value <- approx(seq_along(d$value), d$value, seq_along(d$value))$y
   }
   d
@@ -1002,6 +1004,7 @@ for (set in cfg$sets) {
   # 1) haetaan lahdesarjat, 2) johdetut erotukset (esim. korkokayra = 10 v - 3 kk)
   raws <- list()
   for (s in members) if (s$source != "spread") { message("  ", s$id); raws[[s$id]] <- fetch_series(s) }
+  if (identical(set$id, "suhdanne")) YL_RAWS <- raws    # yllatysindeksin lahtodata
   for (s in members) if (s$source == "spread") {
     m <- merge(raws[[s$a]], raws[[s$b]], by = "date")
     raws[[s$id]] <- data.frame(date = m$date, value = m$value.x - m$value.y)
@@ -1414,6 +1417,39 @@ src_links <- list()
 for (s in Filter(function(s) !isFALSE(s$enabled), cfg$series)) { lnk_acc <- list(); lnk_seen <- s$id; lnk_walk(s)
   if (length(lnk_acc)) src_links[[s$id]] <- unique(lnk_acc) }
 
+# ---------------------------------------------------------------------
+# Yllatysindeksi (kokeellinen): julkaistujen lukujen poikkeama AR-mallin odotuksesta, ks. yllatys.R
+# ---------------------------------------------------------------------
+YL_DAYS <- NULL
+YL_OUT <- tryCatch(local({                                     # local: apumuuttujat eivat jaa globaaleiksi
+  yc <- cfg$yllatys; par <- modifyList(YL_PAR, yc[intersect(names(yc), names(YL_PAR))])
+  tanaan <- as.Date(format(Sys.time(), "%Y-%m-%d", tz = "Europe/Helsinki"))
+  sarjat <- lapply(yc$series, function(y) {
+    d <- if (exists("YL_RAWS") && !is.null(YL_RAWS[[y$id]])) YL_RAWS[[y$id]] else fetch_series(ser_cfg(y$id))
+    d <- d[grepl("^\\d{4}-\\d{2}$", d$date), ]
+    if (!is.null(INTERP[[y$id]])) d$value[d$date %in% INTERP[[y$id]]] <- NA      # vain julkaistut luvut
+    i0 <- per_idx(min(d$date), "M"); i1 <- per_idx(max(d$date), "M"); kk <- idx_per(i0:i1, "M")   # peräkkäiset kuukaudet, aukko = NA
+    list(id = y$id, ryhma = y$group, tr = y$tr, viive = y$lag, kaannetty = isTRUE(y$invert), kk = kk, x = d$value[match(kk, d$date)]) })
+  dir.create(CACHE_DIR, showWarnings = FALSE)                    # lahtodata talteen (toistettavuus, tests/yllatys.R)
+  write.csv(do.call(rbind, lapply(sarjat, function(s) data.frame(id = s$id, kk = s$kk, x = s$x))), file.path(CACHE_DIR, "yllatys_data.csv"), row.names = FALSE)
+  R <- yllatys_laske(sarjat, tanaan, par)
+  message("Yllatysindeksi: ", round(tail(R$I$kokonais, 1), 1), " (", format(tanaan), ")")
+  dg <- R$diag; message(paste(sprintf("  %-11s n=%3d eka=%s sd=%7.3f viim=%6.2f", dg$id, dg$n, dg$eka, dg$sd, dg$viim), collapse = "\n"))
+  for (id in dg$id[is.na(dg$eka)]) CHECKS <<- c(CHECKS, sprintf("yllatysindeksi: sarjalla %s ei yllatyksia", id))
+  for (id in intersect(names(INTERP), dg$id)) CHECKS <<- c(CHECKS, sprintf("yllatysindeksi: %s: %d puuttuvaa kuukautta jatettiin pois", id, length(INTERP[[id]])))
+  gr <- colnames(R$I$ryhmat); r1 <- function(x) round(x, 1)
+  lbl <- function(id) { s <- ser_cfg(id); if (!is.null(s$list)) s$list else if (!is.null(s$kname)) s$kname else s$label }
+  TB <- R$taulu
+  # paivasarja erilliseen tiedostoon yllatys.json (julkaistaan sivuston juureen); sivulle (clock.json) kuukaudet ja taulukko
+  YL_DAYS <<- list(start = format(R$I$pv[1]), groups = gr, tot = r1(R$I$kokonais), g = setNames(lapply(seq_along(gr), function(j) r1(R$I$ryhmat[, j])), gr))
+  list(alku = par$alku, hl = par$hl, cut = par$cut, calc = format(tanaan), kerroin = signif(R$I$kerroin, 6), groups = gr, now = r1(tail(R$I$kokonais, 1)),
+       months = list(kk = R$kk$kk, pv = format(R$kk$pv), tot = r1(R$kk$kokonais), g = lapply(seq_along(gr), function(j) r1(R$kk$ryhmat[, j]))),
+       table = lapply(seq_len(nrow(TB)), function(i) list(id = TB$id[i], label = lbl(TB$id[i]), group = TB$ryhma[i], tr = TB$tr[i], kk = TB$kk[i],
+         julk = format(TB$julk[i]), x = signif(TB$x[i], 6), arvo = round(TB$arvo[i], 3), odotus = round(TB$odotus[i], 3), yllatys = round(TB$yllatys[i], 3),
+         w = round(TB$w[i], 4), vaikutus = round(TB$vaikutus[i], 2))),
+       diag = lapply(seq_len(nrow(dg)), function(i) list(id = dg$id[i], n = dg$n[i], first = dg$eka[i], sd = signif(dg$sd[i], 4))))
+}), error = function(e) { message("  VAROITUS yllatysindeksi: ", conditionMessage(e)); CHECKS <<- c(CHECKS, paste("yllatysindeksi:", conditionMessage(e))); NULL })
+
 out <- list(
   meta = list(
     generated = format(Sys.time(), "%Y-%m-%dT%H:%M:%S%z"),
@@ -1447,7 +1483,7 @@ out <- list(
                     "joten viimeisimmät pisteet voivat siirtyä."),
     composite = paste0("Kokonaisindikaattori: sarjojen tasojen keskiarvo. Uusimmille kuukausille lasketaan ennakkoluku, kun vähintään 75 % sarjoista on saatavilla; puuttuvan sarjan tilalla käytetään sen viimeisintä arvoa. BKT ei ole mukana keskiarvossa. Käyttöaste, konkurssit ja tavaravienti näkyvät kartalla, mutta eivät ole mukana keskiarvossa; tavaravienti julkaistaan muita myöhemmin.", VALID_TXT),
     sources = sources_out, links = src_links),
-  sets = sets_out)
+  sets = sets_out, yllatys = YL_OUT)
 
 # ---------------------------------------------------------------------
 # Tarkistukset: vanhentuneet sarjat ja valimuistin varaan jaaneet haut.
@@ -1654,6 +1690,8 @@ for (si in seq_along(out$sets)) {
 if (length(ECB_LOG)) { dir.create(CACHE_DIR, showWarnings = FALSE); writeLines(unique(ECB_LOG), ECB_URLS) }   # seuraavan ajon esihaku
 writeLines(toJSON(out, auto_unbox = TRUE, na = "null", null = "null", digits = NA), OUT_PATH)
 message("Kirjoitettu ", OUT_PATH)
+if (!is.null(YL_OUT) && !is.null(YL_DAYS)) { YL_PATH <- file.path(dirname(OUT_PATH), "yllatys.json")   # yllatysindeksi: paiva- ja kuukausisarja, taulukko ja sarjojen tiedot
+  writeLines(toJSON(c(list(days = YL_DAYS), YL_OUT[setdiff(names(YL_OUT), "groups")]), auto_unbox = TRUE, na = "null", null = "null", digits = NA), YL_PATH); message("Kirjoitettu ", YL_PATH) }
 
 # Paikallinen esikatselu: data upotettuna sivupohjaan, avautuu tuplaklikkaamalla
 TEMPLATE <- "clock_template.html"

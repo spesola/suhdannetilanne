@@ -1,6 +1,7 @@
 cache/
 public/
 clock.json
+yllatys.json
 suhdannetilanne.html
 .wrangler/
 .Rhistory
