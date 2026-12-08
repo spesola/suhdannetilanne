@@ -432,14 +432,16 @@ fetch_vk <- function(s) {
 # vahintaan 95 % edellisten neljan kauden mediaanista (keskeneraiset kaudet pois).
 KT_REST <- "https://prodkuntarest.westeurope.cloudapp.azure.com/rest/v1/json/"
 KT_CODES <- c(toimintakate = "5752390", vuosikate = "1400", inv = "1374", rahoitusosuudet = "1362", luovutustulot = "1001",
-              luovutusvoitot = "779123", luovutustappiot = "849683", tuotot = "3319283", kulut = "3418067")
+              luovutusvoitot = "779123", luovutustappiot = "849683", satunnaiset = "1164", sat_luovutusvoitot = "1654067",
+              sat_luovutustappiot = "1710515", tuotot = "3319283", kulut = "3418067")
 KT_SEED <- "data/kuntatalous_raportit.csv"; KT_FROM <- "2023C03"
 .kt_memo <- new.env()
 kt_docs <- function() {
   if (!is.null(.kt_memo$d)) return(.kt_memo$d)
   cf <- file.path(CACHE_DIR, "kuntatalous_raportit.csv")
-  rd <- function(f) { x <- read.csv(f, colClasses = "character"); for (k in names(KT_CODES)) x[[k]] <- as.numeric(x[[k]]); x }
-  b <- if (file.exists(cf)) rd(cf) else rd(KT_SEED)
+  rd <- function(f) { x <- read.csv(f, colClasses = "character"); if (!all(names(KT_CODES) %in% names(x))) return(NULL)   # vanha sarakejako
+    for (k in names(KT_CODES)) x[[k]] <- as.numeric(x[[k]]); x }
+  b <- if (file.exists(cf)) rd(cf); if (is.null(b)) b <- rd(KT_SEED)
   al <- fromJSON(get_text(paste0(KT_REST, "aineistot")), simplifyVector = TRUE)$aineistot
   al <- al[al$raportointikokonaisuus %in% c("KKNR", "HHKNR") & al$raportointikausi >= KT_FROM, ]
   al <- al[order(al$hyvaksymispvm, decreasing = TRUE), ]
@@ -476,10 +478,11 @@ fetch_kt <- function(s) {
   if (nas) CHECKS <<- c(CHECKS, sprintf("%s: %d raportista puuttuu toimintakate, vuosikate tai investointimenot", s$id, nas))
   b[is.na(b)] <- 0
   v <- switch(s$item, toimintakate = b$toimintakate, vuosikate = b$vuosikate, inv = b$inv,
-    # toiminnan ja investointien rahavirta (neljannesvuosiraportoinnissa ei rahoituslaskelmaa): vuosikate - luovutusvoitot + luovutustappiot
-    # - investointimenot + rahoitusosuudet + luovutustulot. Satunnaiset erat pois: ne ovat kaytannossa osakkeiden ja kiinteistojen
-    # myyntivoittoja (osin "muina satunnaisina tuottoina"), joiden kauppahinta on jo luovutustuloissa.
-    rahavirta = b$vuosikate - b$luovutusvoitot + b$luovutustappiot - b$inv + b$rahoitusosuudet + b$luovutustulot,
+    # toiminnan ja investointien rahavirta rahoituslaskelman kaavalla (neljannesvuosiraportoinnissa ei rahoituslaskelmaa):
+    # vuosikate + satunnaiset erat - pysyvien vastaavien luovutusvoitot + luovutustappiot (myos satunnaisissa erissa)
+    # - investointimenot + rahoitusosuudet + luovutustulot. Muita tulorahoituksen korjaueria ei ole raportoinnissa.
+    rahavirta = b$vuosikate + b$satunnaiset - b$luovutusvoitot + b$luovutustappiot - b$sat_luovutusvoitot + b$sat_luovutustappiot -
+      b$inv + b$rahoitusosuudet + b$luovutustulot,
     stop(s$id, ": tuntematon item ", s$item))
   k <- sort(unique(b$kausi)); n <- as.numeric(table(b$kausi)[k]); x <- tapply(v, b$kausi, sum)[k]
   # koodien tarkistus: toimintakate = toimintatuotot - toimintakulut (+ valmistus omaan kayttoon ja varastojen muutos, pienia)

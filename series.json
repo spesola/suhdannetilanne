@@ -4104,7 +4104,7 @@
             "kt_kun_rv": "var(--fg)"
           },
           "size": "half",
-          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Neljän neljänneksen liukuvat summat. Rahavirta on laskettu tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate, josta on vähennetty pysyvien vastaavien luovutusvoitot ja investointimenot ja johon on lisätty luovutustappiot, rahoitusosuudet ja luovutustulot. Satunnaiset erät eivät ole mukana, koska ne ovat pääosin omaisuuden myyntivoittoja, joiden kauppahinta sisältyy luovutustuloihin. Lähde: Valtiokonttori, oma laskelma."
+          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Neljän neljänneksen liukuvat summat. Rahavirta on laskettu rahoituslaskelman kaavalla tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate ja satunnaiset erät, joista on vähennetty pysyvien vastaavien luovutusvoitot ja joihin on lisätty luovutustappiot, miinus investointimenot, plus rahoitusosuudet ja luovutustulot. Muita tulorahoituksen korjauseriä ei ole mukana. Lähde: Valtiokonttori, oma laskelma."
         },
         {
           "id": "kt_kun_muut",
@@ -4310,7 +4310,7 @@
             "kt_hva_rv": "var(--fg)"
           },
           "size": "half",
-          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Neljän neljänneksen liukuvat summat. Rahavirta on laskettu tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate, josta on vähennetty pysyvien vastaavien luovutusvoitot ja investointimenot ja johon on lisätty luovutustappiot, rahoitusosuudet ja luovutustulot. Satunnaiset erät eivät ole mukana, koska ne ovat pääosin omaisuuden myyntivoittoja, joiden kauppahinta sisältyy luovutustuloihin. Lähde: Valtiokonttori, oma laskelma."
+          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Neljän neljänneksen liukuvat summat. Rahavirta on laskettu rahoituslaskelman kaavalla tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate ja satunnaiset erät, joista on vähennetty pysyvien vastaavien luovutusvoitot ja joihin on lisätty luovutustappiot, miinus investointimenot, plus rahoitusosuudet ja luovutustulot. Muita tulorahoituksen korjauseriä ei ole mukana. Lähde: Valtiokonttori, oma laskelma."
         },
         {
           "id": "kt_hva_muut",
