@@ -3969,13 +3969,48 @@
           "lines": [
             "jt_b9_kun"
           ],
+          "stack": [
+            "jt_b9_kun"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%",
           "connect": true,
           "from": 2010,
           "colors": {
             "jt_b9_kun": "var(--fg)"
           },
           "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Kuntahallinto ennen vuotta 2023 laaja paikallishallinto, joka sisälsi sosiaali- ja terveyspalvelut. Sisältää Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus.",
-          "wide": true
+          "size": "half",
+          "hideLines": true,
+          "stackColors": [
+            "var(--g1)"
+          ]
+        },
+        {
+          "id": "jt_paik_v",
+          "section": "Kuntahallinto",
+          "title": "Kuntien ja hyvinvointialueiden velka (EDP), % BKT:stä",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "jt_paik_velka"
+          ],
+          "stack": [
+            "jt_paik_velka"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%",
+          "connect": true,
+          "from": 2010,
+          "colors": {
+            "jt_paik_velka": "var(--fg)"
+          },
+          "note": "Paikallishallinnon velka (kunnat, kuntayhtymät ja hyvinvointialueet), ei sulautettu muiden alasektoreiden kanssa. Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Lähde: Tilastokeskus.",
+          "size": "half",
+          "hideLines": true,
+          "stackColors": [
+            "var(--g1)"
+          ]
         },
         {
           "id": "jt_kun_tryy",
@@ -3996,7 +4031,7 @@
           "barSpan": 3,
           "stackUnit": "%-yks.",
           "connect": true,
-          "from": "2024-12",
+          "from": 2018,
           "colors": {
             "jt_kun_tr_yy": "var(--fg)"
           },
@@ -4004,7 +4039,7 @@
             "jt_kun_tr_yy": "Tulot yhteensä, %"
           },
           "size": "half",
-          "note": "Tulot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Alkaa vuoden 2024 lopusta, koska sosiaali- ja terveyspalvelut siirtyivät hyvinvointialueille vuonna 2023. Sisältää Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus, oma laskelma.",
+          "note": "Tulot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Sosiaali- ja terveyspalvelut siirtyivät hyvinvointialueille vuoden 2023 alussa, joten vuosimuutoksia ei esitetä vuoden 2023 alusta vuoden 2024 kolmanteen neljännekseen. Ennen vuotta 2023 kuntahallinto sisältää sosiaali- ja terveyspalvelut, vuodesta 2023 Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus, oma laskelma.",
           "stackColors": [
             "var(--g1)",
             "var(--g8)",
@@ -4031,7 +4066,7 @@
           "barSpan": 3,
           "stackUnit": "%-yks.",
           "connect": true,
-          "from": "2024-12",
+          "from": 2018,
           "colors": {
             "jt_kun_te_yy": "var(--fg)"
           },
@@ -4039,7 +4074,7 @@
             "jt_kun_te_yy": "Menot yhteensä, %"
           },
           "size": "half",
-          "note": "Menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Alkaa vuoden 2024 lopusta, koska sosiaali- ja terveyspalvelut siirtyivät hyvinvointialueille vuonna 2023. Sisältää Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus, oma laskelma.",
+          "note": "Menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Sosiaali- ja terveyspalvelut siirtyivät hyvinvointialueille vuoden 2023 alussa, joten vuosimuutoksia ei esitetä vuoden 2023 alusta vuoden 2024 kolmanteen neljännekseen. Ennen vuotta 2023 kuntahallinto sisältää sosiaali- ja terveyspalvelut, vuodesta 2023 Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus, oma laskelma.",
           "stackColors": [
             "var(--g1)",
             "var(--g2)",
@@ -4158,23 +4193,6 @@
           "dec": 0,
           "size": "half",
           "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Kertymä vuoden alusta neljänneksen loppuun. Rahavirta on laskettu rahoituslaskelman kaavalla tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate ja satunnaiset erät, joista on vähennetty pysyvien vastaavien luovutusvoitot ja joihin on lisätty luovutustappiot, miinus investointimenot, plus rahoitusosuudet ja luovutustulot. Muita tulorahoituksen korjauseriä ei ole mukana. Lähde: Valtiokonttori, oma laskelma."
-        },
-        {
-          "id": "jt_paik_v",
-          "section": "Kuntahallinto",
-          "title": "Kuntien ja hyvinvointialueiden velka (EDP), % BKT:stä",
-          "unit": "%",
-          "dec": 1,
-          "lines": [
-            "jt_paik_velka"
-          ],
-          "connect": true,
-          "from": 2010,
-          "colors": {
-            "jt_paik_velka": "var(--fg)"
-          },
-          "note": "Paikallishallinnon velka (kunnat, kuntayhtymät ja hyvinvointialueet), ei sulautettu muiden alasektoreiden kanssa. Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Lähde: Tilastokeskus.",
-          "wide": true
         },
         {
           "id": "jt_hva_b9",
@@ -14457,47 +14475,43 @@
       "id": "jt_kun_tr_yy",
       "label": "Tulot",
       "set": "julkinen",
-      "source": "splice",
-      "parts": [
-        {
-          "source": "statfin",
-          "table": "jtume/11zf.px",
-          "pick": {
-            "taloustoimi_1_20180101": "OTRU",
-            "sektoriluokitus_7_20230101": "S13131",
-            "contentscode": "jtume-TASM"
-          },
-          "from": "2023-Q1"
-        }
-      ],
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "OTRU",
+        "sektoriluokitus_7_20230101": "S13131",
+        "contentscode": "jtume-TASM"
+      },
       "q_to_m": true,
       "roll": 4,
       "pct_lag": 4,
       "handling": "none",
-      "kind": "level"
+      "kind": "level",
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_te_yy",
       "label": "Menot",
       "set": "julkinen",
-      "source": "splice",
-      "parts": [
-        {
-          "source": "statfin",
-          "table": "jtume/11zf.px",
-          "pick": {
-            "taloustoimi_1_20180101": "OTEU",
-            "sektoriluokitus_7_20230101": "S13131",
-            "contentscode": "jtume-TASM"
-          },
-          "from": "2023-Q1"
-        }
-      ],
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "OTEU",
+        "sektoriluokitus_7_20230101": "S13131",
+        "contentscode": "jtume-TASM"
+      },
       "q_to_m": true,
       "roll": 4,
       "pct_lag": 4,
       "handling": "none",
-      "kind": "level"
+      "kind": "level",
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_tr",
@@ -14577,7 +14591,11 @@
         "q_to_m": true,
         "roll": 4
       },
-      "contrib_lag": 4
+      "contrib_lag": 4,
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_tr_d73",
@@ -14631,7 +14649,11 @@
         "q_to_m": true,
         "roll": 4
       },
-      "contrib_lag": 4
+      "contrib_lag": 4,
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_tr_myy",
@@ -14713,7 +14735,11 @@
         "q_to_m": true,
         "roll": 4
       },
-      "contrib_lag": 4
+      "contrib_lag": 4,
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_tr_d2",
@@ -14767,7 +14793,11 @@
         "q_to_m": true,
         "roll": 4
       },
-      "contrib_lag": 4
+      "contrib_lag": 4,
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_tr_muu",
@@ -14931,7 +14961,11 @@
         "q_to_m": true,
         "roll": 4
       },
-      "contrib_lag": 4
+      "contrib_lag": 4,
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_te",
@@ -15011,7 +15045,11 @@
         "q_to_m": true,
         "roll": 4
       },
-      "contrib_lag": 4
+      "contrib_lag": 4,
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_te_p2",
@@ -15065,7 +15103,11 @@
         "q_to_m": true,
         "roll": 4
       },
-      "contrib_lag": 4
+      "contrib_lag": 4,
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_te_p5",
@@ -15119,7 +15161,11 @@
         "q_to_m": true,
         "roll": 4
       },
-      "contrib_lag": 4
+      "contrib_lag": 4,
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_kun_te_muu",
@@ -15243,7 +15289,11 @@
         "q_to_m": true,
         "roll": 4
       },
-      "contrib_lag": 4
+      "contrib_lag": 4,
+      "blank": [
+        "2023-03",
+        "2024-09"
+      ]
     },
     {
       "id": "jt_paik_velka",

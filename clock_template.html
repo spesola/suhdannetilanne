@@ -3868,8 +3868,10 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
             const y0 = v > 0 ? up : dn, y1 = y0 + v; if (v > 0) up = y1; else dn = y1;
             el("rect", { x: xs(i - (sp - 1) / 2) - bw / 2, y: ys(Math.max(y0, y1)), width: bw, height: Math.abs(ys(y1) - ys(y0)),
               fill: isRes(c.stack[k]) ? `url(#${hid})` : stCol(c, k), "fill-opacity": isRes(c.stack[k]) ? 0.7 : 0.82, ...(bw >= 4 ? { class: "bar" } : {}) }, svg); }); }); }
-      const path = (a, step, yf = ys) => { let d = "", pen = false;
-        a.forEach((v, i) => { if (v == null) { if (!c.connect) pen = false; return; }   // connect: harva sarja (nelj.) yhtenaisena
+      const path = (a, step, yf = ys) => { let d = "", pen = false, prev = -1, gap = Infinity;
+        a.forEach((v, i) => { if (v == null) return; if (prev >= 0) gap = Math.min(gap, i - prev); prev = i; }); prev = -1;   // tihein havaintovali
+        a.forEach((v, i) => { if (v == null) { if (!c.connect) pen = false; return; }   // connect: harva sarja (nelj.) yhtenaisena, pitka aukko (sarjakatko) katkaisee
+          if (c.connect && prev >= 0 && i - prev > 2 * gap) pen = false; prev = i;
           d += pen ? (step ? `H${xs(i).toFixed(1)}V${yf(v).toFixed(1)}` : `L${xs(i).toFixed(1)} ${yf(v).toFixed(1)}`) : `M${xs(i).toFixed(1)} ${yf(v).toFixed(1)}`; pen = true; }); return d; };
       L.forEach((a, k) => { const id = c.lines[k], st = (c.step || []).includes(id); if (c.hideLines) return;   // hideLines: summa vain hoverissa ja erittelyssa, ei viivaa
         el("path", { d: path(a, st, isY2(k) ? ys2 : ys), fill: "none", stroke: colOf[id], "stroke-width": (c.thin || []).includes(id) ? 1.2 : k === 0 ? 2.2 : 1.6,

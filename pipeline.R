@@ -778,6 +778,7 @@ fetch_series <- function(s) {
     message("  HUOM ", s$id, ": ", sum(is.na(d$value)), " puuttuvaa interpoloitu"); INTERP[[s$id]] <<- d$date[is.na(d$value)]
     d$value <- approx(seq_along(d$value), d$value, seq_along(d$value))$y
   }
+  if (!is.null(s$blank)) d$value[d$date >= s$blank[[1]] & d$date <= s$blank[[2]]] <- NA   # sarjakatko: jakso tyhjaksi (esim. sote-siirto), kuviossa aukko
   d
 }
 
