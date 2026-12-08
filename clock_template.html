@@ -891,6 +891,10 @@ table.snap { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-v
 .fhead h3 { font-family: var(--font-body); font-weight: 600; font-size: 1rem; margin: 0; text-wrap: balance; }
 .fval { font-family: var(--font-data); font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .fval b { font-weight: 500; font-size: 1rem; color: var(--fg); }
+.ytg { display: inline-flex; gap: 12px; font-size: 0.8rem; }   /* kuvion yksikkövalinta (Milj. € / Muutos %) */
+.ytg button { border: 0; background: none; padding: 1px 0; font: inherit; color: var(--muted); cursor: pointer; border-bottom: 1.5px solid transparent; }
+.ytg button:hover { color: var(--fg); } .ytg button.on { color: var(--fg); border-bottom-color: var(--fg); }
+.ytg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .fsub { color: var(--muted); font-size: 0.78rem; margin: 2px 0 0; min-height: 1.2em; }
 .fsub .si { white-space: nowrap; }
 .fsub.lgd .si { margin-right: 10px; } .fsub .sunit { color: var(--muted); white-space: nowrap; }
@@ -3427,6 +3431,58 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
     return card;
   }
 
+  // kertymä vuoden alusta neljänneksittäin: vuodet omina viivoinaan (x-akselilla Q1-Q4), valinta tason ja muutoksen välillä (c.pct)
+  const ytdMode = {};                                                    // kuvion id -> "pct"; yhteinen kortille ja suurennokselle
+  function ytdCard(c, narrow) {
+    const s = set.series.find(x => x.id === c.line); if (!s) return null;
+    const val = {};                                                      // vuosi -> [Q1..Q4]
+    set.periods.forEach((p, k) => { const m = +p.slice(5, 7), v = s.values[k]; if (m % 3 || v == null) return; (val[p.slice(0, 4)] ||= [null, null, null, null])[m / 3 - 1] = v; });
+    const yrsAll = Object.keys(val).sort(), pctOf = y => val[y].map((v, q) => { const b = (val[y - 1] || [])[q];
+      return v == null || b == null || !b || (v > 0) !== (b > 0) ? null : 100 * (v / b - 1); });
+    const card = document.createElement("div"); card.className = "card fcard" + (c.wide ? " wide" : narrow ? "" : " half"); card._zc = c;
+    card.innerHTML = `<div class="fhead"><h3>${c.title}</h3>${c.pct ? `<span class="ytg" role="group" aria-label="Yksikkö"><button type="button" data-m="lvl">${c.unit === "milj. €" ? "Milj. €" : c.unit}</button><button type="button" data-m="pct">Muutos %</button></span>` : ""}</div><p class="fsub lgd"></p>`;
+    const W2 = c.w || (narrow ? 420 : 560), H2 = c.height || 300, fs = c.w ? 12 : narrow ? 13 : 12, ml = 50, mr = 16, mt = 10, mb = 35;
+    const fm = document.createElement("div"); fm.className = "fmeta";
+    let svg = null;
+    const draw = () => {
+      const pc = !!c.pct && ytdMode[c.id] === "pct", dec = pc ? 1 : c.dec ?? 0, u = pc ? "%" : c.unit;
+      card.querySelectorAll(".ytg button").forEach(b => { const on = (b.dataset.m === "pct") === pc; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+      const yrs = yrsAll.filter(y => !pc || pctOf(y).some(v => v != null)).slice(-(c.years || 4));
+      const V = Object.fromEntries(yrs.map(y => [y, pc ? pctOf(y) : val[y]]));
+      const cols = ["var(--fg)", "var(--g3)", "var(--g1)", "var(--g4)", "var(--g5)"], col = y => cols[yrs.length - 1 - yrs.indexOf(y)] || "var(--muted)";
+      const all = yrs.flatMap(y => V[y]).filter(v => v != null);
+      let [lo, hi] = zeroAx(Math.min(...all), Math.max(...all), c); const step = niceStep(hi - lo) || 1;
+      lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi === lo) hi = lo + step;
+      const xs = q => ml + (q + 0.5) * (W2 - ml - mr) / 4, ys = v => mt + (hi - v) / (hi - lo) * (H2 - mt - mb);
+      const nsvg = el("svg", { class: "fc", viewBox: `0 0 ${W2} ${H2}`, role: "img", "aria-label": c.title });
+      if (svg) svg.replaceWith(nsvg); else card.insertBefore(nsvg, fm); svg = nsvg;
+      if (lo > 0) yBrk(svg, ml, H2 - mb);
+      for (let v = lo; v <= hi + step / 2; v += step) { const vv = Math.round(v / step) * step;
+        el("line", { x1: ml, x2: W2 - mr, y1: ys(vv), y2: ys(vv), stroke: vv ? "var(--grid)" : "var(--muted)", "stroke-width": 1 }, svg);
+        el("text", { x: ml - 6, y: ys(vv) + 4, "text-anchor": "end", "font-size": fs, fill: "var(--muted)" }, svg).textContent = fmtV(vv, stepDec(step)); }
+      [0, 1, 2, 3].forEach(q => el("text", { x: xs(q), y: H2 - mb + 13 + fs, "text-anchor": "middle", "font-size": fs, fill: "var(--muted)" }, svg).textContent = "Q" + (q + 1));
+      yrs.forEach(y => { const a = V[y], ii = [0, 1, 2, 3].filter(q => a[q] != null), last = y === yrs[yrs.length - 1];
+        el("path", { d: ii.map((q, j) => `${j ? "L" : "M"}${xs(q).toFixed(1)} ${ys(a[q]).toFixed(1)}`).join(""), fill: "none", stroke: col(y), "stroke-width": last ? 2.2 : 1.7, "stroke-linejoin": "round" }, svg);
+        if (ii.length) el("circle", { cx: xs(ii[ii.length - 1]), cy: ys(a[ii[ii.length - 1]]), r: last ? 3 : 2.4, fill: col(y) }, svg); });
+      card.querySelector(".fsub").innerHTML = yrs.map(y => siTag(y, col(y))).join(" ") + ` <span class="sunit">(${pc ? "muutos %, " : escH(c.unit) + ", "}kertymä vuoden alusta)</span>`;
+      const cur = el("line", { y1: mt, y2: H2 - mb, stroke: "var(--hover-line)", "stroke-width": 1, "stroke-dasharray": "2 3", visibility: "hidden" }, svg);
+      const hm = hoverMarks(svg, { fs, ay: H2 - mb, x0: ml, x1: W2 - mr, yt: mt, yb: H2 - mb });
+      const hit = el("rect", { x: ml, y: mt, width: W2 - ml - mr, height: H2 - mt - mb, fill: "transparent" }, svg);
+      hit.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(), q = Math.max(0, Math.min(3, Math.floor(((e.clientX - r.left) / r.width * W2 - ml) / ((W2 - ml - mr) / 4))));
+        cur.setAttribute("x1", xs(q)); cur.setAttribute("x2", xs(q)); cur.setAttribute("visibility", "visible");
+        hm.show(xs(q), yrs.map(y => V[y][q] == null ? null : { y: ys(V[y][q]), col: col(y), t: `${y}: ${pc && V[y][q] > 0 ? "+" : ""}${fmtV(V[y][q], dec)}${u === "%" ? " %" : ""}` }), "Q" + (q + 1)); });
+      hit.addEventListener("pointerleave", () => { cur.setAttribute("visibility", "hidden"); hm.hide(); });
+    };
+    card.querySelectorAll(".ytg button").forEach(b => b.onclick = () => { if (b.dataset.m === "pct") ytdMode[c.id] = "pct"; else delete ytdMode[c.id]; draw(); });
+    card.appendChild(fm); draw();
+    const db = document.createElement("button"); db.type = "button"; db.className = "dl"; db.textContent = "Lataa CSV";
+    db.onclick = () => saveFile(`suhdannetilanne-${slug(c.title)}.csv`, toCSV([["Vuosi", "Neljännes", `Kertymä vuoden alusta, ${c.unit}`, ...(c.pct ? ["Muutos %"] : [])],
+      ...yrsAll.flatMap(y => [0, 1, 2, 3].filter(q => val[y][q] != null).map(q => [y, "Q" + (q + 1), val[y][q], ...(c.pct ? [pctOf(y)[q] == null ? "" : +pctOf(y)[q].toFixed(2)] : [])]))]));
+    fm.appendChild(db); addPng(db, card);
+    if (c.note) noteInto(card, null, c.note, null, c);
+    return card;
+  }
+
   const tblSel = {};   // taulukon id -> valitun rivin id; valinta vaihtaa viereisen (pair) kuvion rivin historiaksi
   function rowChart(tb, rowId, base) {
     const r = tb.rows.find(x => x.id === rowId);
@@ -3682,6 +3738,7 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
       if (c0.type === "qtable") { tgt.appendChild(qtableCard(c0, narrow, box)); return; }
       if (c0.type === "curve") { tgt.appendChild(curveCard(c0, narrow)); return; }
       if (c0.type === "profile") { if (c0.profile) tgt.appendChild(profileCard(c0, narrow)); return; }
+      if (c0.type === "ytd") { const yc = ytdCard(c0, narrow); if (yc) tgt.appendChild(yc); return; }
       if (c0.type === "scatter") { if (col && nth++ === 0) tgt = box; tgt.appendChild(scatterCard(c0, narrow)); return; }
       const c = { ...c0, lines: c0.lines.filter(id => ser(id)) };       // puuttuvat sarjat ohitetaan
       const isRes = id => (c.resid || []).includes(id) || /_muu$/.test(id);   // jaannoserat viivoitettuina

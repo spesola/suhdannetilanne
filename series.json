@@ -4086,44 +4086,50 @@
           ]
         },
         {
-          "id": "kt_kun_rah",
+          "id": "kt_kun_vk_v",
+          "type": "ytd",
           "section": "Kuntahallinto",
-          "title": "Vuosikate, investointimenot ja rahavirta, mrd. €",
-          "unit": "mrd. €",
-          "dec": 2,
-          "lines": [
-            "kt_kun_vk",
-            "kt_kun_inv",
-            "kt_kun_rv"
-          ],
-          "connect": true,
-          "from": "2023-12",
-          "colors": {
-            "kt_kun_vk": "var(--accent)",
-            "kt_kun_inv": "var(--g6)",
-            "kt_kun_rv": "var(--fg)"
-          },
+          "title": "Vuosikate",
+          "line": "kt_kun_vk",
+          "unit": "milj. €",
+          "dec": 0,
           "size": "half",
-          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Neljän neljänneksen liukuvat summat. Rahavirta on laskettu rahoituslaskelman kaavalla tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate ja satunnaiset erät, joista on vähennetty pysyvien vastaavien luovutusvoitot ja joihin on lisätty luovutustappiot, miinus investointimenot, plus rahoitusosuudet ja luovutustulot. Muita tulorahoituksen korjauseriä ei ole mukana. Lähde: Valtiokonttori, oma laskelma."
+          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Kertymä vuoden alusta neljänneksen loppuun. Lähde: Valtiokonttori."
         },
         {
-          "id": "kt_kun_muut",
+          "id": "kt_kun_tk_v",
+          "type": "ytd",
           "section": "Kuntahallinto",
-          "title": "Toimintakate ja investointimenot, vuosimuutos %",
-          "unit": "%",
-          "dec": 1,
-          "lines": [
-            "kt_kun_tk_yy",
-            "kt_kun_inv_yy"
-          ],
-          "connect": true,
-          "from": "2024-12",
-          "colors": {
-            "kt_kun_tk_yy": "var(--fg)",
-            "kt_kun_inv_yy": "var(--g6)"
-          },
+          "title": "Nettokustannukset (toimintakate)",
+          "line": "kt_kun_tk",
+          "unit": "milj. €",
+          "dec": 0,
+          "pct": true,
           "size": "half",
-          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Neljän neljänneksen liukuvan summan muutos vuodentakaisesta. Toimintakate on toimintatuottojen ja -kulujen erotus, joten se on negatiivinen; kasvu tarkoittaa nettokustannusten kasvua. Lähde: Valtiokonttori, oma laskelma."
+          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Kertymä vuoden alusta neljänneksen loppuun. Toimintakate on toimintatuottojen ja -kulujen erotus; tässä se on esitetty käännetyllä etumerkillä nettokustannuksina. Muutos % verrattuna edellisen vuoden vastaavaan kertymään. Lähde: Valtiokonttori."
+        },
+        {
+          "id": "kt_kun_inv_v",
+          "type": "ytd",
+          "section": "Kuntahallinto",
+          "title": "Investointimenot",
+          "line": "kt_kun_inv",
+          "unit": "milj. €",
+          "dec": 0,
+          "pct": true,
+          "size": "half",
+          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Kertymä vuoden alusta neljänneksen loppuun. Muutos % verrattuna edellisen vuoden vastaavaan kertymään. Lähde: Valtiokonttori."
+        },
+        {
+          "id": "kt_kun_rv_v",
+          "type": "ytd",
+          "section": "Kuntahallinto",
+          "title": "Toiminnan ja investointien rahavirta",
+          "line": "kt_kun_rv",
+          "unit": "milj. €",
+          "dec": 0,
+          "size": "half",
+          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Kertymä vuoden alusta neljänneksen loppuun. Rahavirta on laskettu rahoituslaskelman kaavalla tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate ja satunnaiset erät, joista on vähennetty pysyvien vastaavien luovutusvoitot ja joihin on lisätty luovutustappiot, miinus investointimenot, plus rahoitusosuudet ja luovutustulot. Muita tulorahoituksen korjauseriä ei ole mukana. Lähde: Valtiokonttori, oma laskelma."
         },
         {
           "id": "jt_paik_v",
@@ -4292,44 +4298,50 @@
           ]
         },
         {
-          "id": "kt_hva_rah",
+          "id": "kt_hva_vk_v",
+          "type": "ytd",
           "section": "Hyvinvointialueet",
-          "title": "Vuosikate, investointimenot ja rahavirta, mrd. €",
-          "unit": "mrd. €",
-          "dec": 2,
-          "lines": [
-            "kt_hva_vk",
-            "kt_hva_inv",
-            "kt_hva_rv"
-          ],
-          "connect": true,
-          "from": "2023-12",
-          "colors": {
-            "kt_hva_vk": "var(--accent)",
-            "kt_hva_inv": "var(--g6)",
-            "kt_hva_rv": "var(--fg)"
-          },
+          "title": "Vuosikate",
+          "line": "kt_hva_vk",
+          "unit": "milj. €",
+          "dec": 0,
           "size": "half",
-          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Neljän neljänneksen liukuvat summat. Rahavirta on laskettu rahoituslaskelman kaavalla tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate ja satunnaiset erät, joista on vähennetty pysyvien vastaavien luovutusvoitot ja joihin on lisätty luovutustappiot, miinus investointimenot, plus rahoitusosuudet ja luovutustulot. Muita tulorahoituksen korjauseriä ei ole mukana. Lähde: Valtiokonttori, oma laskelma."
+          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Kertymä vuoden alusta neljänneksen loppuun. Lähde: Valtiokonttori."
         },
         {
-          "id": "kt_hva_muut",
+          "id": "kt_hva_tk_v",
+          "type": "ytd",
           "section": "Hyvinvointialueet",
-          "title": "Toimintakate ja investointimenot, vuosimuutos %",
-          "unit": "%",
-          "dec": 1,
-          "lines": [
-            "kt_hva_tk_yy",
-            "kt_hva_inv_yy"
-          ],
-          "connect": true,
-          "from": "2024-12",
-          "colors": {
-            "kt_hva_tk_yy": "var(--fg)",
-            "kt_hva_inv_yy": "var(--g6)"
-          },
+          "title": "Nettokustannukset (toimintakate)",
+          "line": "kt_hva_tk",
+          "unit": "milj. €",
+          "dec": 0,
+          "pct": true,
           "size": "half",
-          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Neljän neljänneksen liukuvan summan muutos vuodentakaisesta. Toimintakate on toimintatuottojen ja -kulujen erotus, joten se on negatiivinen; kasvu tarkoittaa nettokustannusten kasvua. Lähde: Valtiokonttori, oma laskelma."
+          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Kertymä vuoden alusta neljänneksen loppuun. Toimintakate on toimintatuottojen ja -kulujen erotus; tässä se on esitetty käännetyllä etumerkillä nettokustannuksina. Muutos % verrattuna edellisen vuoden vastaavaan kertymään. Lähde: Valtiokonttori."
+        },
+        {
+          "id": "kt_hva_inv_v",
+          "type": "ytd",
+          "section": "Hyvinvointialueet",
+          "title": "Investointimenot",
+          "line": "kt_hva_inv",
+          "unit": "milj. €",
+          "dec": 0,
+          "pct": true,
+          "size": "half",
+          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Kertymä vuoden alusta neljänneksen loppuun. Muutos % verrattuna edellisen vuoden vastaavaan kertymään. Lähde: Valtiokonttori."
+        },
+        {
+          "id": "kt_hva_rv_v",
+          "type": "ytd",
+          "section": "Hyvinvointialueet",
+          "title": "Toiminnan ja investointien rahavirta",
+          "line": "kt_hva_rv",
+          "unit": "milj. €",
+          "dec": 0,
+          "size": "half",
+          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Kertymä vuoden alusta neljänneksen loppuun. Rahavirta on laskettu rahoituslaskelman kaavalla tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate ja satunnaiset erät, joista on vähennetty pysyvien vastaavien luovutusvoitot ja joihin on lisätty luovutustappiot, miinus investointimenot, plus rahoitusosuudet ja luovutustulot. Muita tulorahoituksen korjauseriä ei ole mukana. Lähde: Valtiokonttori, oma laskelma."
         },
         {
           "id": "jt_ssr_b9",
@@ -17033,7 +17045,18 @@
       "source": "kt",
       "rk": "KKNR",
       "item": "vuosikate",
-      "ytd12": true,
+      "mult": 1000,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_kun_tk",
+      "label": "Nettokustannukset (toimintakate)",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "KKNR",
+      "item": "toimintakate",
+      "mult": -1000,
       "handling": "none",
       "kind": "level"
     },
@@ -17044,7 +17067,7 @@
       "source": "kt",
       "rk": "KKNR",
       "item": "inv",
-      "ytd12": true,
+      "mult": 1000,
       "handling": "none",
       "kind": "level"
     },
@@ -17055,31 +17078,7 @@
       "source": "kt",
       "rk": "KKNR",
       "item": "rahavirta",
-      "ytd12": true,
-      "handling": "none",
-      "kind": "level"
-    },
-    {
-      "id": "kt_kun_tk_yy",
-      "label": "Toimintakate (nettokustannukset)",
-      "set": "julkinen",
-      "source": "kt",
-      "rk": "KKNR",
-      "item": "toimintakate",
-      "ytd12": true,
-      "pct_lag": 4,
-      "handling": "none",
-      "kind": "level"
-    },
-    {
-      "id": "kt_kun_inv_yy",
-      "label": "Investointimenot",
-      "set": "julkinen",
-      "source": "kt",
-      "rk": "KKNR",
-      "item": "inv",
-      "ytd12": true,
-      "pct_lag": 4,
+      "mult": 1000,
       "handling": "none",
       "kind": "level"
     },
@@ -17090,7 +17089,18 @@
       "source": "kt",
       "rk": "HHKNR",
       "item": "vuosikate",
-      "ytd12": true,
+      "mult": 1000,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_hva_tk",
+      "label": "Nettokustannukset (toimintakate)",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "HHKNR",
+      "item": "toimintakate",
+      "mult": -1000,
       "handling": "none",
       "kind": "level"
     },
@@ -17101,7 +17111,7 @@
       "source": "kt",
       "rk": "HHKNR",
       "item": "inv",
-      "ytd12": true,
+      "mult": 1000,
       "handling": "none",
       "kind": "level"
     },
@@ -17112,31 +17122,7 @@
       "source": "kt",
       "rk": "HHKNR",
       "item": "rahavirta",
-      "ytd12": true,
-      "handling": "none",
-      "kind": "level"
-    },
-    {
-      "id": "kt_hva_tk_yy",
-      "label": "Toimintakate (nettokustannukset)",
-      "set": "julkinen",
-      "source": "kt",
-      "rk": "HHKNR",
-      "item": "toimintakate",
-      "ytd12": true,
-      "pct_lag": 4,
-      "handling": "none",
-      "kind": "level"
-    },
-    {
-      "id": "kt_hva_inv_yy",
-      "label": "Investointimenot",
-      "set": "julkinen",
-      "source": "kt",
-      "rk": "HHKNR",
-      "item": "inv",
-      "ytd12": true,
-      "pct_lag": 4,
+      "mult": 1000,
       "handling": "none",
       "kind": "level"
     },
