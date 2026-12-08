@@ -3752,13 +3752,48 @@
           "lines": [
             "jt_b9_val"
           ],
+          "stack": [
+            "jt_b9_val"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%",
           "connect": true,
           "from": 2010,
           "colors": {
             "jt_b9_val": "var(--fg)"
           },
           "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Lähde: Tilastokeskus.",
-          "wide": true
+          "size": "half",
+          "hideLines": true,
+          "stackColors": [
+            "var(--g1)"
+          ]
+        },
+        {
+          "id": "jt_val_v",
+          "section": "Valtionhallinto",
+          "title": "Velka (EDP), % BKT:stä",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "jt_val_velka"
+          ],
+          "stack": [
+            "jt_val_velka"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%",
+          "connect": true,
+          "from": 2010,
+          "colors": {
+            "jt_val_velka": "var(--fg)"
+          },
+          "note": "Alasektorin velka, ei sulautettu muiden alasektoreiden kanssa (esim. valtion velkakirjat työeläkelaitosten taseessa sisältyvät). Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Lähde: Tilastokeskus.",
+          "size": "half",
+          "hideLines": true,
+          "stackColors": [
+            "var(--g1)"
+          ]
         },
         {
           "id": "jt_val_tryy",
@@ -3899,23 +3934,6 @@
             "var(--g7)",
             "var(--g8)"
           ]
-        },
-        {
-          "id": "jt_val_v",
-          "section": "Valtionhallinto",
-          "title": "Velka (EDP), % BKT:stä",
-          "unit": "%",
-          "dec": 1,
-          "lines": [
-            "jt_val_velka"
-          ],
-          "connect": true,
-          "from": 2010,
-          "colors": {
-            "jt_val_velka": "var(--fg)"
-          },
-          "note": "Alasektorin velka, ei sulautettu muiden alasektoreiden kanssa (esim. valtion velkakirjat työeläkelaitosten taseessa sisältyvät). Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Lähde: Tilastokeskus.",
-          "wide": true
         },
         {
           "id": "jt_mat",
