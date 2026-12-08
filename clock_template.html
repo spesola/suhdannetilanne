@@ -3467,7 +3467,7 @@ html:root #list .gbody.fly.vas::before { left: auto; right: -6px; transform: rot
   const escH = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   // lahderivin nimet linkeiksi: kuvion sarjojen lahteista (meta.links) ensimmainen kunkin lahteen linkki
   const SRC_ALIAS = { "Tilastokeskus": ["statfin"], "Eurostat": ["eurostat"], "Euroopan komissio": ["eurostat", "ameco"], "EKP": ["ecb"], "Suomen Pankki": ["bof"],
-    "Valtiokonttori": ["vk"], "Verohallinto": ["vero"], "Maailmanpankki": ["wb"], "FRED": ["fred"], "STOXX": ["stoxx"], "Caldara": ["xlsx"], "Fintraffic": ["lam", "rail"], "Google Trends": ["gtrends"] };
+    "Valtiokonttori": ["vk", "kt"], "Verohallinto": ["vero"], "Maailmanpankki": ["wb"], "FRED": ["fred"], "STOXX": ["stoxx"], "Caldara": ["xlsx"], "Fintraffic": ["lam", "rail"], "Google Trends": ["gtrends"] };
   const SRC_RE = new RegExp("(" + Object.keys(SRC_ALIAS).sort((a, b) => b.length - a.length).join("|") + ")", "g");
   function chartLinks(c) {
     const L = (D.meta && D.meta.links) || {}, out = {}, seen = new Set();

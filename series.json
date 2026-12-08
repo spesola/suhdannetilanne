@@ -3729,27 +3729,80 @@
           "colors": {
             "jt_b9_val": "var(--fg)"
           },
-          "size": "half",
-          "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Lähde: Tilastokeskus."
+          "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Lähde: Tilastokeskus.",
+          "wide": true
         },
         {
-          "id": "jt_val_yy",
+          "id": "jt_val_tryy",
           "section": "Valtionhallinto",
-          "title": "Tulot ja menot, vuosimuutos %",
+          "title": "Tulojen vuosimuutos ja tuloerien vaikutus",
           "unit": "%",
           "dec": 1,
           "lines": [
-            "jt_val_te_yy",
             "jt_val_tr_yy"
           ],
+          "stack": [
+            "jt_val_trc_d2",
+            "jt_val_trc_d5",
+            "jt_val_trc_muu"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%-yks.",
           "connect": true,
           "from": 2010,
           "colors": {
-            "jt_val_te_yy": "var(--fg)",
-            "jt_val_tr_yy": "var(--accent)"
+            "jt_val_tr_yy": "var(--fg)"
+          },
+          "labels": {
+            "jt_val_tr_yy": "Tulot yhteensä, %"
           },
           "size": "half",
-          "note": "Tulot ja menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Vuoden 2023 suuret muutokset johtuvat sote-uudistuksesta: valtio rahoittaa hyvinvointialueet, ja verotusta siirrettiin kunnilta valtiolle. Lähde: Tilastokeskus."
+          "note": "Tulot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Lähde: Tilastokeskus, oma laskelma.",
+          "stackColors": [
+            "var(--g2)",
+            "var(--g1)",
+            "var(--g3)"
+          ]
+        },
+        {
+          "id": "jt_val_teyy",
+          "section": "Valtionhallinto",
+          "title": "Menojen vuosimuutos ja menoerien vaikutus",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "jt_val_te_yy"
+          ],
+          "stack": [
+            "jt_val_tec_d73",
+            "jt_val_tec_d1",
+            "jt_val_tec_p2",
+            "jt_val_tec_d62",
+            "jt_val_tec_p5",
+            "jt_val_tec_d41",
+            "jt_val_tec_muu"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%-yks.",
+          "connect": true,
+          "from": 2010,
+          "colors": {
+            "jt_val_te_yy": "var(--fg)"
+          },
+          "labels": {
+            "jt_val_te_yy": "Menot yhteensä, %"
+          },
+          "size": "half",
+          "note": "Menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Lähde: Tilastokeskus, oma laskelma.",
+          "stackColors": [
+            "var(--g8)",
+            "var(--g1)",
+            "var(--g2)",
+            "var(--g5)",
+            "var(--g6)",
+            "var(--g7)",
+            "var(--g8)"
+          ]
         },
         {
           "id": "jt_val_trs",
@@ -3893,27 +3946,78 @@
           "colors": {
             "jt_b9_kun": "var(--fg)"
           },
-          "size": "half",
-          "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Kuntahallinto ennen vuotta 2023 laaja paikallishallinto, joka sisälsi sosiaali- ja terveyspalvelut. Sisältää Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus."
+          "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Kuntahallinto ennen vuotta 2023 laaja paikallishallinto, joka sisälsi sosiaali- ja terveyspalvelut. Sisältää Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus.",
+          "wide": true
         },
         {
-          "id": "jt_kun_yy",
+          "id": "jt_kun_tryy",
           "section": "Kuntahallinto",
-          "title": "Tulot ja menot, vuosimuutos %",
+          "title": "Tulojen vuosimuutos ja tuloerien vaikutus",
           "unit": "%",
           "dec": 1,
           "lines": [
-            "jt_kun_te_yy",
             "jt_kun_tr_yy"
           ],
+          "stack": [
+            "jt_kun_trc_d5",
+            "jt_kun_trc_d73",
+            "jt_kun_trc_myy",
+            "jt_kun_trc_d2",
+            "jt_kun_trc_muu"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%-yks.",
           "connect": true,
           "from": "2024-12",
           "colors": {
-            "jt_kun_te_yy": "var(--fg)",
-            "jt_kun_tr_yy": "var(--accent)"
+            "jt_kun_tr_yy": "var(--fg)"
+          },
+          "labels": {
+            "jt_kun_tr_yy": "Tulot yhteensä, %"
           },
           "size": "half",
-          "note": "Tulot ja menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Alkaa vuoden 2024 lopusta, koska sosiaali- ja terveyspalvelut siirtyivät hyvinvointialueille vuonna 2023. Sisältää Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus."
+          "note": "Tulot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Alkaa vuoden 2024 lopusta, koska sosiaali- ja terveyspalvelut siirtyivät hyvinvointialueille vuonna 2023. Sisältää Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus, oma laskelma.",
+          "stackColors": [
+            "var(--g1)",
+            "var(--g8)",
+            "var(--g7)",
+            "var(--g5)",
+            "var(--g5)"
+          ]
+        },
+        {
+          "id": "jt_kun_teyy",
+          "section": "Kuntahallinto",
+          "title": "Menojen vuosimuutos ja menoerien vaikutus",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "jt_kun_te_yy"
+          ],
+          "stack": [
+            "jt_kun_tec_d1",
+            "jt_kun_tec_p2",
+            "jt_kun_tec_p5",
+            "jt_kun_tec_muu"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%-yks.",
+          "connect": true,
+          "from": "2024-12",
+          "colors": {
+            "jt_kun_te_yy": "var(--fg)"
+          },
+          "labels": {
+            "jt_kun_te_yy": "Menot yhteensä, %"
+          },
+          "size": "half",
+          "note": "Menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Alkaa vuoden 2024 lopusta, koska sosiaali- ja terveyspalvelut siirtyivät hyvinvointialueille vuonna 2023. Sisältää Helsingin sosiaali- ja terveyspalvelut. Lähde: Tilastokeskus, oma laskelma.",
+          "stackColors": [
+            "var(--g1)",
+            "var(--g2)",
+            "var(--g6)",
+            "var(--g6)"
+          ]
         },
         {
           "id": "jt_kun_trs",
@@ -3982,6 +4086,46 @@
           ]
         },
         {
+          "id": "kt_kun_rah",
+          "section": "Kuntahallinto",
+          "title": "Vuosikate, investointimenot ja rahavirta, mrd. €",
+          "unit": "mrd. €",
+          "dec": 2,
+          "lines": [
+            "kt_kun_vk",
+            "kt_kun_inv",
+            "kt_kun_rv"
+          ],
+          "connect": true,
+          "from": "2023-12",
+          "colors": {
+            "kt_kun_vk": "var(--accent)",
+            "kt_kun_inv": "var(--g6)",
+            "kt_kun_rv": "var(--fg)"
+          },
+          "size": "half",
+          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Neljän neljänneksen liukuvat summat. Rahavirta on laskettu tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate, josta on vähennetty pysyvien vastaavien luovutusvoitot ja investointimenot ja johon on lisätty luovutustappiot, rahoitusosuudet ja luovutustulot. Satunnaiset erät eivät ole mukana, koska ne ovat pääosin omaisuuden myyntivoittoja, joiden kauppahinta sisältyy luovutustuloihin. Lähde: Valtiokonttori, oma laskelma."
+        },
+        {
+          "id": "kt_kun_muut",
+          "section": "Kuntahallinto",
+          "title": "Toimintakate ja investointimenot, vuosimuutos %",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "kt_kun_tk_yy",
+            "kt_kun_inv_yy"
+          ],
+          "connect": true,
+          "from": "2024-12",
+          "colors": {
+            "kt_kun_tk_yy": "var(--fg)",
+            "kt_kun_inv_yy": "var(--g6)"
+          },
+          "size": "half",
+          "note": "Kuntien ja kuntayhtymien kirjanpito (neljännesvuosiraportointi). Ei sisällä Helsingin sosiaali- ja terveyspalveluja, jotka raportoidaan hyvinvointialueiden kanssa. Neljän neljänneksen liukuvan summan muutos vuodentakaisesta. Toimintakate on toimintatuottojen ja -kulujen erotus, joten se on negatiivinen; kasvu tarkoittaa nettokustannusten kasvua. Lähde: Valtiokonttori, oma laskelma."
+        },
+        {
           "id": "jt_paik_v",
           "section": "Kuntahallinto",
           "title": "Kuntien ja hyvinvointialueiden velka (EDP), % BKT:stä",
@@ -4012,27 +4156,76 @@
           "colors": {
             "jt_b9_hva": "var(--fg)"
           },
-          "size": "half",
-          "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Hyvinvointialueet aloittivat vuonna 2023. Lähde: Tilastokeskus."
+          "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Hyvinvointialueet aloittivat vuonna 2023. Lähde: Tilastokeskus.",
+          "wide": true
         },
         {
-          "id": "jt_hva_yy",
+          "id": "jt_hva_tryy",
           "section": "Hyvinvointialueet",
-          "title": "Tulot ja menot, vuosimuutos %",
+          "title": "Tulojen vuosimuutos ja tuloerien vaikutus",
           "unit": "%",
           "dec": 1,
           "lines": [
-            "jt_hva_te_yy",
             "jt_hva_tr_yy"
           ],
+          "stack": [
+            "jt_hva_trc_d73",
+            "jt_hva_trc_myy",
+            "jt_hva_trc_muu"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%-yks.",
           "connect": true,
           "from": "2024-12",
           "colors": {
-            "jt_hva_te_yy": "var(--fg)",
-            "jt_hva_tr_yy": "var(--accent)"
+            "jt_hva_tr_yy": "var(--fg)"
+          },
+          "labels": {
+            "jt_hva_tr_yy": "Tulot yhteensä, %"
           },
           "size": "half",
-          "note": "Tulot ja menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Hyvinvointialueet aloittivat vuonna 2023. Vuosimuutos vuoden 2024 lopusta. Lähde: Tilastokeskus."
+          "note": "Tulot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Hyvinvointialueet aloittivat vuonna 2023. Vuosimuutos vuoden 2024 lopusta. Lähde: Tilastokeskus, oma laskelma.",
+          "stackColors": [
+            "var(--g8)",
+            "var(--g7)",
+            "var(--g3)"
+          ]
+        },
+        {
+          "id": "jt_hva_teyy",
+          "section": "Hyvinvointialueet",
+          "title": "Menojen vuosimuutos ja menoerien vaikutus",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "jt_hva_te_yy"
+          ],
+          "stack": [
+            "jt_hva_tec_d1",
+            "jt_hva_tec_p2",
+            "jt_hva_tec_d632",
+            "jt_hva_tec_p5",
+            "jt_hva_tec_muu"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%-yks.",
+          "connect": true,
+          "from": "2024-12",
+          "colors": {
+            "jt_hva_te_yy": "var(--fg)"
+          },
+          "labels": {
+            "jt_hva_te_yy": "Menot yhteensä, %"
+          },
+          "size": "half",
+          "note": "Menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Hyvinvointialueet aloittivat vuonna 2023. Vuosimuutos vuoden 2024 lopusta. Lähde: Tilastokeskus, oma laskelma.",
+          "stackColors": [
+            "var(--g1)",
+            "var(--g2)",
+            "var(--g3)",
+            "var(--g6)",
+            "var(--g5)"
+          ]
         },
         {
           "id": "jt_hva_trs",
@@ -4099,6 +4292,46 @@
           ]
         },
         {
+          "id": "kt_hva_rah",
+          "section": "Hyvinvointialueet",
+          "title": "Vuosikate, investointimenot ja rahavirta, mrd. €",
+          "unit": "mrd. €",
+          "dec": 2,
+          "lines": [
+            "kt_hva_vk",
+            "kt_hva_inv",
+            "kt_hva_rv"
+          ],
+          "connect": true,
+          "from": "2023-12",
+          "colors": {
+            "kt_hva_vk": "var(--accent)",
+            "kt_hva_inv": "var(--g6)",
+            "kt_hva_rv": "var(--fg)"
+          },
+          "size": "half",
+          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Neljän neljänneksen liukuvat summat. Rahavirta on laskettu tuloslaskelman ja investointien eristä, koska neljännesvuosiraportoinnissa ei ole rahoituslaskelmaa: vuosikate, josta on vähennetty pysyvien vastaavien luovutusvoitot ja investointimenot ja johon on lisätty luovutustappiot, rahoitusosuudet ja luovutustulot. Satunnaiset erät eivät ole mukana, koska ne ovat pääosin omaisuuden myyntivoittoja, joiden kauppahinta sisältyy luovutustuloihin. Lähde: Valtiokonttori, oma laskelma."
+        },
+        {
+          "id": "kt_hva_muut",
+          "section": "Hyvinvointialueet",
+          "title": "Toimintakate ja investointimenot, vuosimuutos %",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "kt_hva_tk_yy",
+            "kt_hva_inv_yy"
+          ],
+          "connect": true,
+          "from": "2024-12",
+          "colors": {
+            "kt_hva_tk_yy": "var(--fg)",
+            "kt_hva_inv_yy": "var(--g6)"
+          },
+          "size": "half",
+          "note": "Hyvinvointialueiden, HUS-yhtymän ja Helsingin sosiaali- ja terveyspalvelujen kirjanpito (neljännesvuosiraportointi). Neljän neljänneksen liukuvan summan muutos vuodentakaisesta. Toimintakate on toimintatuottojen ja -kulujen erotus, joten se on negatiivinen; kasvu tarkoittaa nettokustannusten kasvua. Lähde: Valtiokonttori, oma laskelma."
+        },
+        {
           "id": "jt_ssr_b9",
           "section": "Sosiaaliturvarahastot",
           "title": "Rahoitusasema, % BKT:stä",
@@ -4118,30 +4351,77 @@
           "colors": {
             "jt_b9_ssr": "var(--fg)"
           },
-          "size": "half",
           "labels": {
             "jt_b9_ssr": "Sosiaaliturvarahastot yhteensä"
           },
-          "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Lähde: Tilastokeskus."
+          "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Lähde: Tilastokeskus.",
+          "wide": true
         },
         {
-          "id": "jt_ssr_yy",
+          "id": "jt_ssr_tryy",
           "section": "Sosiaaliturvarahastot",
-          "title": "Tulot ja menot, vuosimuutos %",
+          "title": "Tulojen vuosimuutos ja tuloerien vaikutus",
           "unit": "%",
           "dec": 1,
           "lines": [
-            "jt_ssr_te_yy",
             "jt_ssr_tr_yy"
           ],
+          "stack": [
+            "jt_ssr_trc_d61",
+            "jt_ssr_trc_d73",
+            "jt_ssr_trc_d4",
+            "jt_ssr_trc_muu"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%-yks.",
           "connect": true,
           "from": 2010,
           "colors": {
-            "jt_ssr_te_yy": "var(--fg)",
-            "jt_ssr_tr_yy": "var(--accent)"
+            "jt_ssr_tr_yy": "var(--fg)"
+          },
+          "labels": {
+            "jt_ssr_tr_yy": "Tulot yhteensä, %"
           },
           "size": "half",
-          "note": "Tulot ja menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta. Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Työeläkelaitokset ja muut sosiaaliturvarahastot (mm. Kela ja työttömyysvakuutus) yhteenlaskettuina. Lähde: Tilastokeskus."
+          "note": "Tulot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Työeläkelaitokset ja muut sosiaaliturvarahastot (mm. Kela ja työttömyysvakuutus) yhteenlaskettuina. Lähde: Tilastokeskus, oma laskelma.",
+          "stackColors": [
+            "var(--g3)",
+            "var(--g8)",
+            "var(--g6)",
+            "var(--g6)"
+          ]
+        },
+        {
+          "id": "jt_ssr_teyy",
+          "section": "Sosiaaliturvarahastot",
+          "title": "Menojen vuosimuutos ja menoerien vaikutus",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "jt_ssr_te_yy"
+          ],
+          "stack": [
+            "jt_ssr_tec_d62",
+            "jt_ssr_tec_d632",
+            "jt_ssr_tec_muu"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%-yks.",
+          "connect": true,
+          "from": 2010,
+          "colors": {
+            "jt_ssr_te_yy": "var(--fg)"
+          },
+          "labels": {
+            "jt_ssr_te_yy": "Menot yhteensä, %"
+          },
+          "size": "half",
+          "note": "Menot käyvin hinnoin, neljän neljänneksen liukuvan summan muutos vuodentakaisesta ja erien vaikutus siihen (%-yks.). Sulauttamattomat: sisältävät siirrot muiden julkisyhteisöjen kanssa. Työeläkelaitokset ja muut sosiaaliturvarahastot (mm. Kela ja työttömyysvakuutus) yhteenlaskettuina. Lähde: Tilastokeskus, oma laskelma.",
+          "stackColors": [
+            "var(--g5)",
+            "var(--g3)",
+            "var(--g3)"
+          ]
         },
         {
           "id": "jt_ssr_trs",
@@ -13374,6 +13654,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_val_trc_d2",
+      "label": "Tuotannon ja tuonnin verot",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D2R",
+        "sektoriluokitus_7_20230101": "S1311",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_val_tr_d5",
       "label": "Tulo- ja varallisuusverot",
       "set": "julkinen",
@@ -13398,6 +13706,34 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_val_trc_d5",
+      "label": "Tulo- ja varallisuusverot",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D5R",
+        "sektoriluokitus_7_20230101": "S1311",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_val_tr_muu",
@@ -13449,6 +13785,59 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_val_trc_muu",
+      "label": "Muut tulot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTRU",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D2R",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D5R",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_val_te",
@@ -13503,6 +13892,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_val_tec_d73",
+      "label": "Siirrot muille julkisyhteisöille",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D73KS13",
+        "sektoriluokitus_7_20230101": "S1311",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_val_te_d1",
       "label": "Palkansaajakorvaukset",
       "set": "julkinen",
@@ -13527,6 +13944,34 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_val_tec_d1",
+      "label": "Palkansaajakorvaukset",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D1K",
+        "sektoriluokitus_7_20230101": "S1311",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_val_te_p2",
@@ -13555,6 +14000,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_val_tec_p2",
+      "label": "Välituotekäyttö",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "P2K",
+        "sektoriluokitus_7_20230101": "S1311",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_val_te_d62",
       "label": "Sosiaalietuudet",
       "set": "julkinen",
@@ -13579,6 +14052,34 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_val_tec_d62",
+      "label": "Sosiaalietuudet",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D62K",
+        "sektoriluokitus_7_20230101": "S1311",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_val_te_p5",
@@ -13607,6 +14108,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_val_tec_p5",
+      "label": "Investoinnit",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "P5K",
+        "sektoriluokitus_7_20230101": "S1311",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_val_te_d41",
       "label": "Korot",
       "set": "julkinen",
@@ -13631,6 +14160,34 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_val_tec_d41",
+      "label": "Korot",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D41K",
+        "sektoriluokitus_7_20230101": "S1311",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_val_te_muu",
@@ -13722,6 +14279,99 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_val_tec_muu",
+      "label": "Muut menot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTEU",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D73KS13",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D1K",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P2K",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D62K",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P5K",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D41K",
+            "sektoriluokitus_7_20230101": "S1311",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S1311",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_val_velka",
@@ -13847,6 +14497,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_kun_trc_d5",
+      "label": "Tuloverot",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D5R",
+        "sektoriluokitus_7_20230101": "S13131",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S13131",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_kun_tr_d73",
       "label": "Valtionosuudet ym. siirrot",
       "set": "julkinen",
@@ -13871,6 +14549,34 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_kun_trc_d73",
+      "label": "Valtionosuudet ym. siirrot",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D73RS13",
+        "sektoriluokitus_7_20230101": "S13131",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S13131",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_kun_tr_myy",
@@ -13913,6 +14619,48 @@
       "kind": "level"
     },
     {
+      "id": "jt_kun_trc_myy",
+      "label": "Myyntitulot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P11R",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P131R",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          }
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S13131",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_kun_tr_d2",
       "label": "Kiinteistövero ym.",
       "set": "julkinen",
@@ -13937,6 +14685,34 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_kun_trc_d2",
+      "label": "Kiinteistövero ym.",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D2R",
+        "sektoriluokitus_7_20230101": "S13131",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S13131",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_kun_tr_muu",
@@ -14020,6 +14796,89 @@
       "kind": "level"
     },
     {
+      "id": "jt_kun_trc_muu",
+      "label": "Muut tulot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTRU",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D5R",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D73RS13",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P11R",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P131R",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D2R",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S13131",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_kun_te",
       "label": "Menot yhteensä",
       "set": "julkinen",
@@ -14072,6 +14931,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_kun_tec_d1",
+      "label": "Palkansaajakorvaukset",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D1K",
+        "sektoriluokitus_7_20230101": "S13131",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S13131",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_kun_te_p2",
       "label": "Välituotekäyttö",
       "set": "julkinen",
@@ -14098,6 +14985,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_kun_tec_p2",
+      "label": "Välituotekäyttö",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "P2K",
+        "sektoriluokitus_7_20230101": "S13131",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S13131",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_kun_te_p5",
       "label": "Investoinnit",
       "set": "julkinen",
@@ -14122,6 +15037,34 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_kun_tec_p5",
+      "label": "Investoinnit",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "P5K",
+        "sektoriluokitus_7_20230101": "S13131",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S13131",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_kun_te_muu",
@@ -14183,6 +15126,69 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_kun_tec_muu",
+      "label": "Muut menot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTEU",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D1K",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P2K",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P5K",
+            "sektoriluokitus_7_20230101": "S13131",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S13131",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_paik_velka",
@@ -14383,6 +15389,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_hva_trc_d73",
+      "label": "Valtion rahoitus ym. siirrot",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D73RS13",
+        "sektoriluokitus_7_20230101": "S13132",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S13132",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_hva_tr_myy",
       "label": "Asiakas- ja myyntitulot",
       "set": "julkinen",
@@ -14421,6 +15455,48 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_hva_trc_myy",
+      "label": "Asiakas- ja myyntitulot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P11R",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P131R",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          }
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S13132",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_hva_tr_muu",
@@ -14484,6 +15560,69 @@
       "kind": "level"
     },
     {
+      "id": "jt_hva_trc_muu",
+      "label": "Muut tulot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTRU",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D73RS13",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P11R",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P131R",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTRU",
+          "sektoriluokitus_7_20230101": "S13132",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_hva_te",
       "label": "Menot yhteensä",
       "set": "julkinen",
@@ -14536,6 +15675,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_hva_tec_d1",
+      "label": "Palkansaajakorvaukset",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D1K",
+        "sektoriluokitus_7_20230101": "S13132",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S13132",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_hva_te_p2",
       "label": "Välituotekäyttö",
       "set": "julkinen",
@@ -14560,6 +15727,34 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_hva_tec_p2",
+      "label": "Välituotekäyttö",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "P2K",
+        "sektoriluokitus_7_20230101": "S13132",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S13132",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_hva_te_d632",
@@ -14588,6 +15783,34 @@
       "kind": "level"
     },
     {
+      "id": "jt_hva_tec_d632",
+      "label": "Ostopalvelut (luontoisetuudet)",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D632K",
+        "sektoriluokitus_7_20230101": "S13132",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S13132",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_hva_te_p5",
       "label": "Investoinnit",
       "set": "julkinen",
@@ -14612,6 +15835,34 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_hva_tec_p5",
+      "label": "Investoinnit",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "P5K",
+        "sektoriluokitus_7_20230101": "S13132",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S13132",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_hva_te_muu",
@@ -14683,6 +15934,79 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_hva_tec_muu",
+      "label": "Muut menot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTEU",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D1K",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P2K",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D632K",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "P5K",
+            "sektoriluokitus_7_20230101": "S13132",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "statfin",
+        "table": "jtume/11zf.px",
+        "pick": {
+          "taloustoimi_1_20180101": "OTEU",
+          "sektoriluokitus_7_20230101": "S13132",
+          "contentscode": "jtume-TASM"
+        },
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_ssr_tr_yy",
@@ -14827,6 +16151,62 @@
       "kind": "level"
     },
     {
+      "id": "jt_ssr_trc_d61",
+      "label": "Sosiaaliturvamaksut",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D61R",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D61R",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          }
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "sum",
+        "parts": [
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTRU",
+              "sektoriluokitus_7_20230101": "S13141",
+              "contentscode": "jtume-TASM"
+            }
+          },
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTRU",
+              "sektoriluokitus_7_20230101": "S13149",
+              "contentscode": "jtume-TASM"
+            }
+          }
+        ],
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_ssr_tr_d73",
       "label": "Siirrot julkisyhteisöiltä",
       "set": "julkinen",
@@ -14867,6 +16247,62 @@
       "kind": "level"
     },
     {
+      "id": "jt_ssr_trc_d73",
+      "label": "Siirrot julkisyhteisöiltä",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D73RS13",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D73RS13",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          }
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "sum",
+        "parts": [
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTRU",
+              "sektoriluokitus_7_20230101": "S13141",
+              "contentscode": "jtume-TASM"
+            }
+          },
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTRU",
+              "sektoriluokitus_7_20230101": "S13149",
+              "contentscode": "jtume-TASM"
+            }
+          }
+        ],
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_ssr_tr_d4",
       "label": "Omaisuustulot",
       "set": "julkinen",
@@ -14905,6 +16341,62 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_ssr_trc_d4",
+      "label": "Omaisuustulot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D4RU",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D4RU",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          }
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "sum",
+        "parts": [
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTRU",
+              "sektoriluokitus_7_20230101": "S13141",
+              "contentscode": "jtume-TASM"
+            }
+          },
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTRU",
+              "sektoriluokitus_7_20230101": "S13149",
+              "contentscode": "jtume-TASM"
+            }
+          }
+        ],
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_ssr_tr_muu",
@@ -15007,6 +16499,122 @@
       "kind": "level"
     },
     {
+      "id": "jt_ssr_trc_muu",
+      "label": "Muut tulot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTRU",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTRU",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D61R",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D61R",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D73RS13",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D73RS13",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D4RU",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D4RU",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "sum",
+        "parts": [
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTRU",
+              "sektoriluokitus_7_20230101": "S13141",
+              "contentscode": "jtume-TASM"
+            }
+          },
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTRU",
+              "sektoriluokitus_7_20230101": "S13149",
+              "contentscode": "jtume-TASM"
+            }
+          }
+        ],
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_ssr_te",
       "label": "Menot yhteensä",
       "set": "julkinen",
@@ -15087,6 +16695,62 @@
       "kind": "level"
     },
     {
+      "id": "jt_ssr_tec_d62",
+      "label": "Sosiaalietuudet",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D62K",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D62K",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          }
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "sum",
+        "parts": [
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTEU",
+              "sektoriluokitus_7_20230101": "S13141",
+              "contentscode": "jtume-TASM"
+            }
+          },
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTEU",
+              "sektoriluokitus_7_20230101": "S13149",
+              "contentscode": "jtume-TASM"
+            }
+          }
+        ],
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_ssr_te_d632",
       "label": "Ostopalvelut (luontoisetuudet)",
       "set": "julkinen",
@@ -15111,6 +16775,48 @@
       },
       "handling": "none",
       "kind": "level"
+    },
+    {
+      "id": "jt_ssr_tec_d632",
+      "label": "Ostopalvelut (luontoisetuudet)",
+      "set": "julkinen",
+      "source": "statfin",
+      "table": "jtume/11zf.px",
+      "pick": {
+        "taloustoimi_1_20180101": "D632K",
+        "sektoriluokitus_7_20230101": "S13149",
+        "contentscode": "jtume-TASM"
+      },
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "sum",
+        "parts": [
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTEU",
+              "sektoriluokitus_7_20230101": "S13141",
+              "contentscode": "jtume-TASM"
+            }
+          },
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTEU",
+              "sektoriluokitus_7_20230101": "S13149",
+              "contentscode": "jtume-TASM"
+            }
+          }
+        ],
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
     },
     {
       "id": "jt_ssr_te_muu",
@@ -15183,6 +16889,92 @@
       "kind": "level"
     },
     {
+      "id": "jt_ssr_tec_muu",
+      "label": "Muut menot",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTEU",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "OTEU",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D62K",
+            "sektoriluokitus_7_20230101": "S13141",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D62K",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        },
+        {
+          "source": "statfin",
+          "table": "jtume/11zf.px",
+          "pick": {
+            "taloustoimi_1_20180101": "D632K",
+            "sektoriluokitus_7_20230101": "S13149",
+            "contentscode": "jtume-TASM"
+          },
+          "neg": true
+        }
+      ],
+      "q_to_m": true,
+      "roll": 4,
+      "handling": "none",
+      "kind": "level",
+      "contrib_of": {
+        "source": "sum",
+        "parts": [
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTEU",
+              "sektoriluokitus_7_20230101": "S13141",
+              "contentscode": "jtume-TASM"
+            }
+          },
+          {
+            "source": "statfin",
+            "table": "jtume/11zf.px",
+            "pick": {
+              "taloustoimi_1_20180101": "OTEU",
+              "sektoriluokitus_7_20230101": "S13149",
+              "contentscode": "jtume-TASM"
+            }
+          }
+        ],
+        "q_to_m": true,
+        "roll": 4
+      },
+      "contrib_lag": 4
+    },
+    {
       "id": "jt_b9_tel",
       "label": "Työeläkelaitokset",
       "set": "julkinen",
@@ -15231,6 +17023,120 @@
         "q_to_m": true,
         "roll": 4
       },
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_kun_vk",
+      "label": "Vuosikate",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "KKNR",
+      "item": "vuosikate",
+      "ytd12": true,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_kun_inv",
+      "label": "Investointimenot",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "KKNR",
+      "item": "inv",
+      "ytd12": true,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_kun_rv",
+      "label": "Toiminnan ja investointien rahavirta",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "KKNR",
+      "item": "rahavirta",
+      "ytd12": true,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_kun_tk_yy",
+      "label": "Toimintakate (nettokustannukset)",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "KKNR",
+      "item": "toimintakate",
+      "ytd12": true,
+      "pct_lag": 4,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_kun_inv_yy",
+      "label": "Investointimenot",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "KKNR",
+      "item": "inv",
+      "ytd12": true,
+      "pct_lag": 4,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_hva_vk",
+      "label": "Vuosikate",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "HHKNR",
+      "item": "vuosikate",
+      "ytd12": true,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_hva_inv",
+      "label": "Investointimenot",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "HHKNR",
+      "item": "inv",
+      "ytd12": true,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_hva_rv",
+      "label": "Toiminnan ja investointien rahavirta",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "HHKNR",
+      "item": "rahavirta",
+      "ytd12": true,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_hva_tk_yy",
+      "label": "Toimintakate (nettokustannukset)",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "HHKNR",
+      "item": "toimintakate",
+      "ytd12": true,
+      "pct_lag": 4,
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "kt_hva_inv_yy",
+      "label": "Investointimenot",
+      "set": "julkinen",
+      "source": "kt",
+      "rk": "HHKNR",
+      "item": "inv",
+      "ytd12": true,
+      "pct_lag": 4,
       "handling": "none",
       "kind": "level"
     },

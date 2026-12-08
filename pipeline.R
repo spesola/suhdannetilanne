@@ -425,6 +425,72 @@ fetch_vk <- function(s) {
   d[order(d$date), ]
 }
 
+# Valtiokonttori, kuntien ja hyvinvointialueiden neljannesvuosiraportointi (KKNR: kunnat ja kuntayhtymat, HHKNR: hyvinvointialueet,
+# HUS-yhtyma ja Helsingin sote): raportoijakohtaiset JSON-dokumentit, kertymat vuoden alusta (euroa). Tunnuslukukoodit tarkistettu
+# XBRL-versiota ja taksonomian summahierarkiaa (SBR-DPM) vasten 2023-2026. Raportoijakohtaiset poiminnat: pohja repossa
+# (KT_SEED), uudet ja jalkikorjatut dokumentit haetaan ja talletetaan valimuistiin. Kausi mukaan vain, jos raportoijia on
+# vahintaan 95 % edellisten neljan kauden mediaanista (keskeneraiset kaudet pois).
+KT_REST <- "https://prodkuntarest.westeurope.cloudapp.azure.com/rest/v1/json/"
+KT_CODES <- c(toimintakate = "5752390", vuosikate = "1400", inv = "1374", rahoitusosuudet = "1362", luovutustulot = "1001",
+              luovutusvoitot = "779123", luovutustappiot = "849683", tuotot = "3319283", kulut = "3418067")
+KT_SEED <- "data/kuntatalous_raportit.csv"; KT_FROM <- "2023C03"
+.kt_memo <- new.env()
+kt_docs <- function() {
+  if (!is.null(.kt_memo$d)) return(.kt_memo$d)
+  cf <- file.path(CACHE_DIR, "kuntatalous_raportit.csv")
+  rd <- function(f) { x <- read.csv(f, colClasses = "character"); for (k in names(KT_CODES)) x[[k]] <- as.numeric(x[[k]]); x }
+  b <- if (file.exists(cf)) rd(cf) else rd(KT_SEED)
+  al <- fromJSON(get_text(paste0(KT_REST, "aineistot")), simplifyVector = TRUE)$aineistot
+  al <- al[al$raportointikokonaisuus %in% c("KKNR", "HHKNR") & al$raportointikausi >= KT_FROM, ]
+  al <- al[order(al$hyvaksymispvm, decreasing = TRUE), ]
+  al <- al[!duplicated(al[c("raportointikokonaisuus", "ytunnus", "raportointikausi")]), ]
+  ka <- paste(al$raportointikokonaisuus, al$ytunnus, al$raportointikausi); kb <- paste(b$rk, b$ytunnus, b$kausi)
+  todo <- al[!(paste(ka, al$hyvaksymispvm) %in% paste(kb, b$hyv)), ]
+  if (nrow(todo) > 2500) { CHECKS <<- c(CHECKS, sprintf("kuntatalous: %d dokumenttia haettavana, haetaan 2500", nrow(todo))); todo <- todo[order(todo$raportointikausi, decreasing = TRUE)[1:2500], ] }
+  if (nrow(todo)) {
+    message("  kuntatalous: haetaan ", nrow(todo), " raporttia")
+    res <- vector("list", nrow(todo)); pool <- curl::new_pool(host_con = 6)
+    for (i in seq_len(nrow(todo))) local({ i <- i
+      curl::curl_fetch_multi(todo$tunnusluvut[i], pool = pool, handle = curl::new_handle(timeout = 180),
+        done = function(r) if (r$status_code == 200) res[[i]] <<- r$content, fail = function(e) NULL) })
+    curl::multi_run(pool = pool)
+    nw <- lapply(seq_len(nrow(todo)), function(i) {
+      if (is.null(res[[i]])) return(NULL)
+      j <- tryCatch(fromJSON(rawToChar(res[[i]]), simplifyVector = TRUE), error = function(e) NULL)
+      if (!is.data.frame(j) || !nrow(j)) return(NULL)
+      v <- as.list(as.numeric(j$arvo[match(KT_CODES, j$tunnusluku)])); names(v) <- names(KT_CODES)
+      data.frame(rk = todo$raportointikokonaisuus[i], ytunnus = todo$ytunnus[i], kausi = todo$raportointikausi[i],
+                 hyv = todo$hyvaksymispvm[i], v, stringsAsFactors = FALSE) })
+    ok <- !vapply(nw, is.null, TRUE)
+    if (any(!ok)) CHECKS <<- c(CHECKS, sprintf("kuntatalous: %d raportin haku epaonnistui (esim. %s)", sum(!ok), todo$tunnusluvut[which(!ok)[1]]))
+    if (any(ok)) { nw <- do.call(rbind, nw[ok]); kn <- paste(nw$rk, nw$ytunnus, nw$kausi)
+      b <- rbind(b[!(kb %in% kn), ], nw[names(b)]) }
+  }
+  b <- b[paste(b$rk, b$ytunnus, b$kausi) %in% ka, ]       # poistetut raportit pois
+  dir.create(CACHE_DIR, showWarnings = FALSE); write.csv(b[order(b$rk, b$kausi, b$ytunnus), ], cf, row.names = FALSE)
+  .kt_memo$d <- b; b
+}
+fetch_kt <- function(s) {
+  b <- kt_docs(); b <- b[b$rk == s$rk, ]
+  nas <- sum(is.na(b$toimintakate) | is.na(b$vuosikate) | is.na(b$inv))
+  if (nas) CHECKS <<- c(CHECKS, sprintf("%s: %d raportista puuttuu toimintakate, vuosikate tai investointimenot", s$id, nas))
+  b[is.na(b)] <- 0
+  v <- switch(s$item, toimintakate = b$toimintakate, vuosikate = b$vuosikate, inv = b$inv,
+    # toiminnan ja investointien rahavirta (neljannesvuosiraportoinnissa ei rahoituslaskelmaa): vuosikate - luovutusvoitot + luovutustappiot
+    # - investointimenot + rahoitusosuudet + luovutustulot. Satunnaiset erat pois: ne ovat kaytannossa osakkeiden ja kiinteistojen
+    # myyntivoittoja (osin "muina satunnaisina tuottoina"), joiden kauppahinta on jo luovutustuloissa.
+    rahavirta = b$vuosikate - b$luovutusvoitot + b$luovutustappiot - b$inv + b$rahoitusosuudet + b$luovutustulot,
+    stop(s$id, ": tuntematon item ", s$item))
+  k <- sort(unique(b$kausi)); n <- as.numeric(table(b$kausi)[k]); x <- tapply(v, b$kausi, sum)[k]
+  # koodien tarkistus: toimintakate = toimintatuotot - toimintakulut (+ valmistus omaan kayttoon ja varastojen muutos, pienia)
+  e <- abs(tapply(b$tuotot - b$kulut - b$toimintakate, b$kausi, sum)[k]) / tapply(b$kulut, b$kausi, sum)[k]
+  if (any(e > 0.03)) stop(s$id, ": toimintakate ei vastaa tuottojen ja kulujen erotusta kaudella ", paste(k[e > 0.03], collapse = ", "), " (tunnuslukukoodit muuttuneet?)")
+  ok <- vapply(seq_along(k), function(i) i <= 4 || n[i] >= 0.95 * median(n[(i - 4):(i - 1)]), TRUE)
+  if (any(!ok)) message("  ", s$id, ": keskeneraiset kaudet pois: ", paste(k[!ok], collapse = ", "))
+  if (any(!ok[-length(ok)])) CHECKS <<- c(CHECKS, sprintf("%s: vajaa raportoijamaara kaudella %s", s$id, paste(head(k[!ok], -1), collapse = ", ")))
+  data.frame(date = paste0(substr(k, 1, 4), "-", substr(k, 6, 7)), value = as.numeric(x) / 1e9)[ok, ]
+}
+
 # Fintraffic LAM (Digitraffic): raskaan liikenteen kuukausisummat asemittain. Taso ketjutetaan kuukausimuutoksista
 # samoilta asemilta (asemien lisaykset eivat vaikuta), summat jaetaan painotetulla kalenteripaivien maaralla
 # (ma-to 1,0, pe 0,93, la 0,26, su ja arkipyhat 0,23; estimoitu Uudenmaan paivadatasta 2025). Kuluva kuukausi pois.
@@ -605,7 +671,7 @@ fetch_tel_ret <- function(s) {
 }
 
 fetch_series <- function(s) {
-  f <- switch(s$source, statfin = fetch_statfin, splice = fetch_splice, eurostat = fetch_eurostat, hicp_ctrb = fetch_hicp_ctrb, ntp_ctrb = fetch_ntp_ctrb, hhi_ctrb = fetch_hhi_ctrb, khi_ctrb = fetch_khi_ctrb, xlsx = fetch_xlsx, stoxx = fetch_stoxx, lam = fetch_lam, rail = fetch_rail, gtrends = fetch_gtrends, ameco = fetch_ameco, vk = fetch_vk, sum = fetch_sum, jt_decomp = fetch_jt_decomp, jk_decomp = fetch_jk_decomp, tel_ret = fetch_tel_ret, gdp_np = fetch_gdp_np,
+  f <- switch(s$source, statfin = fetch_statfin, splice = fetch_splice, eurostat = fetch_eurostat, hicp_ctrb = fetch_hicp_ctrb, ntp_ctrb = fetch_ntp_ctrb, hhi_ctrb = fetch_hhi_ctrb, khi_ctrb = fetch_khi_ctrb, xlsx = fetch_xlsx, stoxx = fetch_stoxx, lam = fetch_lam, rail = fetch_rail, gtrends = fetch_gtrends, ameco = fetch_ameco, vk = fetch_vk, kt = fetch_kt, sum = fetch_sum, jt_decomp = fetch_jt_decomp, jk_decomp = fetch_jk_decomp, tel_ret = fetch_tel_ret, gdp_np = fetch_gdp_np,
               ecb = fetch_ecb, fred = fetch_fred, bof = fetch_bof, wb = fetch_wb, stop("Tuntematon lahde ", s$source))
   # valimuisti: onnistunut haku tallennetaan, epaonnistuessa kaytetaan edellista hakua
   cache <- file.path(CACHE_DIR, paste0(s$id, ".csv"))
@@ -1268,7 +1334,7 @@ SRC_NAMES <- list(
   xlsx     = list(.n = "Caldara, Iacoviello ym.", tpu = "kauppapoliittisen epävarmuuden indeksi", gpr = "geopoliittisen riskin indeksi"),
   stoxx    = list(.n = "STOXX", .all = "VSTOXX-volatiliteetti-indeksi"),
   vero     = list(.n = "Verohallinto", Verotulojen_kehitys = "verokertymät", Tulorekisteri = "ennakonpidätyksen alaiset ansiotulot (tulorekisteri)"),
-  vk       = list(.n = "Valtiokonttori", .all = "valtionvelka"),
+  vk       = list(.n = "Valtiokonttori", vk = "valtionvelka", kt = "kuntien ja hyvinvointialueiden talous"),
   lam      = list(.n = "Fintraffic", lam = "LAM-liikennemäärät, Digitraffic", rail = "junaliikenne, Digitraffic"),
   gtrends  = list(.n = "Google", .all = "Google Trends -hakuindeksi"),
   ameco    = list(.n = "Euroopan komissio", .all = "AMECO, rakenteellinen työttömyys (NAWRU)"),
@@ -1294,7 +1360,8 @@ src_walk <- function(x) {
     else if (sc == "fred") src_add("fred", x$fred_id)
     else if (sc == "lam") src_add("lam", "lam")
     else if (sc == "rail") src_add("lam", "rail")
-    else if (sc %in% c("bof", "wb", "stoxx", "vk", "ameco", "gtrends")) src_add(sc, "")
+    else if (sc %in% c("bof", "wb", "stoxx", "ameco", "gtrends")) src_add(sc, "")
+    else if (sc %in% c("vk", "kt")) src_add("vk", sc)
     else if (sc == "ntp_ctrb") src_add("statfin", "ntp")
     else if (sc == "hhi_ctrb") src_add("statfin", "ntp")
     else if (sc == "khi_ctrb") src_add("statfin", "khi")
@@ -1310,7 +1377,7 @@ sources_out <- lapply(intersect(names(SRC_NAMES), names(src_used)), function(p)
   list(name = SRC_NAMES[[p]]$.n, items = I(intersect(unique(unlist(SRC_NAMES[[p]][names(SRC_NAMES[[p]]) != ".n"])), src_used[[p]]))))   # jarjestys SRC_NAMES:n mukaan
 # lahdelinkit sarjoittain: sivulla kuvion lahderivin nimet vievat tilaston sivulle tai tietokantaan
 LNK_BASE <- list(bof = "https://www.suomenpankki.fi/fi/tilastot/", wb = "https://www.worldbank.org/en/research/commodity-markets",
-  stoxx = "https://www.stoxx.com/", vk = "https://www.tutkihallintoa.fi/", lam = "https://www.digitraffic.fi/tieliikenne/", rail = "https://www.digitraffic.fi/rautatieliikenne/", gtrends = "https://trends.google.com/trends/explore?geo=FI",
+  stoxx = "https://www.stoxx.com/", vk = "https://www.tutkihallintoa.fi/", kt = "https://www.tutkihallintoa.fi/", lam = "https://www.digitraffic.fi/tieliikenne/", rail = "https://www.digitraffic.fi/rautatieliikenne/", gtrends = "https://trends.google.com/trends/explore?geo=FI",
   ameco = "https://economy-finance.ec.europa.eu/economic-research-and-databases/economic-databases/ameco-database_en",
   vero = "https://vero2.stat.fi/PXWeb/pxweb/fi/Vero/")
 lnk_stf <- function(t) paste0("https://stat.fi/tilasto/", sub("/.*", "", t))
