@@ -1874,8 +1874,11 @@ html:root.luonnos.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90
     for (let j = n - 1; j >= 0; j--) U[j] = U[j + 1] + pmod(T[j].u - U[j + 1] + .5, 1) - .5;   // auki kierretty: syklin reunan yli jatkuu yhtenäisenä (ei viivaa kuvion poikki)
     const S = 10, M = n * S, us = [], pts = [], o = 16 / WV.k + wvR(sun.s), D = 220 / WV.k;
     for (let i = 0; i <= M; i++) { const j = Math.min(n - 1, Math.floor(i / S)); us.push(U[j] + (U[j + 1] - U[j]) * (i / S - j)); }   // käyrää pitkin kuukaudesta toiseen
-    let dist = 0; for (let i = M; i >= 0; i--) { if (i < M) { const a = wvAt(us[i], 0), b = wvAt(us[i + 1], 0); dist += Math.hypot(a[0] - b[0], a[1] - b[1]); }
-      const t = Math.max(0, 1 - dist / D), w = t * t * (3 - 2 * t); pts[i] = wvAt(us[i], wvTlOff(us[i], sun.s) * (1 - w) + o * w); }   // trenditason rajoitus kauempana; ~220 px ennen aurinkoa etäisyys käyrästä liukuu tasaisesti auringon etäisyyteen: jälki seuraa käyrän muotoa aurinkoon asti (ei vinoa nousua, kun aurinko on juuri ylittänyt trenditason)
+    const ds = [], of = []; let dist = 0; for (let i = M; i >= 0; i--) { if (i < M) { const a = wvAt(us[i], 0), b = wvAt(us[i + 1], 0); dist += Math.hypot(a[0] - b[0], a[1] - b[1]); }
+      const t = Math.max(0, 1 - dist / D), w = t * t * (3 - 2 * t); ds[i] = dist; of[i] = wvTlOff(us[i], sun.s) * (1 - w) + o * w; }
+    const G = 48 / WV.k;   // etäisyys käyrästä pehmennetään käyrää pitkin (Gauss ~48 px): ei taitetta trenditason ylityksessä eikä aurinkoon liittyessä
+    for (let i = 0; i <= M; i++) { let sw = 0, sv = 0; for (let k = 0; k <= M; k++) { const z = (ds[k] - ds[i]) / G; if (z * z > 9) continue; const g = Math.exp(-z * z / 2); sw += g; sv += g * of[k]; }
+      const e = Math.min(1, ds[i] / (12 / WV.k)); pts[i] = wvAt(us[i], (sv / sw) * e + o * (1 - e)); }   // viimeiset ~12 px tarkasti auringon keskelle   // trenditason rajoitus kauempana; ~220 px ennen aurinkoa etäisyys käyrästä liukuu tasaisesti auringon etäisyyteen: jälki seuraa käyrän muotoa aurinkoon asti (ei vinoa nousua, kun aurinko on juuri ylittänyt trenditason)
     const N = pts.length - 1, sh = [0], d = Array(WVTB).fill(""), f = v => v.toFixed(1); if (Math.min(...U) < 0) sh.push(WV.w); if (Math.max(...U) > 1) sh.push(-WV.w);   // reunan yli menevä osa myös toiselle laidalle
     for (const dx of sh) { let cur = -1; for (let i = 0; i < N; i++) { const b = Math.min(WVTB - 1, Math.floor(i / N * WVTB));
         if (b !== cur) { d[b] += `M${f(pts[i][0] + dx)} ${f(pts[i][1])}`; cur = b; } d[b] += `L${f(pts[i + 1][0] + dx)} ${f(pts[i + 1][1])}`; } }
