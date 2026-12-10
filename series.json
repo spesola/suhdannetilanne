@@ -250,7 +250,7 @@
         },
         "yllatysindeksi": {
           "id": "yl_ryhmat",
-          "title": "Yllätysindeksi: ryhmien osuudet",
+          "title": "Tilastojulkaisujen yllätysindeksi: ryhmien osuudet",
           "wide": true,
           "unit": "",
           "stackUnit": "",
@@ -5417,7 +5417,8 @@
     },
     {
       "id": "yllatysindeksi",
-      "label": "Yllätysindeksi",
+      "label": "Tilastojulkaisujen yllätysindeksi",
+      "list": "Yllätysindeksi",
       "set": "suhdanne",
       "group": "Kokeelliset",
       "source": "yllatys",
