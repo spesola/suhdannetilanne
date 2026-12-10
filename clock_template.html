@@ -1370,6 +1370,14 @@ html:root.luonnos.maisema .wvsky > .maa > .m2 { top: 6%; } html:root.luonnos.mai
 html:root.luonnos.maisema .wvsky > .maa > :is(.m2, .m3, .m5)::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: calc(var(--sl, .5) * .9); -webkit-mask: var(--r) top / 100% 120px no-repeat; mask: var(--r) top / 100% 120px no-repeat;
   background: radial-gradient(480px 200px at var(--sx, 50%) 0, color-mix(in oklab, var(--s2) 70%, #fff), color-mix(in oklab, var(--s2) 35%, transparent) 40%, transparent 70%); }   /* reunavalo: harjanteen yläreuna auringon puolella */
 html:root.luonnos.maisema .wvsky > .maa > .m2::before { opacity: calc(var(--sl, .5) * .5); }   /* kaukainen harjanne himmeämpi */
+/* luonnos: kevyempi ja lyhyempi aikavalitsin (ohut puoliläpinäkyvä ura, pieni nuppi valkoisella reunalla); väri tumma, koska säädin on taivaan vaaleassa alaosassa */
+@media (min-width: 700px) { html.luonnos.maisema .hero.wvon > .tb-hero { width: min(322px, 28%); } }
+html.luonnos.maisema .hero .timebar.tb-hero input[type=range]::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 55%, transparent) var(--pct, 100%), color-mix(in srgb, var(--fg) 16%, transparent) var(--pct, 100%)); }
+html.luonnos.maisema .hero .timebar.tb-hero input[type=range]::-moz-range-track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 16%, transparent); }
+html.luonnos.maisema .hero .timebar.tb-hero input[type=range]::-moz-range-progress { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--fg) 55%, transparent); }
+html.luonnos.maisema .hero .timebar.tb-hero input[type=range]::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5.5px; background: var(--fg); box-shadow: 0 0 0 2.5px rgba(255,255,255,.9), 0 1px 4px rgba(20,25,45,.2); }
+html.luonnos.maisema .hero .timebar.tb-hero input[type=range]::-moz-range-thumb { width: 14px; height: 14px; background: var(--fg); box-shadow: 0 0 0 2.5px rgba(255,255,255,.9), 0 1px 4px rgba(20,25,45,.2); }
+html.luonnos.maisema .hero .timebar.tb-hero input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2.5px rgba(255,255,255,.9), 0 0 0 4.5px var(--accent); }
 </style>
 
 <header class="topbar">
