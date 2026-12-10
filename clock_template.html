@@ -1447,7 +1447,7 @@ html:root.luonnos.maisema .wvsky > .maa > .m2::before { opacity: calc(var(--sl, 
   <section class="card" id="finSum" hidden></section>
   <section class="fgrid" id="charts" hidden></section>
   <dialog class="zoom updd" id="upd" aria-label="Julkaisut" tabindex="-1"><div class="zbar"><button type="button" id="updClose" aria-label="Sulje" title="Sulje">Sulje</button></div>
-    <div class="updg"><div class="utabs" role="tablist" aria-label="Julkaisut"><button type="button" role="tab" id="updT1" aria-controls="updS1">Tulevat julkaisut</button><button type="button" role="tab" id="updT2" aria-controls="updS2">Menneet julkaisut</button></div>
+    <div class="updg"><div class="utabs" role="tablist" aria-label="Julkaisut"><button type="button" role="tab" id="updT1" aria-controls="updS1">Tulevat julkaisut</button><button type="button" role="tab" id="updT2" aria-controls="updS2">Uudet julkaisut</button></div>
       <section id="updS1" role="tabpanel" aria-labelledby="updT1"><div id="updNext"></div></section><section id="updS2" role="tabpanel" aria-labelledby="updT2" hidden><div id="updLog"></div></section></div></dialog>
   <dialog class="zoom updd" id="chg" aria-labelledby="chgT" tabindex="-1"><div class="zbar"><button type="button" id="chgClose" aria-label="Sulje" title="Sulje">Sulje</button></div>
     <div class="updg"><div class="utabs"><h2 id="chgT">Sivuston muutokset</h2></div><section><div id="chgList"></div></section></div></dialog>
@@ -2468,7 +2468,7 @@ html:root.luonnos.maisema .wvsky > .maa > .m2::before { opacity: calc(var(--sl, 
     $("foot").innerHTML = yo + (NGU != null ? `<i class="ngd" aria-hidden="true" style="left:${(NGU * 100).toFixed(1)}%"></i>` : "") +
       `<div class="ftop"><div class="fintro"><div class="fbrand">${logo ? logo.outerHTML : ""}Suhdannetilanne</div><p>Suomen talouden suhdannetilanne avoimista tilastoista. Päivittyy arkisin.</p><p class="fupd">Data päivitetty ${genTxt()}.</p></div>` +
       `<nav class="fcol" aria-labelledby="fhT"><p class="fh" id="fhT">Välilehdet</p><ul>${D.sets.map(tab).join("")}</ul></nav>` +
-      `<nav class="fcol" aria-labelledby="fhJ"><p class="fh" id="fhJ">Julkaisut</p><ul>${bt('data-upd="1"', "Tulevat julkaisut")}${bt('data-upd="2"', "Menneet julkaisut")}</ul></nav>` +
+      `<nav class="fcol" aria-labelledby="fhJ"><p class="fh" id="fhJ">Julkaisut</p><ul>${bt('data-upd="2"', "Uudet julkaisut")}${bt('data-upd="1"', "Tulevat julkaisut")}</ul></nav>` +
       `<nav class="fcol" aria-labelledby="fhS"><p class="fh" id="fhS">Sivusta</p><ul>${bt('data-info="about"', "Tietoa sivusta")}${bt('data-info="met"', "Menetelmä")}${bt('data-info="src"', "Lähteet")}${bt('id="chgOpen"', "Muutokset")}</ul></nav></div>` +
       `<div class="fbot" aria-hidden="true"></div>`;   // tyhjää yötaivasta; huomautukset ja lähteet Tietoa sivusta- ja Lähteet-ikkunoissa
     $("foot").querySelectorAll("[data-go]").forEach((a, k) => a.onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: "auto" });   // sivun alkuun ja välilehti kuten yläpalkista
@@ -2526,17 +2526,17 @@ html:root.luonnos.maisema .wvsky > .maa > .m2::before { opacity: calc(var(--sl, 
       h += `<li class="fu"><a class="ubr" href="${r.url}" target="_blank" rel="noopener" title="${escH(r.title)}"><span class="d">${k !== pk ? dl(d) : ""}</span><span class="t">${escH((m ? m[1] : r.title).replace(/\s*\(.*$/, ""))}</span><span class="p tm">${LUONNOS || tm === "08.00" ? "" : "klo " + tm.replace(".00", "")}</span></a></li>`; pk = k; });
     if (!fut.length) h += `<li class="fu"><div class="ubr"><span class="d"></span><span class="t" style="color:var(--muted)">Ei tiedossa olevia julkaisuja</span><span></span></div></li>`;
     const chv = d => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg>`;
-    if (MAISEMA) el.innerHTML = `<div class="ubh0"><b aria-live="polite"></b><span class="nuo"><button type="button" class="v" aria-label="Menneet julkaisut">${chv("M7.5 2.5L4 6l3.5 3.5")}</button><button type="button" class="o" aria-label="Tulevat julkaisut">${chv("M4.5 2.5L8 6l-3.5 3.5")}</button></span></div><ol class="ubl ubm">${h}</ol><button type="button" id="ubAll" class="ubh ubhb">Kaikki julkaisut →</button>`;   // tulevat tai päivittyneet nuolilla
+    if (MAISEMA) el.innerHTML = `<div class="ubh0"><b aria-live="polite"></b><span class="nuo"><button type="button" class="v" aria-label="Uudet julkaisut">${chv("M7.5 2.5L4 6l3.5 3.5")}</button><button type="button" class="o" aria-label="Tulevat julkaisut">${chv("M4.5 2.5L8 6l-3.5 3.5")}</button></span></div><ol class="ubl ubm">${h}</ol><button type="button" id="ubAll" class="ubh ubhb">Kaikki julkaisut →</button>`;   // tulevat tai päivittyneet nuolilla
     else if (LUONNOS) el.innerHTML = `<button type="button" id="ubAll" class="ubh ubhb" title="Kaikki julkaisut">Julkaisut →</button><ol class="ubl ubm">${h}</ol>`;   // otsikko on linkki: ei erillistä alariviä   // luonnos: pelkistetty aikajana
     else el.innerHTML = `<p class="ubh">Julkaisut</p><ol class="ubl">${h}</ol><div class="ubf"><button type="button" id="ubAll">Kaikki julkaisut →</button></div>`;
     el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => goTo(b.dataset.go));
-    $("ubAll").onclick = () => { updK = 1; openUpd(); };
-    if (MAISEMA) { const sync = () => { el.classList.toggle("men", ubMen); el.querySelector(".ubh0 > b").textContent = ubMen ? "Menneet julkaisut" : "Tulevat julkaisut";
+    $("ubAll").onclick = () => { updK = ubMen ? 2 : 1; openUpd(); };   // ikkuna avautuu samaan näkymään kuin etusivun lista
+    if (MAISEMA) { const sync = () => { el.classList.toggle("men", ubMen); el.querySelector(".ubh0 > b").textContent = ubMen ? "Uudet julkaisut" : "Tulevat julkaisut";
         el.querySelector(".nuo .v").disabled = ubMen; el.querySelector(".nuo .o").disabled = !ubMen; };
       el.querySelector(".nuo .v").onclick = () => { ubMen = true; sync(); el.querySelector(".nuo .o").focus(); };
       el.querySelector(".nuo .o").onclick = () => { ubMen = false; sync(); el.querySelector(".nuo .v").focus(); }; sync(); }
   }
-  var ubMen = false;   // (var: luetaan jo ennen tätä riviä) julkaisulistassa päivittyneet (true) vai tulevat
+  var ubMen = true;   // (var: luetaan jo ennen tätä riviä) julkaisulistassa uudet (true, oletus) vai tulevat
 
   function update() {
     syncHash();
@@ -3050,7 +3050,7 @@ html:root.luonnos.maisema .wvsky > .maa > .m2::before { opacity: calc(var(--sl, 
         sets.map(l => `<p class="us">${escH(l || "Muut")}</p>` +
           (e.upd || []).filter(u => u.set === l).map(u => logRow(u, escH(u.src), u.period)).join("") +
           (e.phase || []).filter(p => p.set === l).map(p => logRow(p, escH(p.label), `${qn(p.from)} → ${qn(p.to)}`)).join("")).join("") + "</div></div>"; }).join("")
-      : `<p class="none">Menneet julkaisut näkyvät seuraavista päivityksistä alkaen.</p>`;
+      : `<p class="none">Uudet julkaisut näkyvät seuraavista päivityksistä alkaen.</p>`;
     $("updLog").querySelectorAll("[data-go]").forEach(b => b.onclick = () => { $("upd").close(); goTo(b.dataset.go); });
     $("upd").showModal(); updTab(updK); $("upd").focus();   // kohdistus ikkunaan: ei korostusrengasta painikkeeseen hiirellä avattaessa
   }
@@ -4187,7 +4187,7 @@ html:root.luonnos.maisema .wvsky > .maa > .m2::before { opacity: calc(var(--sl, 
     const setAct = k => { act = k; list.querySelectorAll(".kpo").forEach((o, j) => o.setAttribute("aria-selected", j === k));
       const o = list.querySelector(`#kpo${k}`); inp.setAttribute("aria-activedescendant", o ? o.id : ""); if (o) o.scrollIntoView({ block: "nearest" }); };
     const draw = () => { const q = nz(inp.value).trim(); let G;
-      if (!q) G = [["Uusimmat julkaisut", recent()], ["Tulevat julkaisut", coming()], ["Välilehdet", tabs()]];
+      if (!q) G = [["Uudet julkaisut", recent()], ["Tulevat julkaisut", coming()], ["Välilehdet", tabs()]];
       else { const M = new Map(); IX.map(e => ({ e, s: score(e, q) })).filter(x => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 14)
           .forEach(({ e }) => { if (!M.has(e.g)) M.set(e.g, []); M.get(e.g).push({ t: mark(e.t, q), s: e.sub, ic: e.ic, go: e.h }); }); G = [...M]; }   // välilehdet parhaan osuman mukaan järjestyksessä
       items = []; let h = "";
