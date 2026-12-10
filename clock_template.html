@@ -1379,6 +1379,17 @@ html.luonnos.maisema .hero .timebar.tb-hero input[type=range]::-moz-range-progre
 html.luonnos.maisema .hero .timebar.tb-hero input[type=range]::-webkit-slider-thumb { width: 14px; height: 14px; margin-top: -5.5px; background: var(--fg); box-shadow: 0 0 0 2.5px rgba(255,255,255,.9), 0 1px 4px rgba(20,25,45,.2); }
 html.luonnos.maisema .hero .timebar.tb-hero input[type=range]::-moz-range-thumb { width: 14px; height: 14px; background: var(--fg); box-shadow: 0 0 0 2.5px rgba(255,255,255,.9), 0 1px 4px rgba(20,25,45,.2); }
 html.luonnos.maisema .hero .timebar.tb-hero input[type=range]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2.5px rgba(255,255,255,.9), 0 0 0 4.5px var(--accent); }
+/* luonnos: maisema häipyy sivun taustaan usvana (ei kovaa reunaa), suhdannekartta ilman korttia, läpikuultavampi yläpalkki vieritettäessä */
+html:root.luonnos.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(100% - 150px), transparent); mask-image: linear-gradient(#000 calc(100% - 150px), transparent); }
+@media (min-width: 861px) { html:root.luonnos.maisema .hero.wvon > .wvsky { height: calc(100svh + 60px); } }
+html:root.luonnos #topSec > .card:first-child { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; padding: 14px 0 0; }
+:root.luonnos body.bwv .topbar.scr::before { background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); }
+/* luonnos: trenditaso vain käyrän kohdalla, päät häivytettyinä; väljemmin ennen aikavalitsinta */
+html:root.luonnos.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90deg, transparent calc(var(--hzA, 20%) - 10px), #000 calc(var(--hzA, 20%) + 70px), #000 calc(var(--hzB, 80%) - 70px), transparent calc(var(--hzB, 80%) + 10px)); -webkit-mask-image: var(--hzm); mask-image: var(--hzm); }
+@media (min-width: 861px) { html.luonnos.maisema .hero.wvon { --nosto: 44px; } }
+/* luonnos: pilvet ajelehtivat hitaasti */
+@keyframes pilv { from { translate: -24px 0; } to { translate: 24px 0; } }
+@media (prefers-reduced-motion: no-preference) { html.luonnos.maisema .wvsky > .pil > i { animation: pilv 48s ease-in-out infinite alternate; } html.luonnos.maisema .wvsky > .pil > i:nth-child(2n) { animation-duration: 64s; animation-direction: alternate-reverse; } html.luonnos.maisema .wvsky > .pil > i:nth-child(3) { animation-duration: 80s; } }
 </style>
 
 <header class="topbar">
@@ -1908,7 +1919,7 @@ html.luonnos.maisema .hero .timebar.tb-hero input[type=range]:focus-visible::-we
       if (Math.abs(m2 - wvMt) > 1) { wvMt = m2; wrap.style.marginTop = m2 + "px"; return wvLayout(depth + 1); } }
     const h = hero.getBoundingClientRect(), T = Math.max(64, h.top + scrollY), top = h.top - T;   // taivas sivun yläreunaan asti (yläpalkki läpinäkyvä)
     hero.style.setProperty("--wvL", -h.left + "px"); hero.style.setProperty("--wvW", document.documentElement.clientWidth + "px");
-    hero.style.setProperty("--wvT", -T + "px"); hero.style.setProperty("--hzA", Math.round(r.left) + "px"); hero.style.setProperty("--wvH", (hz - top) + "px");
+    hero.style.setProperty("--wvT", -T + "px"); hero.style.setProperty("--hzA", Math.round(r.left) + "px"); if (KOKEILU) hero.style.setProperty("--hzB", Math.round(r.right) + "px"); hero.style.setProperty("--wvH", (hz - top) + "px");
     if (MAISEMA) { const lr = sm.querySelector(".wvlr"), tb = hero.querySelector(":scope > .tb-hero"); let d = lr ? lr.getBoundingClientRect().bottom + 14 - hz : 0;   // kuvio, vaihenimet ja aikavalitsin taivaalla, maa niiden alta
       if (lr) hero.style.setProperty("--tbY", Math.round(lr.getBoundingClientRect().bottom + 12 - hz) + "px");
       if (tb && tb.offsetHeight) d = Math.max(d, tb.getBoundingClientRect().bottom + 18 - hz);
@@ -2000,7 +2011,7 @@ html.luonnos.maisema .hero .timebar.tb-hero input[type=range]:focus-visible::-we
     const L = (a, b, e) => a + (b - a) * e, mix = e => ({ sun: { u: wvLu(from.sun.u, to.sun.u, e), s: L(from.sun.s, to.sun.s, e) },
       sq: new Map([...to.sq].map(([id, t]) => [id, wvLu(from.sq.get(id), t, e)])), tr: to.tr.map((t, j) => ({ u: wvLu(from.tr[j].u, t.u, e), s: L(from.tr[j].s, t.s, e) })) });
     if (!o.move) { wvAnim = false; draw(to); return; }
-    const D = 900; let el0 = -1, last = 0;   // kello käynnistyy ensimmäisestä ruudusta ja etenee enintään 34 ms ruutua kohden: raskas päivitys ennen liikettä tai hidas ruutu hidastaa liikettä hetkeksi eikä hyppää (loivenevassa liikkeessä alun viive näkyi isona hyppynä); pehmeä alku ja loppu: nopein kohta keskellä, ei alussa
+    const D = KOKEILU && o.intro ? 1700 : 900; let el0 = -1, last = 0;   // kello käynnistyy ensimmäisestä ruudusta ja etenee enintään 34 ms ruutua kohden: raskas päivitys ennen liikettä tai hidas ruutu hidastaa liikettä hetkeksi eikä hyppää (loivenevassa liikkeessä alun viive näkyi isona hyppynä); pehmeä alku ja loppu: nopein kohta keskellä, ei alussa
     const step = now => { el0 = el0 < 0 ? 0 : el0 + Math.min(34, now - last); last = now; const t = Math.min(1, el0 / D); draw(mix(t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2)); if (t < 1) wvRaf = requestAnimationFrame(step); else settle(); };
     wvAnim = true; draw(from); wvRaf = requestAnimationFrame(step);
   }
@@ -2020,7 +2031,7 @@ html.luonnos.maisema .hero .timebar.tb-hero input[type=range]:focus-visible::-we
     const mot = motion(), prev = wvCur && wvCur.set === set && wvCur.w === WV.w && $("summary").querySelector("svg.wv") ? wvCur : null;
     let sunF = { u: wvU(cp.l, cp.c), s, q: cq }, move = false, intro = false;
     if (prev) { move = mot && prev.idx !== idx; if (move) sunF = prev.sun; }
-    else if (mot && trail.length && !wvIntro) { const tl = trail[trail.length - 1]; sunF = { u: tl.u, s: tl.s, q: quad(C.level[cp.i - 1] ?? cp.l, C.change[cp.i - 1] ?? cp.c) }; move = intro = true; }   // ensimmäinen piirto: edellisestä kuukaudesta
+    else if (mot && trail.length && !wvIntro) { const k0 = KOKEILU ? 0 : trail.length - 1, tl = trail[k0], i0 = cp.i - trail.length + k0; sunF = { u: tl.u, s: tl.s, q: quad(C.level[i0] ?? cp.l, C.change[i0] ?? cp.c) }; move = intro = true; }   // ensimmäinen piirto: edellisestä kuukaudesta (luonnos: jäljen alusta, näkyvämpi liike)
     wvIntro = true;   // avausliike edellisestä kuukaudesta vain kerran, ei välilehdeltä palatessa (näytti väärältä kuukaudelta)
     const sun = { u: wvU(cp.l, cp.c), s, q: cq, per: fmtP(P[cp.i]),
       sub: `${Q[cq].short}\nTaso ${fmt2(cp.l)}, muutos ${fmt2(cp.c)}` };
