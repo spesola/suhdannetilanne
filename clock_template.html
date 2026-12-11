@@ -1462,8 +1462,8 @@ html:root.luonnos.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90
     </div></div>
     <div class="grrow"><div class="grcol" id="grCharts"></div><div class="grside" id="grSide"></div></div>
   </section>
-  <section class="grmore" id="grMore" hidden><h2 class="fsec rfold" data-k="more"><button type="button" class="hbtn" aria-expanded="false"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Lisää<span class="fcnt" id="grMoreN"></span></button></h2><div class="fgrid" id="grMoreGrid"></div></section>
-  <section class="fcsec" id="fcSec" hidden><h2 class="fsec rfold" data-k="fc"><button type="button" class="hbtn" aria-expanded="false"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Ennusteet</button></h2><div class="fgrid" id="fcGrid"></div></section>
+  <section class="grmore" id="grMore" hidden><h2 class="fsec rfold" data-k="more"><button type="button" class="hbtn" aria-expanded="true"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Lisää<span class="fcnt" id="grMoreN"></span></button></h2><div class="fgrid" id="grMoreGrid"></div></section>
+  <section class="fcsec" id="fcSec" hidden><h2 class="fsec rfold" data-k="fc"><button type="button" class="hbtn" aria-expanded="true"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Ennusteet</button></h2><div class="fgrid" id="fcGrid"></div></section>
   <section class="card" id="finSum" hidden></section>
   <section class="fgrid" id="charts" hidden></section>
   <dialog class="zoom updd" id="upd" aria-label="Julkaisut" tabindex="-1"><div class="zbar"><button type="button" id="updClose" aria-label="Sulje" title="Sulje">Sulje</button></div>
@@ -3644,7 +3644,7 @@ html:root.luonnos.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90
       zb.innerHTML = '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>';
       zb.onclick = e => { e.stopPropagation(); closeMenus(); openZoom(card._zc); }; mb.after(zb); card.classList.add("haszoom"); }
   }
-  const moreOpen = new Set();                                          // avatut osioiden Lisää-osiot (näkymä|osio)
+  const moreShut = new Set();                                          // suljetut osioiden Lisää-osiot (näkymä|osio); oletuksena auki
   function renderCharts(box = $("charts"), only = null) {
     const r = renderCharts0(box, only);
     [box, $("grMoreGrid")].forEach(x => x && x.querySelectorAll(".fcard").forEach(menuize));
@@ -3757,8 +3757,8 @@ html:root.luonnos.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90
     const smc = {};                                                       // osion "Lisää"-ruudukot (series.json: more)
     const secMore = sec => { if (smc[sec]) return smc[sec];
       const k = set.id + "|" + sec, w = document.createElement("div"); w.className = "smore";
-      w.innerHTML = `<h3 class="fsec rfold"><button type="button" class="hbtn" aria-expanded="${moreOpen.has(k)}"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Lisää<span class="fcnt"></span></button></h3><div class="fgrid smg"${moreOpen.has(k) ? "" : " hidden"}></div>`;
-      const h = w.firstChild, tog = () => { if (moreOpen.has(k)) moreOpen.delete(k); else moreOpen.add(k); const y = scrollY; drawCharts(); scrollTo(0, y); };
+      w.innerHTML = `<h3 class="fsec rfold"><button type="button" class="hbtn" aria-expanded="${!moreShut.has(k)}"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Lisää<span class="fcnt"></span></button></h3><div class="fgrid smg"${moreShut.has(k) ? " hidden" : ""}></div>`;
+      const h = w.firstChild, tog = () => { if (moreShut.has(k)) moreShut.delete(k); else moreShut.add(k); const y = scrollY; drawCharts(); scrollTo(0, y); };
       h.onclick = tog;   // painikkeen click kuplii otsikolle; koko rivi klikattava
       box.appendChild(w); return (smc[sec] = w.lastChild); };
     let mHooks = null;
@@ -4084,8 +4084,8 @@ html:root.luonnos.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90
     h.onclick = tog;
     sync();
   });
-  (function () {                                                    // Reaalitalous: lisakuviot ja ennusteet taittuvina osioina (oletuksena kiinni)
-    const open = new Set(), hs = [...document.querySelectorAll(".rfold")];
+  (function () {                                                    // Reaalitalous: lisakuviot ja ennusteet taittuvina osioina (oletuksena auki)
+    const hs = [...document.querySelectorAll(".rfold")], open = new Set(hs.map(h => h.dataset.k));
     const sync = () => hs.forEach(h => { const on = open.has(h.dataset.k); h.parentElement.classList.toggle("folded", !on); h.querySelector("button").setAttribute("aria-expanded", on); });
     hs.forEach(h => { const tog = () => { const k = h.dataset.k; open.has(k) ? open.delete(k) : open.add(k); sync();
         if (open.has(k) && h.offsetParent) { if (k === "fc") renderFc(); else drawCharts(); } };   // piilossa piirretyt kuviot uudelleen oikeaan leveyteen
