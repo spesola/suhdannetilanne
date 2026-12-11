@@ -1396,9 +1396,9 @@ html.luonnos .wv.whist .hcur line { stroke: currentColor; stroke-opacity: .4; st
 html.luonnos :is(.wv.whist.intro .wvsun, .hwr.intro .hpill) { animation: hIn .6s var(--sd, .85s) ease-out both; } @keyframes hIn { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { html.luonnos :is(.wv.whist.intro .wvsun, .hwr.intro .hpill) { animation: none; } }
 html.luonnos .hero.wvon .wvl { align-items: start; } html.luonnos .hwr { position: relative; }
-html.tausta .wvsky > .tsun { position: absolute; left: -90px; top: -90px; width: 180px; height: 180px; z-index: 3; pointer-events: none; will-change: transform, opacity; border-radius: 50%;
+html.tausta .wvsky > .tsun { position: absolute; left: -150px; top: -150px; width: 300px; height: 300px; z-index: 3; pointer-events: none; will-change: transform, opacity; border-radius: 50%;
   background: radial-gradient(closest-side, var(--sunC, #fff6e0) 0, var(--sun, #ffc933) 62%, color-mix(in oklab, var(--sun, #ffc933) 55%, transparent) 78%, transparent 100%); filter: blur(3px); }   /* taustavalo: iso pehmeä kiekko, liikkuu vain siirrolla */
-@media (max-width: 699px) { html.tausta .wvsky > .tsun { left: -55px; top: -55px; width: 110px; height: 110px; } }
+@media (max-width: 699px) { html.tausta .wvsky > .tsun { left: -80px; top: -80px; width: 160px; height: 160px; } }
 html.tausta .wv.whist .wvsun .wvh { display: none; } html.tausta .wv.whist .wvsun .wvd { fill: #fff; stroke: color-mix(in oklab, var(--sun) 70%, #000 10%); stroke-width: 2px; vector-effect: non-scaling-stroke; }   /* aallossa pieni merkki */ html.luonnos .hstep { position: absolute; transform: translate(-100%, -50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .7; display: grid; place-items: center; cursor: pointer; } html.luonnos .hstep.r { transform: translate(0, -50%); }
 html.luonnos .hstep:hover { opacity: 1; } html.luonnos .hstep:disabled { opacity: .2; cursor: default; } html.luonnos .hstep:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 html:root:root.luonnos.maisema .hero.wvon .wvb { flex-wrap: wrap; height: auto; row-gap: 6px; padding-top: 5px; padding-bottom: 5px; align-content: flex-start; }
@@ -2006,6 +2006,9 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
     return { x: H.X(a) + (H.X(b) - H.X(a)) * t, y: H.Y(a) + (H.Y(b) - H.Y(a)) * t, r }; };   // aurinko käyrällä
   const histK = () => { const H = histData(), cp = at(comp(), idx); return Math.max(H.k0, Math.min(H.k1, cp ? cp.i : H.k1)); };
   const hR = s => TAUSTA ? 5 / WV.k : wvR(s);
+  const hSky = u => { const g = wvGeo; if (!g || g.hT == null) return { x: wvX(u), y: wvY(u) };   // taustavalon kaari koko taivaan levyisenä aallon yläpuolella (aallon koordinaatteina)
+    const hz = g.y + WV.mid * g.k, top = g.hT + (g.vw < 700 ? 10 : 30), R = hz - top, xs = g.vw * (.1 + .8 * u), ys = top + R * (.5 + .44 * Math.cos(TAU * u));
+    return { x: (xs - g.x) / g.k, y: (ys - g.y) / g.k }; };
   let hIn = null;                                                     // avausanimaatio: aloitusaika, false kun ohi
   const hIntro = () => { if (hIn === false) return null; if (hIn == null) { if (!motion()) { hIn = false; return null; } hIn = performance.now(); }
     const t = (performance.now() - hIn) / 1100; if (t >= 1) { hIn = false; return null; } return t; };
@@ -2038,7 +2041,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
       sg.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); const [h1, d1] = sg.querySelectorAll("circle"); h1.setAttribute("r", (p.r * 1.9).toFixed(1)); d1.setAttribute("r", p.r.toFixed(1));
       svg.querySelector(".hcp").setAttribute("width", (p.x + 40).toFixed(1)); svg.querySelector(".hcf").setAttribute("x", p.x.toFixed(1));
       const pl = svg.parentElement.querySelector(".hpill"); if (pl) { pl.style.left = (p.x / WV.w * 100).toFixed(2) + "%"; const t = fmtP(set.periods[Math.round(hRun.kf)]), sp = pl.firstChild; if (sp.textContent !== t) sp.textContent = t; }
-      const k = Math.round(hRun.kf); if (TAUSTA) { const u = hRun.ub; wvGlow({ x: wvX(u), y: wvY(u), u }); } else wvGlow({ x: p.x, y: p.y, u: wvU(C.level[k], C.change[k]) }); return true; };
+      const k = Math.round(hRun.kf); if (TAUSTA) { const u = hRun.ub; wvGlow({ ...hSky(u), u }); } else wvGlow({ x: p.x, y: p.y, u: wvU(C.level[k], C.change[k]) }); return true; };
     cancelAnimationFrame(hRun.raf); let last = performance.now();
     const step = now => { const dt = Math.max(0, Math.min(64, now - last)); last = Math.max(last, now); const a = 1 - Math.exp(-dt / (playT || scrubbing ? 90 : 200));
       hRun.kf += (hRun.kt - hRun.kf) * a; hRun.r += (hRun.rt - hRun.r) * a; if (Math.abs(hRun.kt - hRun.kf) < .01) { hRun.kf = hRun.kt; hRun.r = hRun.rt; }
@@ -2079,7 +2082,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
       if (lr) hero.style.setProperty("--tbY", Math.round(lr.getBoundingClientRect().bottom + 12 - hz) + "px");
       if (tb && tb.offsetHeight) d = Math.max(d, tb.getBoundingClientRect().bottom + 18 - hz);
       hero.style.setProperty("--maaD", Math.max(0, Math.round(d)) + "px"); }
-    wvGeo = { x: r.left, y: r.top - top, k }; wvGlow();
+    wvGeo = { x: r.left, y: r.top - top, k, hT: T, vw: document.documentElement.clientWidth }; wvGlow();
   }
   function wvGlow(p, pc) { const hero = document.querySelector(".hero"); if (p) wvGlow.pc = pc || null; p = p || wvGlow.p; if (!hero || !wvGeo || !p) return; wvGlow.p = p;   // pc: taivaan värin paikka, jos eri kuin auringon (avausliike)
     const g = hero.querySelector(":scope > .wvsky > .wsg"); if (g) g.style.transform = `translate(${(wvGeo.x + p.x * wvGeo.k).toFixed(1)}px, ${(wvGeo.y + p.y * wvGeo.k).toFixed(1)}px)`;
