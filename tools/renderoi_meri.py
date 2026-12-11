@@ -22,16 +22,16 @@ SEED = 7
 VAIHEET = {
     "rec": dict(  # aamu: violetti yläosa, persikka horisontti, valo vasemmalla keskellä
         sky=[(0, "7a6c88"), (.35, "a48ea6"), (.7, "d4b8bc"), (.9, "f2cdb6"), (1, "fbd2b2")],
-        band="e8806c", glow="ffd9b8", x=.46, gw=.30, gs=.45, line="7a4e52", deep="2a2836", dsat=.55, wash="f3a890", ws=.7),
+        band="e8806c", glow="ffd9b8", x=.46, gw=.30, gs=.45, line="7a4e52", deep="2a2836", dsat=.55, wash="f3a890", ws=.7, haze=.5, tint="e2c8c0"),
     "up": dict(  # päivä: sininen yläosa, vaalea utuinen horisontti
         sky=[(0, "557aa3"), (.35, "7f9dbb"), (.7, "b9cad8"), (.9, "e2e8ea"), (1, "f6f4ec")],
-        band="fbf3e2", glow="fffaf0", x=.58, gw=.40, gs=.22, line="7d8a93", deep="22323e", dsat=.6, wash="eef0ea", ws=.25),
+        band="fbf3e2", glow="fffaf0", x=.58, gw=.40, gs=.22, line="7d8a93", deep="22323e", dsat=.6, wash="eef0ea", ws=.25, haze=.35, tint="cfd8dc"),
     "turn": dict(  # ilta: harmaa yläosa, kermainen taivas, oranssi kaista (Ovan kuvan rakenne)
         sky=[(0, "7c7e84"), (.35, "a49d95"), (.7, "d2c3a6"), (.9, "f0d6a0"), (1, "f7c98a")],
-        band="d8704e", glow="ffe3b0", x=.68, gw=.28, gs=.55, line="6e4038", deep="1c2026", dsat=.5, wash="eea060", ws=.85),
+        band="d8704e", glow="ffe3b0", x=.68, gw=.28, gs=.55, line="6e4038", deep="1c2026", dsat=.5, wash="eea060", ws=.85, haze=.6, tint="e4cbb9"),
     "down": dict(  # yö: tumma yläosa, kylmä hämärä, kapea punertava rako horisontissa
         sky=[(0, "161b27"), (.35, "2f3542"), (.65, "585c64"), (.9, "a09484"), (1, "c29a7c")],
-        band="b86a50", glow="e6e2dc", x=.78, gw=.22, gs=.30, line="2e2422", deep="0d0f13", dsat=.45, wash="a08070", ws=.5),
+        band="b86a50", glow="e6e2dc", x=.78, gw=.22, gs=.30, line="2e2422", deep="0d0f13", dsat=.45, wash="a08070", ws=.5, haze=.55, tint="c8bcb4"),
 }
 
 
@@ -113,6 +113,12 @@ def renderoi(v, rng):
     amp = .07 * smoothstep(.15, .75, s)[:, None] * (1 - band)
     sky *= (1 + amp * n)[..., None]
 
+    # vesi peilaa taivasta ilman horisontin utua: utu on kaukana, se ei heijastu (vesi erottuu taivaasta kirkkaampana)
+    sky_r = sky.copy()
+    # tumma utuvyö horisontin yllä (Ovan kuvat): taivas tummuu kapeana vyönä horisonttia kohti
+    hm = np.exp(-(1 - s) / .03)[:, None, None]
+    sky = sky * (1 - v["haze"] * hm) + lin(hx(v["line"])) * (v["haze"] * .25) * hm
+
     # horisonttiviiva: ohut, hieman tummempi (kaukainen rantaviiva tai aaltojen reuna)
     lc = lin(hx(v["line"]))
     for dy, a in ((-3, .15), (-2, .45), (-1, .8), (0, .9), (1, .55), (2, .2)):
@@ -125,7 +131,7 @@ def renderoi(v, rng):
     t = (np.arange(wh) + .5) / wh                     # 0 horisontissa, 1 alareunassa
     # peilattu rivi: etualalla heijastuu korkeampi taivas; perspektiivi puristaa horisontin lähellä
     src = np.clip((hz - 1 - t * wh * 1.05).astype(int), 0, hz - 1)
-    refl = sky[src].copy()
+    refl = sky_r[src].copy()
     # sumennus kasvaa etualaa kohti: kerrostetaan kaksi sumennustasoa
     b1 = blur(refl, 8, 3, 2)
     b2 = blur(refl, 30, 18, 3)
@@ -138,11 +144,19 @@ def renderoi(v, rng):
     k = fres[:, None] * (1 - smoothstep(.03, .6, t)[:, None] * (1 - keila))
     gray = refl.mean(-1, keepdims=True)
     refl = gray + (refl - gray) * (1 - (1 - v["dsat"]) * smoothstep(.1, .8, t)[:, None, None])
+    # veden oma sävy: heijastus tummempana ja lämpimämpänä kuin taivas (Ovan kuvat), voimakkaimmin keskivedessä
+    tm = smoothstep(0, .12, t)[:, None, None]
+    refl = refl * (1 - tm + tm * lin(hx(v["tint"])))
     water = refl * k[..., None] + deep * (1 - k[..., None])
     # hyvin hento pitkä aaltorakenne vain horisontin lähellä
     wn = blur(rng.standard_normal((wh, W)), 120, 1, 2)
     wn /= np.abs(wn).max() + 1e-9
     water *= (1 + .05 * wn * np.exp(-t / .08)[:, None])[..., None]
+    # pitkän valotuksen vaakajuovat koko vedessä
+    wj = blur(rng.standard_normal((wh // 5, W // 8)), 40, 0, 2)
+    wj = np.array(Image.fromarray(wj.astype(np.float32)).resize((W, wh), Image.BICUBIC))
+    wj /= np.abs(wj).max() + 1e-9
+    water *= (1 + .1 * wj * (1 - .5 * t)[:, None])[..., None]
 
     img = np.concatenate([sky, water], 0)
     # pieni vinjetti
