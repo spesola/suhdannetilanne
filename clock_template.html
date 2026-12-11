@@ -1419,6 +1419,10 @@ html:root:root.luonnos.maisema .hero .wv .wvq > rect:first-child { fill: #fff; f
 html:root:root.luonnos.maisema .hero :is(.wv.cq-rec .wq-rec, .wv.cq-up .wq-up, .wv.cq-turn .wq-turn, .wv.cq-down .wq-down) > rect:first-child { fill-opacity: 1; }   /* neliöt valkoisina (värit riitelivät kuvan kanssa), nykyisen vaiheen indikaattorit peittävinä; vaihe näkyy paikasta käyrällä */
 @media (min-width: 861px) { html:root:root.luonnos.maisema .hero.wvon { padding-top: 100px; } }
 html:root:root.luonnos.maisema .hero.hup .wv .wvq > rect:first-child { fill: #26303a; } html:root:root.luonnos.maisema .hero.hup .wv .wvq .wvr { stroke: #26303a; }   /* nousussa taivas on vaalea: neliöt ja tekstit tummina */   /* horisontti alemmas (noin 55 %): enemmän taivasta, vähemmän tyhjää vettä */
+@media (min-width: 861px) { html:root:root.luonnos.maisema .hero.wvon > .hsum { --wvI: clamp(40px, 4vw, 96px); width: calc(var(--wvW, 100vw) - 2 * var(--wvI)); margin-right: calc((100% - var(--wvW, 100vw)) / 2 + var(--wvI)); }   /* luonnos: aalto koko ruudun levyisenä auringon ratana (horisontti on trenditaso); reunoilla väli, jotta aurinko ei leikkaudu */
+  html:root:root.luonnos.maisema .hero.wvon .wv .wvq { display: none; }   /* indikaattorit suhdannekartassa ja luettelossa: radalla vain aurinko ja jälki */
+  html:root:root.luonnos.maisema .hero.wvon > .tb-hero { left: 50%; }
+  html:root:root.luonnos.maisema .hero.wvon .ubox { left: auto; right: 0; top: 30px; } }   /* julkaisut oikeaan yläkulmaan otsikon riville: kaari ei kulje listan läpi */
 html:root.luonnos.maisema .wvsky > .vesi { display: none; } html:root:root.luonnos.maisema .wvsky > :is(.wsh, .wsg, .va) { display: none; } html:root.luonnos.maisema .wvsky::before { opacity: .6; }   /* meri, hehku ja rae ovat kuvassa: päälle piirretyt hehkut sumensivat kuvan */
 @media (max-width: 860px) { html:root.luonnos.maisema .wvsky > .mkuva { -webkit-mask-image: linear-gradient(#000 calc(var(--wvH, 300px) + 60px), transparent calc(var(--wvH, 300px) + 260px)); mask-image: linear-gradient(#000 calc(var(--wvH, 300px) + 60px), transparent calc(var(--wvH, 300px) + 260px)); } }
 html:root.luonnos.maisema .wvsky > .pil { display: none; } html:root.luonnos.maisema .wvsky > .vesi::before { opacity: .18; -webkit-mask-image: linear-gradient(#000, transparent 140px); mask-image: linear-gradient(#000, transparent 140px); }   /* juovat vain horisontin heijastuksessa, alaosa sileä */
@@ -2058,9 +2062,10 @@ html:root.luonnos.maisema .wvsky > .wsg::after { background: radial-gradient(clo
     wvAnim = true; draw(from); wvRaf = requestAnimationFrame(step);
   }
   let wvCwC = 0; const wvCw = () => { if (scrubbing && wvCwC) return wvCwC; const sm = $("summary"); return wvCwC = sm && sm.clientWidth || Math.min(1180, document.documentElement.clientWidth - 32); };   // vedon aikana välimuistista (lukeminen pakotti asettelun)
-  const wvWant = () => { const cw = wvCw(); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
+  const wvLev = () => KOKEILU && MAISEMA && innerWidth > 860;   // luonnos: aalto koko ruudun levyisenä auringon ratana (leveä näyttö)
+  const wvWant = () => { const cw = wvCw(); if (wvLev()) return Math.round(cw); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
   function waveData(stay, mv, counts, cq, cp) {
-    { const nw = wvWant(); if (nw !== WV.w) { WV.w = nw; wvArc = null; } WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
+    { const nw = wvWant(), lv = wvLev(), na = lv ? 118 : 84; if (nw !== WV.w || na !== WV.amp) { WV.w = nw; WV.amp = na; WV.mid = lv ? 150 : 120; WV.h = lv ? 300 : 238; wvArc = null; }   /* luonnos: loiva kaari näyttöpikseleinä */ WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
     const C = comp(), P = set.periods, ok = k => C.level[k] != null && C.change[k] != null, sOf = k => Math.hypot(C.level[k], C.change[k]);
     const hist = []; let k0 = -1; for (let k = 0; k <= cp.i; k++) if (ok(k)) { hist.push(sOf(k)); if (k0 < 0) k0 = k; }
     const s = Math.hypot(cp.l, cp.c), srt = hist.slice().sort((a, b) => a - b), med = srt[Math.floor((srt.length - 1) / 2)];
