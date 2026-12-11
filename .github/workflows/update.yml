@@ -98,7 +98,7 @@ jobs:
           mkdir -p public
           cp suhdannetilanne.html public/index.html   # doctype ja kieli sivupohjassa
           cp clock.json favicon.svg favicon.ico favicon-96.png apple-touch-icon.png og.png robots.txt public/
-          cp -r fonts public/
+          cp -r fonts kuvat public/
           # yllatysindeksin paivasarja: tasta ajosta tai (pikajulkaisu, laskenta epaonnistui) edellisesta julkaisusta
           if [ -f yllatys.json ]; then cp yllatys.json public/; else curl -fsS --retry 3 -o public/yllatys.json https://suhdannetilanne.fi/yllatys.json || echo "yllatys.json puuttuu"; fi
           # sivustokartta hakukoneille, muutospaivana julkaisupaiva
