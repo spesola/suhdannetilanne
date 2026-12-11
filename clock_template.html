@@ -1384,7 +1384,7 @@ html:root:root.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90deg
 html.luonnos .wv.whist { cursor: ew-resize; touch-action: pan-y; outline: none; overflow: visible; } html.luonnos .wv.whist:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 8px; }
 html.luonnos .wv.whist .hln { stroke-width: 2.4px; vector-effect: non-scaling-stroke; stroke-linejoin: round; } html.luonnos .wv.whist .hfut { stroke-opacity: .32; }
 html.luonnos .wv.whist .hyr { fill: currentColor; fill-opacity: .7; text-anchor: middle; font-weight: 500; }
-html.luonnos .wv.whist .htk { stroke-width: 1.6px; stroke-linecap: round; vector-effect: non-scaling-stroke; } html.luonnos .wv.whist .htk.y { stroke-width: 2px; } html.luonnos .wv.whist .htf { opacity: .35; }
+html.luonnos .wv.whist .htk { stroke: currentColor; stroke-opacity: .32; stroke-width: 1.2px; stroke-linecap: round; vector-effect: non-scaling-stroke; } html.luonnos .wv.whist .htk.y { stroke-opacity: .6; stroke-width: 1.5px; } html.luonnos .wv.whist .htf { opacity: .35; }
 html.luonnos .hpill { position: absolute; transform: translate(-50%, -50%); height: 26px; padding: 0 12px; border-radius: 13px; display: flex; align-items: center; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none;
   font-size: .8125rem; font-weight: 600; font-variant-numeric: tabular-nums; color: inherit; background: linear-gradient(180deg, rgba(255,255,255,.34), rgba(255,255,255,.12)); border: 1px solid rgba(255,255,255,.55);
   -webkit-backdrop-filter: blur(6px) saturate(1.3); backdrop-filter: blur(6px) saturate(1.3); box-shadow: 0 0 16px color-mix(in srgb, var(--qc) 55%, transparent), inset 0 0 10px color-mix(in srgb, var(--qc) 45%, transparent), 0 2px 8px rgba(20,20,40,.12); }
@@ -1398,11 +1398,11 @@ html.luonnos :is(.wv.whist.intro .wvsun, .hwr.intro .hpill) { animation: hIn .6s
 html.luonnos .hero.wvon .wvl { align-items: start; } html.luonnos .hwr { position: relative; } html.luonnos .hstep { position: absolute; transform: translate(-100%, -50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .7; display: grid; place-items: center; cursor: pointer; } html.luonnos .hstep.r { transform: translate(0, -50%); }
 html.luonnos .hstep:hover { opacity: 1; } html.luonnos .hstep:disabled { opacity: .2; cursor: default; } html.luonnos .hstep:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 html:root:root.luonnos.maisema .hero.wvon .wvb { flex-wrap: wrap; height: auto; row-gap: 6px; padding-top: 5px; padding-bottom: 5px; align-content: flex-start; }
-html.luonnos .wvb .wvsq { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 8px; }
-html.luonnos .wvb .wvsq i { width: 8px; height: 8px; border-radius: 2px; background: var(--qc); box-shadow: 0 0 0 .8px rgba(255,255,255,.85); transition: transform .1s; }
+html.luonnos .wvb .wvsq { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 10px; padding-top: 2px; }
+html.luonnos .wvb .wvsq i { width: 10px; height: 10px; border-radius: 2.5px; background: color-mix(in oklch, var(--qc), #000 14%); box-shadow: 0 0 0 1px rgba(255,255,255,.9), 0 1px 3px rgba(20,16,40,.35); transition: transform .12s; }
 html.luonnos .wvb .wvsq i:hover, html.luonnos .wvb .wvsq i.hl { transform: scale(1.35); } html.luonnos .wvb .wvsq i.st { opacity: .5; } html.luonnos .wvb .wvsq i.dim { opacity: .2; }
 html.luonnos .wvb .wvsq i.new { box-shadow: 0 0 0 1.5px #fff; }
-@media (max-width: 699px) { html.luonnos .wvb .wvsq { gap: 2px; flex-basis: auto; order: 3; max-width: 100%; } html.luonnos .wvb .wvsq i { width: 6px; height: 6px; } }   /* luonnos: aikavalitsin lähemmäs vaiheiden nimiä */
+@media (max-width: 699px) { html.luonnos .wvb .wvsq { gap: 2px; flex-basis: auto; order: 3; max-width: 100%; } html.luonnos .wvb .wvsq i { width: 7px; height: 7px; border-radius: 2px; } }   /* luonnos: aikavalitsin lähemmäs vaiheiden nimiä */
 /* meri: meri mäkien tilalla. Vesi heijastaa taivaan (horisontin sävy ylhäällä, yläosan sävy alempana), aurinko piirtää veteen valojuovan, joka siirtyy auringon mukana */
 html.meri.maisema .wvsky > .maa { display: none; }
 html.meri.maisema .wvsky > .vesi { position: absolute; left: 0; right: 0; top: calc(var(--wvH, 300px) + var(--maaD, 0px)); bottom: 0; z-index: 3; pointer-events: none;
@@ -2008,9 +2008,9 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
     const ip = hIntro(), iw = ip == null ? 0 : hEase(ip) * (w + 80);
     let g = `<defs>${ip == null ? "" : `<clipPath id="hcI"><rect class="hci" x="-40" y="-80" width="${iw.toFixed(1)}" height="${h + 160}"/></clipPath>`}<clipPath id="hcP"><rect class="hcp" x="-40" y="-80" width="${(p.x + 40).toFixed(1)}" height="${h + 160}"/></clipPath><clipPath id="hcF"><rect class="hcf" x="${p.x.toFixed(1)}" y="-80" width="${w + 40}" height="${h + 160}"/></clipPath></defs>`;
     g += `<g${ip == null ? "" : ` clip-path="url(#hcI)"`}>`;
-    const st = w * WV.k < 640 ? 4 : 2, tm = w * WV.k < 640 ? 6 : 3, C = comp(); let tk = "";   // viivain: viivan väri kertoo vaiheen
+    const st = w * WV.k < 640 ? 4 : 2, tm = w * WV.k < 640 ? 6 : 3; let tk = "";   // viivain
     for (let k = H.k0; k <= H.k1; k++) { const m = +P[k].slice(5, 7) || 1; if ((m - 1) % tm || !H.ok(k)) continue; const yr = m === 1, hh = (yr ? 6 : 3.5) * sk;
-      tk += `<line class="htk${yr ? " y" : ""}" x1="${H.X(k).toFixed(1)}" x2="${H.X(k).toFixed(1)}" y1="${(yb - hh).toFixed(1)}" y2="${(yb + hh).toFixed(1)}" stroke="${qcol(quad(C.level[k], C.change[k]))}"/>`; }
+      tk += `<line class="htk${yr ? " y" : ""}" x1="${H.X(k).toFixed(1)}" x2="${H.X(k).toFixed(1)}" y1="${(yb - hh).toFixed(1)}" y2="${(yb + hh).toFixed(1)}"/>`; }
     g += `<g clip-path="url(#hcP)">${tk}</g><g class="htf" clip-path="url(#hcF)">${tk}</g>`;
     for (let k = H.k0; k <= H.k1; k++) if (/-01$|Q1$/.test(P[k]) && +P[k].slice(0, 4) % st === 0) g += `<text class="hyr" x="${H.X(k).toFixed(1)}" y="${(yb + 27 * sk).toFixed(1)}" font-size="${(10.5 * sk).toFixed(1)}">${P[k].slice(0, 4)}</text>`;
     g += `<path class="wvc hi hln" d="${H.d}" clip-path="url(#hcP)"/><path class="wvc hln hfut" d="${H.d}" clip-path="url(#hcF)"/></g>`;
@@ -2021,7 +2021,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
     return `<div class="wvw hwr${ip == null ? "" : " intro"}" style="margin-top:${wvMt}px;margin-bottom:${Math.max(0, Math.round((yb + 31 * sk - h) * WV.k))}px${ip == null ? "" : `;--sd:${Math.max(0, .85 - ip * 1.1).toFixed(2)}s`}"><svg class="wv whist${ip == null ? "" : " intro"}" viewBox="0 0 ${w} ${h}" role="slider" tabindex="0" aria-label="${escH(lbl)}" aria-valuemin="${H.k0}" aria-valuemax="${H.k1}" aria-valuenow="${kc}" aria-valuetext="${escH(o.sun.per + ": " + Q[cq].short)}">${g}</svg><div class="hpill" aria-hidden="true" style="left:${(p.x / w * 100).toFixed(2)}%;top:${(yb / h * 100).toFixed(2)}%;--qc:${qcol(cq)}"><span>${escH(o.sun.per)}</span></div>${ar(-1, H.X(H.k0) - 8 * sk)}${ar(1, H.X(H.k1) + 8 * sk)}</div>`
       + `<div class="wvlr"><div class="wvl">${["rec", "up", "turn", "down"].map(q => `<button type="button" class="wvb${q === cq ? " cur" : ""}${o.qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)}" aria-pressed="${o.qf === q}" aria-label="${Q[q].name}: ${o.counts[q]}. Klikkaa suodattaaksesi.">${Q[q].short} <b>${o.counts[q]}</b><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sub)}" data-qc="${qcol(q)}" class="${x.cls.trim()}"></i>`).join("")}</span></button>`).join("")}</div></div>`;
   }
-  let hRun = null, hFocus = false;
+  let hRun = null, hFocus = false, hMov = false, hDrag = false;   // hMov: aurinko liikkeessä (mäkien reunavalo päivitetään vasta pysähdyttyä: sumennetut mäet piirrettäisiin joka ruudulla)
   function histPlay(o) {                                              // aurinko liukuu käyrää pitkin edellisestä kuukaudesta valittuun (toistossa ja vedossa jahtaa tavoitetta)
     wvSky(o.cq); wvAnim = false; wvFol = null; cancelAnimationFrame(wvRaf);
     const kt = histK(), rt = wvR(o.sun.s), C = comp();
@@ -2033,27 +2033,27 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
       const pl = svg.parentElement.querySelector(".hpill"); if (pl) { pl.style.left = (p.x / WV.w * 100).toFixed(2) + "%"; const t = fmtP(set.periods[Math.round(hRun.kf)]), sp = pl.firstChild; if (sp.textContent !== t) sp.textContent = t; }
       const k = Math.round(hRun.kf); wvGlow({ x: p.x, y: p.y, u: wvU(C.level[k], C.change[k]) }); return true; };
     cancelAnimationFrame(hRun.raf); let last = performance.now();
-    const step = now => { const dt = Math.min(64, now - last); last = now; const a = 1 - Math.exp(-dt / (playT || scrubbing ? 90 : 200));
+    const step = now => { const dt = Math.max(0, Math.min(64, now - last)); last = Math.max(last, now); const a = 1 - Math.exp(-dt / (playT || scrubbing ? 90 : 200));
       hRun.kf += (hRun.kt - hRun.kf) * a; hRun.r += (hRun.rt - hRun.r) * a; if (Math.abs(hRun.kt - hRun.kf) < .01) { hRun.kf = hRun.kt; hRun.r = hRun.rt; }
-      if (draw() && (hRun.kf !== hRun.kt || playT || scrubbing)) hRun.raf = requestAnimationFrame(step); };
+      const go = hRun.kf !== hRun.kt || playT || scrubbing; hMov = go || hDrag; if (draw() && go) hRun.raf = requestAnimationFrame(step); else if (!hMov) wvGlow(); };
     if (!motion()) { hRun.kf = kt; hRun.r = rt; }
     { const ci = $("summary").querySelector(".hci"); if (ci) { hRun.kf = kt; hRun.r = rt; const W = WV.w + 80, tick = () => { const t = hIntro(), c = $("summary").querySelector(".hci"); if (!c) return;
         if (t == null) { c.setAttribute("width", W); return; } c.setAttribute("width", (hEase(t) * W).toFixed(1)); requestAnimationFrame(tick); }; requestAnimationFrame(tick); } }
-    draw(); if (hRun.kf !== hRun.kt) hRun.raf = requestAnimationFrame(step);
+    hMov = hRun.kf !== hRun.kt || hDrag; draw(); if (hRun.kf !== hRun.kt) hRun.raf = requestAnimationFrame(step);
     if (hFocus) { const el = $("summary").querySelector(hFocus === true ? "svg.whist" : `.hstep[data-d="${hFocus}"]`); hFocus = false; if (el && !el.disabled) el.focus({ preventScroll: true }); else { const v = $("summary").querySelector("svg.whist"); if (v) v.focus({ preventScroll: true }); } }
   }
   if (HIST) { const sm = $("summary"); let drag = false;                // veto aallossa: kuukausi osoittimen kohdalta (sama käsittely kuin aikavalitsimella)
     const toK = e => { const svg = sm.querySelector("svg.whist"); if (!svg) return null; const H = histData(), b = svg.getBoundingClientRect(), u = (e.clientX - b.left) / b.width * WV.w;
       return Math.max(H.k0, Math.min(H.k1, Math.round(H.k0 + (u - H.X(H.k0)) / (H.X(H.k1) - H.X(H.k0)) * (H.k1 - H.k0)))); };
     const go = k => { const per = $("per"); if (k == null || +per.value === k) return; per.value = k; per.dispatchEvent(new Event("input")); };
-    sm.addEventListener("pointerdown", e => { if (e.button || !e.target.closest("svg.whist, .hpill")) return; drag = true; e.preventDefault(); cur(e, null); try { sm.setPointerCapture(e.pointerId); } catch (x) {} go(toK(e)); });
+    sm.addEventListener("pointerdown", e => { if (e.button || !e.target.closest("svg.whist, .hpill")) return; drag = hDrag = true; e.preventDefault(); cur(e, null); try { sm.setPointerCapture(e.pointerId); } catch (x) {} go(toK(e)); });
     const cur = (e, k) => { const svg = sm.querySelector("svg.whist"), c = svg && svg.querySelector(".hcur"); if (!c) return; if (k == null) return c.setAttribute("visibility", "hidden");
       const H = histData(), x = H.X(k).toFixed(1), t = c.querySelector("text"); c.querySelector("line").setAttribute("x1", x); c.querySelector("line").setAttribute("x2", x);
       t.setAttribute("x", Math.max(24 / WV.k, Math.min(WV.w - 24 / WV.k, H.X(k))).toFixed(1)); t.textContent = fmtP(set.periods[k]); c.setAttribute("visibility", "visible"); };
     sm.addEventListener("pointermove", e => { if (drag) { cur(e, null); return go(toK(e)); } cur(e, e.pointerType === "mouse" && e.target.closest("svg.whist") ? toK(e) : null); });
     sm.addEventListener("pointerleave", e => cur(e, null));
     sm.addEventListener("click", e => { const b = e.target.closest(".hstep"); if (!b || b.disabled) return; hFocus = b.dataset.d; $(+b.dataset.d < 0 ? "prev" : "next").click(); });
-    for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) sm.addEventListener(t, () => { drag = false; });
+    for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) sm.addEventListener(t, () => { if (!drag) return; drag = hDrag = false; if (hRun && hRun.kf === hRun.kt) { hMov = false; wvGlow(); } });
     sm.addEventListener("keydown", e => { if (!e.target.closest("svg.whist, .hstep")) return; const H = histData();
       const k = { ArrowLeft: idx - 1, ArrowDown: idx - 1, ArrowRight: idx + 1, ArrowUp: idx + 1, PageDown: idx - 12, PageUp: idx + 12, Home: H.k0, End: H.k1 }[e.key];
       if (k == null) return; e.preventDefault(); stopPlay(); hFocus = true; const n = Math.max(minIdx(), Math.min(H.k1, k)); if (n !== idx) { idx = n; update(); } else hFocus = false; }); }
@@ -2106,7 +2106,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
     { const sg = hero.querySelector(".wv .wvsun"), cm = j => eq <= 0 ? A[j] : eq >= 1 ? B[j] : `color-mix(in oklch, ${A[j]}, ${B[j]} ${(eq * 100).toFixed(1)}%)`; if (sg) { put(sg, "--sun", cm(12)); put(sg, "--sunC", cm(13)); put(sg, "--sunE", cm(14)); } }   // auringon (laskussa kuun) väri taivaan tahdissa
     hero.classList.toggle("htumma", L(15) >= .5); hero.classList.toggle("hyo", L(16) >= .5); { const pl = sk.querySelector(":scope > .pil"), h = L(11) < .005; if (pl && pl.hidden !== h) pl.hidden = h; }   // tekstien väri ja tähdet vaihtuvat taivaan mukana; pilvet pois, kun ne eivät näy
     { const va = sk.querySelector(":scope > .va"); if (va) { va.style.transform = `translateX(${x.toFixed(0)}px)`; va.style.opacity = lt.toFixed(2); } }
-    put(sk, "--sx", x.toFixed(0) + "px"); put(sk, "--sl", lt.toFixed(2));   // harjanteiden reunavalo auringon kohdalla   // auringon valo mäillä: siirretään, ei piirretä uudelleen
+    if (!(HIST && hMov)) { put(sk, "--sx", x.toFixed(0) + "px"); put(sk, "--sl", lt.toFixed(2)); }   // harjanteiden reunavalo auringon kohdalla   // auringon valo mäillä: siirretään, ei piirretä uudelleen
     const g = sk.querySelector(":scope > .wsg"); if (g) { const sc = .8 + .5 * lo; g.style.transform += ` scale(${(sc * L(9)).toFixed(3)}, ${sc.toFixed(3)})`; }   // matala aurinko: laajempi kehä; auringonlaskussa venytetty horisontin suuntaan
     const hz = sk.querySelector(":scope > .wsh"); if (hz) { hz.style.transform = `translateX(${x.toFixed(1)}px)`; hz.style.opacity = Math.min(1, .35 + .65 * lt).toFixed(2); } }   // horisontin hehku auringon alla, matalalla voimakkaampi
   { let q = 0; const ro = new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(() => { const hero = document.querySelector(".hero"); if (hero && hero.classList.contains("wvon") && wvWant() !== WV.w) update(); else wvLayout(); }); });
@@ -2157,7 +2157,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
       sq: new Map([...to.sq].map(([id, t]) => [id, wvLu(from.sq.get(id), t, e)])), tr: to.tr.map((t, j) => ({ u: wvLu(from.tr[j].u, t.u, e), s: L(from.tr[j].s, t.s, e) })) });
     if (!o.move) { wvAnim = false; draw(to); return; }
     const D = o.intro ? 1700 : 900; let el0 = -1, last = 0;   // kello käynnistyy ensimmäisestä ruudusta ja etenee enintään 34 ms ruutua kohden: raskas päivitys ennen liikettä tai hidas ruutu hidastaa liikettä hetkeksi eikä hyppää (loivenevassa liikkeessä alun viive näkyi isona hyppynä); pehmeä alku ja loppu: nopein kohta keskellä, ei alussa
-    const step = now => { el0 = el0 < 0 ? 0 : el0 + Math.min(34, now - last); last = now; const t = Math.min(1, el0 / D); draw(mix(t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2)); if (t < 1) wvRaf = requestAnimationFrame(step); else settle(); };
+    const step = now => { el0 = el0 < 0 ? 0 : el0 + Math.max(0, Math.min(34, now - last)); last = Math.max(last, now); const t = Math.min(1, el0 / D); draw(mix(t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2)); if (t < 1) wvRaf = requestAnimationFrame(step); else settle(); };
     wvAnim = true; draw(from); wvRaf = requestAnimationFrame(step);
   }
   let wvCwC = 0; const wvCw = () => { if (scrubbing && wvCwC) return wvCwC; const sm = $("summary"); return wvCwC = sm && sm.clientWidth || Math.min(1180, document.documentElement.clientWidth - 32); };   // vedon aikana välimuistista (lukeminen pakotti asettelun)
