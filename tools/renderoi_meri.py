@@ -94,10 +94,10 @@ def renderoi(v, rng):
     sky *= (side[None, :] ** (.6 + .8 * d))[..., None]
 
     # lämmin huntu horisontin yllä
-    wsh = (np.exp(-(1 - s) / .12) * v["ws"])[:, None] * (.6 + .4 * np.exp(-((x - v["x"]) / .5) ** 2))[None, :]
+    wsh = (np.exp(-(1 - s) / .12) * v["ws"])[:, None] * (.35 + .65 * np.exp(-((x - v["x"]) / .42) ** 2))[None, :]
     sky = sky * (1 - wsh[..., None]) + lin(hx(v["wash"])) * wsh[..., None]
     # kirkas kaista horisontin yllä, kapenee reunoilla
-    band = np.exp(-((1 - s) / .045) ** 2)[:, None] * (.55 + .45 * np.exp(-((x - v["x"]) / .45) ** 2))[None, :]
+    band = np.exp(-((1 - s) / .045) ** 2)[:, None] * (.3 + .7 * np.exp(-((x - v["x"]) / .38) ** 2))[None, :]
     bc = lin(hx(v["band"]))
     sky = sky * (1 - .8 * band[..., None]) + bc * band[..., None] * .95
 
