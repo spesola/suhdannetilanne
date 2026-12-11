@@ -1375,6 +1375,10 @@ html:root:root.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90deg
 /* pilvet ajelehtivat hitaasti */
 @keyframes pilv { from { translate: -24px 0; } to { translate: 24px 0; } }
 @media (prefers-reduced-motion: no-preference) { html:root.maisema .wvsky > .pil > i { animation: pilv 48s ease-in-out infinite alternate; } html:root.maisema .wvsky > .pil > i:nth-child(2n) { animation-duration: 64s; animation-direction: alternate-reverse; } html:root.maisema .wvsky > .pil > i:nth-child(3) { animation-duration: 80s; } }
+/* luonnos: yläpalkki kolmeen sarakkeeseen: nimi vasemmalla lähempänä reunaa, välilehdet tarkalleen sivun keskellä, haku oikealla */
+@media (min-width: 861px) {
+  html.luonnos .topbar { display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); column-gap: 32px; padding-inline: calc(max(0px, (100% - 1376px) / 2) + max(16px, env(safe-area-inset-left, 0px))); }
+  html.luonnos .topbar > .brandw { grid-area: 1 / 1; justify-self: start; } html.luonnos .topbar > .sets { grid-area: 1 / 2; margin: 0; } html.luonnos .topbar > .hk { grid-area: 1 / 3; justify-self: end; } }
 </style>
 
 <header class="topbar">
