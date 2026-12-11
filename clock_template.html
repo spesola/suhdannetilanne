@@ -1418,7 +1418,7 @@ html:root:root.meri.maisema .hero .wv .wvh { transform: scale(3.2); fill: url(#w
 html:root:root.meri.maisema .hero .wv .wvq .wvr { stroke: #fff; stroke-opacity: .9; }   /* neliöt vaiheväreissä (vaihe näkyy yhdellä silmäyksellä), vaihtuneen vaiheen rengas valkoisena */
 @media (min-width: 861px) { html:root:root.luonnos.maisema .hero.wvon { padding-top: 100px; } }
 html:root:root.meri.maisema .hero.hup .wv .wvq .wvr { stroke: #26303a; }   /* nousussa taivas on vaalea: renkaat ja tekstit tummina */   /* horisontti alemmas (noin 55 %): enemmän taivasta, vähemmän tyhjää vettä */
-@media (min-width: 861px) { html:root:root.luonnos.maisema .hero.wvon > .hsum { --wvI: clamp(40px, 4vw, 96px); width: calc(var(--wvW, 100vw) - 2 * var(--wvI)); margin-right: calc((100% - var(--wvW, 100vw)) / 2 + var(--wvI)); }   /* luonnos: aalto koko ruudun levyisenä auringon ratana (horisontti on trenditaso); reunoilla väli, jotta aurinko ei leikkaudu */
+@media (min-width: 861px) { html:root:root.luonnos.maisema .hero.wvon > .hsum { --wvKW: min(var(--wvLW, 960px), 100%); width: var(--wvKW); margin-right: calc((100% - var(--wvKW)) / 2); }   /* luonnos: kapea aalto keskellä auringon ratana (horisontti on trenditaso) */
   html:root:root.luonnos.maisema .hero.wvon > .tb-hero { left: 50%; }
   html:root:root.luonnos.maisema .hero.wvon .ubox { left: auto; right: 0; top: 30px; } }   /* julkaisut oikeaan yläkulmaan otsikon riville: kaari ei kulje listan läpi */
 html:root.meri.maisema .wvsky > .vesi { display: none; } html:root:root.meri.maisema .wvsky > :is(.wsh, .wsg, .va) { display: none; } html:root.meri.maisema .wvsky::before { opacity: .6; }   /* meri, hehku ja rae ovat kuvassa: päälle piirretyt hehkut sumensivat kuvan */
