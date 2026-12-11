@@ -1379,7 +1379,19 @@ html:root:root.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90deg
 @media (min-width: 861px) {
   html.luonnos .topbar { display: grid; grid-template-columns: 1fr auto; column-gap: 32px; }
   html.luonnos .topbar > .brandw { display: none; } html.luonnos .topbar > .sets { grid-area: 1 / 1; justify-self: start; margin: 0; } html.luonnos .topbar > .hk { grid-area: 1 / 2; justify-self: end; } }
-@media (min-width: 861px) { html.luonnos.maisema .hero.wvon { --nosto: 28px; } }   /* luonnos: aikavalitsin lähemmäs vaiheiden nimiä */
+@media (min-width: 861px) { html.luonnos.maisema .hero.wvon { --nosto: 28px; } }
+/* luonnos: aalto historiana; aikavalitsimen liukusäädin aallossa (veto, nuolinäppäimet), nuolet ja kuukausi jäävät */
+html.luonnos .wv.whist { cursor: ew-resize; touch-action: pan-y; outline: none; overflow: visible; } html.luonnos .wv.whist:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 8px; }
+html.luonnos .wv.whist .hln { stroke-width: 2.4px; vector-effect: non-scaling-stroke; stroke-linejoin: round; } html.luonnos .wv.whist .hfut { stroke-opacity: .32; }
+html.luonnos .wv.whist .hyr { fill: currentColor; fill-opacity: .7; text-anchor: middle; font-weight: 500; } html.luonnos .wv.whist .hseg { opacity: .85; }
+html.luonnos .hero .tb-hero .pertrk { display: none; } html.luonnos .wv.whist { -webkit-user-select: none; user-select: none; } html.luonnos .wv.whist text { pointer-events: none; }
+html.luonnos .hero > .tb-hero { width: auto; justify-content: center; } html.luonnos .hero .timebar.tb-hero output { position: static; height: auto; margin-left: 4px; }
+html:root:root.luonnos.maisema .hero.wvon .wvb { flex-wrap: wrap; height: auto; row-gap: 6px; padding-top: 5px; padding-bottom: 5px; align-content: flex-start; }
+html.luonnos .wvb .wvsq { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; min-height: 8px; }
+html.luonnos .wvb .wvsq i { width: 8px; height: 8px; border-radius: 2px; background: var(--qc); box-shadow: 0 0 0 .8px rgba(255,255,255,.85); transition: transform .1s; }
+html.luonnos .wvb .wvsq i:hover, html.luonnos .wvb .wvsq i.hl { transform: scale(1.35); } html.luonnos .wvb .wvsq i.st { opacity: .5; } html.luonnos .wvb .wvsq i.dim { opacity: .2; }
+html.luonnos .wvb .wvsq i.new { box-shadow: 0 0 0 1.5px #fff; }
+@media (max-width: 699px) { html.luonnos .wvb .wvsq { gap: 2px; flex-basis: auto; order: 3; max-width: 100%; } html.luonnos .wvb .wvsq i { width: 6px; height: 6px; } }   /* luonnos: aikavalitsin lähemmäs vaiheiden nimiä */
 /* meri: meri mäkien tilalla. Vesi heijastaa taivaan (horisontin sävy ylhäällä, yläosan sävy alempana), aurinko piirtää veteen valojuovan, joka siirtyy auringon mukana */
 html.meri.maisema .wvsky > .maa { display: none; }
 html.meri.maisema .wvsky > .vesi { position: absolute; left: 0; right: 0; top: calc(var(--wvH, 300px) + var(--maaD, 0px)); bottom: 0; z-index: 3; pointer-events: none;
@@ -1602,6 +1614,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
   const wvSettle = () => { wvAnim = false; if (heavyQ && !scrubbing) heavyRun(); };
   const KOKEILU = new URLSearchParams(location.search).has("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset; ei kokeiluja nyt
   if (KOKEILU) document.documentElement.classList.add("luonnos");
+  const HIST = KOKEILU;   // luonnos: aalto historiana (vaiheen korkeus ajan funktiona), aikavalitsin aallossa
   const MERI = KOKEILU && new URLSearchParams(location.search).has("meri");   // ?luonnos&meri (html.meri): valokuvamainen meritausta; ilman sitä luonnoksessa nykyinen maisema
   if (MERI) document.documentElement.classList.add("meri", "taso");   // merenpinta trenditason korkeudella
   const MAISEMA = !new URLSearchParams(location.search).has("vanha");   // etusivun maisema (html.maisema), käyttöön 2.12.2026; ?vanha näyttää edellisen etusivun (aalto ilman maisemaa)
@@ -1928,7 +1941,9 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
         if (b !== cur) { d[b] += `M${f(pts[i][0] + dx)} ${f(pts[i][1])}`; cur = b; } d[b] += `L${f(pts[i + 1][0] + dx)} ${f(pts[i + 1][1])}`; } }
     return d; }
   function wvSunAt(u, s) { const r = wvR(s), [x, y] = wvAt(u, 16 / WV.k + r); return { x, y, r, u }; }   // irti käyrästä 16 px
+  const wvSunDefs = () => document.documentElement.classList.contains("maisema") ? `<radialGradient id="wvSunG"><stop offset="0" style="stop-color:var(--sunC, color-mix(in srgb, var(--sun) 62%, #fff3bf))"/><stop offset=".6" style="stop-color:var(--sun)"/><stop offset="1" style="stop-color:var(--sunE, color-mix(in srgb, var(--sun) 78%, #d2451a))"/></radialGradient><radialGradient id="wvHaloG"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset=".75" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>${MERI ? `<radialGradient id="wvGlowL"><stop offset="0" style="stop-color:color-mix(in srgb, var(--sun) 40%, #fff)"/><stop offset=".17" style="stop-color:color-mix(in srgb, var(--sun) 50%, #fff)" stop-opacity=".85"/><stop offset=".24" style="stop-color:color-mix(in srgb, var(--sun) 70%, #fff)" stop-opacity=".55"/><stop offset=".34" style="stop-color:color-mix(in srgb, var(--sun) 60%, #fff)" stop-opacity=".36"/><stop offset=".5" style="stop-color:color-mix(in srgb, var(--sun) 30%, #fff)" stop-opacity=".2"/><stop offset=".75" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="wvCoreL"><stop offset=".86" stop-color="#fffaf0"/><stop offset="1" stop-color="#fffaf0" stop-opacity=".35"/></radialGradient>` : ""}` : "";
   function waveBlock(o) {
+    if (HIST) return histBlock(o);
     const { w, h, mid } = WV, A = wvArcLen(), sq = WV.sq, gap = (WV.w < 600 ? 3.5 : 5.5) / WV.k, st = sq + gap, cq = o.cq;
     let d = ""; for (let i = 0; i <= 240; i++) { const u = -.02 + 1.04 * i / 240; d += (i ? "L" : "M") + wvX(u).toFixed(1) + " " + wvY(u).toFixed(1); }
     const pv = o.prev, f0 = wvSunAt(o.sunF.u, o.sunF.s), plan = o.plan = { sq: [], tr: [] };
@@ -1950,13 +1965,69 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
       g += `${lv ? `<linearGradient id="wvTg" gradientUnits="userSpaceOnUse" x1="0" x2="${w}" y1="0" y2="0"><stop offset="0" stop-color="${c0}" stop-opacity="0"/><stop offset=".06" stop-color="${c0}"/><stop offset=".94" stop-color="${c0}"/><stop offset="1" stop-color="${c0}" stop-opacity="0"/></linearGradient>` : ""}<g class="wvtl">${h}</g>`; }   // luonnos: jälki rajataan kaaren mukaan (reunan yli menevä osa näkyy vain toisella laidalla); liukuväri viivassa, ei maskia: maski rasteroitiin uudelleen joka ruudulla
     o.trail.forEach((tt, j, T) => { const t = { u: tt.u, s: tt.s }, f = src && src[j + src.length - T.length] || t, p = wvTrQ(f, o.sunF.s); plan.tr.push({ f, t });
       g += `<circle class="wvt" data-tip="Kokonaisindikaattori ${tt.per}" data-sub="${Q[tt.q].short}" data-qc="${qcol(tt.q)}" style="--k:${k + j};opacity:${(.2 + .55 * (j + 1) / T.length).toFixed(2)}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}"/>`; });
-    g += `<g class="wvsun sp-${cq}" data-tip="Kokonaisindikaattori ${escH(o.sun.per)}" data-sub="${escH(o.sun.sub)}" data-qc="${qcol(cq)}" transform="translate(${f0.x.toFixed(1)} ${f0.y.toFixed(1)})">${document.documentElement.classList.contains("maisema") ? `<radialGradient id="wvSunG"><stop offset="0" style="stop-color:var(--sunC, color-mix(in srgb, var(--sun) 62%, #fff3bf))"/><stop offset=".6" style="stop-color:var(--sun)"/><stop offset="1" style="stop-color:var(--sunE, color-mix(in srgb, var(--sun) 78%, #d2451a))"/></radialGradient><radialGradient id="wvHaloG"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset=".75" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>${MERI ? `<radialGradient id="wvGlowL"><stop offset="0" style="stop-color:color-mix(in srgb, var(--sun) 40%, #fff)"/><stop offset=".17" style="stop-color:color-mix(in srgb, var(--sun) 50%, #fff)" stop-opacity=".85"/><stop offset=".24" style="stop-color:color-mix(in srgb, var(--sun) 70%, #fff)" stop-opacity=".55"/><stop offset=".34" style="stop-color:color-mix(in srgb, var(--sun) 60%, #fff)" stop-opacity=".36"/><stop offset=".5" style="stop-color:color-mix(in srgb, var(--sun) 30%, #fff)" stop-opacity=".2"/><stop offset=".75" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="wvCoreL"><stop offset=".86" stop-color="#fffaf0"/><stop offset="1" stop-color="#fffaf0" stop-opacity=".35"/></radialGradient>` : ""}` : ""}<circle class="wvh" r="${(f0.r * 1.9).toFixed(1)}"/><circle class="wvd" r="${f0.r.toFixed(1)}" stroke-width="${f0.r < 8 ? 2 : 3}"/></g></g>`;
+    g += `<g class="wvsun sp-${cq}" data-tip="Kokonaisindikaattori ${escH(o.sun.per)}" data-sub="${escH(o.sun.sub)}" data-qc="${qcol(cq)}" transform="translate(${f0.x.toFixed(1)} ${f0.y.toFixed(1)})">${wvSunDefs()}<circle class="wvh" r="${(f0.r * 1.9).toFixed(1)}"/><circle class="wvd" r="${f0.r.toFixed(1)}" stroke-width="${f0.r < 8 ? 2 : 3}"/></g></g>`;
     const lbl = `Suhdanneaalto ${o.sun.per}: kokonaisindikaattori vaiheessa ${Q[cq].short.toLowerCase()}, etäisyys trendistä ${o.sun.s.toFixed(2).replace(".", ",")}. Indikaattoreita vaiheittain: ${QORDER.map(q => Q[q].short.toLowerCase() + " " + o.counts[q]).join(", ")}.`;
     const fq = o.sunF.q && o.sunF.q !== cq ? o.sunF.q : null, nt = o.trail.length, per = set.freq === "M" ? "kuukautta" : "neljännestä";
     return `<div class="wvw" style="margin-top:${wvMt}px"><svg class="wv${o.anim ? " anim" : ""}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${escH(lbl)}">${g}</svg></div>`
       + `<div class="wvlr"><div class="wvl">${["rec", "up", "turn", "down"].map(q => `<button type="button" class="wvb${q === cq ? " cur" : ""}${o.qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)}" aria-pressed="${o.qf === q}" aria-label="${Q[q].name}: ${o.counts[q]}. Klikkaa suodattaaksesi.">${Q[q].short} <b>${o.counts[q]}</b></button>`).join("")}</div><button type="button" class="phleg" aria-expanded="${phLeg}" aria-controls="phLegB" aria-label="Selitteet" title="Selitteet"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button></div>`
       + `<div class="phn"><span class="phlb${phLeg ? "" : " off"}" id="phLegB"><span><i class="wl-sun"></i>kokonaisindikaattori</span>${nt ? `<span><i class="wl-tr"></i>${nt} edellistä ${per}</span>` : ""}<span><i class="wl-hz"></i>trenditaso</span><span><i class="wl-new"></i>vaihe muuttunut edellisestä ${set.freq === "M" ? "kuukaudesta" : "neljänneksestä"}</span><span><i class="st"></i>ei julkaistu</span></span></div>`;
   }
+  /* luonnos: aalto historiana. x = aika, korkeus = vaihe (taso / etäisyys trendistä, -1..1): jokainen sykli nousee täyteen korkeuteen ja syklien rytmi näkyy.
+     Tasoitus 5 kk kolmiopainoin; painona etäisyys trendistä, joten trendin lähellä vaihteleva kulma ei sahaa. Aurinko on valitun kuukauden kohdalla; aallon veto ja nuolinäppäimet ohjaavat aikaa. */
+  const HC = { key: "", d: null };
+  function histData() {
+    const C = comp(), key = set.id + "|" + WV.w + "|" + WV.amp + "|" + WV.mid + "|" + WV.k; if (HC.key === key) return HC.d;
+    const ok = k => C.level[k] != null && C.change[k] != null, P = set.periods; let k0 = 0; while (k0 < P.length - 1 && !ok(k0)) k0++; let k1 = P.length - 1; while (k1 > k0 && !ok(k1)) k1--;
+    const Wt = [1, 2, 3, 2, 1], ys = [];
+    for (let k = k0; k <= k1; k++) { let a = 0, b = 0; for (let j = -2; j <= 2; j++) { const i = k + j; if (i < k0 || i > k1 || !ok(i)) continue; a += Wt[j + 2] * C.level[i]; b += Wt[j + 2] * Math.hypot(C.level[i], C.change[i]); } ys.push(b > 0 ? a / b : 0); }
+    const m0 = 8 / WV.k, m1 = 30 / WV.k, X = k => m0 + (k - k0) / Math.max(1, k1 - k0) * (WV.w - m0 - m1), Y = k => WV.mid - WV.amp * ys[k - k0];
+    let d = ""; for (let k = k0; k <= k1; k++) d += (k > k0 ? "L" : "M") + X(k).toFixed(1) + " " + Y(k).toFixed(1);
+    const seg = []; for (let k = k0; k <= k1;) { if (!ok(k)) { k++; continue; } const q = quad(C.level[k], C.change[k]); let e = k; while (e < k1 && ok(e + 1) && quad(C.level[e + 1], C.change[e + 1]) === q) e++; seg.push([k, e, q]); k = e + 1; }
+    return HC.key = key, HC.d = { k0, k1, X, Y, d, seg, ok };
+  }
+  const histPos = (kf, r) => { const H = histData(), a = Math.max(H.k0, Math.min(H.k1, Math.floor(kf))), b = Math.min(H.k1, a + 1), t = Math.max(0, Math.min(1, kf - a));
+    return { x: H.X(a) + (H.X(b) - H.X(a)) * t, y: H.Y(a) + (H.Y(b) - H.Y(a)) * t - r - 6 / WV.k, r }; };   // aurinko käyrän yläpuolella
+  const histK = () => { const H = histData(), cp = at(comp(), idx); return Math.max(H.k0, Math.min(H.k1, cp ? cp.i : H.k1)); };
+  function histBlock(o) {
+    const H = histData(), { w, h } = WV, sk = 1 / WV.k, cq = o.cq, kc = histK(), P = set.periods, yb = WV.mid + WV.amp + 12 * sk, r = wvR(o.sun.s), p = histPos(kc, r);
+    let g = `<defs><clipPath id="hcP"><rect class="hcp" x="-40" y="-80" width="${(p.x + 40).toFixed(1)}" height="${h + 160}"/></clipPath><clipPath id="hcF"><rect class="hcf" x="${p.x.toFixed(1)}" y="-80" width="${w + 40}" height="${h + 160}"/></clipPath></defs>`;
+    H.seg.forEach(([a, e, q]) => g += `<rect class="hseg" x="${H.X(a).toFixed(1)}" y="${yb.toFixed(1)}" width="${Math.max(sk, H.X(Math.min(e + 1, H.k1)) - H.X(a)).toFixed(1)}" height="${(3 * sk).toFixed(2)}" fill="${qcol(q)}"/>`);
+    const st = w * WV.k < 640 ? 4 : 2;
+    for (let k = H.k0; k <= H.k1; k++) if (/-01$|Q1$/.test(P[k]) && +P[k].slice(0, 4) % st === 0) g += `<text class="hyr" x="${H.X(k).toFixed(1)}" y="${(yb + 16 * sk).toFixed(1)}" font-size="${(10.5 * sk).toFixed(1)}">${P[k].slice(0, 4)}</text>`;
+    g += `<path class="wvc hi hln" d="${H.d}" clip-path="url(#hcP)"/><path class="wvc hln hfut" d="${H.d}" clip-path="url(#hcF)"/>`;
+    g += `<g class="wvsun sp-${cq}" data-tip="Kokonaisindikaattori ${escH(o.sun.per)}" data-sub="${escH(o.sun.sub)}" data-qc="${qcol(cq)}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">${wvSunDefs()}<circle class="wvh" r="${(r * 1.9).toFixed(1)}"/><circle class="wvd" r="${r.toFixed(1)}" stroke-width="${r < 8 ? 2 : 3}"/></g>`;
+    const lbl = `Suhdannevaihe ajassa ${fmtP(P[H.k0])}–${fmtP(P[H.k1])}. Valittuna ${o.sun.per}: ${Q[cq].short.toLowerCase()}. Vedä tai käytä nuolinäppäimiä ajan vaihtamiseen.`;
+    return `<div class="wvw" style="margin-top:${wvMt}px"><svg class="wv whist" viewBox="0 0 ${w} ${h}" role="slider" tabindex="0" aria-label="${escH(lbl)}" aria-valuemin="${H.k0}" aria-valuemax="${H.k1}" aria-valuenow="${kc}" aria-valuetext="${escH(o.sun.per + ": " + Q[cq].short)}">${g}</svg></div>`
+      + `<div class="wvlr"><div class="wvl">${["rec", "up", "turn", "down"].map(q => `<button type="button" class="wvb${q === cq ? " cur" : ""}${o.qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)}" aria-pressed="${o.qf === q}" aria-label="${Q[q].name}: ${o.counts[q]}. Klikkaa suodattaaksesi.">${Q[q].short} <b>${o.counts[q]}</b><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sub)}" data-qc="${qcol(q)}" class="${x.cls.trim()}"></i>`).join("")}</span></button>`).join("")}</div></div>`;
+  }
+  let hRun = null, hFocus = false;
+  function histPlay(o) {                                              // aurinko liukuu käyrää pitkin edellisestä kuukaudesta valittuun (toistossa ja vedossa jahtaa tavoitetta)
+    wvSky(o.cq); wvAnim = false; wvFol = null; cancelAnimationFrame(wvRaf);
+    const kt = histK(), rt = wvR(o.sun.s), C = comp();
+    if (!hRun || hRun.set !== set || hRun.w !== WV.w) hRun = { set, w: WV.w, kf: motion() ? Math.max(histData().k0, kt - 8) : kt, r: rt, raf: 0 };
+    Object.assign(hRun, { kt, rt });
+    const draw = () => { const svg = $("summary").querySelector("svg.whist"); if (!svg) return false; const p = histPos(hRun.kf, hRun.r), sg = svg.querySelector(".wvsun");
+      sg.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); const [h1, d1] = sg.querySelectorAll("circle"); h1.setAttribute("r", (p.r * 1.9).toFixed(1)); d1.setAttribute("r", p.r.toFixed(1));
+      svg.querySelector(".hcp").setAttribute("width", (p.x + 40).toFixed(1)); svg.querySelector(".hcf").setAttribute("x", p.x.toFixed(1));
+      const k = Math.round(hRun.kf); wvGlow({ x: p.x, y: p.y, u: wvU(C.level[k], C.change[k]) }); return true; };
+    cancelAnimationFrame(hRun.raf); let last = performance.now();
+    const step = now => { const dt = Math.min(64, now - last); last = now; const a = 1 - Math.exp(-dt / (playT || scrubbing ? 90 : 200));
+      hRun.kf += (hRun.kt - hRun.kf) * a; hRun.r += (hRun.rt - hRun.r) * a; if (Math.abs(hRun.kt - hRun.kf) < .01) { hRun.kf = hRun.kt; hRun.r = hRun.rt; }
+      if (draw() && (hRun.kf !== hRun.kt || playT || scrubbing)) hRun.raf = requestAnimationFrame(step); };
+    if (!motion()) { hRun.kf = kt; hRun.r = rt; }
+    draw(); if (hRun.kf !== hRun.kt) hRun.raf = requestAnimationFrame(step);
+    if (hFocus) { hFocus = false; const svg = $("summary").querySelector("svg.whist"); if (svg) svg.focus({ preventScroll: true }); }
+  }
+  if (HIST) { const sm = $("summary"); let drag = false;                // veto aallossa: kuukausi osoittimen kohdalta (sama käsittely kuin aikavalitsimella)
+    const toK = e => { const svg = sm.querySelector("svg.whist"); if (!svg) return null; const H = histData(), b = svg.getBoundingClientRect(), u = (e.clientX - b.left) / b.width * WV.w;
+      return Math.max(H.k0, Math.min(H.k1, Math.round(H.k0 + (u - H.X(H.k0)) / (H.X(H.k1) - H.X(H.k0)) * (H.k1 - H.k0)))); };
+    const go = k => { const per = $("per"); if (k == null || +per.value === k) return; per.value = k; per.dispatchEvent(new Event("input")); };
+    sm.addEventListener("pointerdown", e => { if (e.button || !e.target.closest("svg.whist")) return; drag = true; try { sm.setPointerCapture(e.pointerId); } catch (x) {} go(toK(e)); });
+    sm.addEventListener("pointermove", e => { if (drag) go(toK(e)); });
+    for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) sm.addEventListener(t, () => { drag = false; });
+    sm.addEventListener("keydown", e => { if (!e.target.closest("svg.whist")) return; const H = histData();
+      const k = { ArrowLeft: idx - 1, ArrowDown: idx - 1, ArrowRight: idx + 1, ArrowUp: idx + 1, PageDown: idx - 12, PageUp: idx + 12, Home: H.k0, End: H.k1 }[e.key];
+      if (k == null) return; e.preventDefault(); stopPlay(); hFocus = true; const n = Math.max(minIdx(), Math.min(H.k1, k)); if (n !== idx) { idx = n; update(); } else hFocus = false; }); }
   function wvLayout(depth = 0) {                                       // taivas koko yläosan taustaksi; horisontti julkaisulistan alapuolelle
     const hero = document.querySelector(".hero"), sm = $("summary"), svg = sm && sm.querySelector("svg.wv"); if (!hero) return;
     hero.classList.toggle("wvon", !!svg); document.body.classList.toggle("bwv", !!svg); if (!svg) return;   // body-luokat :has()-valitsimien sijaan (ne pakottivat koko sivun tyylilaskennan joka DOM-muutoksella)
@@ -2123,7 +2194,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
     { const sm = $("summary"); if (scrubbing && WV_ON && sm.querySelector("svg.wv")) { const t = document.createElement("template"); t.innerHTML = smH; morphKids(sm, t.content); } else sm.innerHTML = smH; }   // vedon aikana vain muuttuneet osat: käyrä, maskit ja liukuvärit säilyvät (koko aallon uudelleenluonti joka ruudulla nyki puhelimissa)
     { const sqA = motion() && !playT && (!panLast || panLast.set !== set || panLast.idx !== idx); panLast = { set, idx };   // neliöt syttyvät porrastetusti, kun kuukausi vaihtuu (ei suodatuksessa eikä toistossa)
       const x = $("summary").querySelector(".phx"); if (sqA && x) { x.querySelectorAll(".sq i").forEach((e, k) => e.style.setProperty("--k", k)); x.classList.add("anim"); } }
-    wvLayout(); if (!WV_ON) { wvSky(null); wvAnim = false; } if (WV_ON) { wvPlay(wvd); $("summary").querySelectorAll(".wvq").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; });
+    wvLayout(); if (!WV_ON) { wvSky(null); wvAnim = false; } if (WV_ON) { if (HIST) histPlay(wvd); else wvPlay(wvd); $("summary").querySelectorAll(".wvsq i").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; }); $("summary").querySelectorAll(".wvq").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; });
       $("summary").querySelectorAll(".wvq").forEach(r => r.onclick = () => { const id = r.dataset.id;
         if (sel === id && picked.size === 1) { clearPicks(); return; } qf = null; picked.clear(); sel = null; pick(id); }); }
     { const lb = $("summary").querySelector(".phleg");                 // selitteet nuolen takana; tila sailyy kuukautta vaihdettaessa
@@ -2284,6 +2355,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
     document.querySelectorAll("svg.logo").forEach(sv => sv.querySelectorAll(".ls, .lsg").forEach(c => { c.setAttribute("cx", sx.toFixed(1)); c.setAttribute("cy", sy.toFixed(1)); c.setAttribute("fill", col); }));
   }
   function hlWave(ids) {                                               // luonnos: aallon neliöt mukaan kytkentään
+    if (HIST && $("summary")) { $("summary").querySelectorAll(".wvsq i.hl").forEach(r => r.classList.remove("hl")); ids.forEach(id => { const r = $("summary").querySelector(`.wvsq i[data-id="${CSS.escape(id)}"]`); if (r) r.classList.add("hl"); }); }
     const svg = $("summary") && $("summary").querySelector("svg.wv"); if (!svg) return;
     svg.querySelectorAll(".wvq.hl").forEach(r => r.classList.remove("hl"));
     ids.forEach(id => { const r = svg.querySelector(`.wvq[data-id="${CSS.escape(id)}"]`); if (r) r.classList.add("hl"); });
