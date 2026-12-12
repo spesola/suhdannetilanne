@@ -1408,11 +1408,11 @@ html:root.tausta.maisema .hero.wvon .phx.wvx > .phb :is(b, em) { text-shadow: 0 
 html.tausta .wv.whist .wvsun .wvd { fill: #fff; stroke: color-mix(in oklab, var(--sun) 70%, #000 10%); stroke-width: 2px; vector-effect: non-scaling-stroke; }   /* aallossa pieni merkki */ html.luonnos .hstep { position: absolute; transform: translate(-100%, -50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .7; display: grid; place-items: center; cursor: pointer; } html.luonnos .hstep.r { transform: translate(0, -50%); }
 html.luonnos .hstep:hover { opacity: 1; } html.luonnos .hstep:disabled { opacity: .2; cursor: default; } html.luonnos .hstep:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 html:root:root.luonnos.maisema .hero.wvon .wvb { flex-wrap: wrap; height: auto; row-gap: 6px; padding-top: 5px; padding-bottom: 5px; align-content: flex-start; }
-html.luonnos .wvb .wvsq { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; min-height: 10px; padding-top: 2px; }
+html.luonnos .wvb .wvsq { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px; min-height: 26px; padding-top: 2px; }   /* tila kahdelle riville: rivityksen muutos ei siirrä kuviota */
 html.luonnos .wvb .wvsq i { width: 10px; height: 10px; border-radius: 2.5px; background: color-mix(in oklch, var(--qc), #000 14%); box-shadow: 0 0 0 1px rgba(255,255,255,.9), 0 1px 3px rgba(20,16,40,.35); transition: transform .12s; }
 html.luonnos .wvb .wvsq i:hover, html.luonnos .wvb .wvsq i.hl { transform: scale(1.35); } html.luonnos .wvb .wvsq i.st { opacity: .5; } html.luonnos .wvb .wvsq i.dim { opacity: .2; }
 html.luonnos .wvb .wvsq i.new { box-shadow: 0 0 0 1.5px #fff; }
-@media (max-width: 699px) { html.luonnos .wvb .wvsq { gap: 2px; flex-basis: auto; order: 3; max-width: 100%; } html.luonnos .wvb .wvsq i { width: 7px; height: 7px; border-radius: 2px; } }   /* luonnos: aikavalitsin lähemmäs vaiheiden nimiä */
+@media (max-width: 699px) { html.luonnos .wvb .wvsq { gap: 2px; flex-basis: auto; order: 3; max-width: 100%; min-height: 27px; } html.luonnos .wvb .wvsq i { width: 7px; height: 7px; border-radius: 2px; } }   /* luonnos: aikavalitsin lähemmäs vaiheiden nimiä */
 /* meri: meri mäkien tilalla. Vesi heijastaa taivaan (horisontin sävy ylhäällä, yläosan sävy alempana), aurinko piirtää veteen valojuovan, joka siirtyy auringon mukana */
 html.meri.maisema .wvsky > .maa { display: none; }
 html.meri.maisema .wvsky > .vesi { position: absolute; left: 0; right: 0; top: calc(var(--wvH, 300px) + var(--maaD, 0px)); bottom: 0; z-index: 3; pointer-events: none;
