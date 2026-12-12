@@ -1409,11 +1409,7 @@ html.luonnos .hero.hyo .wvb .wvsq i { background: color-mix(in oklch, var(--qc),
 html.tausta .wv.whist .wvsun .wvd { fill: #fff; stroke: color-mix(in oklab, var(--sun) 70%, #000 10%); stroke-width: 2px; vector-effect: non-scaling-stroke; }   /* aallossa pieni merkki */ html.luonnos .hstep { position: absolute; transform: translate(-100%, -50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .7; display: grid; place-items: center; cursor: pointer; } html.luonnos .hstep.r { transform: translate(0, -50%); }
 html.luonnos .hstep:hover { opacity: 1; } html.luonnos .hstep:disabled { opacity: .2; cursor: default; } html.luonnos .hstep:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 html:root:root.luonnos.maisema .hero.wvon .wvb { flex-wrap: wrap; height: auto; row-gap: 6px; padding-top: 5px; padding-bottom: 5px; align-content: flex-start; }
-/* luonnos: seuraava julkaisu, valopylväs ja usvavyö */
-html.luonnos .hero.wvon .phx .phs { width: 100%; margin: 0; font-size: .82rem; line-height: 1.35; color: rgba(255,255,255,.95); text-shadow: 0 1px 2px rgba(40,18,30,.4), 0 0 14px rgba(40,18,30,.38); }
-@media (min-width: 861px) { html.luonnos .hero.wvon .phx .phs { white-space: nowrap; } }   /* leveällä yhdelle riville: otsikkosarake on kapea, tilaa riittää julkaisulistaan asti */
-html.luonnos .hero.wvon .phx .phs a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: rgba(255,255,255,.45); }
-html.luonnos .hero.wvon .phx .phs a:hover { text-decoration-color: currentColor; }
+/* luonnos: valopylväs ja usvavyö */
 html.luonnos .wv.whist .hbm { pointer-events: none; opacity: .5; } html.luonnos .wv.whist .hbm.w { opacity: .14; }
 html.luonnos .hero.wvon:not(.htumma) .wv.whist .hbm { opacity: .75; } html.luonnos .hero.wvon:not(.htumma) .wv.whist .hbm.w { opacity: .22; }
 html.luonnos.maisema .wvsky > .usva { position: absolute; left: -4%; right: -4%; top: calc(var(--gH, 300px) - 44px); height: 96px; z-index: 5; pointer-events: none; filter: blur(5px); --uc: color-mix(in oklab, var(--k3) 55%, var(--s1));
@@ -2023,12 +2019,6 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
   const histK = () => { const H = histData(), cp = at(comp(), idx); return Math.max(H.k0, Math.min(H.k1, cp ? cp.i : H.k1)); };
   const hPL = x => `clamp(56px, ${(x / WV.w * 100).toFixed(2)}%, calc(100% - 56px))`;   // kahva merkin alla, reunoilla näkyvissä
   const hR = s => TAUSTA ? 6.5 / WV.k : wvR(s);
-  function nextRel() {                                               // luonnos: seuraava julkaisu kalenterista otsikon alle (saman päivän julkaisut yhdessä)
-    const now = Date.now() - 6 * 36e5, up = (D.meta.upcoming || []).filter(r => new Date(r.date).getTime() >= now); if (!up.length) return "";
-    const d0 = new Date(up[0].date), day = up.filter(r => new Date(r.date).toDateString() === d0.toDateString());
-    const nm = r => { const m = r.title.match(/^(.*?)\s\d{4},/); return (m ? m[1] : r.title).replace(/\s*\(.*$/, ""); }, ns = [...new Set(day.map(nm))];
-    const wd = d0.toLocaleDateString("fi-FI", { weekday: "short" }), t = ns.length > 2 ? `${ns[0]} ja ${ns.length - 1} muuta` : ns.join(" ja ");
-    return `<span class="phs">Seuraava julkaisu ${wd} ${d0.getDate()}.${d0.getMonth() + 1}.: <a href="${escH(day[0].url)}" target="_blank" rel="noopener">${escH(t)}</a></span>`; }
   const hSky = u => { const g = wvGeo; if (!g || g.hT == null) return { x: wvX(u), y: wvY(u) };   // taustavalon kaari koko taivaan levyisenä, ei laskeudu aallon päälle (aallon koordinaatteina)
     const hz = g.y + (WV.mid - WV.amp) * g.k - (g.vw < 700 ? 10 : 20), top = g.hT + (g.vw < 700 ? 10 : 30), R = Math.max(40, hz - top), xs = g.vw * (.1 + .8 * u), ys = top + R * (.5 + .5 * Math.cos(TAU * u));   // kaari aallon yläpuolella: alin kohta käyrän huippujen tasolla
     return { x: (xs - g.x) / g.k, y: (ys - g.y) / g.k }; };
@@ -2253,7 +2243,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
     const cp = at(comp(), idx); let cq = null, hdr = "";            // ylaosa: kokonaisindikaattorin vaihe otsikkona, vaiheiden jakauma lokeropalkkeina
     if (cp) { cq = quad(cp.l, cp.c); const C = comp(); let k = cp.i;
       while (k > 0 && C.level[k - 1] != null && C.change[k - 1] != null && quad(C.level[k - 1], C.change[k - 1]) === cq) k--;
-      hdr = `<p class="phl">Suhdannevaihe</p><p class="phb" style="--qc:${qcol(cq)}"><b>${Q[cq].short}</b><em>${fmtP(set.periods[k])} alkaen</em>${KOKEILU ? nextRel() : ""}</p>`; }
+      hdr = `<p class="phl">Suhdannevaihe</p><p class="phb" style="--qc:${qcol(cq)}"><b>${Q[cq].short}</b><em>${fmtP(set.periods[k])} alkaen</em></p>`; }
     $("hlead").innerHTML = "";
 
     const WV_ON = LUONNOS && cp; if (WV_ON) { document.querySelector(".hero").classList.add("wvon"); document.body.classList.add("bwv");
