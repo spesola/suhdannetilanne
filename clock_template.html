@@ -2014,8 +2014,8 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
   const histK = () => { const H = histData(), cp = at(comp(), idx); return Math.max(H.k0, Math.min(H.k1, cp ? cp.i : H.k1)); };
   const hPL = x => `clamp(56px, ${(x / WV.w * 100).toFixed(2)}%, calc(100% - 56px))`;   // kahva merkin alla, reunoilla näkyvissä
   const hR = s => TAUSTA ? 6.5 / WV.k : wvR(s);
-  const hSky = u => { const g = wvGeo; if (!g || g.hT == null) return { x: wvX(u), y: wvY(u) };   // taustavalon kaari koko taivaan levyisenä aallon yläpuolella (aallon koordinaatteina)
-    const hz = g.y + WV.mid * g.k, top = g.hT + (g.vw < 700 ? 10 : 30), R = hz - top, xs = g.vw * (.1 + .8 * u), ys = top + R * (.5 + .44 * Math.cos(TAU * u));
+  const hSky = u => { const g = wvGeo; if (!g || g.hT == null) return { x: wvX(u), y: wvY(u) };   // taustavalon kaari koko taivaan levyisenä, ei laskeudu aallon päälle (aallon koordinaatteina)
+    const hz = g.y + (WV.mid - WV.amp) * g.k - (g.vw < 700 ? 10 : 20), top = g.hT + (g.vw < 700 ? 10 : 30), R = Math.max(40, hz - top), xs = g.vw * (.1 + .8 * u), ys = top + R * (.5 + .5 * Math.cos(TAU * u));   // kaari aallon yläpuolella: alin kohta käyrän huippujen tasolla
     return { x: (xs - g.x) / g.k, y: (ys - g.y) / g.k }; };
   let hIn = null;                                                     // avausanimaatio: aloitusaika, false kun ohi
   const hIntro = () => { if (hIn === false) return null; if (hIn == null) { if (!motion()) { hIn = false; return null; } hIn = performance.now(); }
@@ -2028,7 +2028,7 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
     g += `<g${ip == null ? "" : ` clip-path="url(#hcI)"`}>`;
     const st = w * WV.k < 640 ? 4 : 2, tm = w * WV.k < 640 ? 6 : 3; let tk = "";   // viivain, vuosiluvut viivaimella
     const yl = []; for (let k = H.k0; k <= H.k1; k++) if (/-01$|Q1$/.test(P[k]) && +P[k].slice(0, 4) % st === 0) { yl.push(H.X(k)); tk += `<text class="hyr" x="${H.X(k).toFixed(1)}" y="${(yb + 3.6 * sk).toFixed(1)}" font-size="${(10.5 * sk).toFixed(1)}">${P[k].slice(0, 4)}</text>`; }
-    for (let k = H.k0; k <= H.k1; k++) { const m = +P[k].slice(5, 7) || 1; if ((m - 1) % tm || !H.ok(k) || yl.some(x => Math.abs(x - H.X(k)) < 24 * sk)) continue; const yr = m === 1, hh = (yr ? 5 : 3) * sk;
+    for (let k = H.k0; k <= H.k1; k++) { const m = +P[k].slice(5, 7) || 1; if ((m - 1) % tm || !H.ok(k) || yl.some(x => Math.abs(x - H.X(k)) < 24 * sk)) continue; const yr = false, hh = 3 * sk;   // välivuosille ei omaa pidempää merkkiä
       tk += `<line class="htk${yr ? " y" : ""}" x1="${H.X(k).toFixed(1)}" x2="${H.X(k).toFixed(1)}" y1="${(yb - hh).toFixed(1)}" y2="${(yb + hh).toFixed(1)}"/>`; }
     g += `<g clip-path="url(#hcP)">${tk}</g><g class="htf" clip-path="url(#hcF)">${tk}</g>`;
     const fa = `${H.d}L${H.X(H.k1).toFixed(1)} ${WV.mid}L${H.X(H.k0).toFixed(1)} ${WV.mid}Z`;   // täyttö käyrän ja trenditason välissä: yläpuoli lämmin, alapuoli viileä
