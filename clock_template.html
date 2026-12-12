@@ -1409,16 +1409,13 @@ html.luonnos .hero.hyo .wvb .wvsq i { background: color-mix(in oklch, var(--qc),
 html.tausta .wv.whist .wvsun .wvd { fill: #fff; stroke: color-mix(in oklab, var(--sun) 70%, #000 10%); stroke-width: 2px; vector-effect: non-scaling-stroke; }   /* aallossa pieni merkki */ html.luonnos .hstep { position: absolute; transform: translate(-100%, -50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .7; display: grid; place-items: center; cursor: pointer; } html.luonnos .hstep.r { transform: translate(0, -50%); }
 html.luonnos .hstep:hover { opacity: 1; } html.luonnos .hstep:disabled { opacity: .2; cursor: default; } html.luonnos .hstep:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 html:root:root.luonnos.maisema .hero.wvon .wvb { flex-wrap: wrap; height: auto; row-gap: 6px; padding-top: 5px; padding-bottom: 5px; align-content: flex-start; }
-/* luonnos: seuraava julkaisu, valopylväs, maamerkit ja usvavyö */
+/* luonnos: seuraava julkaisu, valopylväs ja usvavyö */
 html.luonnos .hero.wvon .phx .phs { width: 100%; margin: 0; font-size: .82rem; line-height: 1.35; color: rgba(255,255,255,.95); text-shadow: 0 1px 2px rgba(40,18,30,.4), 0 0 14px rgba(40,18,30,.38); }
 @media (min-width: 861px) { html.luonnos .hero.wvon .phx .phs { white-space: nowrap; } }   /* leveällä yhdelle riville: otsikkosarake on kapea, tilaa riittää julkaisulistaan asti */
 html.luonnos .hero.wvon .phx .phs a { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; text-decoration-color: rgba(255,255,255,.45); }
 html.luonnos .hero.wvon .phx .phs a:hover { text-decoration-color: currentColor; }
 html.luonnos .wv.whist .hbm { pointer-events: none; opacity: .5; } html.luonnos .wv.whist .hbm.w { opacity: .14; }
 html.luonnos .hero.wvon:not(.htumma) .wv.whist .hbm { opacity: .75; } html.luonnos .hero.wvon:not(.htumma) .wv.whist .hbm.w { opacity: .22; }
-html.luonnos .wv.whist .hev line { stroke: currentColor; stroke-opacity: .35; stroke-width: 1px; stroke-dasharray: 1.5 3; vector-effect: non-scaling-stroke; }
-html.luonnos .wv.whist .hev circle { fill: currentColor; fill-opacity: .7; } html.luonnos .wv.whist .hev text { fill: currentColor; fill-opacity: .72; font-weight: 500; letter-spacing: .01em; }
-html.luonnos .wv.whist .hev { pointer-events: auto; }
 html.luonnos.maisema .wvsky > .usva { position: absolute; left: -4%; right: -4%; top: calc(var(--gH, 300px) - 44px); height: 96px; z-index: 5; pointer-events: none; filter: blur(5px); --uc: color-mix(in oklab, var(--k3) 55%, var(--s1));
   background: radial-gradient(30% 34% at 14% 56%, color-mix(in oklab, var(--uc) 75%, transparent), transparent 72%), radial-gradient(26% 30% at 40% 44%, color-mix(in oklab, var(--uc) 60%, transparent), transparent 72%), radial-gradient(32% 36% at 66% 58%, color-mix(in oklab, var(--uc) 75%, transparent), transparent 72%), radial-gradient(24% 30% at 92% 46%, color-mix(in oklab, var(--uc) 60%, transparent), transparent 72%), linear-gradient(transparent 18%, color-mix(in oklab, var(--uc) 80%, transparent) 46%, color-mix(in oklab, var(--uc) 45%, transparent) 62%, transparent 88%); }   /* usvavyö peittää taivaan ja maan rajan */
 html.luonnos .wvb .wvsq { flex-basis: 100%; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 4px; min-height: 26px; padding-top: 2px; }   /* tila kahdelle riville: rivityksen muutos ei siirrä kuviota */
@@ -2011,10 +2008,6 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
   /* luonnos: aalto historiana. x = aika, korkeus = vaihe (taso / etäisyys trendistä, -1..1): jokainen sykli nousee täyteen korkeuteen ja syklien rytmi näkyy.
      Tasoitus 5 kk kolmiopainoin; painona etäisyys trendistä, joten trendin lähellä vaihteleva kulma ei sahaa. Aurinko on valitun kuukauden kohdalla; aallon veto ja nuolinäppäimet ohjaavat aikaa. */
   const HC = { key: "", d: null };
-  const HEV = [                                                      // luonnos: aallon maamerkit (kuukausi, nimiö, tarkennus, nimiön suunta)
-    { p: "2011-08", t: "Eurokriisi", d: "Euroalueen velkakriisi kärjistyi elokuussa 2011", a: "middle" },
-    { p: "2020-03", t: "Koronapandemia", d: "Koronapandemia ja rajoitukset maaliskuussa 2020", a: "end" },
-    { p: "2022-02", t: "Ukrainan sota", d: "Venäjä hyökkäsi Ukrainaan 24.2.2022", a: "start" } ];
   function histData() {
     const C = comp(), key = set.id + "|" + WV.w + "|" + WV.amp + "|" + WV.mid + "|" + WV.k; if (HC.key === key) return HC.d;
     const ok = k => C.level[k] != null && C.change[k] != null, P = set.periods; let k0 = 0; while (k0 < P.length - 1 && !ok(k0)) k0++; let k1 = P.length - 1; while (k1 > k0 && !ok(k1)) k1--;
@@ -2059,9 +2052,6 @@ html:root.meri.maisema .wvsky > .wsg::after { background: radial-gradient(closes
     g += `<clipPath id="hcU"><rect x="-40" y="-80" width="${w + 80}" height="${WV.mid + 80}"/></clipPath><clipPath id="hcD"><rect x="-40" y="${WV.mid}" width="${w + 80}" height="${h}"/></clipPath>`;
     for (const [c, f] of [["hcP", ""], ["hcF", " hff"]]) g += `<g class="hfl${f}" clip-path="url(#${c})"><path class="hfu" d="${fa}" clip-path="url(#hcU)"/><path class="hfd" d="${fa}" clip-path="url(#hcD)"/></g>`;
     g += `<path class="wvc hi hln" d="${H.d}" clip-path="url(#hcP)"/><path class="wvc hln hfut" d="${H.d}" clip-path="url(#hcF)"/></g>`;
-    { const ev = HEV.map(e => ({ ...e, k: P.indexOf(e.p) })).filter(e => e.k >= H.k0 && e.k <= H.k1 && H.ok(e.k)), ty = WV.mid - WV.amp - 10 * sk;   // maamerkit: ohut katkoviiva käyrältä yläreunan nimiöön
-      for (const e of ev) { const x = H.X(e.k), y = H.Y(e.k), dx = e.a === "end" ? -3 * sk : e.a === "start" ? 3 * sk : 0;
-        g += `<g class="hev"><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${(ty + 3 * sk).toFixed(1)}" y2="${(y - 4 * sk).toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(2.6 * sk).toFixed(1)}"/><text x="${(x + dx).toFixed(1)}" y="${ty.toFixed(1)}" font-size="${(10.5 * sk).toFixed(1)}" text-anchor="${e.a}">${escH(e.t)}</text><title>${escH(e.d)}</title></g>`; } }
     g += `<g class="hcur" visibility="hidden"><line y1="${(WV.mid - WV.amp - 6 * sk).toFixed(1)}" y2="${(yb - 3 * sk).toFixed(1)}"/><text y="${(WV.mid - WV.amp - 12 * sk).toFixed(1)}" font-size="${(11 * sk).toFixed(1)}"></text></g>`;
     g += `<g class="wvsun sp-${cq}" data-tip="Kokonaisindikaattori ${escH(o.sun.per)}" data-sub="${escH(o.sun.sub)}" data-qc="${qcol(cq)}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">${wvSunDefs()}<linearGradient id="hbG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>${[10, 1.6].map(bw => `<rect class="hbm${bw > 2 ? " w" : ""}" x="${(-bw / 2 * sk).toFixed(2)}" y="${(-p.y).toFixed(1)}" width="${(bw * sk).toFixed(2)}" height="${p.y.toFixed(1)}" fill="url(#hbG)"/>`).join("")}<circle class="wvh" r="${(r * 1.9).toFixed(1)}"/><circle class="wvd" r="${r.toFixed(1)}" stroke-width="${r < 8 ? 2 : 3}"/></g>`;
     const lbl = `Suhdannevaihe ajassa ${fmtP(P[H.k0])}–${fmtP(P[H.k1])}. Valittuna ${o.sun.per}: ${Q[cq].short.toLowerCase()}. Vedä tai käytä nuolinäppäimiä ajan vaihtamiseen.`;
