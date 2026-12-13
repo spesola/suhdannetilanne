@@ -1533,9 +1533,8 @@ html.etu .etul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))
 html.etu body.bwv .topbar .sets .sul { opacity: 0; }   /* etusivulla mikään välilehti ei ole valittuna */
 html:root.etu footer#foot::before { top: -80px; }
 @media (min-width: 861px) { html:root:root.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(var(--gH, 300px) + 86px)); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(var(--gH, 300px) + 86px)); } }   /* järvi häipyy ennen välilehtirivejä */   /* lyhyellä etusivulla alatunnisteen liukuma ei peitä järveä */
-@media (min-width: 861px) { html:root:root.etuk.maisema .hero.wvon { min-height: 0; padding-top: 24px; } }
-html:root.etuk .hero.wvon .ubox { display: none; }
-@media (min-width: 861px) { html:root.etuk .hero.wvon .wvw { margin-top: 84px !important; } html:root.etuk .hero.wvon .phx { padding-bottom: 8px; } }   /* aalto otsikon alle, kartta lähemmäs */
+html:root:root.etuk .hero.wvon { display: none; }   /* Suhdanne-välilehti alkaa suoraan kartasta: aalto ja vaihe ovat etusivulla, kartalla oma aikavalitsin */
+html:root.etuk body.bwv #topSec { margin-top: 28px; }
 @media (min-width: 861px) { html.luonnos.etuon .topbar { grid-template-columns: auto 1fr auto; } html.luonnos.etuon .topbar > .brandw { display: flex; grid-area: 1 / 1; } html.luonnos.etuon .topbar > .sets { grid-area: 1 / 2; } html.luonnos.etuon .topbar > .hk { grid-area: 1 / 3; } }   /* nimi takaisin: logo vie etusivulle */
 .etuon .brand { cursor: pointer; }
 </style>
@@ -4517,7 +4516,7 @@ html:root.etuk .hero.wvon .ubox { display: none; }
     nv.innerHTML = D.sets.map(s => `<a href="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span>${etuRivi(s)}</a>`).join("");
     document.querySelector("section.hero").after(nv);
     const br = document.querySelector(".brand"); br.setAttribute("role", "link"); br.tabIndex = 0; br.title = "Etusivu";
-    const koti = () => { if (etuNyt()) return; stopPlay(); const s = D.sets.find(x => x.default) || D.sets[0]; if (set !== s) { set = s; idx = defIdx(s); } sel = null; picked.clear(); qf = null; wantCard = null;
+    const koti = () => { if (etuNyt()) return; stopPlay(); const s = D.sets.find(x => x.default) || D.sets[0]; set = s; idx = defIdx(s); sel = null; picked.clear(); qf = null; wantCard = null;
       history.pushState(null, "", location.pathname + location.search); etuSync(); renderAll(); thColor(); scrollTo(0, 0); };
     { const ln = br.querySelector("a.brandt"); if (ln) ln.href = "./" + location.search; }   // linkki säilyttää luonnosparametrit
     br.onclick = e => { e.preventDefault(); koti(); }; br.onkeydown = e => { if (e.key === "Enter" && e.target === br) koti(); }; }
