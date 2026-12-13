@@ -1368,6 +1368,11 @@ html:root.maisema .hero .timebar.tb-hero input[type=range]:focus-visible::-webki
 html:root:root.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(100% - 150px), transparent); mask-image: linear-gradient(#000 calc(100% - 150px), transparent); }
 @media (min-width: 861px) { html:root:root.maisema .hero.wvon > .wvsky { height: calc(100svh + 60px); } }
 html:root:root #topSec > .card:first-child { border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; padding: 14px 0 0; }
+html:root:root.luonnos #topSec > .card:first-child { border: 1px solid color-mix(in srgb, var(--phc, var(--fg)) 16%, color-mix(in srgb, var(--fg) 7%, transparent)); border-radius: 16px; padding: 18px 20px 14px;   /* luonnos: hehkuva kortti takaisin (6.12.2026) */
+  background: linear-gradient(color-mix(in srgb, var(--phc, var(--fg)) 6%, var(--surface)), var(--surface) 160px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 2px rgba(20,25,40,.05), 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 10%, transparent),
+    0 8px 24px -6px color-mix(in srgb, var(--phc, var(--fg)) 22%, transparent), 0 28px 70px -18px color-mix(in srgb, var(--phc, var(--fg)) 30%, transparent); }
+@media (max-width: 560px) { html:root:root.luonnos #topSec > .card:first-child { padding: 14px 12px 10px; } }
 :root:root body.bwv .topbar.scr::before { background: color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8); }
 /* trenditaso vain käyrän kohdalla, päät häivytettyinä; väljemmin ennen aikavalitsinta */
 html:root:root.maisema .hero.wvon > .wvsky::after { --hzm: linear-gradient(90deg, transparent calc(var(--hzA, 20%) - 10px), #000 calc(var(--hzA, 20%) + 70px), #000 calc(var(--hzB, 80%) - 70px), transparent calc(var(--hzB, 80%) + 10px)); -webkit-mask-image: var(--hzm); mask-image: var(--hzm); }
