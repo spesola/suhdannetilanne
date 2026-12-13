@@ -1520,10 +1520,10 @@ html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaih
 /* luonnos (?luonnos&tausta): etusivu omana näkymänä. Etusivulla maisema ja välilehtirivit, Suhdanne-välilehdellä aalto ilman maisemaa ja kartta heti alla */
 html.etu main > :not(.hero):not(.etul) { display: none !important; }
 .etul { display: none; }
-html.etu .etul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; position: relative; z-index: 6; margin-top: -40px; padding: 16px 0 32px; border-top: 1px solid var(--line); }
+html.etu .etul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; position: relative; z-index: 6; margin-top: -40px; padding: 16px 0 32px; }
 .etul a { display: flex; flex-direction: column; gap: 6px; color: var(--fg); text-decoration: none; padding: 2px 0; border-radius: 6px; }
 .etul a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.etul .etn { display: flex; align-items: baseline; gap: 6px; font-weight: 600; font-size: .9375rem; }
+.etul .etn { display: flex; align-items: baseline; gap: 8px; font-weight: 600; font-size: 1.125rem; letter-spacing: -.01em; }
 .etul .eta { color: var(--muted); transition: transform .2s ease, color .2s ease; } .etul a:hover .eta { transform: translateX(3px); color: var(--fg); }
 @media (min-width: 861px) { html:root:root.etu.maisema .hero.wvon { min-height: calc(100svh - 128px - 170px); } }   /* välilehtirivit ruudun alaosassa */
 @media (max-width: 860px) { html.etu .etul { grid-template-columns: minmax(0, 1fr); padding-top: 4px; margin-top: 8px; } html.etu .etul a { padding: 12px 0; border-bottom: 1px solid var(--line); } }
@@ -2179,12 +2179,12 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
     const h = hero.getBoundingClientRect(), T = Math.max(64, h.top + scrollY), top = h.top - T;   // taivas sivun yläreunaan asti (yläpalkki läpinäkyvä)
     hero.style.setProperty("--wvL", -h.left + "px"); hero.style.setProperty("--wvW", document.documentElement.clientWidth + "px");
     hero.style.setProperty("--wvT", -T + "px"); { const H = HIST && svg.classList.contains("whist") ? histData() : null; hero.style.setProperty("--hzA", Math.round(H ? r.left + H.X(H.k0) * k : r.left) + "px"); hero.style.setProperty("--hzB", Math.round(H ? r.left + H.X(H.k1) * k : r.right) + "px"); } hero.style.setProperty("--wvH", (hz - top) + "px");
-    if (MAISEMA) { const lr = sm.querySelector(".wvlr"), tb = hero.querySelector(":scope > .tb-hero"); let d = lr ? lr.getBoundingClientRect().bottom + 14 - hz : 0;   // kuvio, vaihenimet ja aikavalitsin taivaalla, maa niiden alta
+    if (MAISEMA) { const lr = sm.querySelector(".wvlr"), tb = hero.querySelector(":scope > .tb-hero"); let d = lr ? lr.getBoundingClientRect().bottom + (ETU ? 34 : 14) - hz : 0;   // kuvio, vaihenimet ja aikavalitsin taivaalla, maa niiden alta
       if (lr) hero.style.setProperty("--tbY", Math.round(lr.getBoundingClientRect().bottom + 12 - hz) + "px");
       if (tb && tb.offsetHeight) d = Math.max(d, tb.getBoundingClientRect().bottom + 18 - hz);
       hero.style.setProperty("--maaD", Math.max(0, Math.round(d)) + "px"); }
-    let xr = null; if (TAUSTA) { const ux = hero.querySelector(".ubox:not([hidden])"), b = ux && ux.getBoundingClientRect(); if (b && b.width && b.bottom < hz) xr = b.left - 70; }   // taustavalon kaari julkaisulistan vasemmalle puolelle
-    wvGeo = { x: r.left, y: r.top - top, k, hT: T, vw: document.documentElement.clientWidth, xr }; wvGlow();
+    let xr = null; if (TAUSTA) { const ux = hero.querySelector(".ubox:not([hidden])"), b = ux && ux.getBoundingClientRect(); if (b && b.width && b.bottom < hz) xr = b.left - 170; }   // taustavalon kaari julkaisulistan vasemmalle puolelle: hehkukaan ei osu listaan
+    wvGeo = { x: r.left, y: r.top - top, k, hT: T, vw: document.documentElement.clientWidth, xr }; { const gp = wvGlow.p; if (TAUSTA && gp && gp.u != null) wvGlow({ ...hSky(gp.u), u: gp.u }, wvGlow.pc); else wvGlow(); }   // taustavalon kaari uuden asettelun mukaan
   }
   function wvGlow(p, pc) { const hero = document.querySelector(".hero"); if (p) wvGlow.pc = pc || null; p = p || wvGlow.p; if (!hero || !wvGeo || !p) return; wvGlow.p = p;   // pc: taivaan värin paikka, jos eri kuin auringon (avausliike)
     const g = hero.querySelector(":scope > .wvsky > .wsg"); if (g) g.style.transform = `translate(${(wvGeo.x + p.x * wvGeo.k).toFixed(1)}px, ${(wvGeo.y + p.y * wvGeo.k).toFixed(1)}px)`;
@@ -2278,7 +2278,7 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
   const wvLev = () => KOKEILU && MAISEMA && innerWidth > 860;   // luonnos: aalto koko ruudun levyisenä auringon ratana (leveä näyttö)
   const wvWant = () => { const cw = wvCw(); if (wvLev()) return Math.round(cw); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
   function waveData(stay, mv, counts, cq, cp) {
-    { const nw = wvWant(), lv = wvLev(), na = lv ? (ETU ? Math.max(150, Math.min(220, Math.round((innerHeight - 600) / 2))) : TAUSTA ? 150 : 118) : 84; if (nw !== WV.w || na !== WV.amp) { WV.w = nw; WV.amp = na; WV.mid = lv ? (TAUSTA ? na + 32 : 150) : 120; WV.h = lv ? (TAUSTA ? 2 * na + 64 : 300) : 238; wvArc = null; }   /* etusivu: korkeilla näytöillä korkeampi aalto */   /* tausta: korkeampi aalto täyttää tyhjän yläosan */   /* luonnos: loiva kaari näyttöpikseleinä */ WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
+    { const nw = wvWant(), lv = wvLev(), na = lv ? (ETU ? 118 : TAUSTA ? 150 : 118) : 84; if (nw !== WV.w || na !== WV.amp) { WV.w = nw; WV.amp = na; WV.mid = lv ? (TAUSTA ? na + 32 : 150) : 120; WV.h = lv ? (TAUSTA ? 2 * na + 64 : 300) : 238; wvArc = null; }   /* etusivu: matalampi aalto, taivas väljäksi */   /* tausta: korkeampi aalto täyttää tyhjän yläosan */   /* luonnos: loiva kaari näyttöpikseleinä */ WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
     const C = comp(), P = set.periods, ok = k => C.level[k] != null && C.change[k] != null, sOf = k => Math.hypot(C.level[k], C.change[k]);
     const hist = []; let k0 = -1; for (let k = 0; k <= cp.i; k++) if (ok(k)) { hist.push(sOf(k)); if (k0 < 0) k0 = k; }
     const s = Math.hypot(cp.l, cp.c), srt = hist.slice().sort((a, b) => a - b), med = srt[Math.floor((srt.length - 1) / 2)];
