@@ -1523,12 +1523,9 @@ html.etu main > :not(.hero):not(.etul) { display: none !important; }
 html.etu .etul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; position: relative; z-index: 6; margin-top: -40px; padding: 16px 0 32px; border-top: 1px solid var(--line); }
 .etul a { display: flex; flex-direction: column; gap: 6px; color: var(--fg); text-decoration: none; padding: 2px 0; border-radius: 6px; }
 .etul a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.etul .etn { display: flex; align-items: baseline; gap: 6px; font-weight: 600; font-size: .9375rem; margin-bottom: 2px; }
+.etul .etn { display: flex; align-items: baseline; gap: 6px; font-weight: 600; font-size: .9375rem; }
 .etul .eta { color: var(--muted); transition: transform .2s ease, color .2s ease; } .etul a:hover .eta { transform: translateX(3px); color: var(--fg); }
-.etul .etk { display: flex; align-items: baseline; gap: 8px; font-size: .75rem; color: var(--muted); }
-.etul .etk b { color: var(--fg); font-weight: 600; font-size: .875rem; font-variant-numeric: tabular-nums; }
-.etul .etl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .etul .etp { margin-left: auto; white-space: nowrap; }
-@media (min-width: 861px) { html:root:root.etu.maisema .hero.wvon { min-height: calc(100svh - 128px - 170px); } }   /* välilehtirivit avainlukuineen näkyvät ensimmäisessä ruudussa */
+@media (min-width: 861px) { html:root:root.etu.maisema .hero.wvon { min-height: 0; } }   /* välilehtirivit heti maiseman alla */
 @media (max-width: 860px) { html.etu .etul { grid-template-columns: minmax(0, 1fr); padding-top: 4px; margin-top: 8px; } html.etu .etul a { padding: 12px 0; border-bottom: 1px solid var(--line); } }
 html.etu body.bwv .topbar .sets .sul { opacity: 0; }   /* etusivulla mikään välilehti ei ole valittuna */
 html:root.etu footer#foot::before { top: -80px; }
@@ -2281,7 +2278,7 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
   const wvLev = () => KOKEILU && MAISEMA && innerWidth > 860;   // luonnos: aalto koko ruudun levyisenä auringon ratana (leveä näyttö)
   const wvWant = () => { const cw = wvCw(); if (wvLev()) return Math.round(cw); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
   function waveData(stay, mv, counts, cq, cp) {
-    { const nw = wvWant(), lv = wvLev(), na = lv ? (TAUSTA ? 150 : 118) : 84; if (nw !== WV.w || na !== WV.amp) { WV.w = nw; WV.amp = na; WV.mid = lv ? (TAUSTA ? 182 : 150) : 120; WV.h = lv ? (TAUSTA ? 364 : 300) : 238; wvArc = null; }   /* tausta: korkeampi aalto täyttää tyhjän yläosan */   /* luonnos: loiva kaari näyttöpikseleinä */ WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
+    { const nw = wvWant(), lv = wvLev(), na = lv ? (ETU ? Math.max(150, Math.min(220, Math.round((innerHeight - 600) / 2))) : TAUSTA ? 150 : 118) : 84; if (nw !== WV.w || na !== WV.amp) { WV.w = nw; WV.amp = na; WV.mid = lv ? (TAUSTA ? na + 32 : 150) : 120; WV.h = lv ? (TAUSTA ? 2 * na + 64 : 300) : 238; wvArc = null; }   /* etusivu: korkeilla näytöillä korkeampi aalto */   /* tausta: korkeampi aalto täyttää tyhjän yläosan */   /* luonnos: loiva kaari näyttöpikseleinä */ WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
     const C = comp(), P = set.periods, ok = k => C.level[k] != null && C.change[k] != null, sOf = k => Math.hypot(C.level[k], C.change[k]);
     const hist = []; let k0 = -1; for (let k = 0; k <= cp.i; k++) if (ok(k)) { hist.push(sOf(k)); if (k0 < 0) k0 = k; }
     const s = Math.hypot(cp.l, cp.c), srt = hist.slice().sort((a, b) => a - b), med = srt[Math.floor((srt.length - 1) / 2)];
@@ -4366,15 +4363,6 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
   function etuSync() {                                                 // luonnos: etusivu (html.etu) tai Suhdanne-välilehti ilman maisemaa (html.etuk + savy)
     if (!ETU) return false; const R = document.documentElement, e = etuNyt(), was = R.classList.contains("etu"); R.classList.add("etuon");
     R.classList.toggle("etu", e); R.classList.toggle("etuk", !e); R.classList.toggle("savy", !e && set.id === "suhdanne"); return was !== e; }
-  function etuRivi(s) {                                                // etusivun välilehtirivi: kaksi ensimmäistä avainlukua
-    if (s.indicators) return `<span class="etk"><span class="etl">Suhdannekartta ja ${s.indicators.length} indikaattoria</span></span>`;
-    const sg = (v, d) => (+v.toFixed(d) > 0 ? "+" : "") + fmtV(v, d);
-    return (s.kpis || []).slice(0, 2).map(t => { const mon = t.monthly && s.mperiods, SS = mon ? s.mseries || [] : s.series, P = mon ? s.mperiods : s.periods;
-      const x = SS.find(y => y.id === t.series); if (!x) return ""; const v = x.values, k = lastNN(v);
-      let r = null; if (t.row) for (const c of s.charts || []) for (const w of c.rows || []) if (w.id === t.row) r = w;
-      const val = r && r.last != null ? r.last : v[k]; if (val == null) return "";
-      const per = r ? fmtDay(r.date) : t.q ? "Q" + Math.ceil(+P[k].slice(5, 7) / 3) + "/" + P[k].slice(0, 4) : fmtP(P[k]);
-      return `<span class="etk"><span class="etl">${t.label}</span><b>${t.sign ? sg(val, t.dec) : fmtV(val, t.dec)}${t.unit ? (t.unit === "%" ? " %" : " " + t.unit) : ""}</b><span class="etp">${per}</span></span>`; }).join(""); }
   function syncHash() {                                                // valinnan ja osion muutos osoitteeseen ilman uutta historiamerkintaa
     const h = hashFor(); if (location.hash.split("~")[0] === h) return;
     if (!location.hash && set.default && h === "#" + (HASH[set.id] || set.id)) return;
@@ -4513,7 +4501,7 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
   hakuInit();
   applyHash(); etuSync(); renderFoot(); renderAll(); thColor();
   if (ETU) { const nv = document.createElement("nav"); nv.className = "etul"; nv.setAttribute("aria-label", "Välilehdet");   // luonnos: etusivulta välilehdille avainlukuineen; logo vie etusivulle
-    nv.innerHTML = D.sets.map(s => `<a href="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span>${etuRivi(s)}</a>`).join("");
+    nv.innerHTML = D.sets.map(s => `<a href="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span></a>`).join("");
     document.querySelector("section.hero").after(nv);
     const br = document.querySelector(".brand"); br.setAttribute("role", "link"); br.tabIndex = 0; br.title = "Etusivu";
     const koti = () => { if (etuNyt()) return; stopPlay(); const s = D.sets.find(x => x.default) || D.sets[0]; set = s; idx = defIdx(s); sel = null; picked.clear(); qf = null; wantCard = null;
