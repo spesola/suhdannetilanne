@@ -1525,11 +1525,11 @@ html.etu .etul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))
 .etul a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .etul .etn { display: flex; align-items: baseline; gap: 6px; font-weight: 600; font-size: .9375rem; }
 .etul .eta { color: var(--muted); transition: transform .2s ease, color .2s ease; } .etul a:hover .eta { transform: translateX(3px); color: var(--fg); }
-@media (min-width: 861px) { html:root:root.etu.maisema .hero.wvon { min-height: 0; } }   /* välilehtirivit heti maiseman alla */
+@media (min-width: 861px) { html:root:root.etu.maisema .hero.wvon { min-height: calc(100svh - 128px - 170px); } }   /* välilehtirivit ruudun alaosassa */
 @media (max-width: 860px) { html.etu .etul { grid-template-columns: minmax(0, 1fr); padding-top: 4px; margin-top: 8px; } html.etu .etul a { padding: 12px 0; border-bottom: 1px solid var(--line); } }
 html.etu body.bwv .topbar .sets .sul { opacity: 0; }   /* etusivulla mikään välilehti ei ole valittuna */
 html:root.etu footer#foot::before { top: -80px; }
-@media (min-width: 861px) { html:root:root.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(var(--gH, 300px) + 86px)); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(var(--gH, 300px) + 86px)); } }   /* järvi häipyy ennen välilehtirivejä */   /* lyhyellä etusivulla alatunnisteen liukuma ei peitä järveä */
+@media (min-width: 861px) { html:root:root.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 86px), calc(100svh - 190px))); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 86px), calc(100svh - 190px))); } }   /* järvi jatkuu alas ja häipyy juuri ennen välilehtirivejä */   /* lyhyellä etusivulla alatunnisteen liukuma ei peitä järveä */
 html:root:root.etuk .hero.wvon { display: none; }   /* Suhdanne-välilehti alkaa suoraan kartasta: aalto ja vaihe ovat etusivulla, kartalla oma aikavalitsin */
 html:root.etuk body.bwv #topSec { margin-top: 28px; }
 @media (min-width: 861px) { html.luonnos.etuon .topbar { grid-template-columns: auto 1fr auto; } html.luonnos.etuon .topbar > .brandw { display: flex; grid-area: 1 / 1; } html.luonnos.etuon .topbar > .sets { grid-area: 1 / 2; } html.luonnos.etuon .topbar > .hk { grid-area: 1 / 3; } }   /* nimi takaisin: logo vie etusivulle */
