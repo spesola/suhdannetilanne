@@ -1517,6 +1517,27 @@ html:root.savy body.bwv .topbar:not(.scr) :is(.brand, .smb, .hkp) { color: var(-
 html:root.savy body.bwv .topbar:not(.scr) .sets button:hover, html:root.savy body.bwv .topbar:not(.scr) .sets button[aria-pressed="true"] { color: var(--fg); border-bottom-color: var(--fg); } html:root.savy body.bwv .topbar:not(.scr) .sets .sul { background: var(--fg); }
 html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaiheen värissä */
 @media (max-width: 860px) { html:root:root.savy.maisema .hero.wvon .ubox { margin-top: 0; } }   /* puurajan väli pois */
+/* luonnos (?luonnos&tausta): etusivu omana näkymänä. Etusivulla maisema ja välilehtirivit, Suhdanne-välilehdellä aalto ilman maisemaa ja kartta heti alla */
+html.etu main > :not(.hero):not(.etul) { display: none !important; }
+.etul { display: none; }
+html.etu .etul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; position: relative; z-index: 6; margin-top: -40px; padding: 16px 0 32px; border-top: 1px solid var(--line); }
+.etul a { display: flex; flex-direction: column; gap: 6px; color: var(--fg); text-decoration: none; padding: 2px 0; border-radius: 6px; }
+.etul a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.etul .etn { display: flex; align-items: baseline; gap: 6px; font-weight: 600; font-size: .9375rem; margin-bottom: 2px; }
+.etul .eta { color: var(--muted); transition: transform .2s ease, color .2s ease; } .etul a:hover .eta { transform: translateX(3px); color: var(--fg); }
+.etul .etk { display: flex; align-items: baseline; gap: 8px; font-size: .75rem; color: var(--muted); }
+.etul .etk b { color: var(--fg); font-weight: 600; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.etul .etl { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .etul .etp { margin-left: auto; white-space: nowrap; }
+@media (min-width: 861px) { html:root:root.etu.maisema .hero.wvon { min-height: calc(100svh - 128px - 170px); } }   /* välilehtirivit avainlukuineen näkyvät ensimmäisessä ruudussa */
+@media (max-width: 860px) { html.etu .etul { grid-template-columns: minmax(0, 1fr); padding-top: 4px; margin-top: 8px; } html.etu .etul a { padding: 12px 0; border-bottom: 1px solid var(--line); } }
+html.etu body.bwv .topbar .sets .sul { opacity: 0; }   /* etusivulla mikään välilehti ei ole valittuna */
+html:root.etu footer#foot::before { top: -80px; }
+@media (min-width: 861px) { html:root:root.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(var(--gH, 300px) + 86px)); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(var(--gH, 300px) + 86px)); } }   /* järvi häipyy ennen välilehtirivejä */   /* lyhyellä etusivulla alatunnisteen liukuma ei peitä järveä */
+@media (min-width: 861px) { html:root:root.etuk.maisema .hero.wvon { min-height: 0; padding-top: 24px; } }
+html:root.etuk .hero.wvon .ubox { display: none; }
+@media (min-width: 861px) { html:root.etuk .hero.wvon .wvw { margin-top: 84px !important; } html:root.etuk .hero.wvon .phx { padding-bottom: 8px; } }   /* aalto otsikon alle, kartta lähemmäs */
+@media (min-width: 861px) { html.luonnos.etuon .topbar { grid-template-columns: auto 1fr auto; } html.luonnos.etuon .topbar > .brandw { display: flex; grid-area: 1 / 1; } html.luonnos.etuon .topbar > .sets { grid-area: 1 / 2; } html.luonnos.etuon .topbar > .hk { grid-area: 1 / 3; } }   /* nimi takaisin: logo vie etusivulle */
+.etuon .brand { cursor: pointer; }
 </style>
 
 <header class="topbar">
@@ -1692,7 +1713,8 @@ html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaih
   if (MERI) document.documentElement.classList.add("meri", "taso");
   const SAVY = HIST && new URLSearchParams(location.search).has("savy");   // ?luonnos&savy: ei maisemaa, taustalla hento vaiheen sävy, aallon täyttö vaiheiden väreissä
   if (SAVY) document.documentElement.classList.add("savy");
-  const TAUSTA = HIST && (SAVY || new URLSearchParams(location.search).has("tausta"));   // ?luonnos&tausta: aurinko taustavalona vaiheen kaarella, aallossa pieni merkki
+  const TAUSTA = HIST && (SAVY || new URLSearchParams(location.search).has("tausta"));
+  const ETU = TAUSTA && !SAVY, etuNyt = () => ETU && !location.hash;   // ?luonnos&tausta: etusivu omana näkymänä (osoite ilman #); Suhdanne-välilehti ilman maisemaa   // ?luonnos&tausta: aurinko taustavalona vaiheen kaarella, aallossa pieni merkki
   if (TAUSTA) document.documentElement.classList.add("tausta");   // merenpinta trenditason korkeudella
   const MAISEMA = !new URLSearchParams(location.search).has("vanha");   // etusivun maisema (html.maisema), käyttöön 2.12.2026; ?vanha näyttää edellisen etusivun (aalto ilman maisemaa)
   if (MAISEMA) document.documentElement.classList.add("maisema");
@@ -1784,7 +1806,7 @@ html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaih
     $("updOpen").onclick = openUpd;
     const box = $("sets"); box.querySelectorAll(":scope > button").forEach(b => b.remove());   // alleviiva jää paikalleen ja liukuu uuteen kohtaan
     D.sets.forEach(s => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<span class="lg">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}</span><span class="sh">${SHORT[s.id] || s.label}</span>`;
-      b.setAttribute("aria-pressed", s.id === set.id); b.onclick = () => { if (s.id === set.id) return;
+      b.setAttribute("aria-pressed", s.id === set.id && !etuNyt()); b.onclick = () => { if (s.id === set.id && !etuNyt()) return;
         const go = () => { stopPlay(); set = s; idx = defIdx(s); sel = null; picked.clear(); qf = null;
           if (s.growth) grSel = "bkt";
           writeHash(); renderAll(); thColor(); };
@@ -2102,7 +2124,7 @@ html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaih
     const fa = `${H.d}L${H.X(H.k1).toFixed(1)} ${WV.mid}L${H.X(H.k0).toFixed(1)} ${WV.mid}Z`;   // täyttö käyrän ja trenditason välissä: yläpuoli lämmin, alapuoli viileä
     const x0 = H.X(H.k0), x1 = H.X(H.k1), fz = 40 * sk, gr = (id, c) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x0.toFixed(1)}" x2="${x1.toFixed(1)}" y1="0" y2="0"><stop offset="0" style="stop-color:${c};stop-opacity:0"/><stop offset="${(fz / (x1 - x0)).toFixed(3)}" style="stop-color:${c}"/><stop offset="${(1 - fz / (x1 - x0)).toFixed(3)}" style="stop-color:${c}"/><stop offset="1" style="stop-color:${c};stop-opacity:0"/></linearGradient>`;   // täyttö häipyy aallon päissä
     g += gr("hgU", "var(--hfU)") + gr("hgD", "var(--hfD)");
-    if (SAVY) { const dx = (H.X(H.k0 + 1) - x0) / 2, of = x => Math.max(0, Math.min(1, (x - x0) / (x1 - x0))).toFixed(4);   // vaiheiden värit täytössä jaksoittain, terävät rajat
+    if (TAUSTA) { const dx = (H.X(H.k0 + 1) - x0) / 2, of = x => Math.max(0, Math.min(1, (x - x0) / (x1 - x0))).toFixed(4);   // vaiheiden värit täytössä jaksoittain, terävät rajat
       g += `<linearGradient id="hgQ" gradientUnits="userSpaceOnUse" x1="${x0.toFixed(1)}" x2="${x1.toFixed(1)}" y1="0" y2="0">${H.seg.map(([a, e, q]) => `<stop offset="${of(H.X(a) - dx)}" style="stop-color:${qcol(q)}"/><stop offset="${of(H.X(e) + dx)}" style="stop-color:${qcol(q)}"/>`).join("")}</linearGradient>`; }
     g += `<clipPath id="hcU"><rect x="-40" y="-80" width="${w + 80}" height="${WV.mid + 80}"/></clipPath><clipPath id="hcD"><rect x="-40" y="${WV.mid}" width="${w + 80}" height="${h}"/></clipPath>`;
     for (const [c, f] of [["hcP", ""], ["hcF", " hff"]]) g += `<g class="hfl${f}" clip-path="url(#${c})"><path class="hfu" d="${fa}" clip-path="url(#hcU)"/><path class="hfd" d="${fa}" clip-path="url(#hcD)"/></g>`;
@@ -2200,7 +2222,7 @@ html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaih
     if (MERI) { const a = R[i], b = R[(i + 1) % 4], bAlle = i === 3; for (const el of sk.querySelectorAll(":scope > .mkuva")) { const q = el.dataset.q; put(el, "opacity", q === a ? (bAlle ? String(1 - eq) : "1") : q === b ? (bAlle ? "1" : String(eq)) : "0"); } }   // luonnos: vaiheen kuva; seuraava häivyttyy päälle (kerrosjärjestys rec, up, turn, down)
     { const pl = sk.querySelector(":scope > .pil"); if (pl) { for (const j of [0, 1, 6, 7]) { put(pl, "--a" + (j + 1), A[j]); put(pl, "--b" + (j + 1), B[j]); } put(pl, "--e", String(eg)); put(pl, "--cl", L(11).toFixed(3)); } }   // pilvet karkeammin portain
     { const sg = hero.querySelector(".wv .wvsun"), cm = j => eq <= 0 ? A[j] : eq >= 1 ? B[j] : `color-mix(in oklch, ${A[j]}, ${B[j]} ${(eq * 100).toFixed(1)}%)`; if (sg) { put(sg, "--sun", cm(12)); put(sg, "--sunC", cm(13)); put(sg, "--sunE", cm(14)); } const ts = TAUSTA && sk.querySelector(":scope > .tsun"); if (ts) { const n = Math.round(L(16) * 12) / 12; put(ts, "--sun", cm(12)); put(ts, "--sunC", cm(13)); put(ts, "--n", n.toFixed(3)); ts.style.transform += ` scale(${(1 - .58 * n).toFixed(3)})`; } }   // yöllä pienempi ja terävä kuu   // auringon (laskussa kuun) väri taivaan tahdissa
-    hero.classList.toggle("htumma", !SAVY && L(15) >= .5); hero.classList.toggle("hyo", !SAVY && L(16) >= .5); { const pl = sk.querySelector(":scope > .pil"), h = L(11) < .005; if (pl && pl.hidden !== h) pl.hidden = h; }   // tekstien väri ja tähdet vaihtuvat taivaan mukana; pilvet pois, kun ne eivät näy
+    { const sv = document.documentElement.classList.contains("savy"); hero.classList.toggle("htumma", !sv && L(15) >= .5); hero.classList.toggle("hyo", !sv && L(16) >= .5); } { const pl = sk.querySelector(":scope > .pil"), h = L(11) < .005; if (pl && pl.hidden !== h) pl.hidden = h; }   // tekstien väri ja tähdet vaihtuvat taivaan mukana; pilvet pois, kun ne eivät näy
     { const va = sk.querySelector(":scope > .va"); if (va) { va.style.transform = `translateX(${x.toFixed(0)}px)`; va.style.opacity = lt.toFixed(2); } }
     if (!(HIST && hMov)) { put(sk, "--sx", x.toFixed(0) + "px"); put(sk, "--sl", lt.toFixed(2)); }   // harjanteiden reunavalo auringon kohdalla   // auringon valo mäillä: siirretään, ei piirretä uudelleen
     const g = sk.querySelector(":scope > .wsg"); if (g) { const sc = .8 + .5 * lo; g.style.transform += ` scale(${(sc * L(9)).toFixed(3)}, ${sc.toFixed(3)})`; }   // matala aurinko: laajempi kehä; auringonlaskussa venytetty horisontin suuntaan
@@ -4341,11 +4363,23 @@ html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaih
     else if (secWant[set.id]) t = secWant[set.id];
     else if (openSec[set.id] && secFirst[set.id] && openSec[set.id] !== secFirst[set.id]) t = slug1(openSec[set.id]);
     return "#" + (HASH[set.id] || set.id) + (t ? "/" + t : ""); };
-  function writeHash() { const h = hashFor(); if (location.hash !== h) history.pushState(null, "", h); }
+  function writeHash() { const h = hashFor(); if (location.hash !== h) history.pushState(null, "", h); etuSync(); }
+  function etuSync() {                                                 // luonnos: etusivu (html.etu) tai Suhdanne-välilehti ilman maisemaa (html.etuk + savy)
+    if (!ETU) return false; const R = document.documentElement, e = etuNyt(), was = R.classList.contains("etu"); R.classList.add("etuon");
+    R.classList.toggle("etu", e); R.classList.toggle("etuk", !e); R.classList.toggle("savy", !e && set.id === "suhdanne"); return was !== e; }
+  function etuRivi(s) {                                                // etusivun välilehtirivi: kaksi ensimmäistä avainlukua
+    if (s.indicators) return `<span class="etk"><span class="etl">Suhdannekartta ja ${s.indicators.length} indikaattoria</span></span>`;
+    const sg = (v, d) => (+v.toFixed(d) > 0 ? "+" : "") + fmtV(v, d);
+    return (s.kpis || []).slice(0, 2).map(t => { const mon = t.monthly && s.mperiods, SS = mon ? s.mseries || [] : s.series, P = mon ? s.mperiods : s.periods;
+      const x = SS.find(y => y.id === t.series); if (!x) return ""; const v = x.values, k = lastNN(v);
+      let r = null; if (t.row) for (const c of s.charts || []) for (const w of c.rows || []) if (w.id === t.row) r = w;
+      const val = r && r.last != null ? r.last : v[k]; if (val == null) return "";
+      const per = r ? fmtDay(r.date) : t.q ? "Q" + Math.ceil(+P[k].slice(5, 7) / 3) + "/" + P[k].slice(0, 4) : fmtP(P[k]);
+      return `<span class="etk"><span class="etl">${t.label}</span><b>${t.sign ? sg(val, t.dec) : fmtV(val, t.dec)}${t.unit ? (t.unit === "%" ? " %" : " " + t.unit) : ""}</b><span class="etp">${per}</span></span>`; }).join(""); }
   function syncHash() {                                                // valinnan ja osion muutos osoitteeseen ilman uutta historiamerkintaa
     const h = hashFor(); if (location.hash.split("~")[0] === h) return;
     if (!location.hash && set.default && h === "#" + (HASH[set.id] || set.id)) return;
-    try { history.replaceState(null, "", h); } catch (e) {} }
+    try { history.replaceState(null, "", h); } catch (e) {} if (etuSync()) renderAll(); }
   let wantCard = null;
   function applyHash() {                                               // palauttaa tilan osoitteesta; tuntematon -> oletus
     const [hp, kv] = decodeURIComponent(location.hash.slice(1)).split("~"), [a, b0] = hp.split("/"); if (kv) wantCard = kv;
@@ -4377,8 +4411,8 @@ html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaih
       const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
       const nav = c.closest("#charts") && [...document.querySelectorAll("#charts .secnav")].find(n => n.offsetParent);
       scrollTo({ top: c.getBoundingClientRect().top + scrollY - bar - (nav ? nav.offsetHeight + 8 : 0) - 16 }); }, 350); }
-  addEventListener("popstate", () => { if (applyHash()) renderAll(); goCard(); });
-  addEventListener("hashchange", () => { if (applyHash()) renderAll(); goCard(); });
+  addEventListener("popstate", () => { const c = applyHash(), e = etuSync(); if (c || e) renderAll(); if (e) scrollTo(0, 0); goCard(); });
+  addEventListener("hashchange", () => { const c = applyHash(), e = etuSync(); if (c || e) renderAll(); if (e) scrollTo(0, 0); goCard(); });
   // taulukoiden selite: pelkka nuoli, joka avaa selitteen (sama paneeli kuin kuvioissa)
   ["grNote", "hmNote"].forEach(id => { const p = $(id); if (!p) return;
     const pn = document.createElement("div"); pn.className = "fpanel tpanel"; pn.hidden = true; pn.id = id + "B"; p.before(pn); pn.appendChild(p);
@@ -4478,7 +4512,15 @@ html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaih
       if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) { e.preventDefault(); open(); } });
   }
   hakuInit();
-  applyHash(); renderFoot(); renderAll(); thColor();
+  applyHash(); etuSync(); renderFoot(); renderAll(); thColor();
+  if (ETU) { const nv = document.createElement("nav"); nv.className = "etul"; nv.setAttribute("aria-label", "Välilehdet");   // luonnos: etusivulta välilehdille avainlukuineen; logo vie etusivulle
+    nv.innerHTML = D.sets.map(s => `<a href="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span>${etuRivi(s)}</a>`).join("");
+    document.querySelector("section.hero").after(nv);
+    const br = document.querySelector(".brand"); br.setAttribute("role", "link"); br.tabIndex = 0; br.title = "Etusivu";
+    const koti = () => { if (etuNyt()) return; stopPlay(); const s = D.sets.find(x => x.default) || D.sets[0]; if (set !== s) { set = s; idx = defIdx(s); } sel = null; picked.clear(); qf = null; wantCard = null;
+      history.pushState(null, "", location.pathname + location.search); etuSync(); renderAll(); thColor(); scrollTo(0, 0); };
+    { const ln = br.querySelector("a.brandt"); if (ln) ln.href = "./" + location.search; }   // linkki säilyttää luonnosparametrit
+    br.onclick = e => { e.preventDefault(); koti(); }; br.onkeydown = e => { if (e.key === "Enter" && e.target === br) koti(); }; }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (set.growth && set.view === "charts") drawCharts(); goCard(); }); else goCard();   // fontin latauksen jalkeen korkeudet uudelleen
 })();
 </script>
