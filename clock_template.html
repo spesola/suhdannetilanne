@@ -1535,6 +1535,18 @@ html:root:root.etuk .hero.wvon { display: none; }   /* Suhdanne-välilehti alkaa
 html:root.etuk body.bwv #topSec { margin-top: 28px; }
 @media (min-width: 861px) { html.luonnos.etuon .topbar { grid-template-columns: auto 1fr auto; } html.luonnos.etuon .topbar > .brandw { display: flex; grid-area: 1 / 1; } html.luonnos.etuon .topbar > .sets { grid-area: 1 / 2; } html.luonnos.etuon .topbar > .hk { grid-area: 1 / 3; } }   /* nimi takaisin: logo vie etusivulle */
 .etuon .brand { cursor: pointer; }
+/* luonnos: suhdannekartta ja indikaattorit samassa kortissa, välissä pystyviiva; lista väljempi, jotta palstat ovat lähes yhtä korkeat */
+@media (min-width: 861px) {
+  html:root:root.luonnos #topSec { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; align-items: stretch; padding: 22px 0 18px; border: 1px solid color-mix(in srgb, var(--phc, var(--fg)) 16%, color-mix(in srgb, var(--fg) 7%, transparent)); border-radius: 16px;
+    background: linear-gradient(color-mix(in srgb, var(--phc, var(--fg)) 6%, var(--surface)), var(--surface) 160px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65), 0 1px 2px rgba(20,25,40,.05), 0 0 0 1px color-mix(in srgb, var(--phc, var(--fg)) 10%, transparent), 0 8px 24px -6px color-mix(in srgb, var(--phc, var(--fg)) 22%, transparent), 0 28px 70px -18px color-mix(in srgb, var(--phc, var(--fg)) 30%, transparent); }
+  html:root:root.luonnos #topSec > .card:first-child { position: static; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 0 28px 0 24px; }
+  html:root:root.luonnos #topSec > .card:nth-child(2) { border: 0; border-left: 1px solid var(--line); padding: 0 24px 0 28px; }
+  html:root:root.luonnos #topSec #list .grp { padding-top: 15px; padding-bottom: 15px; }
+  html:root:root.luonnos #list .gbody.fly, html:root:root.luonnos #list .gbody.fly.vas { left: auto; right: 0; top: calc(100% + 6px); }   /* ryhmän valikko rivin alle listan päälle, ei kartan päälle */
+  html:root:root.luonnos #list .gbody.fly::before, html:root:root.luonnos #list .gbody.fly.vas::before { top: -6px; left: auto; right: 28px; transform: rotate(135deg); }
+}
+@media (max-width: 860px) { html:root:root.luonnos #topSec { gap: 32px; } }
 </style>
 
 <header class="topbar">
@@ -1670,9 +1682,10 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
   const seenOf = (sid, id) => { const k = sid + "/" + id, d = (D.meta.seen || {})[k]; if (!d) return null; const B = seenBase(sid);
     return B ? (B[k] !== d ? d : null) : (Date.now() - new Date(d + "T12:00:00")) / 864e5 < 7 ? d : null; };
   const freshDot = (d, what) => d ? ` <span class="fresh" title="${what} ${new Date(d + "T12:00:00").toLocaleDateString("fi-FI", { weekday: "short", day: "numeric", month: "numeric" })}"></span>` : "";
-  const LIM = 2.5;
+  const LIM = new URLSearchParams(location.search).has("luonnos") ? 2 : 2.5;   // luonnos: kartan akseli ±2 (keskusta väljemmäksi); reunan yli menevät piirretään reunalle nuolella, oikea arvo vihjeessä
 
   D.sets.forEach(s => (s.tabs || []).forEach(tb => { tb.rows = [].concat(tb.rows); }));   // yhden rivin lista voi tulla merkkijonona
+  if (new URLSearchParams(location.search).has("luonnos")) D.sets.forEach(s => (s.indicators || []).forEach(v => { delete v.list; delete v.map; }));   // luonnos: sarjojen pitkät nimet kaikkialla (listassa, kartassa ja taulukossa)
   let set = D.sets.find(s => s.default) || D.sets[0];
   const defIdx = st => st.composite ? Math.max(0, st.periods.indexOf(st.composite.last)) : st.periods.length - 1;   // viimeisin kuukausi, jolta kaikki sarjat
   let idx = defIdx(set);
@@ -1845,7 +1858,13 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
     const mid = W / 2, inner = W - 2 * M;
     // tausta: valkoinen ruudukko ilman vaihesavyja; pisteiden vari kertoo vaiheen
     const selMode = picked.size > 0 || (!!sel && sel !== "comp");      // valintatila: vain valituilla vaihevari
+    if (KOKEILU) el("rect", { x: M, y: M, width: W - 2 * M, height: W - 2 * M, fill: "var(--plot)" }, svg);   // peittävä pohja: kortin liukuma ei näy sävyn läpi
+    if (KOKEILU) [["turn", M, M], ["up", mid, M], ["down", M, mid], ["rec", mid, mid]].forEach(([q, x, y]) =>   // luonnos: neljännekset hennolla vaiheen sävyllä
+      el("rect", { x, y, width: mid - M, height: mid - M, fill: qcol(q), "fill-opacity": 0.07 }, svg));
     for (let v = -2; v <= 2; v++) { if (!v) continue;
+      if (Math.abs(v) >= LIM) { const e = M + (v + LIM) * S, f = M + (LIM - v) * S;   // luonnos: akselin päiden luvut kehyksen reunalle, ei ruudukkoviivaa
+        el("text", { x: e, y: W - M + 16, "text-anchor": v < 0 ? "start" : "end", "font-size": 11, fill: "var(--muted)" }, svg).textContent = tick(v);   // reunan luvut sisäänpäin: kulmassa eivät osu päällekkäin
+        el("text", { x: M - 6, y: f + (v < 0 ? 0 : 9), "text-anchor": "end", "font-size": 11, fill: "var(--muted)" }, svg).textContent = tick(v); continue; }
       el("line", { x1: X(v), x2: X(v), y1: M, y2: W - M, stroke: "color-mix(in srgb, var(--fg) 22%, transparent)", "stroke-width": 1, "stroke-dasharray": "1 4", "stroke-linecap": "round" }, svg);   // ruudukko nakyy myos vaalealla keskella
       el("line", { y1: Y(v), y2: Y(v), x1: M, x2: W - M, stroke: "color-mix(in srgb, var(--fg) 22%, transparent)", "stroke-width": 1, "stroke-dasharray": "1 4", "stroke-linecap": "round" }, svg);
       el("text", { x: X(v), y: W - M + 16, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, svg).textContent = tick(v);
@@ -1859,6 +1878,7 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
     // vaiheen piste samankokoinen kuin listassa ja jakaumaselitteessa (8 px naytolla)
     const pxu = 548 / (cw || 548), dr = 4 * pxu;
     [["turn", M + 12, M + 22, "start"], ["up", W - M - 12, M + 22, "end"], ["down", M + 12, W - M - 14, "start"], ["rec", W - M - 12, W - M - 14, "end"]].forEach(([q, x, y, a]) => {
+      if (KOKEILU) { el("text", { x, y: y + (y < mid ? 2 : 0), "text-anchor": a, "font-size": 15, "font-weight": 600, fill: `color-mix(in oklab, ${qcol(q)} 62%, var(--fg))` }, svg).textContent = Q[q].short; return; }   // luonnos: nimi isompana vaiheen värissä, sävy kertoo alueen
       const tx = a === "start" && !selMode ? x + 2 * dr + 5 * pxu : x;
       const t = el("text", { x: tx, y, "text-anchor": a, "font-size": 12, "font-weight": 600, fill: "var(--fg)" }, svg); t.textContent = Q[q].short;
       if (selMode) return;                                               // valintatilassa kulmanimet ilman vaihepisteita
@@ -1897,7 +1917,10 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
       const [hx, hy] = pts[pts.length - 1];
       const r = ((s.comp ? 11 : s.isGroup ? 7 : 4.5) + (hi(s) ? 1.5 : 0)) * K;   // kokonaisindikaattori: kehän säde (nimen paikka)
       const hd = el("circle", { cx: hx, cy: hy, r: s.comp ? 7.5 * K : r, fill: col, stroke: "var(--plot)", "stroke-width": s.comp ? 2 : 1.5 }, g), mvE = [hd]; g._hd = [hx, hy];
-      if (s.comp) mvE.push(el("circle", { cx: hx, cy: hy, r: 11 * K, fill: "none", stroke: "var(--fg)", "stroke-width": 1.2 }, g));   // kokonaisindikaattori: ohut tumma kehä erottaa sarjoista ilman nimeä
+      if (s.comp) mvE.push(el("circle", { cx: hx, cy: hy, r: 11 * K, fill: "none", stroke: "var(--fg)", "stroke-width": 1.2 }, g));
+      { const lm = LIM - 0.08, ux = p.c > lm ? 1 : p.c < -lm ? -1 : 0, uy = p.l > lm ? -1 : p.l < -lm ? 1 : 0;   // akselin ulkopuolella: piste reunalla, pieni nuoli ulospäin
+        if (ux || uy) { const n = Math.hypot(ux, uy), ax = ux / n, ay = uy / n, rr = (s.comp ? 11 * K : r), f = v => v.toFixed(1), a0 = rr + 2.5 * K, a1 = rr + 7 * K, w = 3.2 * K;
+          mvE.push(el("path", { d: `M${f(hx + ax * a1)} ${f(hy + ay * a1)}L${f(hx + ax * a0 - ay * w)} ${f(hy + ay * a0 + ax * w)}L${f(hx + ax * a0 + ay * w)} ${f(hy + ay * a0 - ax * w)}Z`, fill: col }, g)); } }   // kokonaisindikaattori: ohut tumma kehä erottaa sarjoista ilman nimeä
       if (sel === s.id && !s.comp) mvE.push(el("circle", { class: "ring", cx: hx, cy: hy, r: r + 3.5 * K, fill: "none", stroke: "var(--fg)", "stroke-width": 1.4 }, g));   // kohdistettu sarja
       const right = hx + r + 8 + s.label.length * 6.6 < W - M;   // nimi oikealle, jos mahtuu kehyksen sisaan
       const lbl = el("text", { class: "lbl", x: hx + (right ? r + 6 : -r - 6), y: hy - 10, "text-anchor": right ? "start" : "end",
