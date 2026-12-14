@@ -1519,6 +1519,11 @@ html:root.savy .wvsun #hbG stop { stop-color: var(--hq); }   /* valopylväs vaih
 @media (max-width: 860px) { html:root:root.savy.maisema .hero.wvon .ubox { margin-top: 0; } }   /* puurajan väli pois */
 /* luonnos (?luonnos&tausta): etusivu omana näkymänä. Etusivulla maisema ja välilehtirivit, Suhdanne-välilehdellä aalto ilman maisemaa ja kartta heti alla */
 html.etu main > :not(.hero):not(.etul) { display: none !important; }
+/* luonnos (etusivu): vaihenimirivi pois, aalto lasipaneelin päällä */
+html:root:root.luonnos.etu .hero.wvon .wvlr { visibility: hidden; height: 24px; min-height: 0; margin: 0; padding: 0; overflow: hidden; }   /* tyhjä tila pitää maan paneelin alapuolella */
+html:root:root.luonnos.etu .hero.wvon .wvw.hwr { position: relative; isolation: isolate; margin-top: 56px !important; }
+html:root:root.luonnos.etu .hero.wvon .wvw.hwr::before { content: ""; position: absolute; inset: -22px -24px -30px; z-index: -1; border-radius: 22px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 10px 40px rgba(50,25,45,.12), inset 0 1px 0 rgba(255,255,255,.25); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); pointer-events: none; }
+@media (max-width: 860px) { html:root:root.luonnos.etu .hero.wvon .wvw.hwr::before { inset: -4px -12px -26px; border-radius: 18px; } html:root:root.luonnos.etu .hero.wvon .wvw.hwr { margin-top: 18px !important; } }
 /* luonnos (etusivu): kaksi tekstikokoa (otsikko ja yksi pieni koko), vaihenimien alla ei neliörivejä */
 html:root:root:root:root:root.luonnos.etu .wvb .wvsq { display: none !important; }
 html:root:root:root:root:root.luonnos.etu .hero.wvon :is(.wvb, .wvb b, .phx.wvx > .phb em, .hpill span, .ubox .ubh0 > b, .ubox .ubl .ubr, .ubox .t, .ubox .d, .ubox .p, .ubox .dn, .ubox #ubAll), html:root:root:root:root:root.luonnos.etu .etul .etn { font-size: .875rem; }
@@ -2306,7 +2311,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
   const wvLev = () => KOKEILU && MAISEMA && innerWidth > 860;   // luonnos: aalto koko ruudun levyisenä auringon ratana (leveä näyttö)
   const wvWant = () => { const cw = wvCw(); if (wvLev()) return Math.round(cw); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
   function waveData(stay, mv, counts, cq, cp) {
-    { const nw = wvWant(), lv = wvLev(), na = lv ? (ETU ? 96 : TAUSTA ? 150 : 118) : 84; if (nw !== WV.w || na !== WV.amp) { WV.w = nw; WV.amp = na; WV.mid = lv ? (TAUSTA ? na + 32 : 150) : 120; WV.h = lv ? (TAUSTA ? 2 * na + 64 : 300) : 238; wvArc = null; }   /* etusivu: matalampi aalto, taivas väljäksi */   /* tausta: korkeampi aalto täyttää tyhjän yläosan */   /* luonnos: loiva kaari näyttöpikseleinä */ WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
+    { const nw = wvWant(), lv = wvLev(), na = lv ? (ETU ? 64 : TAUSTA ? 150 : 118) : ETU && KOKEILU ? 60 : 84; if (nw !== WV.w || na !== WV.amp) { WV.w = nw; WV.amp = na; WV.mid = lv ? (TAUSTA ? na + 32 : 150) : na + 36; WV.h = lv ? (TAUSTA ? 2 * na + 64 : 300) : 2 * na + 70; wvArc = null; }   /* etusivu (luonnos): matala aalto, taivas väljäksi */   /* tausta: korkeampi aalto täyttää tyhjän yläosan */   /* luonnos: loiva kaari näyttöpikseleinä */ WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
     const C = comp(), P = set.periods, ok = k => C.level[k] != null && C.change[k] != null, sOf = k => Math.hypot(C.level[k], C.change[k]);
     const hist = []; let k0 = -1; for (let k = 0; k <= cp.i; k++) if (ok(k)) { hist.push(sOf(k)); if (k0 < 0) k0 = k; }
     const s = Math.hypot(cp.l, cp.c), srt = hist.slice().sort((a, b) => a - b), med = srt[Math.floor((srt.length - 1) / 2)];
