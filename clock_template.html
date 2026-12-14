@@ -1858,9 +1858,6 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
     const mid = W / 2, inner = W - 2 * M;
     // tausta: valkoinen ruudukko ilman vaihesavyja; pisteiden vari kertoo vaiheen
     const selMode = picked.size > 0 || (!!sel && sel !== "comp");      // valintatila: vain valituilla vaihevari
-    if (KOKEILU) el("rect", { x: M, y: M, width: W - 2 * M, height: W - 2 * M, fill: "var(--plot)" }, svg);   // peittävä pohja: kortin liukuma ei näy sävyn läpi
-    if (KOKEILU) [["turn", M, M], ["up", mid, M], ["down", M, mid], ["rec", mid, mid]].forEach(([q, x, y]) =>   // luonnos: neljännekset hennolla vaiheen sävyllä
-      el("rect", { x, y, width: mid - M, height: mid - M, fill: qcol(q), "fill-opacity": 0.07 }, svg));
     for (let v = -2; v <= 2; v++) { if (!v) continue;
       if (Math.abs(v) >= LIM) { const e = M + (v + LIM) * S, f = M + (LIM - v) * S;   // luonnos: akselin päiden luvut kehyksen reunalle, ei ruudukkoviivaa
         el("text", { x: e, y: W - M + 16, "text-anchor": v < 0 ? "start" : "end", "font-size": 11, fill: "var(--muted)" }, svg).textContent = tick(v);   // reunan luvut sisäänpäin: kulmassa eivät osu päällekkäin
@@ -1878,7 +1875,6 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
     // vaiheen piste samankokoinen kuin listassa ja jakaumaselitteessa (8 px naytolla)
     const pxu = 548 / (cw || 548), dr = 4 * pxu;
     [["turn", M + 12, M + 22, "start"], ["up", W - M - 12, M + 22, "end"], ["down", M + 12, W - M - 14, "start"], ["rec", W - M - 12, W - M - 14, "end"]].forEach(([q, x, y, a]) => {
-      if (KOKEILU) { el("text", { x, y: y + (y < mid ? 2 : 0), "text-anchor": a, "font-size": 15, "font-weight": 600, fill: `color-mix(in oklab, ${qcol(q)} 62%, var(--fg))` }, svg).textContent = Q[q].short; return; }   // luonnos: nimi isompana vaiheen värissä, sävy kertoo alueen
       const tx = a === "start" && !selMode ? x + 2 * dr + 5 * pxu : x;
       const t = el("text", { x: tx, y, "text-anchor": a, "font-size": 12, "font-weight": 600, fill: "var(--fg)" }, svg); t.textContent = Q[q].short;
       if (selMode) return;                                               // valintatilassa kulmanimet ilman vaihepisteita
