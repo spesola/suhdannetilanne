@@ -1528,7 +1528,7 @@ html:root:root:root.luonnos.etu .hero.wvon .phx.wvx > :is(.phb, .phl) { display:
 html:root:root.luonnos.etu .etul { display: none; }   /* luonnos (etusivu): välilehtilinkit vain yläpalkissa */
 .wvnm { display: none; }
 html:root:root.luonnos.etu .wvnm { display: block; position: absolute; top: -8px; left: 2px; font: 600 .875rem/1.2 var(--font-body); color: #fff; text-shadow: 0 1px 2px rgba(40,20,40,.25); pointer-events: none; }   /* vaiheen nimi paneelin vasempaan yläkulmaan */
-@media (min-width: 861px) { html:root:root:root.luonnos.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 240px), calc(100svh - 30px))); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 240px), calc(100svh - 30px))); } }   /* luonnos (etusivu): järvi häipyy pidemmälti */
+@media (min-width: 861px) { html:root:root:root.luonnos.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(100% - 134px)); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(100% - 134px)); } }   /* luonnos (etusivu): järvi häipyy pidemmälti ja päättyy ennen taulukkoa */
 /* luonnos (etusivu, vähintään 1101 px): vaihejakauma omassa lasipaneelissa aallon oikealla puolella, julkaisulistan alla */
 .sqp { display: none; }
 @media (min-width: 1101px) {
@@ -1551,9 +1551,10 @@ html:root:root:root.luonnos.etu .hero.wvon:not(.htumma) .wvnm { color: var(--fg)
 html:root:root:root.luonnos.etu .hero.wvon .hpill { height: 24px; border-radius: 12px; padding: 0 1px; gap: 0; } html:root:root:root.luonnos.etu .hero.wvon .hpill .hstep { width: 20px; height: 20px; } html:root:root:root:root:root:root:root.luonnos.etu .hero.wvon .hpill span { font-size: .8125rem; }   /* luonnos (etusivu): pienempi aikavalitsin */
 /* luonnos (etusivu): Suhdanne-välilehden lista maiseman alle, iso kartta pois; kapealla pienoiskartta aallon alle */
 html:root.luonnos.etu main > #detail, html:root.luonnos.etu main > #tsSec { display: block !important; } /* luonnos: Suhdanne-sisältö etusivulla maiseman alla: taulukko ja ryhmien osuudet */
-html:root.luonnos.etu #detail { margin-top: 8px; } html:root:root.luonnos.etu #hmNote, html:root:root.luonnos.etu #detail .tchev { display: none !important; } html:root.luonnos.etu #hmHead .chev, html:root.luonnos.etu #tsHead, html:root.luonnos.etu #tsSec .tsmain { display: none; }
+html:root.luonnos.etu #detail { margin-top: 48px; } @media (min-width: 861px) { html:root.luonnos.etu #detail { margin-top: 80px; } } html:root:root.luonnos.etu #hmNote, html:root:root.luonnos.etu #detail .tchev { display: none !important; } html:root.luonnos.etu #hmHead .chev, html:root.luonnos.etu #tsHead, html:root.luonnos.etu #tsSec .tsmain { display: none; }
 html:root.luonnos.etu #hmHead .hbtn { cursor: default; } html:root.luonnos.etu .tsgrid { grid-template-columns: minmax(0, 1fr); } html:root.luonnos.etu #tsContrib .card { border-top: 0; padding-top: 0; }
-html:root.luonnos.etu #hm tr.hgv { cursor: pointer; } html:root.luonnos.etu #hm tr.hgv th.rl { padding-top: 5px; padding-bottom: 5px; font-weight: 600; } html:root.luonnos.etu #hm tr.hgv td { font-weight: 600; }
+html:root.luonnos.etu #hm { width: 100%; } html:root.luonnos.etu #hm td { width: auto; } html:root.luonnos.etu #hm th.rl { width: 220px; } @media (max-width: 560px) { html:root.luonnos.etu #hm { width: auto; } html:root.luonnos.etu #hm td { width: 52px; } html:root.luonnos.etu #hm th.rl { width: auto; } }
+html:root.luonnos.etu #hm thead th.cur { color: var(--fg); font-weight: 600; } html:root.luonnos.etu #hm tr.hgv { cursor: pointer; } html:root.luonnos.etu #hm tr.hgv th.rl { padding-top: 5px; padding-bottom: 5px; font-weight: 600; } html:root.luonnos.etu #hm tr.hgv td { font-weight: 600; }
 html:root.luonnos.etu #hm tr.hgv th.rl .chev { display: inline-block; width: 12px; margin-right: 4px; transition: transform .15s; } html:root.luonnos.etu #hm tr.hgv th.rl .chev svg { fill: none; stroke: currentColor; stroke-width: 1.6; vertical-align: -1px; }
 html:root.luonnos.etu #hm tr.hgv.auki th.rl .chev { transform: rotate(90deg); } html:root.luonnos.etu #hm tr.hgv:hover th.rl { color: var(--accent); }
 html:root.luonnos.etu #hm tr.hgm th.rl.sub { padding-left: 32px; font-size: .8125rem; } html:root.luonnos.etu #hm tr.hgm td { font-size: .8125rem; }
@@ -2729,7 +2730,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       const ind = set.indicators.find(x => x.id === id.slice(4)); if (!ind) return;
       set.series = (set.series || []).filter(x => x.id !== id).concat([{ id, label: ind.label, values: ind.raw }]); });
     $("tsGrid").classList.toggle("solo", !cc);
-    if (cc) renderCharts($("tsContrib"), [{ ...cc, wide: true, w: ETU && innerWidth > 860 ? 1000 : 560, height: 300, defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty else $("tsContrib").innerHTML = "";
+    if (cc) renderCharts($("tsContrib"), [{ ...cc, wide: true, w: ETU && innerWidth > 860 ? 1000 : 560, height: ETU && innerWidth > 860 ? 260 : 300, ...(ETU ? { from: String(+set.periods[set.periods.length - 1].slice(0, 4) - 5) } : {}), defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty else $("tsContrib").innerHTML = "";
     const p = at(s, idx);
     $("tsNow").innerHTML = p && !s.comp ? `<i style="--qc:${qcol(quad(p.l, p.c))}"></i>${Q[quad(p.l, p.c)].name} ${fmtP(set.periods[p.i])}. Taso ${fmtN(p.l)}, muutos ${fmtN(p.c)}.` : "";
     const svg = $("ts"); svg.innerHTML = "";
@@ -2803,7 +2804,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
     // oletuskohdassa taulukko jatkuu viimeisimpaan jaksoon, jolta on yksikin havainto (kokonaisindikaattori voi olla jaksoa jaljessa)
     const N = set.freq === "M" ? 12 : 8;
     let end = idx;
-    if (idx >= defIdx(set)) for (let k = set.periods.length - 1; k > idx; k--) if (set.indicators.some(s => s.level[k] != null || (s.raw && s.raw[k] != null))) { end = k; break; }
+    if (!ETU && idx >= defIdx(set)) for (let k = set.periods.length - 1; k > idx; k--) if (set.indicators.some(s => s.level[k] != null || (s.raw && s.raw[k] != null))) { end = k; break; }
     const start = Math.max(0, end - N + 1);
     const cols = set.periods.slice(start, end + 1), lvl = hmMode === "lvl", raw = hmMode === "raw";
     ["lvl", "chg", "raw"].forEach(m => $("hm-" + m).setAttribute("aria-pressed", hmMode === m));
@@ -2833,7 +2834,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       const ar = !lvl || c == null ? "" : `<span class="ar">${c >= 0 ? "▲" : "▼"}</span>`;
       return `<td class="hc${t < 0.35 ? " lo" : ""}" style="--hc:${base};--hp:${Math.round(8 + 45 * t)}%;--hv:${Math.round(22 + 48 * t)}%" ${s ? tipA(s, k, `taso ${l == null ? "–" : fmtN(l)}, muutos ${c == null ? "–" : fmtN(c)}`) : ""}${nw}>${fmtN(v)}${ar}</td>`;
     };
-    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map(p => `<th>${fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
+    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${ETU && start + k === idx ? ' class="cur"' : ""}>${fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
     const nm = s => s.comp ? s.label : (s.list || s.label);
     const row = s => { const fk = nwK(s); if (fk >= start && fk < start + cols.length) anyNw = true;
       return raw
