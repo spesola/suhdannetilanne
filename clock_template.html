@@ -2385,19 +2385,21 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const wvWant = () => { const cw = wvCw(); if (wvLev()) return Math.round(cw); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
   /* luonnos (etusivu): pienoiskartta. Sama asteikko (±LIM) kuin Suhdanne-välilehden kartalla; pallon perässä kahden edellisen kuukauden jälki pehmeänä, häipyvänä käyränä */
   function miniMap(o, cq) {
-    const ML = 1.5, K = 50, cl = v => Math.max(-ML, Math.min(ML, v)), pt = a => [cl(a[1]) * K, -cl(a[0]) * K], f = v => v.toFixed(1), R = ML * K + 12;   // oma asteikko ±1,5: pisteet levittyvät paneeliin
+    const LU = document.documentElement.classList.contains("luonnos");   // luonnos: neliöjuuriasteikko (keskusta levittyy, reunat sisään), indikaattoreiden hännät hennompina, kokonaisindikaattori erottuu
+    const ML = LU ? 2.5 : 1.5, K = LU ? 75 / ML : 50, cl = v => Math.max(-ML, Math.min(ML, v)), sc = LU ? v => Math.sign(v) * Math.sqrt(Math.abs(cl(v)) / ML) * ML : cl, AR = LU ? 1.25 : 1, pt = a => [sc(a[1]) * K * AR, -sc(a[0]) * K], f = v => v.toFixed(1), R = 75 + 12;   // luonnos: vaaka-akseli paneelin muotoon (paneeli on leveämpi kuin korkea)
+      // oma asteikko ±1,5: pisteet levittyvät paneeliin
     let defs = "", g = "", d = "", n = 0;
     const tail = (pts, col, w, op) => { const P = pts.filter(Boolean).map(pt).reverse(); if (P.length < 2) return; const id = "mmg" + n++, a = P[0], b = P[P.length - 1];   // vanhimmasta uusimpaan
       defs += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset="1" stop-color="${col}" stop-opacity="${op}"/></linearGradient>`;
       let path = `M${f(a[0])} ${f(a[1])}`; for (let k = 0; k < P.length - 1; k++) { const p0 = P[k - 1] || P[k], p1 = P[k], p2 = P[k + 1], p3 = P[k + 2] || p2;   // Catmull-Rom: käyrä kulkee jokaisen kuukauden kautta ilman kulmia
         path += ` C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`; }
       g += `<path class="mmt" d="${path}" stroke="url(#${id})" stroke-width="${w}"/>`; };
-    o.items.slice().sort((x, y) => x.id < y.id ? -1 : 1).forEach(x => { if (x.l == null) return; const col = qcol(x.q), [cx, cy] = pt([x.l, x.c]); tail([[x.l, x.c], ...x.tr], col, 2.5, .7);   // tunnisteen mukaan: sama pallo pysyy samana elementtinä
-      d += `<circle class="mmp${x.cls}" cx="${f(cx)}" cy="${f(cy)}" r="5.5" fill="${col}" data-id="${escH(x.id)}" data-nm="${escH(x.label)}" data-s2="${escH(x.sq || "")}"/>`; });
+    o.items.slice().sort((x, y) => x.id < y.id ? -1 : 1).forEach(x => { if (x.l == null) return; const col = qcol(x.q), [cx, cy] = pt([x.l, x.c]); tail([[x.l, x.c], ...x.tr], col, LU ? 1.5 : 2.5, LU ? .35 : .7);   // tunnisteen mukaan: sama pallo pysyy samana elementtinä
+      d += `<circle class="mmp${x.cls}" cx="${f(cx)}" cy="${f(cy)}" r="${LU ? 4.5 : 5.5}" fill="${col}" data-id="${escH(x.id)}" data-nm="${escH(x.label)}" data-s2="${escH(x.sq || "")}"/>`; });
     const C = comp(), cp = o.cp; if (cp) { const ct = [1, 2].map(k => C.level[cp.i - k] != null && C.change[cp.i - k] != null ? [C.level[cp.i - k], C.change[cp.i - k]] : null), [cx, cy] = pt([cp.l, cp.c]);
-      tail([[cp.l, cp.c], ...ct], "#fff", 3, .9); d += `<circle class="mmh" data-id="_h" cx="${f(cx)}" cy="${f(cy)}" r="13"/><circle class="mmc" data-id="_c" cx="${f(cx)}" cy="${f(cy)}" r="7" data-nm="Kokonaisindikaattori ${escH(o.sun.per)}"/>`; }
+      tail([[cp.l, cp.c], ...ct], "#fff", LU ? 3.5 : 3, LU ? 1 : .9); d += `<circle class="mmh" data-id="_h" cx="${f(cx)}" cy="${f(cy)}" r="13"/><circle class="mmc" data-id="_c" cx="${f(cx)}" cy="${f(cy)}" r="7" data-nm="Kokonaisindikaattori ${escH(o.sun.per)}"/>`; }
     const lab = (q, cls) => `<span class="mml ${cls}${q === cq ? " cur" : ""}">${cls.includes("r") ? `<b>${o.counts[q]}</b>${Q[q].short}` : `${Q[q].short}<b>${o.counts[q]}</b>`}</span>`;
-    return `<div class="sqp" role="group" aria-label="Indikaattorit suhdannekartalla"><svg viewBox="${-R} ${-R} ${2 * R} ${2 * R}" aria-hidden="true"><defs>${defs}</defs>${g}${d}</svg>${lab("turn", "t l")}${lab("up", "t r")}${lab("down", "b l")}${lab("rec", "b r")}<div class="mmcap" aria-hidden="true"></div></div>`;
+    return `<div class="sqp" role="group" aria-label="Indikaattorit suhdannekartalla"><svg viewBox="${f(-R * AR)} ${-R} ${f(2 * R * AR)} ${2 * R}" aria-hidden="true"><defs>${defs}</defs>${g}${d}</svg>${lab("turn", "t l")}${lab("up", "t r")}${lab("down", "b l")}${lab("rec", "b r")}<div class="mmcap" aria-hidden="true"></div></div>`;
   }
   const mmPos = () => { const m = new Map(); $("summary").querySelectorAll(".sqp circle[data-id]").forEach(c => { const r = c.getBoundingClientRect(); m.set(c.dataset.id, [r.left + r.width / 2, r.top + r.height / 2]); }); return m; };
   function mmMove(old) {   // pallot liukuvat uusille paikoilleen, jäljet häivytetään esiin
