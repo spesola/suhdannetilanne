@@ -904,18 +904,25 @@ profile_data <- function(c) tryCatch({
     Filter(f = function(g) sum(g$values) > 0))                               # velkalajit ilman kuoletuksia pois
 }, error = function(e) { message("  VAROITUS eraantymisprofiili: ", conditionMessage(e)); NULL })
 
+# refs: naytettavat vertailukayrat (oletus kaikki); level: vaakaviivana sarjan arvo viimeisimman kayran paivana (esim. talletuskorko)
 curve_data <- function(c) {
-  m <- lapply(c$maturities, function(k) { s <- list(id = paste0("kayra_", k), source = "ecb", flow = c$flow, key = sprintf(c$key, k),
-    daily = TRUE, start = TABLE_START); message("  kayra ", k); x <- fetch_series(s); setNames(x, c("date", k)) })
+  m <- lapply(c$maturities, function(k) { s <- list(id = paste0(c$id, "_", k), source = "ecb", flow = c$flow, key = sprintf(c$key, k),   # valimuisti kuvion tunnuksella: eri kayrien samat maturiteetit eivat sekoitu
+    daily = TRUE, start = TABLE_START); message("  ", c$id, " ", k); x <- fetch_series(s); setNames(x, c("date", k)) })
   w <- Reduce(function(a, b) merge(a, b, by = "date"), m); w <- w[order(w$date), ]; w <- w[complete.cases(w), ]
   ld <- w$date[nrow(w)]
   pick <- function(k) if (length(k)) w[max(k), ] else NULL
   ref <- list(list(label = "Viimeisin", row = w[nrow(w), ]),
               list(label = "Kuukausi sitten", row = pick(which(as.Date(w$date) <= seq(as.Date(ld), by = "-1 month", length.out = 2)[2]))),
               list(label = "Vuoden lopussa", row = pick(which(substr(w$date, 1, 4) < substr(ld, 1, 4)))))
-  list(maturities = unlist(c$maturities), labels = unlist(c$labels),
-       lines = lapply(Filter(function(r) !is.null(r$row), ref), function(r)
-         list(label = r$label, date = r$row$date, values = round(unname(unlist(r$row[unlist(c$maturities)])), 4))))
+  if (!is.null(c$refs)) ref <- Filter(function(r) r$label %in% unlist(c$refs), ref)
+  lines <- lapply(Filter(function(r) !is.null(r$row), ref), function(r)
+    list(label = r$label, date = r$row$date, values = round(unname(unlist(r$row[unlist(c$maturities)])), 4)))
+  if (!is.null(c$level)) {
+    z <- fetch_series(list(id = paste0(c$id, "_taso"), source = "ecb", flow = c$level$flow, key = c$level$key, daily = TRUE, start = TABLE_START))
+    z <- z[!is.na(z$value) & z$date <= ld, ]
+    if (nrow(z)) lines <- c(lines, list(list(label = c$level$label, date = ld, values = rep(round(z$value[nrow(z)], 4), length(c$maturities)))))
+    else CHECKS <<- c(CHECKS, paste0(c$id, ": vertailutason sarja puuttuu")) }
+  list(maturities = unlist(c$maturities), labels = unlist(c$labels), lines = lines)
 }
 
 # ---------------------------------------------------------------------

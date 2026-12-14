@@ -3038,6 +3038,47 @@
           }
         },
         {
+          "id": "korkopolku",
+          "type": "curve",
+          "section": "Korot ja rahapolitiikka",
+          "size": "half",
+          "title": "Markkinoiden odottama korkopolku",
+          "flow": "YC",
+          "key": "B.U2.EUR.4F.G_N_A.SV_C_YM.IF_%s",
+          "maturities": [
+            "3M",
+            "6M",
+            "9M",
+            "1Y",
+            "1Y3M",
+            "1Y6M",
+            "1Y9M",
+            "2Y"
+          ],
+          "labels": [
+            "3 kk",
+            "6 kk",
+            "9 kk",
+            "12 kk",
+            "15 kk",
+            "18 kk",
+            "21 kk",
+            "24 kk"
+          ],
+          "refs": [
+            "Viimeisin",
+            "Kuukausi sitten"
+          ],
+          "level": {
+            "label": "EKP:n talletuskorko",
+            "flow": "FM",
+            "key": "D.U2.EUR.4F.KR.DFR.LEV"
+          },
+          "focus": "1Y",
+          "xname": "Ajankohta",
+          "note": "Euroalueen AAA-luokiteltujen valtionlainojen hetkelliset forward-korot: markkinoiden hinnoittelema lyhyt korko 3–24 kuukauden päästä. Suuntaa antava: forward-korkoon sisältyy maturiteettipreemio, eikä valtionlainojen korko ole sama kuin €STR tai talletuskorko, joten taso voi poiketa rahamarkkinoiden korko-odotuksista. Vaakaviiva: talletuskorko käyrän päivänä. Lähde: EKP."
+        },
+        {
           "id": "reaali",
           "section": "Korot ja rahapolitiikka",
           "title": "Reaalikorot",

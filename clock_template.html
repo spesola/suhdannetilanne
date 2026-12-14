@@ -3688,9 +3688,9 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
     const cur = el("line", { y1: mt, y2: H2 - mb, stroke: "var(--muted)", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
     const fv = card.querySelector(".fval"), sub = card.querySelector(".fsub");
     const hmC = hoverMarks(svg, { fs, ay: H2 - mb, x0: ml, x1: W2 - mr, yt: mt, yb: H2 - mb });
-    const j0 = K.maturities.indexOf("10Y");                             // otsikkorivi pysyy 10 vuoden kohdassa
+    const j0 = Math.max(0, K.maturities.indexOf(c.focus || "10Y"));   // otsikkorivi pysyy valitussa kohdassa (oletus 10 vuotta)
     fv.textContent = fmtD(K.lines[0].date);
-    sub.textContent = `${K.labels[j0]}: ` + K.lines.map(l => `${l.label.charAt(0).toLowerCase() + l.label.slice(1)} ${fmtV(l.values[j0], 2)} %`).join(", ") + ".";
+    sub.textContent = `${K.labels[j0]}: ` + K.lines.map(l => `${/^.[a-zåäö]/.test(l.label) ? l.label.charAt(0).toLowerCase() + l.label.slice(1) : l.label} ${fmtV(l.values[j0], 2)} %`).join(", ") + ".";
     const show = i => { const j = i == null ? j0 : i;
       cur.setAttribute("x1", xs(j)); cur.setAttribute("x2", xs(j)); cur.setAttribute("visibility", i == null ? "hidden" : "visible");
       if (i == null) { hmC.hide(); return; }
@@ -3705,7 +3705,7 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
     lg.innerHTML = K.lines.map((l, k) => `<span style="--qc:${ST[k % ST.length].col}">${l.label} (${fmtD(l.date)})</span>`).join("");
     fm.appendChild(lg);
     const db = document.createElement("button"); db.type = "button"; db.className = "dl"; db.textContent = "Lataa CSV";
-    db.onclick = () => saveFile(`suhdannetilanne-${slug(c.title)}.csv`, toCSV([["Maturiteetti", ...K.lines.map(l => `${l.label} ${l.date}`)], ...K.labels.map((m, i) => [m, ...K.lines.map(l => l.values[i])])]));
+    db.onclick = () => saveFile(`suhdannetilanne-${slug(c.title)}.csv`, toCSV([[c.xname || "Maturiteetti", ...K.lines.map(l => `${l.label} ${l.date}`)], ...K.labels.map((m, i) => [m, ...K.lines.map(l => l.values[i])])]));
     fm.appendChild(db); addPng(db, card); card.appendChild(fm);
     if (c.note) noteInto(card, null, c.note, null, c);
     return card;
