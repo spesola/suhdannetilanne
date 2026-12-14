@@ -1552,7 +1552,7 @@ html:root:root:root.luonnos.etu .hero.wvon .hpill { height: 24px; border-radius:
 /* luonnos (etusivu): Suhdanne-välilehden lista maiseman alle, iso kartta pois; kapealla pienoiskartta aallon alle */
 html:root.luonnos.etu main > #detail, html:root.luonnos.etu main > #tsSec { display: block !important; } /* luonnos: Suhdanne-sisältö etusivulla maiseman alla: taulukko ja ryhmien osuudet */
 html:root.luonnos.etu #detail { margin-top: 48px; } @media (min-width: 861px) { html:root.luonnos.etu #detail { margin-top: 80px; } } html:root:root.luonnos.etu #hmNote, html:root:root.luonnos.etu #detail .tchev { display: none !important; } html:root.luonnos.etu #hmHead .chev, html:root.luonnos.etu #tsHead, html:root.luonnos.etu #tsSec .tsmain { display: none; }
-html:root.luonnos.etu #hmHead .hbtn { cursor: default; } html:root.luonnos.etu .tsgrid { grid-template-columns: minmax(0, 1fr); } html:root.luonnos.etu #tsContrib .card { border-top: 0; padding-top: 0; }
+html:root.luonnos.etu #hmHead .hbtn { cursor: default; } html:root.luonnos.etu .tsgrid { grid-template-columns: minmax(0, 1fr); } html:root.luonnos.etu #tsContrib { grid-template-columns: repeat(6, minmax(0, 1fr)); } html:root.luonnos.etu #tsContrib .card { border-top: 0; padding-top: 0; }
 html:root.luonnos.etu #hm { width: 100%; } html:root.luonnos.etu #hm td { width: auto; } html:root.luonnos.etu #hm th.rl { width: 220px; } @media (max-width: 560px) { html:root.luonnos.etu #hm { width: auto; } html:root.luonnos.etu #hm td { width: 52px; } html:root.luonnos.etu #hm th.rl { width: auto; } }
 html:root.luonnos.etu #hm thead th.cur { color: var(--fg); font-weight: 600; } html:root.luonnos.etu #hm tr.hgv { cursor: pointer; } html:root.luonnos.etu #hm tr.hgv th.rl { padding-top: 5px; padding-bottom: 5px; font-weight: 600; } html:root.luonnos.etu #hm tr.hgv td { font-weight: 600; }
 html:root.luonnos.etu #hm tr.hgv th.rl .chev { display: inline-block; width: 12px; margin-right: 4px; transition: transform .15s; } html:root.luonnos.etu #hm tr.hgv th.rl .chev svg { fill: none; stroke: currentColor; stroke-width: 1.6; vertical-align: -1px; }
@@ -2730,7 +2730,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       const ind = set.indicators.find(x => x.id === id.slice(4)); if (!ind) return;
       set.series = (set.series || []).filter(x => x.id !== id).concat([{ id, label: ind.label, values: ind.raw }]); });
     $("tsGrid").classList.toggle("solo", !cc);
-    if (cc) renderCharts($("tsContrib"), [{ ...cc, wide: true, w: ETU && innerWidth > 860 ? 1000 : 560, height: ETU && innerWidth > 860 ? 260 : 300, ...(ETU ? { from: String(+set.periods[set.periods.length - 1].slice(0, 4) - 5) } : {}), defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty else $("tsContrib").innerHTML = "";
+    if (cc) renderCharts($("tsContrib"), [{ ...cc, ...(ETU && innerWidth > 860 ? { size: "tt", wide: false, height: 300 } : { wide: true, w: 560, height: 300 }), ...(ETU ? { from: String(+set.periods[set.periods.length - 1].slice(0, 4) - 5) } : {}), defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty else $("tsContrib").innerHTML = "";
     const p = at(s, idx);
     $("tsNow").innerHTML = p && !s.comp ? `<i style="--qc:${qcol(quad(p.l, p.c))}"></i>${Q[quad(p.l, p.c)].name} ${fmtP(set.periods[p.i])}. Taso ${fmtN(p.l)}, muutos ${fmtN(p.c)}.` : "";
     const svg = $("ts"); svg.innerHTML = "";
@@ -4387,7 +4387,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
         const sg = (v, d) => (v == null ? "–" : (!c.lvl && +v.toFixed(d) > 0 ? "+" : "") + fmtV(v, d));
         let dLast = -1;
         const draw = h => {
-          let i = h == null ? lastNN(L[0]) : Math.max(0, Math.min(n - 1, h - i0));
+          let i = h == null ? (c.defIdx != null && c.defIdx - i0 >= 0 ? Math.min(c.defIdx - i0, lastNN(L[0])) : lastNN(L[0])) : Math.max(0, Math.min(n - 1, h - i0));   // oletus: valittu jakso (aikavalitsin), muuten viimeisin
           if (h != null) { let j = i; while (j > 0 && i - j < 3 && L[0][j] == null && S.every(s => s[j] == null)) j--; if (L[0][j] != null || S.some(s => s[j] != null)) i = j; }   // sama kohdistus kuin kuvion hoverissa
           if (i === dLast) return; dLast = i; const g = L[0][i];
           const vals = S.map(s => s[i]), mx = Math.max(Math.abs(g || 0), ...vals.map(v => Math.abs(v || 0)), 0.1);
