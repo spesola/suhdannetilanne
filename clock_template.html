@@ -1609,6 +1609,15 @@ html:root.etuk body.bwv #topSec { margin-top: 28px; }
   html.uusi #list .gh, html.uusi #list .gtop .ind.comp { padding-top: 14px; padding-bottom: 14px; }
 }
 html.uusi .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bottom: 0; display: flex; align-items: center; margin-right: 8px; white-space: nowrap; font-size: .8125rem; color: var(--muted); }   /* aikavalitsimen alku vasemmalla */
+/* vaakavieritettävä taulukko: nimisarakkeen reunaan häivytys, ettei katkennut solu näytä rikkinäiseltä */
+.hmwrap.sx .hm th.rl::after, .hmwrap.sx .hm thead th:first-child::after { content: ""; position: absolute; top: -2px; bottom: -2px; left: 100%; width: 40px; background: linear-gradient(to right, var(--surface) 20%, transparent); pointer-events: none; }
+/* luonnos (?luonnos): etusivun kuviot suoraan taivasta vasten ilman lasipaneeleja; pienoiskartan erottaa ohut pystyviiva */
+html:root:root:root:root.uusi.etu.luonnos .hero.wvon .wvw.hwr::before { content: none; }
+html:root:root:root:root.uusi.etu.luonnos .sqp { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (min-width: 1101px) { html:root:root:root:root.uusi.etu.luonnos .sqp { border-left: 1px solid var(--ax); } }
+/* luonnos (?luonnos): lämpökartan rivit yhtenäisinä nauhoina, ei pystyvälejä solujen välissä */
+html.luonnos table.hm, html.luonnos .grpair table.hm, html.luonnos .qcard table.hm { border-spacing: 0 3px; }
+html.luonnos .hm td { border-radius: 0; } html.luonnos .hm td:first-of-type { border-radius: 4px 0 0 4px; } html.luonnos .hm td:last-child { border-radius: 0 4px 4px 0; } html.luonnos .hm td:only-of-type { border-radius: 4px; }
 </style>
 
 <header class="topbar">
@@ -1783,7 +1792,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const wvSettle = () => { wvAnim = false; if (heavyQ && !scrubbing) heavyRun(); };
   const KOKEILU = UUSI;   // uusi ulkoasu (html.uusi); entinen ?luonnos&tausta
   if (KOKEILU) document.documentElement.classList.add("uusi");
-  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset; ei kokeiluja nyt
+  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset: kuviot ilman lasipaneeleja, lämpökartan rivit nauhoina
   const HIST = KOKEILU;   // luonnos: aalto historiana (vaiheen korkeus ajan funktiona), aikavalitsin aallossa
   const PASTELLI = KOKEILU && new URLSearchParams(location.search).has("pastelli");   // ?luonnos&tausta&pastelli: vaiheiden taivaat pastellipaleteista (elpyminen aurora, nousu usva, hidastuminen auringonlasku, lasku luumuyö)
   const MERI = KOKEILU && new URLSearchParams(location.search).has("meri");   // ?luonnos&meri (html.meri): valokuvamainen meritausta; ilman sitä luonnoksessa nykyinen maisema
