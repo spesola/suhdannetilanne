@@ -1533,7 +1533,6 @@ html:root:root.luonnos.etu .wvnm { display: block; position: absolute; top: -8px
 .sqp { display: none; }
 @media (min-width: 1101px) {
   html:root:root.luonnos.etu .hero.wvon #summary { width: calc(100% - 370px); }
-  html:root:root:root.luonnos.etu .wvnm { display: none; }
   html:root:root.luonnos.etu .sqp { display: block; position: absolute; left: calc(100% + 40px); width: 354px; top: -22px; bottom: -30px; box-sizing: border-box; border-radius: 22px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 10px 40px rgba(50,25,45,.12), inset 0 1px 0 rgba(255,255,255,.25); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); color: #fff; font: 500 .8125rem/1.2 var(--font-body); text-shadow: 0 1px 2px rgba(40,20,40,.25); --ax: rgba(255,255,255,.35); }
 }   /* pienoiskartan sisältö kaikilla leveyksillä: */
   html:root:root.luonnos.etu .sqp::before, html:root:root.luonnos.etu .sqp::after { content: ""; position: absolute; background: var(--ax); pointer-events: none; }
@@ -1567,7 +1566,7 @@ html:root:root.luonnos.etu .sqp.hl .mmp:not(.hlon) { opacity: .15; } html:root:r
 }
 @media (max-width: 860px) { html:root.luonnos .topbar > .brandw { display: none; } html:root:root.luonnos .topbar { flex-wrap: nowrap; align-items: center; padding-top: 0; gap: 0 12px; } html:root:root.luonnos .topbar > .sets { order: 1; flex: 1; min-width: 0; margin: 0; padding: 0; gap: 12px; } html:root:root.luonnos .topbar > .hk { order: 2; margin-left: auto; align-self: center; } }   /* kapeallakin vain välilehdet ja haku */
 html:root:root.luonnos.etu .hero.wvon .wvw.hwr { margin-top: 96px !important; }   /* korkeampi kuvio: väli julkaisulistaan */
-@media (max-width: 1100px) { html:root:root:root:root.luonnos.etu .wvnm { display: none; } html:root:root.luonnos.etu .hero.wvon .wvw.hwr { margin-top: 28px !important; } }   /* vaihe näkyy pienoiskartan kulmassa */
+@media (max-width: 1100px) { html:root:root.luonnos.etu .hero.wvon .wvw.hwr { margin-top: 28px !important; } }   /* kapealla paneelin yläreunan väli */
 /* luonnos (etusivu): kaksi tekstikokoa (otsikko ja yksi pieni koko), vaihenimien alla ei neliörivejä */
 html:root:root:root:root:root.luonnos.etu .wvb .wvsq { display: none !important; }
 html:root:root:root:root:root.luonnos.etu .hero.wvon :is(.wvb, .wvb b, .phx.wvx > .phb em, .hpill span, .ubox .ubh0 > b, .ubox .ubl .ubr, .ubox .t, .ubox .d, .ubox .p, .ubox .dn, .ubox #ubAll), html:root:root:root:root:root.luonnos.etu .etul .etn { font-size: .875rem; }
@@ -2356,7 +2355,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
   const wvWant = () => { const cw = wvCw(); if (wvLev()) return Math.round(cw); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
   /* luonnos (etusivu): pienoiskartta. Sama asteikko (±LIM) kuin Suhdanne-välilehden kartalla; pallon perässä kahden edellisen kuukauden jälki pehmeänä, häipyvänä käyränä */
   function miniMap(o, cq) {
-    const K = 50, cl = v => Math.max(-LIM, Math.min(LIM, v)), pt = a => [cl(a[1]) * K, -cl(a[0]) * K], f = v => v.toFixed(1), R = LIM * K + 12;
+    const ML = 1.5, K = 50, cl = v => Math.max(-ML, Math.min(ML, v)), pt = a => [cl(a[1]) * K, -cl(a[0]) * K], f = v => v.toFixed(1), R = ML * K + 12;   // oma asteikko ±1,5: pisteet levittyvät paneeliin
     let defs = "", g = "", d = "", n = 0;
     const tail = (pts, col, w, op) => { const P = pts.filter(Boolean).map(pt).reverse(); if (P.length < 2) return; const id = "mmg" + n++, a = P[0], b = P[P.length - 1];   // vanhimmasta uusimpaan
       defs += `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset="1" stop-color="${col}" stop-opacity="${op}"/></linearGradient>`;
