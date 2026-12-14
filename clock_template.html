@@ -1142,18 +1142,17 @@ html:root .topbar .smw { display: none; }
 .kph > svg { width: 18px; height: 18px; color: var(--muted); }
 .kpq { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 1rem; }
 .kpq::placeholder { color: var(--muted); }
-.kp kbd { font: 500 0.68rem/1 var(--font-body); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; background: color-mix(in srgb, var(--fg) 3%, transparent); }
+.kp kbd { font: 400 0.75rem/1 var(--font-body); color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 3px 6px; background: color-mix(in srgb, var(--fg) 3%, transparent); }
 .kpl { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 4px 8px 10px; }
-.kpgh { padding: 12px 10px 6px; font-size: 0.72rem; font-weight: 600; letter-spacing: .04em; color: var(--muted); }
-.kpo { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
-.kpo .ic { display: grid; place-items: center; width: 18px; color: var(--muted); }
+.kpgh { padding: 14px 10px 4px; font-size: 0.8125rem; color: var(--muted); }   /* kaksi tekstikokoa (1rem ja 0.8125rem), yksi paino, ei harvennusta eikä ikoneja */
+.kpo { display: flex; align-items: baseline; gap: 12px; min-height: 40px; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 1rem; }
 .kpo .t { flex: none; max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kpo .t b { font-weight: 650; }
-.kpo .s { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8rem; color: var(--muted); }
-.kpo .r { flex: none; font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.kpo[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); } .kpo[aria-selected="true"] .ic { color: var(--fg); }
-.kpe { margin: 0; padding: 20px 10px; font-size: 0.9rem; color: var(--muted); }
-.kpf { flex: none; display: flex; gap: 18px; padding: 9px 16px; border-top: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); }
+.kpo .t b { font-weight: 600; }
+.kpo .s { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.8125rem; color: var(--muted); }
+.kpo .r { flex: none; font-size: 0.8125rem; color: var(--muted); }
+.kpo[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.kpe { margin: 0; padding: 20px 10px; font-size: 1rem; color: var(--muted); }
+.kpf { flex: none; display: flex; gap: 18px; padding: 9px 16px; border-top: 1px solid var(--line); font-size: 0.8125rem; color: var(--muted); }
 .kpf kbd { padding: 1px 5px; margin-right: 3px; }
 /* tumma ikkuna: omat väri-muuttujat, läpikuultava tausta */
 .kp { --surface: rgba(23, 25, 34, .86); --fg: #eceef4; --muted: #8e94a6; --line: rgba(255, 255, 255, .08); --accent: #a9bde3;
@@ -1163,8 +1162,8 @@ html:root .topbar .smw { display: none; }
 .kp kbd { background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .1); }
 .kpo[aria-selected="true"] { background: rgba(255, 255, 255, .075); }
 .kpo .t b { color: #fff; }
-@media (max-width: 600px) { .kp { margin-top: 8px; max-height: calc(100dvh - 16px); } .kpf { display: none; }   /* kapealla tarkenne omalle rivilleen */
-  .kpo { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; } .kpo .ic { grid-row: span 2; } .kpo .t { max-width: none; } .kpo .s { grid-column: 2 / -1; grid-row: 2; } }
+@media (max-width: 600px) { .kp { margin-top: 8px; max-height: calc(100dvh - 16px); } .kpf, .kph kbd { display: none; }   /* kapealla tarkenne omalle rivilleen; Esc-merkki pois (ei näppäimistöä) */
+  .kpo { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 1px; } .kpo .t { max-width: none; } .kpo .s { grid-column: 1 / -1; grid-row: 2; } .kpo .s:empty { display: none; } }
 @media (prefers-reduced-motion: reduce) { .kp[open], .kp[open]::backdrop, .kp.kpx, .kp.kpx::backdrop, .kpl.kpin .kpg { animation: none; } }
 html:root .zoom::backdrop { background: rgba(22, 27, 34, .3); -webkit-backdrop-filter: blur(10px) saturate(1.15); backdrop-filter: blur(10px) saturate(1.15); }
 html:root.maisema .hero.wvon .phx.wvx > .phb b { color: transparent;
@@ -4623,7 +4622,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       return (D.meta.upcoming || []).filter(r => new Date(r.date).getTime() >= now).slice(0, 2).map(r => { const m = r.title.match(/^(.*?)\s\d{4},/);
         return { t: escH((m ? m[1] : r.title).replace(/\s*\(.*$/, "")), r: dl(new Date(r.date)), ic: "tul", url: r.url }; }); };
     const tabs = () => D.sets.map(S => ({ t: escH(S.id === "suhdanne" ? "Suhdanne" : S.label), s: "", ic: "tab", go: "#" + (HASH[S.id] || S.id) }));
-    const row = (x, k) => `<div class="kpo" id="kpo${k}" role="option" aria-selected="false" data-k="${k}"${x.url ? ' title="Avautuu lähteen sivulle"' : ""}><span class="ic">${IC[x.ic]}</span><span class="t">${x.t}</span>` +
+    const row = (x, k) => `<div class="kpo" id="kpo${k}" role="option" aria-selected="false" data-k="${k}"${x.url ? ' title="Avautuu lähteen sivulle"' : ""}><span class="t">${x.t}</span>` +
       `<span class="s">${escH(x.s || "")}</span>${x.r ? `<span class="r">${x.r}</span>` : ""}</div>`;
     const setAct = k => { act = k; list.querySelectorAll(".kpo").forEach((o, j) => o.setAttribute("aria-selected", j === k));
       const o = list.querySelector(`#kpo${k}`); inp.setAttribute("aria-activedescendant", o ? o.id : ""); if (o) o.scrollIntoView({ block: "nearest" }); };
