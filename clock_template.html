@@ -1551,7 +1551,7 @@ html:root:root:root.luonnos.etu .hero.wvon .hpill { height: 24px; border-radius:
 /* luonnos (etusivu): Suhdanne-välilehden lista maiseman alle, iso kartta pois; kapealla pienoiskartta aallon alle */
 html:root.luonnos.etu main > #detail, html:root.luonnos.etu main > #tsSec { display: block !important; } /* luonnos: Suhdanne-sisältö etusivulla maiseman alla: taulukko ja ryhmien osuudet */
 html:root.luonnos.etu #detail { margin-top: 48px; } @media (min-width: 861px) { html:root.luonnos.etu #detail { margin-top: 80px; } } html:root:root.luonnos.etu #hmNote, html:root:root.luonnos.etu #detail .tchev { display: none !important; } html:root.luonnos.etu #hmHead .chev, html:root.luonnos.etu #tsHead, html:root.luonnos.etu #tsSec .tsmain { display: none; }
-html:root.luonnos.etu .hm tr:is(.tot, .hgv, .hgm) { cursor: pointer; } html:root.luonnos.etu .hm tr:is(.tot, .hgv, .hgm):hover th.rl { color: var(--accent); } html:root.luonnos.etu .hm tr.on th.rl { color: var(--accent); box-shadow: none; }   /* luonnos: rivi valitsee alakuvion */
+html:root.luonnos.etu .hm tr:is(.tot, .hgv, .hgm) { cursor: pointer; } html:root.luonnos.etu .hm tr:is(.tot, .hgv, .hgm):hover th.rl { color: var(--accent); } html:root.luonnos.etu .hm tr.on th.rl { color: var(--accent); box-shadow: none; } html:root.luonnos.etu .hm tr[tabindex]:focus { outline: none; } html:root.luonnos.etu .hm tr[tabindex]:focus-visible th.rl { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }   /* luonnos: rivi valitsee alakuvion */
 html:root.luonnos.etu #hmHead .hbtn { cursor: default; display: flex; flex-direction: column; align-items: flex-start; text-align: left; } html:root:root.luonnos.etu #hmHead .hmsub { display: block; margin: -3px 0 0; font-size: 0.78rem; font-weight: 400; color: var(--muted); }   /* arvon tyyppi alaotsikkona kuten Reaalitaloudessa */ html:root.luonnos.etu .tsgrid { grid-template-columns: minmax(0, 1fr); } html:root.luonnos.etu #tsContrib { grid-template-columns: repeat(6, minmax(0, 1fr)); } html:root.luonnos.etu #tsContrib .card { border-top: 0; padding-top: 0; }
 /* luonnos: viimeistely. Sivu reunasta reunaan, paneelien tekstit samalla sisennyksellä ja koolla, taulukon nimet otsikon linjaan */
 html.luonnos body { margin: 0; }
@@ -2859,15 +2859,17 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       : `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k)).join("")}</tr>`; };
     const cr = raw ? `<tr><th class="rl">${comp().label}</th>${cols.map(() => `<td class="na">–</td>`).join("")}<td class="unit"></td></tr>` : row(comp());
     const on = id => ETU && (sel || "comp") === id ? " on" : "";   // luonnos (etusivu): valittu rivi
-    h += ETU ? cr.replace("<tr>", `<tr class="tot${on("comp")}">`) : cr;
+    h += ETU ? cr.replace("<tr>", `<tr class="tot${on("comp")}" tabindex="0">`) : cr;
     const GR = [...(set.groups || []), ...new Set(set.indicators.map(x => x.group))].filter((g, i, a) => a.indexOf(g) === i);   // listan ryhmat ja jarjestys
     GR.forEach(g => { const m = set.indicators.filter(x => x.group === g); if (!m.length) return;
       if (ETU) { const o = grp(g), auki = hmAuki.has(g), ga = ` data-g="${esc(g)}"`;   // luonnos (etusivu): ryhmän oma arvo, jäsenet taittuvina
-        h += `<tr class="hgv${auki ? " auki" : ""}${on("g:" + g)}"${ga} aria-expanded="${auki}"><th class="rl"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>${g}</th>${raw ? cols.map(() => `<td class="na">–</td>`).join("") + `<td class="unit"></td>` : cols.map((_, k) => cell(o.level[start + k], o.change[start + k], "", o, start + k)).join("")}</tr>`;
-        m.forEach(s => { h += row(s).replace("<tr>", `<tr class="hgm${on(s.id)}"${ga} data-id="${esc(s.id)}"${auki ? "" : " hidden"}>`); }); return; }
+        h += `<tr class="hgv${auki ? " auki" : ""}${on("g:" + g)}" tabindex="0"${ga} aria-expanded="${auki}"><th class="rl"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>${g}</th>${raw ? cols.map(() => `<td class="na">–</td>`).join("") + `<td class="unit"></td>` : cols.map((_, k) => cell(o.level[start + k], o.change[start + k], "", o, start + k)).join("")}</tr>`;
+        m.forEach(s => { h += row(s).replace("<tr>", `<tr class="hgm${on(s.id)}" tabindex="0"${ga} data-id="${esc(s.id)}"${auki ? "" : " hidden"}>`); }); return; }
       h += `<tr class="hg"><th class="rl">${g}</th><td colspan="${cols.length + (raw ? 1 : 0)}"></td></tr>`; m.forEach(s => { h += row(s); }); });
     h += "</tbody>";
+    const fr = ETU && document.activeElement && document.activeElement.closest && document.activeElement.closest("#hm tr"), fk = fr && (fr.dataset.id || fr.dataset.g || "tot");   // luonnos: fokus säilyy uudelleenpiirrossa
     $("hm").innerHTML = h;
+    if (fk) { const r = [...$("hm").querySelectorAll("tr[tabindex]")].find(r => (r.dataset.id || r.dataset.g || "tot") === fk); if (r) r.focus({ preventScroll: true }); }
     if (ETU) { const wr = $("hm").parentElement; wr.scrollLeft = wr.scrollWidth; }   // luonnos: kapealla uusimmat kuukaudet näkyviin kuten Reaalitaloudessa
     if (anyNw) $("hmNote").textContent += " Sininen piste: uusi havainto edellisen käyntisi jälkeen.";
   }
@@ -3496,7 +3498,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
   function goTo(h) {
     const top = h.startsWith("#suhdanne");
     if (location.hash !== h) location.hash = h; else { const k = h.split("~")[1]; if (k) { wantCard = k; goCard(); } }
-    if (top) setTimeout(() => { const t = $("topSec"), bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
+    if (top) setTimeout(() => { const t = ETU && etuNyt() ? (sel ? $("detail") : null) : $("topSec"); if (!t) return scrollTo({ top: 0 }); const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
   const COMMITS = /*__COMMITS__*/[];   // muutoshistoria git-lokista (tools/kokoa_sivu.py): d aika, s viesti, f tiedostot, a lisätyt, r poistetut rivit
@@ -4499,7 +4501,9 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
     if (!ETU) return false; const R = document.documentElement, e = etuNyt(), was = R.classList.contains("etu"); R.classList.add("etuon");
     R.classList.toggle("etu", e); R.classList.toggle("etuk", !e); R.classList.toggle("savy", !e && set.id === "suhdanne"); return was !== e; }
   function syncHash() {                                                // valinnan ja osion muutos osoitteeseen ilman uutta historiamerkintaa
-    if (ETU && set.id === "suhdanne") return; const h = hashFor(); if (location.hash.split("~")[0] === h) return;
+    if (ETU && set.id === "suhdanne") { const e = sel ? hashFor() : "";   // luonnos: etusivu, valinta osoitteeseen (#suhdanne/<sarja>)
+      if (location.hash.split("~")[0] !== e) try { history.replaceState(null, "", e || location.pathname + location.search); } catch (x) {} return; }
+    const h = hashFor(); if (location.hash.split("~")[0] === h) return;
     if (!location.hash && set.default && h === "#" + (HASH[set.id] || set.id)) return;
     try { history.replaceState(null, "", h); } catch (e) {} if (etuSync()) renderAll(); }
   let wantCard = null;
@@ -4518,7 +4522,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       const ind = b && s.indicators.find(x => x.id === b), g = b && (s.groups || []).find(g => "ryhma-" + slug1(g) === b);
       const want = ind ? b : g ? "g:" + g : null;
       if (want !== (sel === "comp" ? null : sel)) { ch2 = true; picked.clear();
-        if (ind) { picked.add(b); sel = b; } else if (g) { openG.add(g); s.indicators.filter(x => x.group === g).forEach(x => picked.add(x.id)); sel = "g:" + g; } else sel = null; } }
+        if (ind) { picked.add(b); sel = b; if (ETU) hmAuki.add(ind.group); } else if (g) { openG.add(g); if (ETU) hmAuki.add(g); s.indicators.filter(x => x.group === g).forEach(x => picked.add(x.id)); sel = "g:" + g; } else sel = null; } }
     else if (!s.growth) { const cur = openSec[s.id] && secFirst[s.id] && openSec[s.id] !== secFirst[s.id] ? slug1(openSec[s.id]) : "";
       if ((b || "") !== cur) { ch2 = true; if (b) secWant[s.id] = b; else delete openSec[s.id]; } }
     return changed || ch2;
@@ -4650,8 +4654,10 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       p.querySelectorAll(".mmp").forEach(c => c.classList.toggle("hlon", !!ids && ids.includes(c.dataset.id))); };
     t.addEventListener("pointerover", e => { const r = e.target.closest("tr.hgv, tr.hgm"); if (!r) return hl(null);
       hl(r.classList.contains("hgm") ? [r.dataset.id] : set.indicators.filter(x => x.group === r.dataset.g).map(x => x.id)); });
+    t.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[tabindex]")) { e.preventDefault(); e.target.click(); } });
     t.addEventListener("pointerleave", () => hl(null)); }
   applyHash(); etuSync(); renderFoot(); renderAll(); thColor();
+  if (ETU && etuNyt() && sel) setTimeout(() => { const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60; scrollTo({ top: $("detail").getBoundingClientRect().top + scrollY - bar - 16 }); }, 300);   // luonnos: syvälinkki taulukkoon
   if (ETU) { const nv = document.createElement("nav"); nv.className = "etul"; nv.setAttribute("aria-label", "Välilehdet");   // luonnos: etusivulta välilehdille avainlukuineen; logo vie etusivulle
     nv.innerHTML = D.sets.map(s => `<a href="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span></a>`).join("");
     document.querySelector("section.hero").after(nv);
