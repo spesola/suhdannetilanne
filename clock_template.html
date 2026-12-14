@@ -1550,7 +1550,15 @@ html:root:root:root.luonnos.etu .hero.wvon:not(.htumma) .wvnm { color: var(--fg)
 @media (min-width: 861px) and (max-width: 1100px) { html:root:root.luonnos.etu .hero.wvon .wvw.hwr::before { inset: -22px -14px -30px; } html:root:root.luonnos.etu .hero.wvon .wvw.hwr { margin-top: 110px !important; } }   /* kapea työpöytä: paneeli ei ruudun reunaan eikä julkaisulistan päälle */
 html:root:root:root.luonnos.etu .hero.wvon .hpill { height: 24px; border-radius: 12px; padding: 0 1px; gap: 0; } html:root:root:root.luonnos.etu .hero.wvon .hpill .hstep { width: 20px; height: 20px; } html:root:root:root:root:root:root:root.luonnos.etu .hero.wvon .hpill span { font-size: .8125rem; }   /* luonnos (etusivu): pienempi aikavalitsin */
 /* luonnos (etusivu): Suhdanne-välilehden lista maiseman alle, iso kartta pois; kapealla pienoiskartta aallon alle */
-html:root.luonnos.etu main > #topSec { display: block !important; margin-top: 8px; } html:root.luonnos.etu #topSec > .card:has(#clock) { display: none; } html:root.luonnos.etu #topSec > .card:has(#list) { max-width: 760px; }
+html:root.luonnos.etu main > #detail, html:root.luonnos.etu main > #tsSec { display: block !important; } /* luonnos: Suhdanne-sisältö etusivulla maiseman alla: taulukko ja ryhmien osuudet */
+html:root.luonnos.etu #detail { margin-top: 8px; } html:root.luonnos.etu #hmHead .chev, html:root.luonnos.etu #tsHead, html:root.luonnos.etu #tsSec .tsmain { display: none; }
+html:root.luonnos.etu #hmHead .hbtn { cursor: default; } html:root.luonnos.etu .tsgrid { grid-template-columns: minmax(0, 1fr); } html:root.luonnos.etu #tsContrib .card { border-top: 0; padding-top: 0; }
+html:root.luonnos.etu #hm tr.hgv { cursor: pointer; } html:root.luonnos.etu #hm tr.hgv th.rl { padding-top: 5px; padding-bottom: 5px; font-weight: 600; } html:root.luonnos.etu #hm tr.hgv td { font-weight: 600; }
+html:root.luonnos.etu #hm tr.hgv th.rl .chev { display: inline-block; width: 12px; margin-right: 4px; transition: transform .15s; } html:root.luonnos.etu #hm tr.hgv th.rl .chev svg { fill: none; stroke: currentColor; stroke-width: 1.6; vertical-align: -1px; }
+html:root.luonnos.etu #hm tr.hgv.auki th.rl .chev { transform: rotate(90deg); } html:root.luonnos.etu #hm tr.hgv:hover th.rl { color: var(--accent); }
+html:root.luonnos.etu #hm tr.hgm th.rl.sub { padding-left: 32px; font-size: .8125rem; } html:root.luonnos.etu #hm tr.hgm td { font-size: .8125rem; }
+html:root.luonnos.etu #hm tr.hgm + tr.hgv th.rl, html:root.luonnos.etu #hm tr.tot + tr.hgv th.rl { padding-top: 10px; }
+html:root:root.luonnos.etu .sqp.hl .mmp:not(.hlon) { opacity: .15; } html:root:root.luonnos.etu .sqp.hl .mmt { opacity: .15; }
 @media (max-width: 1100px) {
   html:root:root.luonnos.etu .hero.wvon .wvw.hwr { position: relative; isolation: isolate; }
   html:root:root.luonnos.etu .sqp { display: block; position: absolute; left: -12px; right: -12px; top: calc(100% + var(--mb, 0px) + 40px); height: 320px; box-sizing: border-box; border-radius: 18px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 10px 40px rgba(50,25,45,.12), inset 0 1px 0 rgba(255,255,255,.25); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); color: #fff; font: 500 .8125rem/1.2 var(--font-body); text-shadow: 0 1px 2px rgba(40,20,40,.25); --ax: rgba(255,255,255,.35); }
@@ -1770,7 +1778,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
   const SAVY = HIST && new URLSearchParams(location.search).has("savy");   // ?luonnos&savy: ei maisemaa, taustalla hento vaiheen sävy, aallon täyttö vaiheiden väreissä
   if (SAVY) document.documentElement.classList.add("savy");
   const TAUSTA = HIST && (SAVY || new URLSearchParams(location.search).has("tausta"));
-  const ETU = TAUSTA && !SAVY, etuNyt = () => ETU && !location.hash;   // ?luonnos&tausta: etusivu omana näkymänä (osoite ilman #); Suhdanne-välilehti ilman maisemaa   // ?luonnos&tausta: aurinko taustavalona vaiheen kaarella, aallossa pieni merkki
+  const ETU = TAUSTA && !SAVY, etuNyt = () => ETU && (!location.hash || location.hash.split(/[\/~]/)[0] === "#suhdanne");   // ?luonnos&tausta: etusivu omana näkymänä (osoite ilman #); Suhdanne-välilehti ilman maisemaa   // ?luonnos&tausta: aurinko taustavalona vaiheen kaarella, aallossa pieni merkki
   if (TAUSTA) document.documentElement.classList.add("tausta");   // merenpinta trenditason korkeudella
   const MAISEMA = !new URLSearchParams(location.search).has("vanha");   // etusivun maisema (html.maisema), käyttöön 2.12.2026; ?vanha näyttää edellisen etusivun (aalto ilman maisemaa)
   if (MAISEMA) document.documentElement.classList.add("maisema");
@@ -1862,7 +1870,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
     $("updOpen").onclick = openUpd;
     const box = $("sets"); box.querySelectorAll(":scope > button").forEach(b => b.remove());   // alleviiva jää paikalleen ja liukuu uuteen kohtaan
     D.sets.forEach(s => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<span class="lg">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}</span><span class="sh">${SHORT[s.id] || s.label}</span>`;
-      b.setAttribute("aria-pressed", s.id === set.id && !etuNyt()); b.onclick = () => { if (s.id === set.id && !etuNyt()) return;
+      b.setAttribute("aria-pressed", s.id === set.id && (!etuNyt() || s.id === "suhdanne")); b.onclick = () => { if (s.id === set.id && !etuNyt()) return;
         const go = () => { stopPlay(); set = s; idx = defIdx(s); sel = null; picked.clear(); qf = null;
           if (s.growth) grSel = "bkt";
           writeHash(); renderAll(); thColor(); };
@@ -2721,7 +2729,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       const ind = set.indicators.find(x => x.id === id.slice(4)); if (!ind) return;
       set.series = (set.series || []).filter(x => x.id !== id).concat([{ id, label: ind.label, values: ind.raw }]); });
     $("tsGrid").classList.toggle("solo", !cc);
-    if (cc) renderCharts($("tsContrib"), [{ ...cc, wide: true, w: 560, height: 300, defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty else $("tsContrib").innerHTML = "";
+    if (cc) renderCharts($("tsContrib"), [{ ...cc, wide: true, w: ETU && innerWidth > 860 ? 1000 : 560, height: 300, defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty else $("tsContrib").innerHTML = "";
     const p = at(s, idx);
     $("tsNow").innerHTML = p && !s.comp ? `<i style="--qc:${qcol(quad(p.l, p.c))}"></i>${Q[quad(p.l, p.c)].name} ${fmtP(set.periods[p.i])}. Taso ${fmtN(p.l)}, muutos ${fmtN(p.c)}.` : "";
     const svg = $("ts"); svg.innerHTML = "";
@@ -2790,6 +2798,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
   $("hm-raw").onclick = () => { hmMode = "raw"; update(); };
   const fmtRaw = v => v == null ? "–" : Math.abs(v) >= 1000 ? (v < 0 ? "−" : "") + thou(String(Math.round(Math.abs(v))))
     : (+v.toFixed(1) < 0 ? "−" : "") + Math.abs(v).toFixed(1).replace(".", ",");
+  const hmAuki = new Set();   // luonnos (etusivu): avatut ryhmät taulukossa
   function renderHM() {
     // oletuskohdassa taulukko jatkuu viimeisimpaan jaksoon, jolta on yksikin havainto (kokonaisindikaattori voi olla jaksoa jaljessa)
     const N = set.freq === "M" ? 12 : 8;
@@ -2830,12 +2839,17 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       return raw
       ? `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => rawCell(s.raw, start + k, nwA(start + k === fk, s), s)).join("")}<td class="unit">${s.unit || ""}</td></tr>`
       : `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k)).join("")}</tr>`; };
-    h += raw ? `<tr><th class="rl">${comp().label}</th>${cols.map(() => `<td class="na">–</td>`).join("")}<td class="unit"></td></tr>` : row(comp());
+    const cr = raw ? `<tr><th class="rl">${comp().label}</th>${cols.map(() => `<td class="na">–</td>`).join("")}<td class="unit"></td></tr>` : row(comp());
+    h += ETU ? cr.replace("<tr>", `<tr class="tot">`) : cr;
     const GR = [...(set.groups || []), ...new Set(set.indicators.map(x => x.group))].filter((g, i, a) => a.indexOf(g) === i);   // listan ryhmat ja jarjestys
     GR.forEach(g => { const m = set.indicators.filter(x => x.group === g); if (!m.length) return;
+      if (ETU) { const o = grp(g), auki = hmAuki.has(g), ga = ` data-g="${esc(g)}"`;   // luonnos (etusivu): ryhmän oma arvo, jäsenet taittuvina
+        h += `<tr class="hgv${auki ? " auki" : ""}"${ga} aria-expanded="${auki}"><th class="rl"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>${g}</th>${raw ? cols.map(() => `<td class="na">–</td>`).join("") + `<td class="unit"></td>` : cols.map((_, k) => cell(o.level[start + k], o.change[start + k], "", o, start + k)).join("")}</tr>`;
+        m.forEach(s => { h += row(s).replace("<tr>", `<tr class="hgm"${ga} data-id="${esc(s.id)}"${auki ? "" : " hidden"}>`); }); return; }
       h += `<tr class="hg"><th class="rl">${g}</th><td colspan="${cols.length + (raw ? 1 : 0)}"></td></tr>`; m.forEach(s => { h += row(s); }); });
     h += "</tbody>";
     $("hm").innerHTML = h;
+    if (ETU) { const wr = $("hm").parentElement; wr.scrollLeft = wr.scrollWidth; }   // luonnos: kapealla uusimmat kuukaudet näkyviin kuten Reaalitaloudessa
     if (anyNw) $("hmNote").textContent += " Sininen piste: uusi havainto edellisen käyntisi jälkeen.";
   }
 
@@ -4435,7 +4449,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
     const sc = () => h.classList.toggle("scr", scrollY > (hv && document.body.classList.contains("bwv") ? 200 : 4)); addEventListener("scroll", sc, { passive: true }); sc();   // varjo vain vieritettaessa; etusivulla vasta häivytyksen jälkeen
   })();
   [["tsHead", "tsSec", "aikasarjat", true, () => renderTS()], ["hmHead", "detail", "taulukko", false, null]].forEach(([hid, sid, key, def, onOpen]) => {
-    const h = $(hid), d = $(sid); let on = def;                     // taittuvat osiot: aikasarjat oletuksena auki, taulukko kiinni; tila muistetaan selaimessa
+    const h = $(hid), d = $(sid); let on = def; if (ETU) { d.classList.remove("hmfold"); h.querySelector("button").setAttribute("aria-expanded", true); return; }   // luonnos: etusivulla aina auki                     // taittuvat osiot: aikasarjat oletuksena auki, taulukko kiinni; tila muistetaan selaimessa
     try { const v = localStorage.getItem(key); if (v) on = v === "auki"; } catch (e) {}
     const sync = () => { d.classList.toggle("hmfold", !on); h.querySelector("button").setAttribute("aria-expanded", on); };
     const tog = () => { on = !on; sync(); try { localStorage.setItem(key, on ? "auki" : "kiinni"); } catch (e) {} if (on && onOpen) onOpen(); };
@@ -4459,12 +4473,14 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
     else if (secWant[set.id]) t = secWant[set.id];
     else if (openSec[set.id] && secFirst[set.id] && openSec[set.id] !== secFirst[set.id]) t = slug1(openSec[set.id]);
     return "#" + (HASH[set.id] || set.id) + (t ? "/" + t : ""); };
-  function writeHash() { const h = hashFor(); if (location.hash !== h) history.pushState(null, "", h); etuSync(); }
+  function writeHash() { const h = hashFor();
+    if (ETU && set.id === "suhdanne") { if (location.hash) history.pushState(null, "", location.pathname + location.search); }   // luonnos: Suhdanne on etusivu
+    else if (location.hash !== h) history.pushState(null, "", h); etuSync(); }
   function etuSync() {                                                 // luonnos: etusivu (html.etu) tai Suhdanne-välilehti ilman maisemaa (html.etuk + savy)
     if (!ETU) return false; const R = document.documentElement, e = etuNyt(), was = R.classList.contains("etu"); R.classList.add("etuon");
     R.classList.toggle("etu", e); R.classList.toggle("etuk", !e); R.classList.toggle("savy", !e && set.id === "suhdanne"); return was !== e; }
   function syncHash() {                                                // valinnan ja osion muutos osoitteeseen ilman uutta historiamerkintaa
-    const h = hashFor(); if (location.hash.split("~")[0] === h) return;
+    if (ETU && set.id === "suhdanne") return; const h = hashFor(); if (location.hash.split("~")[0] === h) return;
     if (!location.hash && set.default && h === "#" + (HASH[set.id] || set.id)) return;
     try { history.replaceState(null, "", h); } catch (e) {} if (etuSync()) renderAll(); }
   let wantCard = null;
@@ -4599,6 +4615,18 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) { e.preventDefault(); open(); } });
   }
   hakuInit();
+  if (ETU) {                                                          // luonnos: Suhdanne-sisältö etusivulla: taulukko ennen ryhmien osuuksia, ryhmät taittuvina, osoitus korostaa pienoiskartassa
+    $("tsSec").before($("detail"));
+    { const b = $("hmHead").querySelector("button"); [...b.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim() === "Taulukko") n.textContent = "Indikaattorit"; }); }
+    const t = $("hm");
+    t.addEventListener("click", e => { const r = e.target.closest("tr.hgv"); if (!r) return; const g = r.dataset.g, on = !hmAuki.has(g);
+      on ? hmAuki.add(g) : hmAuki.delete(g); r.classList.toggle("auki", on); r.setAttribute("aria-expanded", on);
+      t.querySelectorAll("tr.hgm").forEach(m => { if (m.dataset.g === g) m.hidden = !on; }); });
+    const hl = ids => { const p = document.querySelector("#summary .sqp"); if (!p) return; p.classList.toggle("hl", !!ids);
+      p.querySelectorAll(".mmp").forEach(c => c.classList.toggle("hlon", !!ids && ids.includes(c.dataset.id))); };
+    t.addEventListener("pointerover", e => { const r = e.target.closest("tr.hgv, tr.hgm"); if (!r) return hl(null);
+      hl(r.classList.contains("hgm") ? [r.dataset.id] : set.indicators.filter(x => x.group === r.dataset.g).map(x => x.id)); });
+    t.addEventListener("pointerleave", () => hl(null)); }
   applyHash(); etuSync(); renderFoot(); renderAll(); thColor();
   if (ETU) { const nv = document.createElement("nav"); nv.className = "etul"; nv.setAttribute("aria-label", "Välilehdet");   // luonnos: etusivulta välilehdille avainlukuineen; logo vie etusivulle
     nv.innerHTML = D.sets.map(s => `<a href="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span></a>`).join("");
