@@ -1779,6 +1779,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
   const KOKEILU = new URLSearchParams(location.search).has("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset; ei kokeiluja nyt
   if (KOKEILU) document.documentElement.classList.add("luonnos");
   const HIST = KOKEILU;   // luonnos: aalto historiana (vaiheen korkeus ajan funktiona), aikavalitsin aallossa
+  const PASTELLI = KOKEILU && new URLSearchParams(location.search).has("pastelli");   // ?luonnos&tausta&pastelli: vaiheiden taivaat pastellipaleteista (elpyminen aurora, nousu usva, hidastuminen auringonlasku, lasku luumuyö)
   const MERI = KOKEILU && new URLSearchParams(location.search).has("meri");   // ?luonnos&meri (html.meri): valokuvamainen meritausta; ilman sitä luonnoksessa nykyinen maisema
   if (MERI) document.documentElement.classList.add("meri", "taso");
   const SAVY = HIST && new URLSearchParams(location.search).has("savy");   // ?luonnos&savy: ei maisemaa, taustalla hento vaiheen sävy, aallon täyttö vaiheiden väreissä
@@ -2279,6 +2280,11 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
     up: ["#6a90bd", "#b3c8dc", "#eef1ee", "#a9bccb", "#eef2f4", "#ffffff", "#f3e6c8", "#cfc0a2", 0, 1, .1, 0, "#fff4dc", "#ffffff", "#ffe2b0", 0, 0, .4],
     turn: ["#888a90", "#c4bcad", "#ecd5a8", "#b9897e", "#e9e2e6", "#fff0d0", "#eea25e", "#c6634b", 30, 1.9, .6, 0, "#ffcfa6", "#fff6e6", "#ffae78", 0, 0, 0],
     down: ["#232937", "#5c616d", "#b4ab9b", "#50587c", "#e4e2ec", "#ece2d0", "#c8b096", "#9c7660", 55, 1.1, .3, 0, "#e8ebf2", "#fbfcff", "#cdd2e0", 1, 1, 0] });
+  if (PASTELLI) Object.assign(SKYP, {   // kentät kuten yllä: taivas 5, valo 3, lisäkentät ennallaan, aurinko 3
+    rec: ["#a9b9f5", "#d9cdfa", "#ffd9e4", "#e9cfef", "#f7f2fa", "#fff4f6", "#ffc7da", "#e7a9d6", 6, 1.2, .25, 0, "#ffc2cf", "#ffe9ee", "#f7a6be", 0, 0, 0],
+    up: ["#8eb7ff", "#b9d8ff", "#eef1fb", "#d8f8e7", "#f1f6f7", "#ffffff", "#fff6da", "#d8e6ff", 0, 1, 0, 0, "#ffe7a0", "#fffbea", "#f8d27a", 0, 0, .6],
+    turn: ["#4b2145", "#b0688e", "#ffb88c", "#e98466", "#f3e3e6", "#ffd8b4", "#e76a3c", "#c0809b", 30, 1.9, .55, 1, "#e76a3c", "#ffb083", "#d9542e", 1, 0, 0],
+    down: ["#1a1530", "#33284f", "#5a4c78", "#6a5d86", "#e6e4ee", "#f4f2ff", "#c6cfff", "#6e6494", 55, 1.1, .08, 0, "#e6e9f0", "#fbfcff", "#c6cfe0", 1, 1, 0] });
   function wvMaa(sk, pa, pb, e) {                                    // maa: kumpikin kopio yhden vaiheen sävyssä (piirretään kerran), välisävy ylemmän kopion läpinäkyvyydellä
     const ms = sk.querySelectorAll(":scope > .maa"); if (ms.length !== 2) return; const [lo, hi] = ms;
     const put = (el, k, v) => { const c = el.__wv || (el.__wv = {}); if (c[k] !== v) { c[k] = v; el.style.setProperty(k, v); } };
