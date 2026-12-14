@@ -1707,6 +1707,8 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
 
 <script id="data" type="application/json">__DATA__</script>
 <script>
+{ const q = new URLSearchParams(location.search); if (q.has("tausta2")) { ["luonnos", "tausta", "pastelli"].forEach(k => { if (!q.has(k)) q.set(k, ""); }); q.delete("tausta2");   // ?tausta2: lyhyt osoite pastellitaivaan luonnokselle (= ?luonnos&tausta&pastelli)
+  history.replaceState(null, "", location.pathname + "?" + q.toString().replace(/=(?=&|$)/g, "") + location.hash); } }
 (async function () {
   // Data upotettuna (pipeline.R:n tuottama suhdannetilanne.html) tai haettuna viereisesta clock.json:sta (julkaisu)
   const embedded = document.getElementById("data").textContent.trim();
