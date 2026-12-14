@@ -22,13 +22,17 @@ let file;
         pts: document.querySelectorAll("#clock g.pt").length, rows: document.querySelectorAll("#grTable tr.pick").length,
         charts: document.querySelectorAll("#charts .fcard, #grCharts .fcard").length }));
       if (r.sw > r.iw + 1) fails.push(`${w}px ${h}: vaakavieritys ${r.sw} > ${r.iw}`);
-      if (h === "#suhdanne" && r.pts < 5) fails.push(`${w}px ${h}: kartalla vain ${r.pts} pistetta`);
-      if (h === "#suhdanne") {                                         // suhdanneaalto: neliöt, aurinko, taivas ja vaihenimet
-        const wv = await p.evaluate(() => ({ q: document.querySelectorAll("svg.wv .wvq").length, sun: !!document.querySelector("svg.wv .wvsun"),
-          sky: (() => { const k = document.querySelector(".hero > .wvsky"); return !!k && k.getBoundingClientRect().height > 50; })(), lbl: document.querySelectorAll(".wvl .wvb").length }));
-        if (wv.q < 5 || !wv.sun || !wv.sky || wv.lbl !== 4) fails.push(`${w}px ${h}: suhdanneaalto puutteellinen ${JSON.stringify(wv)}`);
+      if (h === "#suhdanne") {                                         // etusivu: aalto, aurinko, taivas, pienoiskartta, indikaattoritaulukko ja alakuvio
+        const wv = await p.evaluate(() => ({ sun: !!document.querySelector("svg.wv .wvsun"),
+          sky: (() => { const k = document.querySelector(".hero > .wvsky"); return !!k && k.getBoundingClientRect().height > 50; })(),
+          mm: document.querySelectorAll("#summary .sqp .mmp").length, grp: document.querySelectorAll("#hm tr.hgv").length, ts: document.querySelectorAll("#tsContrib svg").length }));
+        if (!wv.sun || !wv.sky || wv.mm < 5 || wv.grp < 3 || !wv.ts) fails.push(`${w}px ${h}: etusivu puutteellinen ${JSON.stringify(wv)}`);
+        const t0 = await p.evaluate(() => (document.querySelector("#tsContrib h3") || {}).textContent);   // rivin valinta vaihtaa alakuvion
+        await p.click("#hm tr.hgv th.rl", { position: { x: 60, y: 6 } }); await p.waitForTimeout(3200);
+        const t1 = await p.evaluate(() => (document.querySelector("#tsContrib h3") || {}).textContent);
+        if (!t1 || t1 === t0) fails.push(`${w}px ${h}: taulukon rivin valinta ei vaihda kuviota (${t0} -> ${t1})`);
       }
-      if (h !== "#suhdanne" && await p.evaluate(() => { const k = document.querySelector(".hero > .wvsky"); return !!k && getComputedStyle(k).display !== "none"; })) fails.push(`${w}px ${h}: aallon taivas näkyy väärällä välilehdellä`);
+      if (h !== "#suhdanne" && await p.evaluate(() => { const k = document.querySelector(".hero > .wvsky"); return !!k && getComputedStyle(k).display !== "none" && k.getBoundingClientRect().height > 50; })) fails.push(`${w}px ${h}: etusivun taivas näkyy väärällä välilehdellä`);
       if (h === "#reaalitalous" && r.rows < 5) fails.push(`${w}px ${h}: taulukossa vain ${r.rows} rivia`);
       if (h === "#rahoitus" && r.charts < 5) fails.push(`${w}px ${h}: vain ${r.charts} kuviota`);
       if (h === "#julkinen-talous" && r.charts < 1) fails.push(`${w}px ${h}: yleiskuvan taulukko puuttuu`);
