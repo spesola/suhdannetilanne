@@ -1551,6 +1551,7 @@ html:root:root:root.luonnos.etu .hero.wvon .hpill { height: 24px; border-radius:
 /* luonnos (etusivu): Suhdanne-välilehden lista maiseman alle, iso kartta pois; kapealla pienoiskartta aallon alle */
 html:root.luonnos.etu main > #detail, html:root.luonnos.etu main > #tsSec { display: block !important; } /* luonnos: Suhdanne-sisältö etusivulla maiseman alla: taulukko ja ryhmien osuudet */
 html:root.luonnos.etu #detail { margin-top: 48px; } @media (min-width: 861px) { html:root.luonnos.etu #detail { margin-top: 80px; } } html:root:root.luonnos.etu #hmNote, html:root:root.luonnos.etu #detail .tchev { display: none !important; } html:root.luonnos.etu #hmHead .chev, html:root.luonnos.etu #tsHead, html:root.luonnos.etu #tsSec .tsmain { display: none; }
+.brk .lsw { display: inline-block; width: 14px; margin: 0 8px 0 0; vertical-align: middle; border-top: 2px solid var(--qc); }   /* viivakuvion erittely: viivan merkki */
 html:root.luonnos.etu .hm tr:is(.tot, .hgv, .hgm) { cursor: pointer; } html:root.luonnos.etu .hm tr:is(.tot, .hgv, .hgm):hover th.rl { color: var(--accent); } html:root.luonnos.etu .hm tr.on th.rl { color: var(--accent); box-shadow: none; } html:root.luonnos.etu .hm tr[tabindex]:focus { outline: none; } html:root.luonnos.etu .hm tr[tabindex]:focus-visible th.rl { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }   /* luonnos: rivi valitsee alakuvion */
 html:root.luonnos.etu #hmHead .hbtn { cursor: default; display: flex; flex-direction: column; align-items: flex-start; text-align: left; } html:root:root.luonnos.etu #hmHead .hmsub { display: block; margin: -3px 0 0; font-size: 0.78rem; font-weight: 400; color: var(--muted); }   /* arvon tyyppi alaotsikkona kuten Reaalitaloudessa */ html:root.luonnos.etu .tsgrid { grid-template-columns: minmax(0, 1fr); } html:root.luonnos.etu #tsContrib { grid-template-columns: repeat(6, minmax(0, 1fr)); } html:root.luonnos.etu #tsContrib .card { border-top: 0; padding-top: 0; }
 /* luonnos: viimeistely. Sivu reunasta reunaan, paneelien tekstit samalla sisennyksellä ja koolla, taulukon nimet otsikon linjaan */
@@ -2747,7 +2748,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       const ind = set.indicators.find(x => x.id === id.slice(4)); if (!ind) return;
       set.series = (set.series || []).filter(x => x.id !== id).concat([{ id, label: ind.label, values: ind.raw }]); });
     $("tsGrid").classList.toggle("solo", !cc);
-    if (cc) renderCharts($("tsContrib"), [{ ...cc, ...(ETU && innerWidth > 860 ? (cc.stack && cc.stack.length ? { size: "tt", wide: false, height: 300 } : { wide: true, w: 1000, height: 300 }) : { wide: true, w: 560, height: 300 }), ...(ETU ? { from: String(+set.periods[set.periods.length - 1].slice(0, 4) - 5) } : {}), defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty else $("tsContrib").innerHTML = "";
+    if (cc) renderCharts($("tsContrib"), [{ ...cc, ...(ETU && innerWidth > 860 ? { size: "tt", wide: false, height: 300, eritLines: !(cc.stack && cc.stack.length) } : { wide: true, w: 560, height: 300 }), ...(ETU ? { from: String(+set.periods[set.periods.length - 1].slice(0, 4) - 5) } : {}), defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty else $("tsContrib").innerHTML = "";
     const p = at(s, idx);
     $("tsNow").innerHTML = p && !s.comp ? `<i style="--qc:${qcol(quad(p.l, p.c))}"></i>${Q[quad(p.l, p.c)].name} ${fmtP(set.periods[p.i])}. Taso ${fmtN(p.l)}, muutos ${fmtN(p.c)}.` : "";
     const svg = $("ts"); svg.innerHTML = "";
@@ -4383,7 +4384,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
           let j = i; while (j > 0 && L.every(a => a[j] == null)) j--;
           if (valEl) valEl.innerHTML = "";                                   // pelkka selite kuten pylvaskuvioissa; arvot hoverissa kuvion sisalla
           subEl.classList.add("lgd");
-          subEl.innerHTML = direct ? (c.avg ? `<span class="sunit">(neljänneksen keskiarvo)</span>` : "") : c.lines.map(id => siTag(lbl(id) + ((c.y2 || []).includes(id) ? " (oik.)" : ""), colOf[id], (c.dash || []).includes(id) ? "ds" : "")).join(" ") +
+          subEl.innerHTML = c.eritLines ? "" : direct ? (c.avg ? `<span class="sunit">(neljänneksen keskiarvo)</span>` : "") : c.lines.map(id => siTag(lbl(id) + ((c.y2 || []).includes(id) ? " (oik.)" : ""), colOf[id], (c.dash || []).includes(id) ? "ds" : "")).join(" ") +
             (c.avg ? ` <span class="sunit">(neljänneksen keskiarvo)</span>` : "");   // suorat nimet: selite pois
         } else {
           if (valEl) valEl.innerHTML = "";                                   // yksi viiva: ei arvoriviä, arvo hoverissa kuvion sisalla
@@ -4398,9 +4399,9 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
       };
       show(null); hooks.push(show);
       if (subEl && !subEl.hidden) subEl.style.minHeight = subEl.offsetHeight + "px";   // alaotsikon rivimaaran vaihtelu ei heiluta kuviota
-      if (S.length && erit) {                                             // valitun jakson erittely kuvion viereen tai alle
+      if (erit && (S.length || c.eritLines)) {   // eritLines (luonnos, etusivu): viivakuvion arvot valitulta jaksolta                                             // valitun jakson erittely kuvion viereen tai alle
         const side = document.createElement("div"); side.className = "card fcard side";
-        const su0 = c.stackUnit != null ? c.stackUnit : "%-yks.";
+        const su0 = c.stackUnit != null ? c.stackUnit : S.length ? "%-yks." : "";
         side.innerHTML = `<div class="fhead"><h3>Erittely</h3><span class="fval"></span></div><div class="brk"></div>`;
         (col ? $("grSide") : tgt).appendChild(side);                    // kasvunakyma: oma sivupalsta; muut: kuvion viereen (ei globaalia tilaa, joka jai voimaan nakymaa vaihdettaessa)
         const bx = side.querySelector(".brk"), sv = side.querySelector(".fval"), u = c.unit === "%" ? " %" : c.unit ? " " + c.unit : "";
@@ -4414,6 +4415,7 @@ html.luonnos .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bott
           const bar = (v, col, cls) => { if (v == null) return `<span class="bb"></span>`; const w = Math.abs(v) / mx * 50;
             return `<span class="bb"><i class="${cls || ""}" style="--qc:${col};left:${v >= 0 ? 50 : 50 - w}%;width:${Math.max(w, 0.6)}%"></i></span>`; };
           sv.textContent = fP(P[i]) + (su0 ? ", " + su0 : "");
+          if (!S.length) { bx.innerHTML = c.lines.map((id, k) => `${k === 1 ? '<span class="sep"></span>' : ""}<span class="bl${k ? "" : " bt"}"><i class="lsw" style="--qc:${colOf[id]};border-top-style:${(c.dash || []).includes(id) ? "dashed" : (c.dot || []).includes(id) ? "dotted" : "solid"}"></i>${escH(lbl(id))}</span><span></span><span class="bv${k ? "" : " bt"}">${L[k][i] == null ? "–" : (c.rawv ? fmtV(L[k][i], c.dec) : sg(L[k][i], c.dec))}${u}</span>`).join(""); return; }
           bx.innerHTML = `<span class="bl bt">${lbl(c.lines[0])}</span>${bar(g, "var(--fg)")}<span class="bv bt">${sg(g, c.dec)}${u}</span><span class="sep"></span>` +
             c.stack.map((id, k) => `<span class="bl">${ser(id).label}</span>${bar(vals[k], stCol(c, k), isRes(id) ? "hx" : "")}<span class="bv">${sg(vals[k], c.dec)}</span>`).join(""); };
         draw(null); hooks.push(draw);
