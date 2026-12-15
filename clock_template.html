@@ -1692,6 +1692,9 @@ html:root:root:root:root:root:root:root.uusi.etu .sqp.sqv::before { content: non
 /* tausta: pilvijuovat eivät näy läpikuultavan auringon läpi; aukko seuraa aurinkoa (15.12.2026) */
 html.tausta.maisema .wvsky > .pil { -webkit-mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 70px, #000 130px); mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 70px, #000 130px); }
 @media (max-width: 699px) { html.tausta.maisema .wvsky > .pil { -webkit-mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 40px, #000 76px); mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 40px, #000 76px); } }
+/* etusivu: vaalealla taivaalla (elpyminen, nousu) paneeleissa hento tumma sävy ja tulevan jakson käyrä ja vuosiluvut näkyvämpinä, jotta valkoiset tekstit erottuvat (15.12.2026) */
+html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp { background: radial-gradient(70% 60% at 50% 108%, color-mix(in srgb, var(--hg) 45%, transparent), transparent 78%), rgba(30,45,95,.1); }
+html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .hfut { stroke-opacity: .7; } html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .htf { opacity: .6; }
 </style>
 
 <header class="topbar">
@@ -2381,9 +2384,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     up: ["#6a90bd", "#b3c8dc", "#eef1ee", "#a9bccb", "#eef2f4", "#ffffff", "#f3e6c8", "#cfc0a2", 0, 1, .1, 0, "#fff4dc", "#ffffff", "#ffe2b0", 0, 0, .4],
     turn: ["#888a90", "#c4bcad", "#ecd5a8", "#b9897e", "#e9e2e6", "#fff0d0", "#eea25e", "#c6634b", 30, 1.9, .6, 0, "#ffcfa6", "#fff6e6", "#ffae78", 0, 0, 0],
     down: ["#232937", "#5c616d", "#b4ab9b", "#50587c", "#e4e2ec", "#ece2d0", "#c8b096", "#9c7660", 55, 1.1, .3, 0, "#e8ebf2", "#fbfcff", "#cdd2e0", 1, 1, 0] });
-  if (KOKEILU && !MERI) Object.assign(SKYP, {   // luonnos: elpyminen ja nousu pastellipaleteista (aurora ja usvainen sininen)
-    rec: ["#a9b9f5", "#d9cdfa", "#ffd9e4", "#e9cfef", "#f7f2fa", "#fff4f6", "#ffc7da", "#e7a9d6", 6, 1.2, .25, 0, "#ffc2cf", "#ffe9ee", "#f7a6be", 0, 0, 0],
-    up: ["#8eb7ff", "#b9d8ff", "#eef1fb", "#d8f8e7", "#f1f6f7", "#ffffff", "#fff6da", "#d8e6ff", 0, 1, 0, 0, "#ffe7a0", "#fffbea", "#f8d27a", 0, 0, .6] });
+  if (KOKEILU && !MERI) Object.assign(SKYP, {   // elpyminen ja nousu pastellipaleteista (aurora ja usvainen sininen); yläosa syvempi, jotta valkoiset tekstit erottuvat (15.12.2026)
+    rec: ["#8a98e0", "#bcaee8", "#f6cddd", "#e9cfef", "#f7f2fa", "#fff4f6", "#ffc7da", "#e7a9d6", 6, 1.2, .25, 0, "#ffc2cf", "#ffe9ee", "#f7a6be", 0, 0, 0],
+    up: ["#5a93ea", "#8dbaf3", "#d6e5f8", "#d8f8e7", "#f1f6f7", "#ffffff", "#fff6da", "#d8e6ff", 0, 1, 0, 0, "#ffe7a0", "#fffbea", "#f8d27a", 0, 0, .6] });
   if (PASTELLI) Object.assign(SKYP, {   // kentät kuten yllä: taivas 5, valo 3, lisäkentät ennallaan, aurinko 3
     rec: ["#a9b9f5", "#d9cdfa", "#ffd9e4", "#e9cfef", "#f7f2fa", "#fff4f6", "#ffc7da", "#e7a9d6", 6, 1.2, .25, 0, "#ffc2cf", "#ffe9ee", "#f7a6be", 0, 0, 0],
     up: ["#8eb7ff", "#b9d8ff", "#eef1fb", "#d8f8e7", "#f1f6f7", "#ffffff", "#fff6da", "#d8e6ff", 0, 1, 0, 0, "#ffe7a0", "#fffbea", "#f8d27a", 0, 0, .6],
