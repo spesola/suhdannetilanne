@@ -1660,6 +1660,14 @@ html:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:ro
 html:root:root:root:root:root.uusi.etu .sqv .sqr { grid-template-columns: 92px minmax(0, 1fr) 20px; column-gap: 10px; }
 html:root:root:root:root:root.uusi.etu .sqv .wvsq { flex-wrap: nowrap; gap: var(--g, 4px); }
 html:root:root:root:root:root.uusi.etu .sqv .wvsq i { flex: none; width: min(12px, calc((100% - (var(--n, 1) - 1) * var(--g, 4px)) / var(--n, 1))); height: auto; aspect-ratio: 1; border-radius: 25%; }
+/* etusivu: kuvion, paneelien ja julkaisulistan tekstit aina valkoisina, myös vaalealla taivaalla; hento varjo erottaa (15.12.2026) */
+html:root:root:root:root:root.uusi.etu .hero.wvon .wv.whist { color: #fff; }
+html:root:root:root:root:root.uusi.etu .hero.wvon .wv.whist :is(.hyr, .hlab) { fill: #fff; fill-opacity: 1; filter: drop-shadow(0 1px 1.5px rgba(40,20,40,.3)); }
+html:root:root:root:root:root.uusi.etu .hero.wvon .hpill { color: #fff; } html:root:root:root:root:root.uusi.etu .hero.wvon .hpill .hcar { filter: drop-shadow(0 0 4px rgba(255,255,255,.8)); }
+html:root:root:root:root:root:root.uusi.etu .hero.wvon .sqp, html:root:root:root:root:root:root.uusi.etu .hero.wvon .sqp.sqv::before { color: #fff; text-shadow: 0 1px 2px rgba(40,20,40,.25); }
+html:root:root:root:root:root.uusi.etu .hero.wvon .sqv .sqr { color: rgba(255,255,255,.88); } html:root:root:root:root:root.uusi.etu .hero.wvon .sqv .sqr.cur { color: #fff; }
+html:root:root:root:root:root.uusi.etu .hero.wvon .sqv .sqhl { background: rgba(255,255,255,.2); }
+@media (min-width: 861px) { html:root:root.maisema.uusi.etu .hero.wvon .ubox, html:root:root.maisema.uusi.etu .hero.wvon .ubox * { color: rgba(255,255,255,.94) !important; border-color: rgba(255,255,255,.45); text-shadow: 0 1px 3px rgba(40,18,40,.45), 0 0 12px rgba(40,18,40,.2) !important; } }
 </style>
 
 <header class="topbar">
