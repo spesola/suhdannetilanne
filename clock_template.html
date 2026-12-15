@@ -1670,6 +1670,20 @@ html:root:root:root:root:root.uusi.etu .hero.wvon .sqv .sqhl { background: rgba(
 @media (min-width: 861px) { html:root:root.maisema.uusi.etu .hero.wvon .ubox, html:root:root.maisema.uusi.etu .hero.wvon .ubox * { color: rgba(255,255,255,.94) !important; border-color: rgba(255,255,255,.45); text-shadow: 0 1px 3px rgba(40,18,40,.45), 0 0 12px rgba(40,18,40,.2) !important; } }
 /* etusivu: käyrä aina valkoinen kuten tekstit, myös vaalealla taivaalla (15.12.2026) */
 html:root:root:root:root:root.uusi.etu .hero.wvon .wv.whist .hln { stroke: #fff; } html:root:root:root:root:root.uusi.etu .hero.wvon .wv.whist .hln.hi { stroke-opacity: 1; } html:root:root:root:root:root.uusi.etu .hero.wvon .wv.whist .hfut { stroke-opacity: .32; }
+/* etusivu: vaiherivit kahdessa kerroksessa (nimi ja luku, alla neliöt koko levyltä), neliöillä ohut reuna; aikavalitsimen nuolet näkyvämmiksi; trenditaso ja käyrän tuleva osa erottuvat (15.12.2026) */
+html:root:root:root:root:root:root.uusi.etu .sqv .sqr { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: 6px; column-gap: 10px; padding: 3px 0; }
+html:root:root:root:root:root:root.uusi.etu .sqv .sqr .wvsq { grid-column: 1 / -1; grid-row: 2; min-height: 14px; --g: 3px; gap: 3px; }
+html:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { width: min(14px, calc((100% - (var(--n, 1) - 1) * 3px) / var(--n, 1))); box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+html:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #fff; }
+@media (min-width: 1101px) { html:root:root:root:root:root:root.uusi.etu .sqp.sqv { gap: 8px; } }
+html:root:root:root:root:root.uusi .hero.wvon .hpill .hstep { opacity: .95; } html:root:root:root:root:root.uusi .hero.wvon .hpill .hstep:disabled { opacity: .3; }
+html:root:root:root:root:root:root.uusi.etu .hero.wvon .wv.whist .hfut { stroke-opacity: .5; }
+html.uusi .wv.whist .htrd { stroke: currentColor; stroke-opacity: .4; stroke-width: 1px; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; pointer-events: none; }
+/* etusivu: kahva vuosilukujen alla, paneelit 26 px korkeammiksi; kapealla kaksikerroksisille vaiheriveille lisää tilaa maan yläpuolelle */
+html:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before { bottom: -56px; }
+@media (min-width: 1101px) { html:root:root:root:root:root:root.uusi.etu .sqp.sqv { bottom: -56px; } }
+@media (max-width: 860px) { html:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before { bottom: -52px; } }
+@media (max-width: 1100px) { html:root:root:root:root.uusi.etu .hero.wvon .wvlr { height: 330px !important; } }
 </style>
 
 <header class="topbar">
@@ -2258,8 +2272,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const hEase = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const hGlow = (p, yb) => { const sk = 1 / WV.k, R = (innerWidth < 700 ? 52 : 90) * sk, f = v => v.toFixed(1), top = p.y + p.r + 2 * sk, bot = yb - 15 * sk, bw = 8 * sk;   // valojuovan paikka: käyrän hehku ±R, valopylväs pisteestä kahvaan, kuukausi pisteen yläpuolella
     return { x1: f(p.x - R), x2: f(p.x + R), bx: f(p.x - bw / 2), by: f(top), bw: f(bw), bh: f(Math.max(0, bot - top)), lx: f(Math.max(28 * sk, Math.min(WV.w - 28 * sk, p.x))), ly: f(p.y - p.r - 12 * sk) }; };
+  const hPB = () => WV.mid + WV.amp + (ETU && KOKEILU ? 62 : 22) / WV.k;   // kahvan keskikohta: etusivulla vuosilukujen alla, ei peitä niitä
   function histBlock(o) {
-    const H = histData(), { w, h } = WV, sk = 1 / WV.k, cq = o.cq, kc = histK(), P = set.periods, yb = WV.mid + WV.amp + (ETU && KOKEILU ? 36 : 22) * sk, r = hR(o.sun.s), p = histPos(kc, r);
+    const H = histData(), { w, h } = WV, sk = 1 / WV.k, cq = o.cq, kc = histK(), P = set.periods, yb = WV.mid + WV.amp + (ETU && KOKEILU ? 36 : 22) * sk, pb = hPB(), r = hR(o.sun.s), p = histPos(kc, r);
     const ip = hIntro(), iw = ip == null ? 0 : hEase(ip) * (w + 80);
     let g = `<defs>${ip == null ? "" : `<clipPath id="hcI"><rect class="hci" x="-40" y="-80" width="${iw.toFixed(1)}" height="${h + 160}"/></clipPath>`}<clipPath id="hcP"><rect class="hcp" x="-40" y="-80" width="${(p.x + 40).toFixed(1)}" height="${h + 160}"/></clipPath><clipPath id="hcF"><rect class="hcf" x="${p.x.toFixed(1)}" y="-80" width="${w + 40}" height="${h + 160}"/></clipPath></defs>`;
     g += `<g${ip == null ? "" : ` clip-path="url(#hcI)"`}>`;
@@ -2275,8 +2290,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       g += `<linearGradient id="hgQ" gradientUnits="userSpaceOnUse" x1="${x0.toFixed(1)}" x2="${x1.toFixed(1)}" y1="0" y2="0">${H.seg.map(([a, e, q]) => `<stop offset="${of(H.X(a) - dx)}" style="stop-color:${qcol(q)}"/><stop offset="${of(H.X(e) + dx)}" style="stop-color:${qcol(q)}"/>`).join("")}</linearGradient>`; }
     g += `<clipPath id="hcU"><rect x="-40" y="-80" width="${w + 80}" height="${WV.mid + 80}"/></clipPath><clipPath id="hcD"><rect x="-40" y="${WV.mid}" width="${w + 80}" height="${h}"/></clipPath>`;
     for (const [c, f] of [["hcP", ""], ["hcF", " hff"]]) g += `<g class="hfl${f}" clip-path="url(#${c})"><path class="hfu" d="${fa}" clip-path="url(#hcU)"/><path class="hfd" d="${fa}" clip-path="url(#hcD)"/></g>`;
+    g += `<line class="htrd" x1="${x0.toFixed(1)}" x2="${x1.toFixed(1)}" y1="${WV.mid}" y2="${WV.mid}"/>`;   // trenditaso
     g += `<path class="wvc hi hln" d="${H.d}" clip-path="url(#hcP)"/><path class="wvc hln hfut" d="${H.d}" clip-path="url(#hcF)"/>`;
-    { const G = hGlow(p, yb);   // valojuova. Käyrä hehkuu valitun kohdan ympärillä, pisteestä kahvaan pehmeä valopylväs, kuukausi pisteen yläpuolella
+    { const G = hGlow(p, pb);   // valojuova. Käyrä hehkuu valitun kohdan ympärillä, pisteestä kahvaan pehmeä valopylväs, kuukausi pisteen yläpuolella
       g += `<linearGradient id="hglG" class="hglg" gradientUnits="userSpaceOnUse" x1="${G.x1}" x2="${G.x2}" y1="0" y2="0"><stop offset="0" style="stop-color:var(--hgC);stop-opacity:0"/><stop offset=".5" style="stop-color:var(--hgC)"/><stop offset="1" style="stop-color:var(--hgC);stop-opacity:0"/></linearGradient><linearGradient id="hgcG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hgC);stop-opacity:.5"/><stop offset="1" style="stop-color:var(--hgC);stop-opacity:.18"/></linearGradient>`
         + `<rect class="hgc" x="${G.bx}" y="${G.by}" width="${G.bw}" height="${G.bh}" fill="url(#hgcG)"/><path class="hgl w" d="${H.d}" stroke="url(#hglG)"/><path class="hgl" d="${H.d}" stroke="url(#hglG)"/>`; }
     g += `</g>`;
@@ -2285,7 +2301,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     { const G = hGlow(p, yb); g += `<text class="hlab" x="${G.lx}" y="${G.ly}" font-size="${(13 * sk).toFixed(1)}">${escH(o.sun.per)}</text>`; }
     const lbl = `Suhdannevaihe ajassa ${fmtP(P[H.k0])}–${fmtP(P[H.k1])}. Valittuna ${o.sun.per}: ${Q[cq].short.toLowerCase()}. Vedä tai käytä nuolinäppäimiä ajan vaihtamiseen.`;
     const ar = d => `<button type="button" class="hstep${d > 0 ? " r" : ""}" data-d="${d}" aria-label="${d < 0 ? "Edellinen" : "Seuraava"} kuukausi"${(d < 0 ? kc <= Math.max(H.k0, minIdx()) : kc >= H.k1) ? " disabled" : ""}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="${d < 0 ? "M7.5 2.5L4 6l3.5 3.5" : "M4.5 2.5L8 6l-3.5 3.5"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
-    return `<div class="wvw hwr${ip == null ? "" : " intro"}" style="margin-top:${wvMt}px;margin-bottom:${Math.max(0, Math.round((yb + 16 * sk - h) * WV.k))}px;--mb:${Math.max(0, Math.round((yb + 16 * sk - h) * WV.k))}px${ip == null ? "" : `;--sd:${Math.max(0, .85 - ip * 1.1).toFixed(2)}s`}"><svg class="wv whist${ip == null ? "" : " intro"}" viewBox="0 0 ${w} ${h}" role="slider" tabindex="0" aria-label="${escH(lbl)}" aria-valuemin="${H.k0}" aria-valuemax="${H.k1}" aria-valuenow="${kc}" aria-valuetext="${escH(o.sun.per + ": " + Q[cq].short)}">${g}</svg>${ETU && KOKEILU ? phaseRows(o, cq) : ""}<div class="hpill" style="left:${hPL(p.x)};top:${(yb / h * 100).toFixed(2)}%;--qc:${qcol(cq)}">${ar(-1)}<span aria-hidden="true">${escH(o.sun.per)}</span><i class="hcar" aria-hidden="true"></i>${ar(1)}</div></div>`
+    return `<div class="wvw hwr${ip == null ? "" : " intro"}" style="margin-top:${wvMt}px;margin-bottom:${Math.max(0, Math.round((pb + 16 * sk - h) * WV.k))}px;--mb:${Math.max(0, Math.round((pb + 16 * sk - h) * WV.k))}px${ip == null ? "" : `;--sd:${Math.max(0, .85 - ip * 1.1).toFixed(2)}s`}"><svg class="wv whist${ip == null ? "" : " intro"}" viewBox="0 0 ${w} ${h}" role="slider" tabindex="0" aria-label="${escH(lbl)}" aria-valuemin="${H.k0}" aria-valuemax="${H.k1}" aria-valuenow="${kc}" aria-valuetext="${escH(o.sun.per + ": " + Q[cq].short)}">${g}</svg>${ETU && KOKEILU ? phaseRows(o, cq) : ""}<div class="hpill" style="left:${hPL(p.x)};top:${(pb / h * 100).toFixed(2)}%;--qc:${qcol(cq)}">${ar(-1)}<span aria-hidden="true">${escH(o.sun.per)}</span><i class="hcar" aria-hidden="true"></i>${ar(1)}</div></div>`
       + `<div class="wvlr"><div class="wvl">${["rec", "up", "turn", "down"].map(q => `<button type="button" class="wvb${q === cq ? " cur" : ""}${o.qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)}" aria-pressed="${o.qf === q}" aria-label="${Q[q].name}: ${o.counts[q]}. Klikkaa suodattaaksesi.">${Q[q].short} <b>${o.counts[q]}</b><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sub)}" data-qc="${qcol(q)}" class="${x.cls.trim()}"></i>`).join("")}</span></button>`).join("")}</div></div>`;
   }
   let hRun = null, hFocus = false, hMov = false, hDrag = false;   // hMov: aurinko liikkeessä (mäkien reunavalo päivitetään vasta pysähdyttyä: sumennetut mäet piirrettäisiin joka ruudulla)
@@ -2297,9 +2313,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const draw = () => { const svg = $("summary").querySelector("svg.whist"); if (!svg) return false; const p = histPos(hRun.kf, hRun.r), sg = svg.querySelector(".wvsun");
       sg.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); const [h1, d1] = sg.querySelectorAll("circle"); h1.setAttribute("r", (p.r * 1.9).toFixed(1)); d1.setAttribute("r", p.r.toFixed(1)); sg.querySelectorAll(".hbm").forEach(b => { b.setAttribute("y", (-p.y).toFixed(1)); b.setAttribute("height", p.y.toFixed(1)); });   // valopylväs pisteestä kuvion yläreunaan
       svg.querySelector(".hcp").setAttribute("width", (p.x + 40).toFixed(1)); svg.querySelector(".hcf").setAttribute("x", p.x.toFixed(1));
-      { const gl = svg.querySelector(".hglg"); if (gl) { const H = histData(), G = hGlow(p, WV.mid + WV.amp + (ETU && KOKEILU ? 36 : 22) / WV.k), e = svg.querySelector(".hgc"), t = svg.querySelector(".hlab"), tt = fmtP(set.periods[Math.round(hRun.kf)]);   // valojuova ja kuukausi seuraavat kahvaa
+      { const gl = svg.querySelector(".hglg"); if (gl) { const H = histData(), G = hGlow(p, hPB()), e = svg.querySelector(".hgc"), t = svg.querySelector(".hlab"), tt = fmtP(set.periods[Math.round(hRun.kf)]);   // valojuova ja kuukausi seuraavat kahvaa
         gl.setAttribute("x1", G.x1); gl.setAttribute("x2", G.x2); e.setAttribute("x", G.bx); e.setAttribute("y", G.by); e.setAttribute("height", G.bh); t.setAttribute("x", G.lx); t.setAttribute("y", G.ly); if (t.textContent !== tt) t.textContent = tt;
-        const sk = 1 / WV.k, pc = Math.max(40 * sk, Math.min(WV.w - 40 * sk, p.x)); svg.querySelectorAll(".hyr").forEach(y => y.classList.toggle("hid", Math.abs(+y.getAttribute("x") - pc) < 60 * sk)); } }   // kahvan alle jäävä vuosiluku piiloon
+        const sk = 1 / WV.k, pc = Math.max(40 * sk, Math.min(WV.w - 40 * sk, p.x)); svg.querySelectorAll(".hyr").forEach(y => y.classList.toggle("hid", !(ETU && KOKEILU) && Math.abs(+y.getAttribute("x") - pc) < 60 * sk)); } }   // kahvan alle jäävä vuosiluku piiloon
       const pl = svg.parentElement.querySelector(".hpill"); if (pl) { pl.style.left = hPL(p.x); const t = fmtP(set.periods[Math.round(hRun.kf)]), sp = pl.querySelector("span"); if (sp.textContent !== t) sp.textContent = t; }
       const k = Math.round(hRun.kf); if (TAUSTA) { const u = hRun.ub; wvGlow({ ...hSky(u), u }); } else wvGlow({ x: p.x, y: p.y, u: wvU(C.level[k], C.change[k]) }); return true; };
     cancelAnimationFrame(hRun.raf); let last = performance.now();
