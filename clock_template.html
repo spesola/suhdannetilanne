@@ -1649,6 +1649,11 @@ html:root:root:root:root.uusi.etu .sqv :is(.wvsq, .sqlg) i.new::after { content:
 html:root:root:root:root.uusi.etu .sqv .sqlg { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px; font-size: .75rem; font-weight: 400; opacity: .85; }
 html:root:root:root:root.uusi.etu .sqv .sqlg i { width: 12px; height: 12px; border-radius: 3px; background: rgba(255,255,255,.25); box-shadow: 0 0 0 1px rgba(255,255,255,.85); }
 html:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqlg { color: var(--fg); }
+/* etusivu: paneelien alareunassa hento hehku nykyisen suhdannevaiheen värillä, vaihtuu pehmeästi (15.12.2026) */
+@property --hg { syntax: "<color>"; inherits: true; initial-value: transparent; }
+html.uusi.etu .hero { --hg: var(--q-rec); transition: --hg .8s ease; } html.uusi.etu .hero.hup { --hg: var(--q-up); } html.uusi.etu .hero.hdusk { --hg: var(--q-turn); } html.uusi.etu .hero.hdown { --hg: var(--q-down); }
+html:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root.uusi.etu .hero.wvon .sqp { background: radial-gradient(70% 60% at 50% 108%, color-mix(in srgb, var(--hg) 45%, transparent), transparent 78%), rgba(255,255,255,.12); }
+@media (prefers-reduced-motion: reduce) { html.uusi.etu .hero { transition: none; } }
 </style>
 
 <header class="topbar">
