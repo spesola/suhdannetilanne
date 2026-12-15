@@ -1651,7 +1651,12 @@ html:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #ff
 html.uusi.etu .hero { --hg: var(--q-rec); transition: --hg .8s ease; } html.uusi.etu .hero.hup { --hg: var(--q-up); } html.uusi.etu .hero.hdusk { --hg: var(--q-turn); } html.uusi.etu .hero.hdown { --hg: var(--q-down); }
 html:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root.uusi.etu .hero.wvon .sqp { background: radial-gradient(70% 60% at 50% 108%, color-mix(in srgb, var(--hg) 45%, transparent), transparent 78%), rgba(255,255,255,.12); }
 @media (prefers-reduced-motion: reduce) { html.uusi.etu .hero { transition: none; } }
-/* etusivu: vaiheneliöt aina yhdellä rivillä, koko pienenee suurimman vaiheen mukaan (15.12.2026) */
+/* etusivu: vaiheneliöt aina yhdellä rivillä ja vakiokokoisina: kaikki indikaattorit mahtuvat samalle riville (15.12.2026); leveällä oikea palsta 370 px */
+@media (min-width: 1101px) {
+  html:root:root:root:root.uusi.etu .hero.wvon #summary { width: calc(100% - 434px); }
+  html:root:root:root:root:root:root.uusi.etu .sqp.sqv { width: 370px; }
+  html:root:root:root.uusi.etu .hero.wvon .ubox { width: 370px; max-width: 370px; }
+}
 html:root:root:root:root:root.uusi.etu .sqv .sqr { grid-template-columns: 92px minmax(0, 1fr) 20px; column-gap: 10px; }
 html:root:root:root:root:root.uusi.etu .sqv .wvsq { flex-wrap: nowrap; gap: var(--g, 4px); }
 html:root:root:root:root:root.uusi.etu .sqv .wvsq i { flex: none; width: min(12px, calc((100% - (var(--n, 1) - 1) * var(--g, 4px)) / var(--n, 1))); height: auto; aspect-ratio: 1; border-radius: 25%; }
@@ -2431,8 +2436,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const wvLev = () => KOKEILU && MAISEMA && innerWidth > 860;   // luonnos: aalto koko ruudun levyisenä auringon ratana (leveä näyttö)
   const wvWant = () => { const cw = wvCw(); if (wvLev()) return Math.round(cw); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
   /* etusivu: vaiheet allekkain, indikaattorit neliöinä vaiheen rivillä (pienoiskartan tilalle 15.12.2026) */
+  const sqN = {};
   function phaseRows(o, cq) {
-    const n = Math.max(1, ...["rec", "up", "turn", "down"].map(q => o.counts[q] || 0));   // neliöt yhdelle riville: koko suurimman vaiheen mukaan, sama kaikilla riveillä
+    const tot = ["rec", "up", "turn", "down"].reduce((a, q) => a + (o.counts[q] || 0), 0), n = sqN[set.id] = Math.max(1, sqN[set.id] || 0, tot);   // neliöt yhdelle riville: koko vaiheisiin luettavien indikaattorien määrästä (suurin nähty), ei muutu kuukaudesta toiseen
     return `<div class="sqp sqv" role="group" aria-label="Indikaattorit vaiheittain" style="--n:${n};--g:${n > 10 ? 2 : 4}px"><div class="sqhl" aria-hidden="true"></div>${["rec", "up", "turn", "down"].map(q => `<div class="sqr${q === cq ? " cur" : ""}" style="--qc:${qcol(q)}"><span class="sqn">${Q[q].short}</span><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sq || "")}" data-qc="${qcol(q)}" class="${x.cls.trim()}"></i>`).join("")}</span><span class="sqc">${o.counts[q]}</span></div>`).join("")}</div>`;
   }
   function waveData(stay, mv, counts, cq, cp) {
