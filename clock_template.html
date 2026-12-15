@@ -1522,11 +1522,9 @@ html.etu main > :not(.hero):not(.etul) { display: none !important; }
 html:root:root.uusi.etu .hero.wvon .wvlr { visibility: hidden; height: 84px; min-height: 0; margin: 0; padding: 0; overflow: hidden; }   /* tyhjä tila pitää maan paneelin alapuolella */
 html:root:root.uusi.etu .hero.wvon .wvw.hwr { position: relative; isolation: isolate; margin-top: 76px !important; }
 html:root:root.uusi.etu .hero.wvon .wvw.hwr::before { content: ""; position: absolute; inset: -22px -24px -30px; z-index: -1; border-radius: 22px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 10px 40px rgba(50,25,45,.12), inset 0 1px 0 rgba(255,255,255,.25); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); pointer-events: none; }
-@media (max-width: 860px) { html:root:root.uusi.etu .hero.wvon .wvw.hwr::before { inset: -34px -4px -26px; border-radius: 18px; } html:root:root.uusi.etu .hero.wvon .wvw.hwr { margin-top: 48px !important; } html:root:root.uusi.etu .hero.wvon .wvlr { height: 40px; } html:root:root.uusi.etu .wvnm { top: -26px; left: 0; font-size: .8125rem; } }
+@media (max-width: 860px) { html:root:root.uusi.etu .hero.wvon .wvw.hwr::before { inset: -34px -4px -26px; border-radius: 18px; } html:root:root.uusi.etu .hero.wvon .wvw.hwr { margin-top: 48px !important; } html:root:root.uusi.etu .hero.wvon .wvlr { height: 40px; } }
 html:root:root:root.uusi.etu .hero.wvon .phx.wvx > :is(.phb, .phl) { display: none; }   /* luonnos (etusivu): vaiheen otsikko pois, aalto kertoo vaiheen */
 html:root:root.uusi.etu .etul { display: none; }   /* luonnos (etusivu): välilehtilinkit vain yläpalkissa */
-.wvnm { display: none; }
-html:root:root.uusi.etu .wvnm { display: block; position: absolute; top: -8px; left: 2px; font: 600 .875rem/1.2 var(--font-body); color: #fff; text-shadow: 0 1px 2px rgba(40,20,40,.25); pointer-events: none; }   /* vaiheen nimi paneelin vasempaan yläkulmaan */
 @media (min-width: 861px) { html:root:root:root.uusi.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(100% - 134px)); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent calc(100% - 134px)); } }   /* luonnos (etusivu): järvi häipyy pidemmälti ja päättyy ennen taulukkoa */
 /* luonnos (etusivu, vähintään 1101 px): vaihejakauma omassa lasipaneelissa aallon oikealla puolella, julkaisulistan alla */
 .sqp { display: none; }
@@ -1535,7 +1533,6 @@ html:root:root.uusi.etu .wvnm { display: block; position: absolute; top: -8px; l
   html:root:root.uusi.etu .sqp { display: block; position: absolute; left: calc(100% + 40px); width: 354px; top: -22px; bottom: -30px; box-sizing: border-box; border-radius: 22px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 10px 40px rgba(50,25,45,.12), inset 0 1px 0 rgba(255,255,255,.25); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); color: #fff; font: 500 .8125rem/1.2 var(--font-body); text-shadow: 0 1px 2px rgba(40,20,40,.25); --ax: rgba(255,255,255,.35); }
 }   /* pienoiskartan sisältö kaikilla leveyksillä: */
   html:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp { text-shadow: none; }   /* vaalealla taivaalla ei varjoa */
-html:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wvnm { color: var(--fg); text-shadow: none; }   /* vaalealla taivaalla tumma */
 @media (min-width: 861px) and (max-width: 1100px) { html:root:root.uusi.etu .hero.wvon .wvw.hwr::before { inset: -22px -14px -30px; } html:root:root:root.uusi.etu .hero.wvon .wvw.hwr { margin-top: 98px !important; } html:root.uusi.etu .hero.wvon .ubox .ubr .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } html:root:root.uusi.etu .hero.wvon .ubox { width: 300px; max-width: 300px; } }   /* kapea työpöytä: paneeli ei ruudun reunaan eikä julkaisulistan päälle (lista ei rivity, joten sen korkeus pysyy vakiona) */
 html:root:root:root.uusi.etu .hero.wvon .hpill { height: 24px; border-radius: 12px; padding: 0 1px; gap: 0; } html:root:root:root.uusi.etu .hero.wvon .hpill .hstep { width: 20px; height: 20px; } html:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill span { font-size: .8125rem; }   /* luonnos (etusivu): pienempi aikavalitsin */
 /* luonnos (etusivu): Suhdanne-välilehden lista maiseman alle, iso kartta pois; kapealla pienoiskartta aallon alle */
@@ -1546,8 +1543,6 @@ html:root.uusi.etu .hm tr:is(.tot, .hgv, .hgm) { cursor: pointer; } html:root.uu
 html:root.uusi.etu #hmHead .hbtn { cursor: default; display: flex; flex-direction: column; align-items: flex-start; text-align: left; } html:root:root.uusi.etu #hmHead .hmsub { display: block; margin: -3px 0 0; font-size: 0.78rem; font-weight: 400; color: var(--muted); }   /* arvon tyyppi alaotsikkona kuten Reaalitaloudessa */ html:root.uusi.etu .tsgrid { grid-template-columns: minmax(0, 1fr); } html:root.uusi.etu #tsContrib { grid-template-columns: repeat(6, minmax(0, 1fr)); } html:root.uusi.etu #tsContrib .card { border-top: 0; padding-top: 0; }
 /* luonnos: viimeistely. Sivu reunasta reunaan, paneelien tekstit samalla sisennyksellä ja koolla, taulukon nimet otsikon linjaan */
 html.uusi body { margin: 0; }
-html:root:root:root.uusi.etu .wvnm { top: -8px; left: 0; font-size: .875rem; }
-@media (max-width: 860px) { html:root:root:root:root.uusi.etu .wvnm { top: -20px; left: 12px; font-size: .8125rem; } }
 html:root:root.uusi.etu #hm tr.tot th.rl { padding-left: 16px; } html:root:root.uusi.etu #hm tr.hgv th.rl { padding-left: 0; } html:root:root.uusi.etu #hm tr.hgm th.rl.sub { padding-left: 32px; } html:root:root.uusi.etu #hm thead th:first-child { padding-left: 0; } @media (min-width: 561px) { html:root:root.uusi.etu #detail .hmwrap { margin: 0 -2px; } }   /* solujen väli ei siirrä reunoja palstasta */
 html.uusi .hmctl { align-items: center; }
 html:root.uusi.etu #hm { width: 100%; } html:root.uusi.etu #hm td { width: auto; } html:root.uusi.etu #hm th.rl { width: 220px; } @media (max-width: 560px) { html:root.uusi.etu #hm { width: auto; } html:root.uusi.etu #hm td { width: 52px; } html:root.uusi.etu #hm th.rl { width: auto; } }
@@ -1636,6 +1631,18 @@ html.uusi .hpill .hcar { display: block; width: 0; height: 0; border-left: 6px s
 html.uusi .hpill .hstep { opacity: .55; }
 html.uusi .wv.whist .hyr { transition: opacity .2s; } html.uusi .wv.whist .hyr.hid { opacity: 0; }
 html:root:root:root:root.uusi .hero.wvon:not(.htumma) .hpill { color: var(--fg); } html.uusi .hero.wvon:not(.htumma) .hpill .hcar { filter: none; }
+/* etusivu: paneelit palstan sisällä (reunat samassa linjassa yläpalkin ja julkaisulistan kanssa), vaiheille otsikko, julkaisulista ei rivity (15.12.2026) */
+html:root:root:root:root:root.uusi.etu .sqp.sqv::before { content: "Indikaattorien vaiheet"; margin-bottom: 4px; font: 600 .875rem/1.2 var(--font-body); }
+html:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp.sqv::before { color: var(--fg); }
+@media (min-width: 1101px) {
+  html:root:root:root.uusi.etu .hero.wvon #summary { margin-left: 24px; width: calc(100% - 394px); }
+  html:root:root:root:root:root.uusi.etu .sqp.sqv { width: 330px; justify-content: flex-start; gap: 10px; padding: 14px 24px 24px; }
+  html:root:root:root:root:root.uusi.etu .sqp.sqv::before { margin-bottom: 8px; }
+  html:root:root:root:root:root.uusi.etu .sqv .sqhl { left: 10px; right: 10px; }
+}
+@media (min-width: 861px) and (max-width: 1100px) { html:root:root:root.uusi.etu .hero.wvon #summary { margin: 0 14px; } html:root:root:root:root.uusi.etu .sqp { left: -14px; } }
+@media (min-width: 861px) { html:root.uusi.etu .hero.wvon .ubox .ubr .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+html:root:root:root:root.uusi .wv.whist .hlab { stroke: none; }
 </style>
 
 <header class="topbar">
@@ -2251,7 +2258,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     { const G = hGlow(p, yb); g += `<text class="hlab" x="${G.lx}" y="${G.ly}" font-size="${(13 * sk).toFixed(1)}">${escH(o.sun.per)}</text>`; }
     const lbl = `Suhdannevaihe ajassa ${fmtP(P[H.k0])}–${fmtP(P[H.k1])}. Valittuna ${o.sun.per}: ${Q[cq].short.toLowerCase()}. Vedä tai käytä nuolinäppäimiä ajan vaihtamiseen.`;
     const ar = d => `<button type="button" class="hstep${d > 0 ? " r" : ""}" data-d="${d}" aria-label="${d < 0 ? "Edellinen" : "Seuraava"} kuukausi"${(d < 0 ? kc <= Math.max(H.k0, minIdx()) : kc >= H.k1) ? " disabled" : ""}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="${d < 0 ? "M7.5 2.5L4 6l3.5 3.5" : "M4.5 2.5L8 6l-3.5 3.5"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
-    return `<div class="wvw hwr${ip == null ? "" : " intro"}" style="margin-top:${wvMt}px;margin-bottom:${Math.max(0, Math.round((yb + 16 * sk - h) * WV.k))}px;--mb:${Math.max(0, Math.round((yb + 16 * sk - h) * WV.k))}px${ip == null ? "" : `;--sd:${Math.max(0, .85 - ip * 1.1).toFixed(2)}s`}"><svg class="wv whist${ip == null ? "" : " intro"}" viewBox="0 0 ${w} ${h}" role="slider" tabindex="0" aria-label="${escH(lbl)}" aria-valuemin="${H.k0}" aria-valuemax="${H.k1}" aria-valuenow="${kc}" aria-valuetext="${escH(o.sun.per + ": " + Q[cq].short)}">${g}</svg>${ETU && KOKEILU ? `<span class="wvnm" aria-hidden="true">${escH(Q[cq].name)}</span>` : ""}${ETU && KOKEILU ? phaseRows(o, cq) : ""}<div class="hpill" style="left:${hPL(p.x)};top:${(yb / h * 100).toFixed(2)}%;--qc:${qcol(cq)}">${ar(-1)}<span aria-hidden="true">${escH(o.sun.per)}</span><i class="hcar" aria-hidden="true"></i>${ar(1)}</div></div>`
+    return `<div class="wvw hwr${ip == null ? "" : " intro"}" style="margin-top:${wvMt}px;margin-bottom:${Math.max(0, Math.round((yb + 16 * sk - h) * WV.k))}px;--mb:${Math.max(0, Math.round((yb + 16 * sk - h) * WV.k))}px${ip == null ? "" : `;--sd:${Math.max(0, .85 - ip * 1.1).toFixed(2)}s`}"><svg class="wv whist${ip == null ? "" : " intro"}" viewBox="0 0 ${w} ${h}" role="slider" tabindex="0" aria-label="${escH(lbl)}" aria-valuemin="${H.k0}" aria-valuemax="${H.k1}" aria-valuenow="${kc}" aria-valuetext="${escH(o.sun.per + ": " + Q[cq].short)}">${g}</svg>${ETU && KOKEILU ? phaseRows(o, cq) : ""}<div class="hpill" style="left:${hPL(p.x)};top:${(yb / h * 100).toFixed(2)}%;--qc:${qcol(cq)}">${ar(-1)}<span aria-hidden="true">${escH(o.sun.per)}</span><i class="hcar" aria-hidden="true"></i>${ar(1)}</div></div>`
       + `<div class="wvlr"><div class="wvl">${["rec", "up", "turn", "down"].map(q => `<button type="button" class="wvb${q === cq ? " cur" : ""}${o.qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)}" aria-pressed="${o.qf === q}" aria-label="${Q[q].name}: ${o.counts[q]}. Klikkaa suodattaaksesi.">${Q[q].short} <b>${o.counts[q]}</b><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sub)}" data-qc="${qcol(q)}" class="${x.cls.trim()}"></i>`).join("")}</span></button>`).join("")}</div></div>`;
   }
   let hRun = null, hFocus = false, hMov = false, hDrag = false;   // hMov: aurinko liikkeessä (mäkien reunavalo päivitetään vasta pysähdyttyä: sumennetut mäet piirrettäisiin joka ruudulla)
