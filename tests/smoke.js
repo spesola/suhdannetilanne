@@ -25,8 +25,8 @@ let file;
       if (h === "#suhdanne") {                                         // etusivu: aalto, aurinko, taivas, pienoiskartta, indikaattoritaulukko ja alakuvio
         const wv = await p.evaluate(() => ({ sun: !!document.querySelector("svg.wv .wvsun"),
           sky: (() => { const k = document.querySelector(".hero > .wvsky"); return !!k && k.getBoundingClientRect().height > 50; })(),
-          mm: document.querySelectorAll("#summary .sqp .mmp").length, grp: document.querySelectorAll("#hm tr.hgv").length, ts: document.querySelectorAll("#tsContrib svg").length }));
-        if (!wv.sun || !wv.sky || wv.mm < 5 || wv.grp < 3 || !wv.ts) fails.push(`${w}px ${h}: etusivu puutteellinen ${JSON.stringify(wv)}`);
+          sq: document.querySelectorAll("#summary .sqv .wvsq i").length, grp: document.querySelectorAll("#hm tr.hgv").length, ts: document.querySelectorAll("#tsContrib svg").length }));
+        if (!wv.sun || !wv.sky || wv.sq < 5 || wv.grp < 3 || !wv.ts) fails.push(`${w}px ${h}: etusivu puutteellinen ${JSON.stringify(wv)}`);
         const t0 = await p.evaluate(() => (document.querySelector("#tsContrib h3") || {}).textContent);   // rivin valinta vaihtaa alakuvion
         await p.click("#hm tr.hgv th.rl", { position: { x: 60, y: 6 } }); await p.waitForTimeout(3200);
         const t1 = await p.evaluate(() => (document.querySelector("#tsContrib h3") || {}).textContent);
