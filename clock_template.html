@@ -1649,7 +1649,7 @@ html:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #ff
 /* etusivu: paneelien alareunassa hento hehku nykyisen suhdannevaiheen värillä, vaihtuu pehmeästi (15.12.2026) */
 @property --hg { syntax: "<color>"; inherits: true; initial-value: transparent; }
 html.uusi.etu .hero { --hg: var(--q-rec); transition: --hg .8s ease; } html.uusi.etu .hero.hup { --hg: var(--q-up); } html.uusi.etu .hero.hdusk { --hg: var(--q-turn); } html.uusi.etu .hero.hdown { --hg: var(--q-down); }
-html:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root.uusi.etu .hero.wvon .sqp { background: radial-gradient(70% 60% at 50% 108%, color-mix(in srgb, var(--hg) 45%, transparent), transparent 78%), rgba(255,255,255,.12); }
+html:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root.uusi.etu .hero.wvon .sqp { background: rgba(255,255,255,.12); box-shadow: inset 0 0 30px -2px color-mix(in srgb, var(--hg) 75%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--hg) 35%, transparent), 0 0 30px -6px color-mix(in srgb, var(--hg) 45%, transparent), 0 10px 40px rgba(50,25,45,.12); }   /* hehku reunoilla ympäriinsä (15.12.2026; aiemmin vain alareunassa) */
 @media (prefers-reduced-motion: reduce) { html.uusi.etu .hero { transition: none; } }
 /* etusivu: vaiheneliöt aina yhdellä rivillä ja vakiokokoisina: kaikki indikaattorit mahtuvat samalle riville (15.12.2026); leveällä oikea palsta 370 px */
 @media (min-width: 1101px) {
@@ -1679,11 +1679,11 @@ html:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0
 html:root:root:root:root:root.uusi .hero.wvon .hpill .hstep { opacity: .95; } html:root:root:root:root:root.uusi .hero.wvon .hpill .hstep:disabled { opacity: .3; }
 html:root:root:root:root:root:root.uusi.etu .hero.wvon .wv.whist .hfut { stroke-opacity: .5; }
 html.uusi .wv.whist .htrd { stroke: currentColor; stroke-opacity: .4; stroke-width: 1px; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; pointer-events: none; }
-/* etusivu: kahva vuosilukujen alla, paneelit 26 px korkeammiksi; kapealla kaksikerroksisille vaiheriveille lisää tilaa maan yläpuolelle */
-html:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before { bottom: -56px; }
-@media (min-width: 1101px) { html:root:root:root:root:root:root.uusi.etu .sqp.sqv { bottom: -56px; } }
-@media (max-width: 860px) { html:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before { bottom: -52px; } }
-@media (max-width: 1100px) { html:root:root:root:root.uusi.etu .hero.wvon .wvlr { height: 304px !important; } }
+/* etusivu: kahva ja vuosiluvut samalla tasolla, paneelit 8 px aiempaa korkeammat; kapealla kaksikerroksisille vaiheriveille lisää tilaa maan yläpuolelle */
+html:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before { bottom: -38px; }
+@media (min-width: 1101px) { html:root:root:root:root:root:root.uusi.etu .sqp.sqv { bottom: -38px; } }
+@media (max-width: 860px) { html:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before { bottom: -34px; } }
+@media (max-width: 1100px) { html:root:root:root:root.uusi.etu .hero.wvon .wvlr { height: 286px !important; } }
 /* etusivu (leveä): vaiherivit jaetaan tasaisesti paneelin korkeudelle, ei tyhjää alaosaa (15.12.2026) */
 @media (min-width: 1101px) { html:root:root:root:root:root:root:root.uusi.etu .sqp.sqv { justify-content: space-between; padding-bottom: 22px; } }
 /* etusivu: vaihepaneelin otsikko pois; leveällä rivit täyttävät paneelin tasaisesti ylhäältä alas (15.12.2026) */
@@ -1693,7 +1693,7 @@ html:root:root:root:root:root:root:root.uusi.etu .sqp.sqv::before { content: non
 html.tausta.maisema .wvsky > .pil { -webkit-mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 70px, #000 130px); mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 70px, #000 130px); }
 @media (max-width: 699px) { html.tausta.maisema .wvsky > .pil { -webkit-mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 40px, #000 76px); mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 40px, #000 76px); } }
 /* etusivu: vaalealla taivaalla (elpyminen, nousu) paneeleissa hento tumma sävy ja tulevan jakson käyrä ja vuosiluvut näkyvämpinä, jotta valkoiset tekstit erottuvat (15.12.2026) */
-html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp { background: radial-gradient(70% 60% at 50% 108%, color-mix(in srgb, var(--hg) 45%, transparent), transparent 78%), rgba(30,45,95,.1); }
+html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp { background: rgba(30,45,95,.1); }
 html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .hfut { stroke-opacity: .7; } html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .htf { opacity: .6; }
 </style>
 
@@ -2283,9 +2283,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const hEase = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const hGlow = (p, yb) => { const sk = 1 / WV.k, R = (innerWidth < 700 ? 52 : 90) * sk, f = v => v.toFixed(1), top = p.y + p.r + 2 * sk, bot = yb - 15 * sk, bw = 8 * sk;   // valojuovan paikka: käyrän hehku ±R, valopylväs pisteestä kahvaan, kuukausi pisteen yläpuolella
     return { x1: f(p.x - R), x2: f(p.x + R), bx: f(p.x - bw / 2), by: f(top), bw: f(bw), bh: f(Math.max(0, bot - top)), lx: f(Math.max(28 * sk, Math.min(WV.w - 28 * sk, p.x))), ly: f(p.y - p.r - 12 * sk) }; };
-  const hPB = () => WV.mid + WV.amp + (ETU && KOKEILU ? 62 : 22) / WV.k;   // kahvan keskikohta: etusivulla vuosilukujen alla, ei peitä niitä
+  const hPB = () => WV.mid + WV.amp + (ETU && KOKEILU ? 44 : 22) / WV.k;   // kahvan keskikohta; etusivulla vuosiluvut samalla tasolla (kahvan kohdalta piiloon)
   function histBlock(o) {
-    const H = histData(), { w, h } = WV, sk = 1 / WV.k, cq = o.cq, kc = histK(), P = set.periods, yb = WV.mid + WV.amp + (ETU && KOKEILU ? 36 : 22) * sk, pb = hPB(), r = hR(o.sun.s), p = histPos(kc, r);
+    const H = histData(), { w, h } = WV, sk = 1 / WV.k, cq = o.cq, kc = histK(), P = set.periods, pb = hPB(), yb = ETU && KOKEILU ? pb + 1.4 * sk : WV.mid + WV.amp + 22 * sk, r = hR(o.sun.s), p = histPos(kc, r);
     const ip = hIntro(), iw = ip == null ? 0 : hEase(ip) * (w + 80);
     let g = `<defs>${ip == null ? "" : `<clipPath id="hcI"><rect class="hci" x="-40" y="-80" width="${iw.toFixed(1)}" height="${h + 160}"/></clipPath>`}<clipPath id="hcP"><rect class="hcp" x="-40" y="-80" width="${(p.x + 40).toFixed(1)}" height="${h + 160}"/></clipPath><clipPath id="hcF"><rect class="hcf" x="${p.x.toFixed(1)}" y="-80" width="${w + 40}" height="${h + 160}"/></clipPath></defs>`;
     g += `<g${ip == null ? "" : ` clip-path="url(#hcI)"`}>`;
@@ -2326,7 +2326,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       svg.querySelector(".hcp").setAttribute("width", (p.x + 40).toFixed(1)); svg.querySelector(".hcf").setAttribute("x", p.x.toFixed(1));
       { const gl = svg.querySelector(".hglg"); if (gl) { const H = histData(), G = hGlow(p, hPB()), e = svg.querySelector(".hgc"), t = svg.querySelector(".hlab"), tt = fmtP(set.periods[Math.round(hRun.kf)]);   // valojuova ja kuukausi seuraavat kahvaa
         gl.setAttribute("x1", G.x1); gl.setAttribute("x2", G.x2); e.setAttribute("x", G.bx); e.setAttribute("y", G.by); e.setAttribute("height", G.bh); t.setAttribute("x", G.lx); t.setAttribute("y", G.ly); if (t.textContent !== tt) t.textContent = tt;
-        const sk = 1 / WV.k, pc = Math.max(40 * sk, Math.min(WV.w - 40 * sk, p.x)); svg.querySelectorAll(".hyr").forEach(y => y.classList.toggle("hid", !(ETU && KOKEILU) && Math.abs(+y.getAttribute("x") - pc) < 60 * sk)); } }   // kahvan alle jäävä vuosiluku piiloon
+        const sk = 1 / WV.k, pc = Math.max(40 * sk, Math.min(WV.w - 40 * sk, p.x)); svg.querySelectorAll(".hyr").forEach(y => y.classList.toggle("hid", Math.abs(+y.getAttribute("x") - pc) < 60 * sk)); } }   // kahvan alle jäävä vuosiluku piiloon
       const pl = svg.parentElement.querySelector(".hpill"); if (pl) { pl.style.left = hPL(p.x); const t = fmtP(set.periods[Math.round(hRun.kf)]), sp = pl.querySelector("span"); if (sp.textContent !== t) sp.textContent = t; }
       const k = Math.round(hRun.kf); if (TAUSTA) { const u = hRun.ub; wvGlow({ ...hSky(u), u }); } else wvGlow({ x: p.x, y: p.y, u: wvU(C.level[k], C.change[k]) }); return true; };
     cancelAnimationFrame(hRun.raf); let last = performance.now();
