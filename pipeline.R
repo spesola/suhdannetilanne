@@ -78,7 +78,7 @@ px_base_of <- function(s) {
 # paivittynyt edellisen haun jalkeen, edellinen vastaus luetaan levylta (cache/px) eika Tilastokeskukselle tehda kyselya.
 # Koskee kaikkia StatFin-hakuja (myos osasarjat ja kontribuutiolaskelmat). Varmistukset: PX_FULL=1 hakee kaiken,
 # yli PX_MAX_D paivaa vanha tallenne haetaan aina uudelleen, ja jos listaus ei vastaa, haetaan normaalisti.
-PX_DIR <- file.path(CACHE_DIR, "px"); PX_MAX_D <- 7; GT_MAX_D <- 7
+PX_DIR <- file.path(CACHE_DIR, "px"); PX_MAX_D <- 7; GT_MAX_D <- 7; LAM_SETTLE_D <- 8
 .px_upd <- new.env(); PX_N <- c(haku = 0, levy = 0)
 px_updated <- function(base, table) {
   dir <- dirname(table); key <- paste0(base, dir)
@@ -682,10 +682,13 @@ fetch_series <- function(s) {
   cache <- file.path(CACHE_DIR, paste0(s$id, ".csv"))
   # Google Trends: kuukausidata, ja tiheat haut johtavat estoon (HTTP 429). Haetaan vain, jos tallenne on yli GT_MAX_D paivaa
   # vanha tai siita puuttuu paattynyt kuukausi.
-  if (identical(s$source, "gtrends") && file.exists(cache) && file.exists(paste0(cache, ".t")) && !identical(Sys.getenv("PX_FULL"), "1")) {
+  # LAM (Digitraffic): kuukausidata, jokainen haku kestaa palvelimella ~20 s (10 hakua = noin 3 min joka ajossa). Sama saanto,
+  # lisaksi tallenne kelpaa vasta, kun se on haettu aikaisintaan kuun LAM_SETTLE_D. paivana (edellisen kuun luvut asettuneet).
+  if (s$source %in% c("gtrends", "lam") && file.exists(cache) && file.exists(paste0(cache, ".t")) && !identical(Sys.getenv("PX_FULL"), "1")) {
     x <- read.csv(cache, colClasses = c("character", "numeric")); t0 <- as.POSIXct(readLines(paste0(cache, ".t"))[1])
     pm <- format(seq(as.Date(format(Sys.Date(), "%Y-%m-01")), by = "-1 month", length.out = 2)[2], "%Y-%m")
-    if (difftime(Sys.time(), t0, units = "days") < GT_MAX_D && max(x$date) >= pm) { message("  ", s$id, ": tallenne ", format(t0, "%d.%m.%Y"), ", ei uutta hakua"); gt_ok <- x } }
+    settled <- !identical(s$source, "lam") || as.Date(t0) >= as.Date(format(Sys.Date(), "%Y-%m-01")) + LAM_SETTLE_D - 1
+    if (difftime(Sys.time(), t0, units = "days") < GT_MAX_D && max(x$date) >= pm && settled) { message("  ", s$id, ": tallenne ", format(t0, "%d.%m.%Y"), ", ei uutta hakua"); gt_ok <- x } }
   d <- if (exists("gt_ok", inherits = FALSE)) gt_ok else tryCatch({
     x <- f(s); if (isTRUE(s$na0)) x$value[is.na(x$value)] <- 0   # na0: puuttuva = ei kuljetuksia (esim. "." meriliikenteen tavaralajeissa)
     dir.create(CACHE_DIR, showWarnings = FALSE)

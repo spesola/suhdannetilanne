@@ -108,7 +108,12 @@ jobs:
         if: hashFiles('public/index.html') != ''
         run: |
           npm install --no-save playwright@1.49.1
-          npx playwright install --with-deps chromium || { sleep 30; sudo apt-get update -q; npx playwright install --with-deps chromium; }   # apt-peilin katkos: yksi uusi yritys
+          # ajokoneen valmiiksi asennettu Chrome, jos se käynnistyy: ei apt-asennuksia (hidas peili venytti ajon 2 min -> 11 min 15.12.2026)
+          if command -v google-chrome >/dev/null && timeout 60 node -e "require('playwright').chromium.launch({ channel: 'chrome' }).then(b => b.close())"; then
+            export PW_CHANNEL=chrome; echo "Savutesti: järjestelmän Chrome $(google-chrome --version)"
+          else
+            npx playwright install --with-deps chromium || { sleep 30; sudo apt-get update -q; npx playwright install --with-deps chromium; }   # apt-peilin katkos: yksi uusi yritys
+          fi
           node tests/smoke.js public/index.html
 
       - name: Julkaise Cloudflareen

@@ -11,7 +11,10 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
 let file;
 (async () => {
   await new Promise(ok => srv.listen(0, "127.0.0.1", ok)); file = `http://127.0.0.1:${srv.address().port}/`;
-  const b = await chromium.launch(); const fails = [];
+  const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}); const fails = [];   // CI: järjestelmän Chrome, jos saatavilla (ei apt-asennuksia)
+  // rivin klikkaus ilman Playwrightin vakausodotusta (rivi liukuu paikalleen, odotus vei ~0,9 s klikkausta kohden); peittävä elementti tarkistetaan itse
+  const tap = async (p, sel, fails, lbl) => { const ok = await p.$eval(sel, e => { e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + Math.min(20, r.width / 2), r.y + r.height / 2); return !!t && (t === e || e.contains(t)); });
+    if (!ok) fails.push(`${lbl}: ${sel} on toisen elementin peittämä`); await p.click(sel, { force: true }); };
   for (const w of [1440, 360]) {
     const p = await b.newPage({ viewport: { width: w, height: 900 } });
     p.on("pageerror", e => fails.push(`${w}px: JS-virhe: ${e.message}`));
@@ -28,7 +31,8 @@ let file;
           sq: document.querySelectorAll("#summary .sqv .wvsq i").length, grp: document.querySelectorAll("#hm tr.hgv").length, ts: document.querySelectorAll("#tsContrib svg").length }));
         if (!wv.sun || !wv.sky || wv.sq < 5 || wv.grp < 3 || !wv.ts) fails.push(`${w}px ${h}: etusivu puutteellinen ${JSON.stringify(wv)}`);
         const t0 = await p.evaluate(() => (document.querySelector("#tsContrib h3") || {}).textContent);   // rivin valinta vaihtaa alakuvion
-        await p.click("#hm tr.hgv th.rl", { position: { x: 60, y: 6 } }); await p.waitForTimeout(3200);
+        await p.click("#hm tr.hgv th.rl", { position: { x: 60, y: 6 } });
+        await p.waitForFunction(t0 => { const h = document.querySelector("#tsContrib h3"); return !!h && h.textContent !== t0; }, t0, { timeout: 8000 }).catch(() => {});
         const t1 = await p.evaluate(() => (document.querySelector("#tsContrib h3") || {}).textContent);
         if (!t1 || t1 === t0) fails.push(`${w}px ${h}: taulukon rivin valinta ei vaihda kuviota (${t0} -> ${t1})`);
       }
@@ -41,7 +45,7 @@ let file;
       if (h === "#reaalitalous") {
         const ids = await p.$$eval("#grTable tr.pick", e => e.map(x => x.dataset.id));
         for (const id of ids) {
-          await p.click(`#grTable tr[data-id="${id}"] th`); await p.waitForTimeout(120);
+          await tap(p, `#grTable tr[data-id="${id}"] th`, fails, `${w}px rivi ${id}`); await p.waitForTimeout(120);
           const n = await p.evaluate(() => document.querySelectorAll("#grCharts svg").length);
           if (!n) fails.push(`${w}px rivi ${id}: ei kuviota`);
           const sw = await p.evaluate(() => document.documentElement.scrollWidth);
@@ -49,7 +53,7 @@ let file;
           if (await p.evaluate(() => !document.getElementById("eraSec").hidden)) {   // erittelysivu: taulukko ja paluu
             const er = await p.evaluate(() => document.querySelectorAll("#eraSec td.hc").length);
             if (er < 3) fails.push(`${w}px rivi ${id}: erittelytaulukko tyhja (${er})`);
-            await p.click("#eraBack"); await p.waitForTimeout(150);
+            await tap(p, "#eraBack", fails, `${w}px rivi ${id}`); await p.waitForTimeout(150);
             if (await p.evaluate(() => document.querySelector("#growthSec .grleft").hidden)) fails.push(`${w}px rivi ${id}: paluu kasvutaulukkoon ei toimi`); }
         }
       }
