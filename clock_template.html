@@ -1643,6 +1643,12 @@ html:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp.sqv::before 
 @media (min-width: 861px) and (max-width: 1100px) { html:root:root:root.uusi.etu .hero.wvon #summary { margin: 0 14px; } html:root:root:root:root.uusi.etu .sqp { left: -14px; } }
 @media (min-width: 861px) { html:root.uusi.etu .hero.wvon .ubox .ubr .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
 html:root:root:root:root.uusi .wv.whist .hlab { stroke: none; }
+/* etusivu: vaihetta vaihtaneen indikaattorin neliön kulmassa piste, selite paneelin alareunassa (15.12.2026) */
+html:root:root:root:root.uusi.etu .sqv :is(.wvsq, .sqlg) i.new { position: relative; }
+html:root:root:root:root.uusi.etu .sqv :is(.wvsq, .sqlg) i.new::after { content: ""; position: absolute; top: -4px; right: -4px; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(40,20,40,.45); }
+html:root:root:root:root.uusi.etu .sqv .sqlg { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px; font-size: .75rem; font-weight: 400; opacity: .85; }
+html:root:root:root:root.uusi.etu .sqv .sqlg i { width: 12px; height: 12px; border-radius: 3px; background: rgba(255,255,255,.25); box-shadow: 0 0 0 1px rgba(255,255,255,.85); }
+html:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqlg { color: var(--fg); }
 </style>
 
 <header class="topbar">
@@ -2420,7 +2426,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const wvWant = () => { const cw = wvCw(); if (wvLev()) return Math.round(cw); return cw >= 1000 ? 1180 : cw >= 680 ? 780 : cw >= 520 ? 600 : 420; };   // kapealla jyrkempi aalto, jotta merkit pysyvät isoina   // piilossa (leveys 0) arvio sisältöpalstasta   // leveässä palstassa loivempi ja leveämpi aalto
   /* etusivu: vaiheet allekkain, indikaattorit neliöinä vaiheen rivillä (pienoiskartan tilalle 15.12.2026) */
   function phaseRows(o, cq) {
-    return `<div class="sqp sqv" role="group" aria-label="Indikaattorit vaiheittain"><div class="sqhl" aria-hidden="true"></div>${["rec", "up", "turn", "down"].map(q => `<div class="sqr${q === cq ? " cur" : ""}" style="--qc:${qcol(q)}"><span class="sqn">${Q[q].short}</span><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sq || "")}" data-qc="${qcol(q)}" class="${x.cls.trim()}"></i>`).join("")}</span><span class="sqc">${o.counts[q]}</span></div>`).join("")}</div>`;
+    return `<div class="sqp sqv" role="group" aria-label="Indikaattorit vaiheittain"><div class="sqhl" aria-hidden="true"></div>${["rec", "up", "turn", "down"].map(q => `<div class="sqr${q === cq ? " cur" : ""}" style="--qc:${qcol(q)}"><span class="sqn">${Q[q].short}</span><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sq || "")}" data-qc="${qcol(q)}" class="${x.cls.trim()}"></i>`).join("")}</span><span class="sqc">${o.counts[q]}</span></div>`).join("")}${o.items.some(x => /\bnew\b/.test(x.cls)) ? `<div class="sqlg"><i class="new" aria-hidden="true"></i>Vaihtanut vaihetta ${escH(o.sun.per)}</div>` : ""}</div>`;
   }
   function waveData(stay, mv, counts, cq, cp) {
     { const nw = wvWant(), lv = wvLev(), na = lv ? (ETU ? 80 : TAUSTA ? 150 : 118) : ETU && KOKEILU ? 68 : 84; if (nw !== WV.w || na !== WV.amp) { WV.w = nw; WV.amp = na; WV.mid = lv ? (TAUSTA ? na + 32 : 150) : na + 36; WV.h = lv ? (TAUSTA ? 2 * na + 64 : 300) : 2 * na + 70; wvArc = null; }   /* etusivu (luonnos): matala aalto, taivas väljäksi */   /* tausta: korkeampi aalto täyttää tyhjän yläosan */   /* luonnos: loiva kaari näyttöpikseleinä */ WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
