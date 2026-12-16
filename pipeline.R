@@ -1552,6 +1552,47 @@ if (!is.null(cfg$eu)) {
                           if (file.exists(ef)) fromJSON(ef, simplifyVector = FALSE) else NULL })
   if (!is.null(eu_ind)) out$eu <- list(ind = eu_ind, map = fromJSON("data/eu_kartta.json", simplifyVector = FALSE))
 }
+# Maiden suhdannetilanne (series.json: eu$phase): sama menetelma kuin Suomen kokonaisindikaattorissa (clock_series, tasojen
+# keskiarvo, ennakkoluku kun >= 75 % sarjoista), kevyempi sarjajoukko: komission luottamuskyselyt ja Eurostatin kuukausisarjat.
+# Sarja jaa maalta pois, jos se alkaa myohemmin kuin 5 vuotta ennen standardointi-ikkunaa. Tarkistettu 12/2026: Suomen tason
+# korrelaatio viralliseen kokonaisindikaattoriin 0,97, muutoksen 0,93, sama vaihe 88 % kuukausista 2010-2026.
+eu_phase <- function(ec) {
+  pc <- ec$phase; geos <- unlist(ec$geos)
+  raw <- lapply(pc$ind, function(d) {
+    qs <- paste(c(sprintf("%s=%s", names(d$pick), unlist(d$pick)), paste0("geo=", geos), paste0("sinceTimePeriod=", pc$from)), collapse = "&")
+    js <- fromJSON(get_text(paste0(EUROSTAT, d$ds, "?format=JSON&lang=EN&", qs)), simplifyVector = FALSE)
+    for (k in setdiff(names(js$dimension), c("time", "geo")))
+      if (length(js$dimension[[k]]$category$index) > 1) stop("Eurostat ", d$ds, ": dimensio '", k, "' valitsematta")
+    ti <- unlist(js$dimension$time$category$index); gi <- unlist(js$dimension$geo$category$index); tc <- names(ti)[order(ti)]; nt <- length(ti)
+    lapply(setNames(names(gi), names(gi)), function(g) data.frame(date = tc, value = vapply(seq_len(nt) - 1, function(t) {
+      x <- js$value[[as.character(gi[[g]] * nt + ti[[tc[t + 1]]])]]; if (is.null(x)) NA_real_ else as.numeric(x) }, 0))) })
+  months <- sort(unique(unlist(lapply(raw, function(r) unlist(lapply(r, function(d) d$date[!is.na(d$value)]))))))
+  prep <- function(d) { if (is.null(d)) return(NULL); ok <- which(!is.na(d$value)); if (length(ok) < 60) return(NULL)
+    d <- d[min(ok):max(ok), ]; if (anyNA(d$value)) d$value <- approx(seq_len(nrow(d)), d$value, seq_len(nrow(d)))$y   # sisaiset aukot
+    if (as.integer(substr(d$date[1], 1, 4)) > Z_FROM - 5) NULL else d }
+  show <- which(as.integer(substr(months, 1, 4)) >= pc$show); res <- list()
+  for (g in geos) {
+    L <- sapply(seq_along(pc$ind), function(k) { d <- prep(raw[[k]][[g]]); v <- rep(NA_real_, length(months)); if (is.null(d)) return(v)
+      cs <- clock_series(d, list(kind = pc$ind[[k]]$kind, invert = isTRUE(pc$ind[[k]]$invert)), "M"); v[match(cs$date, months)] <- cs$level; v })
+    colnames(L) <- vapply(pc$ind, function(d) d$id, ""); L <- L[, colSums(!is.na(L)) > 0, drop = FALSE]
+    if (ncol(L) < 5) next                                              # liian vahan sarjoja (esim. ei luottamuskyselyja)
+    full <- rowMeans(L); if (all(is.na(full))) next; i_full <- max(which(!is.na(full))); lv <- full
+    Lf <- L; for (j in seq_len(ncol(L))) { k <- max(which(!is.na(L[, j]))); if (k < nrow(L)) Lf[(k + 1):nrow(L), j] <- L[k, j] }
+    for (i in seq_len(nrow(L))[-seq_len(i_full)]) { if (sum(!is.na(L[i, ])) / ncol(L) < 0.75) break; lv[i] <- mean(Lf[i, ]) }
+    ch <- c(NA, diff(lv)) / sd(c(NA, diff(full)), na.rm = TRUE)
+    last <- lapply(setNames(colnames(L), colnames(L)), function(k) { i <- max(which(!is.na(L[, k]))); list(p = months[i], l = round(L[i, k], 2)) })
+    res[[g]] <- list(l = round(lv[show], 2), c = round(ch[show], 2), n = ncol(L), comp = last)
+  }
+  if (length(res) < 20) stop("eu-suhdanne: vain ", length(res), " maata")
+  list(t = months[show], labels = lapply(setNames(pc$ind, vapply(pc$ind, function(d) d$id, "")), function(d) d$label),
+       ds = unique(vapply(pc$ind, function(d) d$ds, "")), v = res)
+}
+if (!is.null(out$eu) && !is.null(cfg$eu$phase)) {
+  pf <- file.path(CACHE_DIR, "eu_phase.json")
+  out$eu$phase <- tryCatch({ r <- eu_phase(cfg$eu); writeLines(toJSON(r, auto_unbox = TRUE, digits = NA, na = "null", null = "null"), pf); r },
+    error = function(e) { CHECKS <<- c(CHECKS, paste("eu-suhdanne:", conditionMessage(e)))
+                          if (file.exists(pf)) fromJSON(pf, simplifyVector = FALSE) else NULL })
+}
 
 CHECKS <- unique(CHECKS)
 if (length(CHECKS)) message("TARKISTUS: ", length(CHECKS), " huomiota\n  ", paste(CHECKS, collapse = "\n  ")) else message("TARKISTUS: ok")
