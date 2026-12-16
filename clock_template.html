@@ -1714,6 +1714,12 @@ html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .h
 }
 html:root:root:root:root.uusi .topbar.scr::before { box-shadow: 0 1px 0 rgba(20,25,35,.08); }   /* vieritetty palkki: hiusviiva raskaan varjon sijaan */
 @media (min-width: 861px) and (max-width: 1180px) { html:root:root:root:root.uusi .topbar .brand h1 { display: none; } }   /* kapeahkolla vain logo: nimi ei mahdu kapselin viereen */
+/* lasipinnat: maltillisempi pyöristys (16.12.2026; paneelit 22 -> 14 px, kapseli ja painikkeet pilleristä 12 px:iin) */
+html:root:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .sqp { border-radius: 14px; }
+html:root:root:root:root:root:root.uusi.etu .sqv .sqhl { border-radius: 8px; }
+html:root:root:root:root:root:root.uusi .hero.wvon .hpill { border-radius: 9px; }
+@media (min-width: 861px) { html:root:root:root:root:root:root.uusi .topbar > .sets { border-radius: 12px; } html:root:root:root:root:root:root.uusi .topbar > .sets button { border-radius: 8px; } html:root:root:root:root:root:root.uusi .topbar .hkp { border-radius: 10px; } }
+@media (max-width: 860px) { html:root:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .sqp { border-radius: 12px; } }
 </style>
 
 <header class="topbar">
