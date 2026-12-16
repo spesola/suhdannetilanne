@@ -27,6 +27,7 @@
 /* Layout: tasainen vaalea pohja, osiot erotettu ohuella ylaviivalla (ei kortteja). Ylapalkki, iso otsikko, kello + luettelo, yksityiskohdat alla. */
 :root {
   /* välistys: 4 px:n asteikko; 2 px puoliaskel pienissä kohdissa */
+  --yo1: #262c45; --yo2: #1d2238;   /* yötaivas: alatunniste ja Eurooppa-kartan pohja */
   --sp1: 4px; --sp2: 8px; --sp3: 12px; --sp4: 16px; --sp5: 24px; --sp6: 32px; --sp7: 48px; --sp8: 64px;
   --bg: #fbfbfc; --surface: #fbfbfc; --plot: #ffffff; --fg: #161b22; --muted: #6b7380; --line: #e3e6ea; --grid: #eceef1; --rule: #1f2933; --pt: #3d4450;
   --accent: #3d5a80;
@@ -250,7 +251,7 @@ body.bwv #topSec > .card { border-top-color: var(--line); }   /* pehmeä siirtym
 body { overflow-x: clip; } body { isolation: isolate; }
 footer#foot { position: relative; margin-top: 150px; padding-top: var(--sp7); }
 footer#foot::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: -500px; bottom: -64px;
-  background: linear-gradient(transparent 0, #fbf6f3 130px, #f7ece6 300px, #efd8d1 405px, #d9b0b4 465px, #4f5878 540px, #262c45 645px, #1d2238 100%); }
+  background: linear-gradient(transparent 0, #fbf6f3 130px, #f7ece6 300px, #efd8d1 405px, #d9b0b4 465px, #4f5878 540px, var(--yo1) 645px, var(--yo2) 100%); }
 footer#foot::after { content: ""; position: absolute; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: -20px; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75) 18%, rgba(255,255,255,.75) 82%, transparent); }   /* horisontti */
 footer#foot .ngd { position: absolute; top: -23px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 6px rgba(255,255,255,.28); pointer-events: none; }   /* nykyvaihe kuten aurinko yläosassa */
 /* alatunnisteen yössä tuikkivat valopisteet (kiinteät sijainnit; kapealla joka toinen; vähennetty liike: ei tuiketta) */
@@ -1576,7 +1577,7 @@ html.etu .etul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))
 @media (min-width: 861px) { html:root:root.etu.maisema .hero.wvon { min-height: calc(100svh - 128px - 170px); } }   /* välilehtirivit ruudun alaosassa */
 @media (max-width: 860px) { html.etu .etul { grid-template-columns: minmax(0, 1fr); padding-top: var(--sp1); margin-top: var(--sp2); } html.etu .etul a { padding: var(--sp3) 0; border-bottom: 1px solid var(--line); } }
 html.etu body.bwv .topbar .sets .sul { opacity: 0; }   /* etusivulla mikään välilehti ei ole valittuna */
-html:root.etu footer#foot::before { top: -80px; background: linear-gradient(transparent 0, #f7ece6 25px, #efd8d1 50px, #d9b0b4 80px, #4f5878 150px, #262c45 255px, #1d2238 100%); }   /* liukuma alkaa myöhemmin, joten värirajat siirretään: alatunnisteen vaalea teksti yötaivaalla eikä vaalealla pohjalla */
+html:root.etu footer#foot::before { top: -80px; background: linear-gradient(transparent 0, #f7ece6 25px, #efd8d1 50px, #d9b0b4 80px, #4f5878 150px, var(--yo1) 255px, var(--yo2) 100%); }   /* liukuma alkaa myöhemmin, joten värirajat siirretään: alatunnisteen vaalea teksti yötaivaalla eikä vaalealla pohjalla */
 @media (min-width: 861px) { html:root:root.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 86px), calc(100svh - 190px))); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 86px), calc(100svh - 190px))); } }   /* järvi jatkuu alas ja häipyy juuri ennen välilehtirivejä */   /* lyhyellä etusivulla alatunnisteen liukuma ei peitä järveä */
 html:root.etuk body > .pgsky { display: none; }   /* välilehdet ilman taivasliukumaa: maisema vain etusivulla */
 html:root:root.etuk .hero.wvon { display: none; }   /* Suhdanne-välilehti alkaa suoraan kartasta: aalto ja vaihe ovat etusivulla, kartalla oma aikavalitsin */
@@ -1827,7 +1828,9 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
 /* Eurooppa: kartta pisteruudukkona, vaiheen väriset pallot ja lasikortti */
 .eumapw { position: relative; }
 .eumap .euhit path { fill: transparent !important; stroke: none !important; }
-.eumap path.eud { fill: color-mix(in srgb, var(--fg) 9%, transparent); stroke: none !important; pointer-events: none; transition: fill .3s; }
+.eumap path.eud { pointer-events: none; transition: fill .3s, stroke .3s, stroke-width .3s, opacity .2s; }
+.eumap path.eud:not(.on) { fill: color-mix(in srgb, var(--fg) 7%, transparent) !important; stroke: color-mix(in srgb, var(--fg) 7%, transparent) !important; stroke-width: 1.2 !important; }
+.eumap.hovering path.eud.on:not(.hov) { opacity: .35; }
 .eumap path.eud.hov, .eumap path.eud.sel { filter: saturate(1.25) brightness(.94); }
 .eumap .eumk circle { cursor: pointer; stroke: none; filter: drop-shadow(0 1px 2px rgba(20, 25, 35, .28)); transition: r var(--t-s, .15s); }
 .eumap .eumk circle.uusi { stroke: #fff; stroke-width: 2.5; }
@@ -1868,6 +1871,24 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
   #euSec .eucard .mini button { border: 0; padding: var(--sp1) var(--sp3); border-radius: 8px; text-decoration: none; box-shadow: none; }
   #euSec .eucard .mini button::after { display: none; }
   #euSec .eucard .mini button[aria-pressed="true"] { background: #fff; color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+}
+/* Eurooppa: kartta yötaivaalla (sama sävy kuin alatunnisteessa), yläreunassa alatunnisteen horisonttiviiva */
+#euSec .eumap path.eud:not(.on) { fill: rgba(255, 255, 255, .12) !important; stroke: rgba(255, 255, 255, .12) !important; }
+#euSec .eumk circle:not(.uusi):not(.sel) { stroke: var(--yo2); stroke-width: 2.5; }
+#euSec .eumk circle.sel { stroke: #fff; }
+#euSec :is(.eutip, .eutb) { --fg: #eceef4; --muted: #9aa1b6; --plot: transparent; --line: rgba(255, 255, 255, .12); --grid: rgba(255, 255, 255, .08); color: var(--fg);
+  background: rgba(30, 34, 54, .58); border-color: rgba(255, 255, 255, .1); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+#euSec .eutg > div { background: rgba(255, 255, 255, .06); }
+@media (min-width: 961px) {
+  #euSec .eugrid { background: radial-gradient(60% 55% at 38% 42%, color-mix(in oklab, var(--yo1), #5a6496 22%), transparent 72%), linear-gradient(180deg, var(--yo1), var(--yo2)) !important; }
+  #euSec .eugrid::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 1px; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45) 18%, rgba(255, 255, 255, .45) 82%, transparent); }
+  #euSec .euside { --fg: #eceef4; --muted: #9aa1b6; --plot: transparent; --line: rgba(255, 255, 255, .12); --grid: rgba(255, 255, 255, .08); color: var(--fg);
+    background: rgba(30, 34, 54, .58); border-color: rgba(255, 255, 255, .1); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
+  #euSec .euclk .eupt { stroke: var(--yo1); }
+}
+@media (max-width: 960px) {
+  #euSec .eumapw { margin: 0 -16px; padding: var(--sp4) var(--sp4) var(--sp2); background: linear-gradient(180deg, var(--yo1), var(--yo2)); }
+  #euSec .eutb { background: none; border: 0; box-shadow: none; }
 }
 @media (max-width: 960px) { .eugrid, .eudet { grid-template-columns: 1fr; gap: var(--sp6); } .eumap { max-height: none; min-height: 0; } .eucard .phead .pmeta { width: 100%; overflow-x: auto; }
   .euside { max-width: 480px; } .eufigs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -4770,18 +4791,21 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const d = euD(), k = d.t.findIndex(p => euMon(p) >= mon); euIdx = k >= 0 && k <= euLast(d) ? k : null; renderEu(); };
   const euPick = g => { euGeo = g; euHash(); euFill(); };
   function euHov(g) {                                                  // kartan ja oikean palstan yhteinen korostus
-    const mp = $("euMap"); if (!mp) return; mp.querySelectorAll(".hov").forEach(r => r.classList.remove("hov"));
+    const mp = $("euMap"); if (!mp) return; mp.querySelectorAll(".hov").forEach(r => r.classList.remove("hov")); mp.classList.toggle("hovering", !!g);
     if (g) mp.querySelectorAll(`[data-g="${g}"]`).forEach(r => r.classList.add("hov")); euTip(g);
     document.querySelectorAll("#euViz .hov").forEach(r => r.classList.remove("hov")); if (g) document.querySelectorAll(`#euViz [data-g="${g}"]`).forEach(r => r.classList.add("hov")); }
   let EUDOTS = null;
-  function euDots() {                                                  // kartta pisteruudukkona: maan pisteet yhtenä polkuna, keskipiste pallolle
-    if (EUDOTS) return EUDOTS; const G = 9, r = 2.8, cx = document.createElement("canvas").getContext("2d"), out = {};
+  function euDots() {                                                  // pisteruudukko; rajan vierestä yksi rivi pois, jolloin maat erottuvat
+    if (EUDOTS) return EUDOTS; const G = 9, r = 1.6, cx = document.createElement("canvas").getContext("2d"), out = {}, cell = new Map(), cen = {};
     Object.entries(D.eu.map.p).forEach(([k, d]) => { const n = d.match(/-?\d+(?:\.\d+)?/g).map(Number), P = new Path2D(d); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
       for (let j = 0; j < n.length; j += 2) { x0 = Math.min(x0, n[j]); x1 = Math.max(x1, n[j]); y0 = Math.min(y0, n[j + 1]); y1 = Math.max(y1, n[j + 1]); }
-      let s = "", sx = 0, sy = 0, c = 0;
+      cen[k] = [0, 0, 0, (x0 + x1) / 2, (y0 + y1) / 2];
       for (let y = Math.ceil(y0 / G) * G; y <= y1; y += G) for (let x = Math.ceil(x0 / G) * G; x <= x1; x += G)
-        if (cx.isPointInPath(P, x, y)) { s += `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; sx += x; sy += y; c++; }
-      out[k] = { d: s, x: c ? sx / c : (x0 + x1) / 2, y: c ? sy / c : (y0 + y1) / 2 }; });
+        if (!cell.has(x + "," + y) && cx.isPointInPath(P, x, y)) { cell.set(x + "," + y, k); cen[k][0] += x; cen[k][1] += y; cen[k][2]++; } });
+    Object.keys(cen).forEach(k => out[k] = { d: "" });
+    cell.forEach((k, key) => { const [x, y] = key.split(",").map(Number), nb = cell.get((x + G) + "," + y), nd = cell.get(x + "," + (y + G));
+      if ((nb && nb !== k) || (nd && nd !== k)) return; out[k].d += `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; });
+    Object.entries(cen).forEach(([k, c]) => { out[k].x = c[2] ? c[0] / c[2] : c[3]; out[k].y = c[2] ? c[1] / c[2] : c[4]; });
     const fix = { FR: [0, -10], HR: [8, -16], NO: [-40, 70], SE: [0, 40], GR: [-6, -10] };   // painopiste pääalueelle (saaret ja pitkät muodot)
     Object.entries(fix).forEach(([k, [dx, dy]]) => { if (out[k]) { out[k].x += dx; out[k].y += dy; } });
     return EUDOTS = out; }
@@ -4831,7 +4855,8 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     $("euPrev").disabled = i <= 0; $("euNext").disabled = i >= +per.max;
     const DT = euDots(); let mk = "";
     $("euMap").querySelectorAll("path.eud").forEach(p => { const k = p.dataset.g, on = k in EUNIMI && d.v[k], v = on ? d.v[k][i] : null, c = on ? euCol(d, i, v, k) : null;
-      p.style.fill = c || ""; p.classList.toggle("on", !!c); p.classList.toggle("sel", k === euGeo);
+      const mm = c && c.match(/color-mix\(in srgb, (.+) (\d+)%, var\(--plot\)\)/), t = mm ? (d.ph ? (+mm[2] - 38) / 50 : (+mm[2] - 10) / 62) : 0, base = mm ? mm[1] : "";   // täysi väri, voimakkuus pisteen kokona
+      p.style.fill = base; p.style.stroke = base; p.style.strokeWidth = c ? (1 + 3 * Math.max(0, Math.min(1, t))).toFixed(2) : ""; p.classList.toggle("on", !!c); p.classList.toggle("sel", k === euGeo);
       if (!c) return; const o = DT[k], q = d.ph && euQ(k, i), uusi = q && i > 0 && euQ(k, i - 1) && euQ(k, i - 1) !== q;
       mk += `<circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${k === euGeo ? 9 : 6.5}" data-g="${k}" class="${k === euGeo ? "sel" : ""}${uusi ? " uusi" : ""}" style="fill:${d.ph ? qcol(q) : c}"/>`; });
     $("euMk").innerHTML = mk; euTip(euTip.g);
