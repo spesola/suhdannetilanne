@@ -1541,7 +1541,7 @@ fetch_eu <- function(ec) {
       x <- js$value[[as.character(gi[[g]] * nt + ti[[tc[t + 1]]])]]; if (is.null(x)) NA_real_ else round(as.numeric(x), 1) }, 0))
     v <- Filter(function(x) any(!is.na(x)), v)
     if (length(v) < 20) stop("Eurostat ", d$ds, ": vain ", length(v), " maata")
-    c(d[c("id", "label", "unit", "freq", "dir", "mid")], list(ds = d$ds, upd = substr(js$updated, 1, 10), t = tc, v = v))
+    c(d[intersect(c("id", "label", "unit", "freq", "dir", "mid", "grp"), names(d))], list(ds = d$ds, upd = substr(js$updated, 1, 10), t = tc, v = v))
   })
 }
 if (!is.null(cfg$eu)) {
