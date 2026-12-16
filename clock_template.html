@@ -1722,11 +1722,11 @@ html:root:root:root:root:root:root.uusi .hero.wvon .hpill { border-radius: 9px; 
 @media (max-width: 860px) { html:root:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .sqp { border-radius: 12px; } }
 /* vaihekorostus liukuu pehmeästi myös aikavalitsinta vedettäessä (16.12.2026) */
 @media (prefers-reduced-motion: no-preference) { html.veto .sqv .sqhl { transition: top .32s cubic-bezier(.3,.7,.2,1), height .32s cubic-bezier(.3,.7,.2,1); } }
-/* julkaisulista (16.12.2026): lasikortti, Uudet/Tulevat-valitsin, kalenterilaatat, nimi ja kausi kahdella rivillä */
+/* julkaisulista (16.12.2026): ilman korttia ja reunaviivoja, Uudet/Tulevat-valitsin, kalenterilaatat, nimi ja kausi kahdella rivillä */
 html:root:root:root:root:root:root:root .hero .ubox.ubx { --uf: #fff; --um: rgba(255,255,255,.72); --ut: rgba(255,255,255,.14); --ub: rgba(255,255,255,.24); --uh: rgba(255,255,255,.12); gap: 0; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx, html:root:root:root:root:root:root:root .hero .ubox.ubx * { text-shadow: none !important; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubh0 { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px !important; padding: 0 2px; }
-html:root:root:root:root:root:root:root .hero .ubox.ubx .useg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--ut); border: 1px solid var(--ub); }
+html:root:root:root:root:root:root:root .hero .ubox.ubx .useg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--ut); border: 0; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .useg button { border: 0; margin: 0; padding: 4px 11px; border-radius: 6px; background: none; color: var(--um) !important; font: 500 .75rem/1.2 var(--font-body); cursor: pointer; transition: background-color .2s, color .2s; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .useg button[aria-pressed="true"] { background: rgba(255,255,255,.92); color: #1f2438 !important; box-shadow: 0 1px 2px rgba(30,20,50,.15); }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .useg button:focus-visible, html:root:root:root:root:root:root:root .hero .ubox.ubx #ubAll:focus-visible, html:root:root:root:root:root:root:root .hero .ubox.ubx .ubr:focus-visible { outline: 2px solid var(--uf); outline-offset: 1px; }
@@ -1735,12 +1735,12 @@ html:root:root:root:root:root:root:root .hero .ubox.ubx #ubAll svg { width: 10px
 html:root:root:root:root:root:root:root .hero .ubox.ubx #ubAll:hover { color: var(--uf) !important; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm { margin: 0 !important; display: flex; flex-direction: column; gap: 2px; align-self: stretch; width: auto !important; max-width: none !important; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm > li { border: 0 !important; padding: 0 !important; width: auto !important; max-width: none !important; }
-html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .ubr { display: grid !important; grid-template-columns: 32px minmax(0, 1fr) 10px; align-items: center; column-gap: 12px; width: 100%; box-sizing: border-box; padding: 4px 8px 4px 6px !important; border: 0 !important; border-radius: 10px; background: none; color: var(--uf) !important; text-align: left; text-decoration: none; cursor: pointer; transition: background-color .2s; }
+html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .ubr { display: grid !important; grid-template-columns: 32px minmax(0, 1fr); align-items: center; column-gap: 12px; width: 100%; box-sizing: border-box; padding: 4px 8px 4px 6px !important; border: 0 !important; border-radius: 10px; background: none; color: var(--uf) !important; text-align: left; text-decoration: none; cursor: pointer; transition: background-color .2s; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .ubr:hover { background: var(--uh); }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .d { position: relative; align-self: stretch; display: grid; place-items: center; opacity: 1 !important; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .d:empty::before { content: ""; position: absolute; left: 50%; top: -7px; bottom: 50%; width: 1px; background: var(--ub); }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .d:empty::after { content: ""; position: absolute; left: calc(50% - 2px); top: calc(50% - 2px); width: 5px; height: 5px; border-radius: 50%; background: var(--ub); }
-html:root:root:root:root:root:root:root .hero .ubox.ubx .dn { display: grid; place-items: center; align-content: center; width: 32px; height: 32px; box-sizing: border-box; border-radius: 8px; background: var(--ut); border: 1px solid var(--ub); color: var(--uf) !important; line-height: 1; }
+html:root:root:root:root:root:root:root .hero .ubox.ubx .dn { display: grid; place-items: center; align-content: center; width: 32px; height: 32px; box-sizing: border-box; border-radius: 8px; background: var(--ut); border: 0; color: var(--uf) !important; line-height: 1; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .dn small { font: 600 .5625rem/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .dn b { font: 650 .9375rem/1 var(--font-body); font-variant-numeric: tabular-nums; margin-top: 2px; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx li.tdy .dn { background: rgba(255,255,255,.92); border-color: transparent; color: #1f2438 !important; }
@@ -1748,16 +1748,12 @@ html:root:root:root:root:root:root:root .hero .ubox.ubx .tx { display: flex; fle
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .t { display: block; overflow: hidden; white-space: nowrap !important; text-overflow: ellipsis; font: 500 .8125rem/1.25 var(--font-body) !important; color: var(--uf) !important; opacity: 1 !important; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .p { display: block !important; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 .6875rem/1.2 var(--font-body) !important; color: var(--um) !important; opacity: 1 !important; font-variant-numeric: tabular-nums; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .fresh { display: inline-block !important; width: 5px; height: 5px; margin: 0 0 2px 7px; border-radius: 50%; vertical-align: middle; background: #ffd9a0 !important; box-shadow: 0 0 6px 1px rgba(255,200,140,.7) !important; }
-html:root:root:root:root:root:root:root .hero .ubox.ubx .ch { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .45; transition: opacity .2s, transform .2s; }
-html:root:root:root:root:root:root:root .hero .ubox.ubx .ubr:hover .ch { opacity: .9; transform: translateX(2px); }
 @media (min-width: 861px) {
-  html:root:root:root:root:root:root:root .hero .ubox.ubx { top: -36px; box-sizing: border-box; padding: 10px 10px 6px; border-radius: 14px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); box-shadow: 0 10px 40px rgba(50,25,45,.12), inset 0 1px 0 rgba(255,255,255,.25); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); }
+  html:root:root:root:root:root:root:root .hero .ubox.ubx { top: -26px; box-sizing: border-box; padding: 0; }   /* ei korttia: lista suoraan taivaalla (16.12.2026) */
   html:root:root:root:root:root:root:root .hero .ubox.ubx .ubh0 { padding: 0 2px 0 4px; }
-  html:root:root:root:root:root:root:root .hero.wvon:not(.htumma) .ubox.ubx { background: rgba(30,45,95,.1); }
 }
 @media (max-width: 860px) {
-  html:root:root:root:root:root:root:root .hero .ubox.ubx { --uf: var(--fg); --um: var(--muted); --ut: rgba(20,25,35,.05); --ub: rgba(20,25,35,.12); --uh: rgba(20,25,35,.05); }
-  html:root:root:root:root:root:root:root .hero .ubox.ubx { box-sizing: border-box; padding: 10px 8px 6px; border-radius: 12px; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 8px 30px rgba(50,25,45,.08); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  html:root:root:root:root:root:root:root .hero .ubox.ubx { --uf: var(--fg); --um: color-mix(in srgb, var(--fg) 68%, transparent); --ut: rgba(20,25,35,.05); --ub: rgba(20,25,35,.12); --uh: rgba(20,25,35,.05); }
   html:root:root:root:root:root:root:root .hero .ubox.ubx .useg button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 3px rgba(20,25,35,.14); }
   html:root:root:root:root:root:root:root .hero .ubox.ubx li.tdy .dn { background: var(--fg); color: #fff !important; }
   html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .fresh { background: var(--accent) !important; box-shadow: none !important; }
@@ -3072,7 +3068,6 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const el = $("ubox"); el.hidden = !on; if (!on) { el.innerHTML = ""; return; }
     const W = LUONNOS ? ["Su", "Ma", "Ti", "Ke", "To", "Pe", "La"] : ["su", "ma", "ti", "ke", "to", "pe", "la"], NP = 3, NF = MAISEMA ? 3 : 5, td = new Date(), today = td.toDateString();
     const dt = d => `${W[d.getDay()]} ${d.getDate()}.${d.getMonth() + 1}.`, dl = d => MAISEMA ? `<span class="dn" title="${dt(d)}"><small>${W[d.getDay()]}</small><b>${d.getDate()}</b></span>` : `<span class="dn">${d.getDate()}.${d.getMonth() + 1}.</span>`;   // pelkkä päivämäärä; etusivulla kalenterilaatta (viikonpäivä ja päivä)
-    const UBCH = '<svg class="ch" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>';
     const past = [];                                                   // uusimmat ensin lokista, nimi kerran; näytetään vanhin ylimpänä
     for (const e of D.meta.log || []) { const d = new Date(e.date + "T12:00:00"), nm = new Set();
       for (const u of e.upd || []) { let n = u.src.includes(": ") ? u.src.slice(u.src.indexOf(": ") + 2) : u.src; n = n.charAt(0).toUpperCase() + n.slice(1);
@@ -3082,7 +3077,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const now = Date.now() - 6 * 36e5, fut = (D.meta.upcoming || []).filter(r => new Date(r.date).getTime() >= now).slice(0, NF);
     let pk = null, h = "";
     const pastRow = ({ d, n, u }) => { const k = d.toDateString(), tdy = LUONNOS && k === today ? " tdy" : "", s = D.sets.find(x => x.label === u.set), go = u.id ? targetOf(u.set, u.id) : null, fr = s && u.id && seenPeek(s.id, u.id);
-      const tx = `<span class="t">${escH(n)}${fr ? '<span class="fresh" title="Uusi edellisen käyntisi jälkeen"></span>' : ""}</span><span class="p">${escH(u.period || "")}</span>`, inner = `<span class="d">${k !== pk ? dl(d) : ""}</span>${MAISEMA ? `<span class="tx">${tx}</span>${UBCH}` : tx}`;
+      const tx = `<span class="t">${escH(n)}${fr ? '<span class="fresh" title="Uusi edellisen käyntisi jälkeen"></span>' : ""}</span><span class="p">${escH(u.period || "")}</span>`, inner = `<span class="d">${k !== pk ? dl(d) : ""}</span>${MAISEMA ? `<span class="tx">${tx}</span>` : tx}`;
       h += go ? `<li class="past${tdy}"><button type="button" class="ubr" data-go="${go}" title="Siirry kuvioon">${inner}</button></li>` : `<li class="past${tdy}"><div class="ubr">${inner}</div></li>`; pk = k; };
     past.forEach(pastRow);
     // uusi etusivu: kaksi julkaistua, ohut viiva (nyt), kaksi tulevaa; tänään julkaistut korostettuina, päivämäärä aina näkyvissä viivan yläpuolella
@@ -3090,7 +3085,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     fut.forEach(r => { const d = new Date(r.date), k = d.toDateString(), tm = d.toLocaleTimeString("fi-FI", { hour: "2-digit", minute: "2-digit" });
       const m = r.title.replace(/\s\d{4}(?=,|$)/, "").match(/^(.*?),\s*(?:(?:tammi|helmi|maalis|huhti|touko|kesä|heinä|elo|syys|loka|marras|joulu)kuu|\d\. (?:vuosi)?neljännes)/);
       const nm = (m ? m[1] : r.title).replace(/\s*\(.*$/, ""), sub = MAISEMA ? r.title.slice(r.title.indexOf(m ? m[1] : r.title) + (m ? m[1] : r.title).length).replace(/^[\s,]*(\d{4}[\s,]*)?/, "").replace(/^\(.*?\)[\s,]*/, "") : "";
-      h += MAISEMA ? `<li class="fu"><a class="ubr" href="${r.url}" target="_blank" rel="noopener" title="${escH(r.title)}"><span class="d">${k !== pk ? dl(d) : ""}</span><span class="tx"><span class="t">${escH(nm)}</span><span class="p">${escH(sub.charAt(0).toUpperCase() + sub.slice(1))}${tm === "08.00" ? "" : (sub ? " · " : "") + "klo " + tm.replace(".00", "")}</span></span>${UBCH}</a></li>`
+      h += MAISEMA ? `<li class="fu"><a class="ubr" href="${r.url}" target="_blank" rel="noopener" title="${escH(r.title)}"><span class="d">${k !== pk ? dl(d) : ""}</span><span class="tx"><span class="t">${escH(nm)}</span><span class="p">${escH(sub.charAt(0).toUpperCase() + sub.slice(1))}${tm === "08.00" ? "" : (sub ? " · " : "") + "klo " + tm.replace(".00", "")}</span></span></a></li>`
         : `<li class="fu"><a class="ubr" href="${r.url}" target="_blank" rel="noopener" title="${escH(r.title)}"><span class="d">${k !== pk ? dl(d) : ""}</span><span class="t">${escH(nm)}</span><span class="p tm">${LUONNOS || tm === "08.00" ? "" : "klo " + tm.replace(".00", "")}</span></a></li>`; pk = k; });
     if (!fut.length) h += `<li class="fu"><div class="ubr"><span class="d"></span><span class="t" style="color:var(--muted)">Ei tiedossa olevia julkaisuja</span><span></span></div></li>`;
     const chv = d => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg>`;
