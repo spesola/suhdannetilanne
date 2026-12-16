@@ -1128,7 +1128,7 @@ html:root .topbar .smw { display: none; }
 @media (min-width: 861px) { html:root .hk { order: 9; flex: none; width: 36px; height: 36px; } html:root .topbar .sets { margin-inline: auto; } }   /* välilehdet nimen ja hakuikonin välissä keskellä */
 @media (prefers-reduced-motion: reduce) { .hkp { transition: none; } }
 /* hakuikkuna yläosassa keskellä: kenttä, tulokset ryhmittäin (tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet), näppäinvihjeet alareunassa */
-.kp { width: min(620px, calc(100vw - 24px)); max-height: min(580px, calc(100dvh - 96px)); margin: 12vh auto auto; padding: 0; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 14px;
+.kp { width: min(620px, calc(100vw - 24px)); max-height: min(620px, calc(100dvh - 96px)); margin: 12vh auto auto; padding: 0; border: 1px solid color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 14px;
   background: var(--surface); color: var(--fg); box-shadow: 0 24px 64px -16px rgba(20, 25, 40, .38), 0 2px 8px rgba(20, 25, 40, .08); overflow: hidden; }
 .kp[open] { transform-origin: 50% 0; animation: kpIn .28s var(--e-out) both; } .kp[open]::backdrop { animation: kpBg .28s ease both; }   /* avautuu: nousee ja kasvaa, tausta himmenee; sulkeutuu (kpx): nopea häivytys */
 .kp.kpx { animation: kpOut .16s ease-in both; } .kp.kpx::backdrop { animation: kpBgOut .16s ease-in both; }
@@ -4837,7 +4837,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     bw.after(w);
     const dlg = document.createElement("dialog"); dlg.className = "kp"; dlg.setAttribute("aria-label", "Haku");
     dlg.innerHTML = `<div class="kpb"><div class="kph">${IC.haku}<input type="text" class="kpq" placeholder="Hae kuviota, sarjaa tai osiota" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kpList" aria-autocomplete="list" aria-label="Hae kuviota, sarjaa tai osiota"><kbd>Esc</kbd></div>` +
-      `<div class="kpl" id="kpList" role="listbox" aria-label="Hakutulokset"></div><div class="kpf" aria-hidden="true"><span><kbd>↑</kbd><kbd>↓</kbd> liiku</span><span><kbd>Enter</kbd> avaa</span><span><kbd>Esc</kbd> sulje</span></div></div>`;
+      `<div class="kpl" id="kpList" role="listbox" aria-label="Hakutulokset"></div></div>`;
     document.body.appendChild(dlg);
     const btn = w.querySelector(".hkb"), inp = dlg.querySelector(".kpq"), list = dlg.querySelector(".kpl");
     const nz = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");   // ä = a: haku toimii ilman ääkkösiä
