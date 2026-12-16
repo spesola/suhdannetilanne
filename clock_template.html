@@ -1815,6 +1815,30 @@ html.eunyt main > section:not(#euSec), html.eunyt .pgsky { display: none !import
 .euch { display: block; width: 100%; height: auto; overflow: visible; margin-top: 6px; }
 .euch text { font-size: 10px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 .eusrc { margin-top: 32px; } .eusrc p { font-size: 0.78rem; color: var(--muted); line-height: 1.55; max-width: 860px; margin: 8px 0 0 14px; }
+/* Eurooppa leveällä: kartta koko leveänä taustana, kello tai järjestys ja aikavalitsin lasipaneeleina sen päällä */
+@media (min-width: 961px) {
+  #euSec .eucard { border-top: 0; padding-top: 0; }
+  #euSec .eucard > .phead { position: relative; z-index: 2; }
+  #euSec .eugrid { display: block; position: relative; height: calc(100vh - 150px); min-height: 640px; max-height: 1100px; margin: 12px calc(50% - 50vw) 0; overflow: hidden;
+    background: radial-gradient(60% 70% at 28% 34%, #f4f7fb, transparent 70%), radial-gradient(50% 60% at 85% 80%, #f6eee9, transparent 70%), linear-gradient(180deg, var(--bg), #eef1f5 96px, #e8ecf1); }
+  #euSec .eumapw { position: absolute; inset: 0; }
+  #euSec .eumap { position: absolute; top: 16px; bottom: 16px; left: max(0px, calc(50vw - 614px)); width: auto; height: calc(100% - 32px); max-height: none; min-height: 0; }
+  #euSec .eumap path { stroke: rgba(255, 255, 255, .9); stroke-width: 1; }
+  #euSec .eumap .eux { fill: rgba(255, 255, 255, .55); }
+  #euSec .eumap .euc:not([style*="fill"]) { fill: rgba(255, 255, 255, .7); }
+  #euSec .eutb, #euSec .euside { background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, .75); box-shadow: 0 12px 40px rgba(30, 40, 60, .08); }
+  #euSec .eutb { position: absolute; left: max(16px, calc(50vw - 590px)); bottom: 24px; width: 520px; max-width: none; margin: 0; padding: 8px 16px; border-radius: 12px; }
+  #euSec .euside { position: absolute; right: max(16px, calc(50vw - 590px)); top: 24px; width: 440px; max-height: calc(100% - 48px); overflow: auto; padding: 20px 24px 16px; border-radius: 16px; }
+  #euSec .euclk rect { fill-opacity: .05; }
+  #euSec .euclk .eupt { stroke: #fff; }
+  #euSec .eurk li.on .dt { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--fg); }
+  #euSec .eudet { border-top: 0; margin-top: 32px; }
+  #euSec .eucard .mini { display: inline-flex; gap: 2px; padding: 3px; border-radius: 10px; background: color-mix(in srgb, var(--fg) 5%, transparent); }
+  #euSec .eucard .mini button { border: 0; padding: 4px 12px; border-radius: 8px; text-decoration: none; box-shadow: none; }
+  #euSec .eucard .mini button::after { display: none; }
+  #euSec .eucard .mini button[aria-pressed="true"] { background: #fff; color: var(--fg); box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+}
 @media (max-width: 960px) { .eugrid, .eudet { grid-template-columns: 1fr; gap: 28px; } .eumap { max-height: none; min-height: 0; } .eucard .phead .pmeta { width: 100%; overflow-x: auto; }
   .euside { max-width: 480px; } .eufigs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
