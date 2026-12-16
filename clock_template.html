@@ -1817,6 +1817,12 @@ html.eunyt main > section:not(#euSec), html.eunyt .pgsky { display: none !import
 .euch { display: block; width: 100%; height: auto; overflow: visible; margin-top: 6px; }
 .euch text { font-size: 10px; fill: var(--muted); font-variant-numeric: tabular-nums; }
 .eusrc { margin-top: var(--sp6); } .eusrc p { font-size: 0.78rem; color: var(--muted); line-height: 1.55; max-width: 860px; margin: var(--sp2) 0 0 14px; }
+/* suorituskyky: taivaan ja alatunnisteen jatkuvat animaatiot vain näkyvissä. Jokainen käynnissä oleva animaatio pakottaa piirtämään
+   maiseman lasipaneeleineen uudelleen joka ruudulla. Päivällä tähdet ovat näkymättömiä, pilvien hidas ajelehtiminen poistettu,
+   ja auki olevan ikkunan (suurennos, haku) aikana kaikki pysähtyy, jolloin taustan sumennus lasketaan vain kerran. */
+html.maisema .hero.wvon:not(.hyo) .wvsky > .wst i { animation: none; }
+html:root:root.maisema .wvsky > .pil > i { animation: none; }
+html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, html:has(dialog[open]) .wvsky, html:has(dialog[open]) .wvsky *, html:has(dialog[open]) footer#foot .yo i { animation-play-state: paused !important; }
 /* Eurooppa leveällä: kartta koko leveänä taustana, kello tai järjestys ja aikavalitsin lasipaneeleina sen päällä */
 @media (min-width: 961px) {
   #euSec .eucard { border-top: 0; padding-top: 0; }
@@ -2575,6 +2581,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   { let q = 0; const ro = new ResizeObserver(() => { cancelAnimationFrame(q); q = requestAnimationFrame(() => { const hero = document.querySelector(".hero"); if (hero && hero.classList.contains("wvon") && wvWant() !== WV.w) update(); else wvLayout(); }); });
     const obs = () => { const hero = document.querySelector(".hero"), ub = $("ubox"); if (hero) ro.observe(hero); if (ub) ro.observe(ub); };
     if (document.readyState === "loading") addEventListener("DOMContentLoaded", obs); else obs(); }
+  { const R = document.documentElement, io = new IntersectionObserver(es => es.forEach(e => R.classList.toggle(e.target.id === "foot" ? "footon" : "skyoff", e.target.id === "foot" ? e.isIntersecting : !e.isIntersecting)));   // animaatiot vain näkyvillä alueilla
+    const go = () => { const h = document.querySelector(".hero"); if (h) io.observe(h); if ($("foot")) io.observe($("foot")); };
+    if (document.readyState === "loading") addEventListener("DOMContentLoaded", go); else go(); }
   function wvSky(cq) {                                                // pysyvä taivas heron taustalla; ei luoda uudelleen joka päivityksellä
     const hero = document.querySelector(".hero"); if (!hero) return; let sk = hero.querySelector(":scope > .wvsky");
     if (!cq) { if (sk) sk.remove(); return; }
