@@ -1523,6 +1523,36 @@ for (st in sets_out) {
 }
 if (length(STALE)) message("Valimuistista (tilapainen katko): ", paste(STALE, collapse = ", "))
 if (length(STALE_OLD)) CHECKS <- c(CHECKS, paste0("valimuisti yli ", STALE_DAYS, " pv vanha: ", paste(STALE_OLD, collapse = ", ")))
+# ---------------------------------------------------------------------
+# Eurooppa-kartta (series.json: eu): Eurostatin vertailusarjat kaikille maille, yksi kysely aineistoa kohden.
+# Karttapohja data/eu_kartta.json (GISCO, yksinkertaistettu). Epaonnistunut haku: edellinen onnistunut valimuistista.
+# ---------------------------------------------------------------------
+fetch_eu <- function(ec) {
+  lapply(ec$ind, function(d) {
+    since <- if (d$freq == "Q") paste0(ec$from, "-Q1") else paste0(ec$from, "-01")
+    qs <- paste(c(sprintf("%s=%s", names(d$pick), unlist(d$pick)), paste0("geo=", unlist(ec$geos)),
+                  paste0("sinceTimePeriod=", since)), collapse = "&")
+    js <- fromJSON(get_text(paste0(EUROSTAT, d$ds, "?format=JSON&lang=EN&", qs)), simplifyVector = FALSE)
+    for (k in setdiff(names(js$dimension), c("time", "geo")))
+      if (length(js$dimension[[k]]$category$index) > 1) stop("Eurostat ", d$ds, ": dimensio '", k, "' valitsematta")
+    ti <- unlist(js$dimension$time$category$index); gi <- unlist(js$dimension$geo$category$index)
+    tc <- names(ti)[order(ti)]; nt <- length(ti)
+    v <- lapply(setNames(names(gi), names(gi)), function(g) vapply(seq_len(nt) - 1, function(t) {
+      x <- js$value[[as.character(gi[[g]] * nt + ti[[tc[t + 1]]])]]; if (is.null(x)) NA_real_ else round(as.numeric(x), 1) }, 0))
+    v <- Filter(function(x) any(!is.na(x)), v)
+    if (length(v) < 20) stop("Eurostat ", d$ds, ": vain ", length(v), " maata")
+    c(d[c("id", "label", "unit", "freq", "dir", "mid")], list(ds = d$ds, upd = substr(js$updated, 1, 10), t = tc, v = v))
+  })
+}
+if (!is.null(cfg$eu)) {
+  ef <- file.path(CACHE_DIR, "eu.json")
+  eu_ind <- tryCatch({ r <- fetch_eu(cfg$eu); dir.create(CACHE_DIR, showWarnings = FALSE)
+                       writeLines(toJSON(r, auto_unbox = TRUE, digits = NA, na = "null", null = "null"), ef); r },
+    error = function(e) { CHECKS <<- c(CHECKS, paste("eu:", conditionMessage(e)))
+                          if (file.exists(ef)) fromJSON(ef, simplifyVector = FALSE) else NULL })
+  if (!is.null(eu_ind)) out$eu <- list(ind = eu_ind, map = fromJSON("data/eu_kartta.json", simplifyVector = FALSE))
+}
+
 CHECKS <- unique(CHECKS)
 if (length(CHECKS)) message("TARKISTUS: ", length(CHECKS), " huomiota\n  ", paste(CHECKS, collapse = "\n  ")) else message("TARKISTUS: ok")
 out$meta$checks <- CHECKS
