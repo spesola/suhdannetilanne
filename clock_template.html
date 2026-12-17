@@ -1885,13 +1885,6 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
 .eurh > b { font-size: 1.375rem; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; line-height: 1.2; }
 .eucv { height: 110px; margin-top: var(--sp2); } .eucv .euch { margin: 0; width: 100%; height: 100%; }
 .eutabs button:focus:not(:focus-visible) { outline: none; box-shadow: none; }
-.euvl { margin-top: var(--sp4); } .euvr { padding: var(--sp2) 0; border-top: 1px solid var(--line); }
-.euvh { display: flex; align-items: center; gap: var(--sp2); margin: 0 0 6px; font-size: 0.8125rem; font-weight: 500; } .euvh i { width: 8px; height: 8px; border-radius: 50%; }
-.euvh b { margin-left: auto; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
-.euvcs { display: flex; flex-wrap: wrap; gap: 4px; }
-.euvc { font: inherit; font-size: 0.75rem; padding: 2px var(--sp2); border-radius: 999px; cursor: pointer; color: var(--fg); border: 1px solid transparent;
-  background: color-mix(in srgb, var(--qc) 22%, transparent); transition: background .15s; }
-.euvc:hover, .euvc.hov { background: color-mix(in srgb, var(--qc) 42%, transparent); } .euvc.uusi { border-color: color-mix(in srgb, #fff 75%, transparent); }
 /* Eurooppa leveällä: yötaivas yläpalkista näkymän alareunaan, myös yläpalkki tumma. Vasemmalla kartta ja aikavalitsin,
    oikealla valitun maan paneeli. Kartta ei mene paneelin eikä aikavalitsimen alle. */
 @media (min-width: 961px) {
@@ -4930,13 +4923,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const B = $("euBody"); B.classList.remove("euyl"); B.parentElement.classList.remove("euyl"); document.querySelector("#euSec .eutabs").hidden = !g; $("euHd").classList.toggle("euyl", !g);
     if (!g) {
       $("euHd").innerHTML = `<h3 class="eufh">Eurooppa</h3>${pill}<span class="eumon">${fmtP(d.t[i])}</span>`;
-      const by = {}; QORDER.forEach(k => by[k] = []);
-      EU27.forEach(k => { const qk = pi >= 0 && euQ(k, pi); if (qk) by[qk].push(k); });
-      const ch = (k, qk) => { const u = pi > 0 && euQ(k, pi - 1) && euQ(k, pi - 1) !== qk; return `<button type="button" class="euvc${u ? " uusi" : ""}" data-g="${k}"${u ? ' data-tip="Uusi vaihe"' : ""}>${EUNIMI[k]}</button>`; };
-      const list = ["up", "turn", "down", "rec"].map(qk => `<div class="euvr"><p class="euvh"><i style="background:${qcol(qk)}"></i>${Q[qk].name}<b>${by[qk].length}</b></p><div class="euvcs" style="--qc:${qcol(qk)}">${by[qk].sort((a, b) => EUNIMI[a].localeCompare(EUNIMI[b], "fi")).map(k => ch(k, qk)).join("") || '<span class="eumon">ei maita</span>'}</div></div>`).join("");
-      B.innerHTML = `<div class="eupv"><p class="eucap">Suhdannekello<span>vaaka: muutos, pysty: taso</span></p><div id="euViz"></div></div><div class="euvl"><p class="eucap">Maat vaiheittain<span>valitse maa</span></p>${list}</div>`;
+      B.innerHTML = `<div class="eupv"><p class="eucap">Suhdannekello<span>vaaka: muutos, pysty: taso</span></p><div id="euViz"></div></div>`;
       const V = $("euViz"); V.innerHTML = euClock(d, i); B.classList.add("euyl"); B.parentElement.classList.add("euyl");   // kello mitoitetaan jäljelle jäävään tilaan, sitten luettelo täyttää loput
-      B.querySelectorAll("#euViz [data-g], .euvc").forEach(e => { if (e.dataset.g === "EU27_2020") return; e.onclick = () => euPick(e.dataset.g); e.onpointerenter = () => euHov(e.dataset.g); e.onpointerleave = () => euHov(null); });
+      B.querySelectorAll("#euViz [data-g]").forEach(e => { if (e.dataset.g === "EU27_2020") return; e.onclick = () => euPick(e.dataset.g); e.onpointerenter = () => euHov(e.dataset.g); e.onpointerleave = () => euHov(null); });
       return;
     }
     const geos = Object.keys(EUNIMI).filter(k => k !== "EU27_2020" && ((P && P.v[k]) || D.eu.ind.some(x => x.v[k])));
