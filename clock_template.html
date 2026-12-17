@@ -1786,6 +1786,7 @@ html.eunyt main > section:not(#euSec), html.eunyt .pgsky { display: none !import
 .euclk .eql { font-size: 11px; fill: var(--muted); }
 .euclk .eupt { stroke: var(--plot); stroke-width: 1.5; cursor: pointer; transition: r .15s; }
 .euclk .eupt.hov { r: 6.5; } .euclk .eume { stroke: var(--fg); stroke-width: 2; }
+.euclk .eutr line { stroke-width: 2; stroke-linecap: round; pointer-events: none; }
 .euclk .eueu { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 2 2; }
 .euclk .eulb { font-size: 11px; fill: var(--muted); pointer-events: none; } .euclk .eulbm { fill: var(--fg); font-weight: 600; font-size: 12px; }
 .euax { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-top: var(--sp2); }
@@ -4881,6 +4882,10 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       return `<rect x="${x}" y="${y}" width="${cx0}" height="${cy0}" fill="${qcol(q)}" fill-opacity=".07"/>`; }).join("");
     s += `<line x1="0" x2="${W}" y1="${cy0}" y2="${cy0}" class="eax"/><line y1="0" y2="${H}" x1="${cx0}" x2="${cx0}" class="eax"/>`;
     s += QORDER.map(q => { const [x, y, a] = QP[q]; return `<text x="${x}" y="${y}" text-anchor="${a}" class="eql"><tspan style="fill:${qcol(q)}">●</tspan> ${Q[q].short} ${by[q]}</text>`; }).join("");
+    s += pts.filter(o => o.g !== "EU27_2020").map(o => { const v = P.v[o.g]; let t = "";   // siirtymä: kolmen kuukauden jana pallon perässä, häivyttyen vanhempaan
+      for (let k = 1; k <= 3; k++) { const a = i - k, b = i - k + 1; if (a < 0 || v.l[a] == null || v.c[a] == null) break;
+        t += `<line x1="${X(v.c[a]).toFixed(1)}" y1="${Y(v.l[a]).toFixed(1)}" x2="${X(v.c[b]).toFixed(1)}" y2="${Y(v.l[b]).toFixed(1)}" stroke="${qcol(o.q)}" stroke-opacity="${(0.6 - 0.17 * k).toFixed(2)}"/>`; }
+      return t; }).join("").replace(/^/, '<g class="eutr">') + "</g>";
     s += pts.filter(o => o.g !== euGeo).map(o => o.g === "EU27_2020" ? `<circle cx="${X(o.c).toFixed(1)}" cy="${Y(o.l).toFixed(1)}" r="5" class="eueu" data-g="EU27_2020"/><text x="${(X(o.c) + 8).toFixed(1)}" y="${(Y(o.l) + 3.5).toFixed(1)}" class="eulb">EU</text>`
       : `<circle cx="${X(o.c).toFixed(1)}" cy="${Y(o.l).toFixed(1)}" r="4.5" class="eupt" data-g="${o.g}" style="fill:${qcol(o.q)}" data-tip="${EUNIMI[o.g]}: ${Q[o.q].name}"/>`).join("");
     const me = pts.find(o => o.g === euGeo); if (me) s += `<circle cx="${X(me.c).toFixed(1)}" cy="${Y(me.l).toFixed(1)}" r="6.5" class="eupt eume" data-g="${me.g}" style="fill:${qcol(me.q)}"/><text x="${(X(me.c) + 10).toFixed(1)}" y="${(Y(me.l) + 4).toFixed(1)}" class="eulb eulbm">${EUNIMI[me.g]}</text>`;
