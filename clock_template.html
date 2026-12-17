@@ -1903,9 +1903,9 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
   #euSec .eugrid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(420px, 30vw, 480px); gap: var(--sp6); align-items: stretch; position: relative;
     height: calc(100vh - 68px); min-height: 620px; max-height: 1100px; box-sizing: border-box; margin: -48px calc(50% - 50vw) 0; padding: var(--eupad) var(--eug); overflow: hidden;
     background: radial-gradient(50% 60% at 30% 46%, color-mix(in oklab, var(--yo1), #5a6496 22%), transparent 72%), var(--yo1); }
-  #euSec .eumapw { display: flex; flex-direction: column; min-height: 0; }
-  #euSec .eumap { flex: 1 1 0; width: 100%; height: auto; min-height: 0; max-height: none; }
-  #euSec .eutb { flex: none; order: -1; align-self: center; width: 480px; max-width: 100%; margin: 0 0 var(--sp3); padding: var(--sp2) var(--sp4); border-radius: 12px; -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
+  #euSec .eumapw { --mw: min(100%, calc((clamp(620px, 100vh - 68px, 1100px) - 2 * var(--eupad) - 48px - var(--sp6) - var(--sp6)) * 976 / 994)); display: flex; flex-direction: column; align-items: center; min-height: 0; }   /* kartan piirtoleveys */
+  #euSec .eumap { flex: 1 1 0; width: var(--mw); height: auto; min-height: 0; max-height: none; margin-bottom: var(--sp6); }
+  #euSec .eutb { flex: none; order: -1; width: var(--mw); max-width: none; box-sizing: border-box; margin: 0 0 var(--sp6); padding: var(--sp2) var(--sp4); border-radius: 12px; -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
   #euSec .euside { display: flex; flex-direction: column; min-height: 0; }
   #euSec .eupan { --fg: #eceef4; --muted: #9aa1b6; --plot: transparent; --line: rgba(255, 255, 255, .1); --grid: rgba(255, 255, 255, .08); color: var(--fg);
     padding: var(--sp5); border-radius: 16px; background: rgba(30, 34, 54, .58); border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
@@ -1921,8 +1921,8 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
   #euSec .eupv .euclk .eupt { stroke: var(--yo1); }
   #euSec .eupv .euax { margin-top: var(--sp1); }
   #euSec .eudr, #euSec .eucomp, #euSec .eubody > .eunote, #euSec .eulgt { flex: none; }
-  #euSec .eubody.euyl .eupv { flex: none; min-height: 0; } #euSec .eubody.euyl .eupv #euViz { flex: none; }
-  #euSec .eumain.euyl { flex: 0 1 auto; } #euSec .eumain.euyl > .eubody { flex: 0 1 auto; min-height: 0; }   /* yleiskuva: paneeli sisällön mittainen, kello enintään neliö */
+  #euSec .eubody.euyl .eupv { flex: none; height: min(calc(clamp(420px, 30vw, 480px) - 50px + 56px), calc(clamp(620px, 100vh - 68px, 1100px) - 2 * var(--eupad) - 300px)); }   /* yleiskuva: kello enintään neliö, EU:n kuvio täyttää loput */
+  #euSec .eubody.euyl .eurows { margin-top: var(--sp4); padding-top: var(--sp3); border-top: 1px solid var(--line); }
   #euSec .eurows { flex: 1 0 auto; } #euSec .eurowf { flex: 1 0 auto; } #euSec .eucv { flex: 1 0 60px; height: auto; }   /* matalalla näytöllä paneeli vierii, kuviot eivät litisty */
   #euSec .eubody > .eucomp { margin-top: var(--sp4); padding-top: var(--sp3); border-top: 1px solid var(--line); }
   #euSec .euhd.euyl { margin-bottom: var(--sp4); }
@@ -4928,8 +4928,12 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const B = $("euBody"); B.classList.remove("euyl"); B.parentElement.classList.remove("euyl"); document.querySelector("#euSec .eutabs").hidden = !g; $("euHd").classList.toggle("euyl", !g);
     if (!g) {
       $("euHd").innerHTML = `<h3 class="eufh">Eurooppa</h3>${pill}<span class="eumon">${fmtP(d.t[i])}</span>`;
-      B.innerHTML = `<div class="eupv"><p class="eucap">Suhdannekello<span>vaaka: muutos, pysty: taso</span></p><div id="euViz"></div></div>`;
-      const V = $("euViz"); V.innerHTML = euClock(d, i); B.classList.add("euyl"); B.parentElement.classList.add("euyl");   // kello mitoitetaan jäljelle jäävään tilaan, sitten luettelo täyttää loput
+      const ev = P && pi >= 0 && P.v.EU27_2020 ? P.v.EU27_2020.l[pi] : null;
+      B.innerHTML = `<div class="eupv"><p class="eucap">Suhdannekello<span>vaaka: muutos, pysty: taso</span></p><div id="euViz"></div></div>`
+        + `<div class="eurows"><div class="eurowf"><div class="eurh"><div><span class="eurt">EU:n kokonaisindikaattori</span><small>${fmtP(d.t[i])} · taso keskihajontoina trendistä</small></div><b>${ev != null ? fmtN(ev) : "–"}</b></div><div class="eucv" data-j="${i}"></div></div></div>`;
+      B.classList.add("euyl"); B.parentElement.classList.add("euyl");
+      const c = B.querySelector(".eucv"); c.innerHTML = euChart(d, "EU27_2020", i, Math.max(64, Math.round(c.clientHeight) || 110), Math.max(200, Math.round(c.clientWidth) || 360), false);
+      const V = $("euViz"); V.innerHTML = euClock(d, i);   // kello enintään neliö, EU:n kuvio täyttää loput
       B.querySelectorAll("#euViz [data-g]").forEach(e => { if (e.dataset.g === "EU27_2020") return; e.onclick = () => euPick(e.dataset.g); e.onpointerenter = () => euHov(e.dataset.g); e.onpointerleave = () => euHov(null); });
       return;
     }
