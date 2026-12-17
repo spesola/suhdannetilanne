@@ -1918,10 +1918,10 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
   html:root:root:root:root:root.eunyt .topbar > .sets button[aria-pressed="true"] { color: #fff; }
   html:root:root:root:root:root.eunyt .topbar .hkp { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .1); color: #eceef4; }
   html:root:root:root:root:root.eunyt .topbar::before { background: var(--yo1) !important; box-shadow: none !important; }
-  #euSec { --eug: max(24px, calc(50vw - 700px)); --eupad: 24px; }
+  #euSec { --eug: max(24px, calc(50vw - 700px)); --eupad: 24px; --eupw: clamp(440px, 37vw, 640px); }   /* paneelin leveys: kuviot leveämpinä, kartta pienenee tarvittaessa */
   #euSec .eucard { position: relative; border-top: 0; padding-top: 0; }
   #euSec .eucard > .phead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; padding: 0; border: 0; }
-  #euSec .eugrid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(420px, 30vw, 480px); gap: var(--sp6); align-items: stretch; position: relative;
+  #euSec .eugrid { display: grid; grid-template-columns: minmax(0, 1fr) var(--eupw); gap: var(--sp6); align-items: stretch; position: relative;
     height: calc(100vh - 68px); min-height: 620px; max-height: 1100px; box-sizing: border-box; margin: -48px calc(50% - 50vw) 0; padding: var(--eupad) var(--eug); overflow: hidden;
     background: radial-gradient(50% 60% at 30% 46%, color-mix(in oklab, var(--yo1), #5a6496 22%), transparent 72%), var(--yo1); }
   #euSec .eumapw { --mw: min(100%, calc((clamp(620px, 100vh - 68px, 1100px) - 2 * var(--eupad) - 48px - var(--sp6) - var(--sp6)) * 976 / 994)); display: flex; flex-direction: column; align-items: center; min-height: 0; }   /* kartan piirtoleveys */
@@ -1943,7 +1943,7 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
   #euSec .eudr, #euSec .eucomp, #euSec .eubody > .eunote, #euSec .eulgt, #euSec .euhm, #euSec .eufcap, #euSec .eunt { flex: none; }
   #euSec .eukv { flex: 1 1 auto; } #euSec .eukv .eucv { flex: 1 1 160px; min-height: 120px; height: auto; }
   #euSec .eupan { --g1: #86a9dc; --g2: #e3b36b; --g3: #5fb3a5; --g6: #a9a6da; --g5: #c39d80; }   /* pinovärit tummalla pohjalla vaaleampina, sama sävy */
-  #euSec .eubody.euyl .eupv { flex: none; height: min(calc(clamp(420px, 30vw, 480px) - 50px + 56px), calc(clamp(620px, 100vh - 68px, 1100px) - 2 * var(--eupad) - 300px)); }   /* yleiskuva: kello enintään neliö, EU:n kuvio täyttää loput */
+  #euSec .eubody.euyl .eupv { flex: none; height: min(calc(var(--eupw) - 50px + 56px), calc(clamp(620px, 100vh - 68px, 1100px) - 2 * var(--eupad) - 300px)); }   /* yleiskuva: kello enintään neliö, EU:n kuvio täyttää loput */
   #euSec .eubody { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; }
   #euSec .eubody.euyl { overflow: hidden; } #euSec .eubody.euyl :is(.eurows, .eurowf) { flex: 1 1 0; min-height: 0; } #euSec .eubody.euyl .eucv { flex: 1 1 0; min-height: 40px; }
   #euSec .eubody.euyl .eurows { margin-top: var(--sp4); padding-top: var(--sp3); border-top: 1px solid var(--line); }
