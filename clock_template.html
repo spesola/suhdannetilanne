@@ -1725,6 +1725,10 @@ html:root:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:ro
 html:root:root:root:root:root:root.uusi.etu .sqv .sqhl { border-radius: 8px; }
 html:root:root:root:root:root:root.uusi .hero.wvon .hpill { border-radius: 9px; }
 @media (min-width: 861px) { html:root:root:root:root:root:root.uusi .topbar > .sets { border-radius: 12px; } html:root:root:root:root:root:root.uusi .topbar > .sets button { border-radius: 8px; } html:root:root:root:root:root:root.uusi .topbar .hkp { border-radius: 10px; } }
+/* hakupainike pelkkänä ikonina (17.12.2026): ei reunaa eikä taustaa, osoitettaessa hento ympyrä */
+html:root:root:root:root:root:root.uusi .topbar .hkp, html:root:root:root:root:root:root.uusi body.bwv .topbar:not(.scr) .hkp, html:root:root:root:root:root:root.eunyt .topbar .hkp { border-color: transparent; border-radius: 50%; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html:root:root:root:root:root:root.uusi .topbar .hkp:hover, html:root:root:root:root:root:root.eunyt .topbar .hkp:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+html:root:root:root:root:root:root.uusi .topbar .hkb svg { width: 18px; height: 18px; }
 @media (max-width: 860px) { html:root:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .sqp { border-radius: 12px; } }
 /* vaihekorostus liukuu pehmeästi myös aikavalitsinta vedettäessä (16.12.2026) */
 @media (prefers-reduced-motion: no-preference) { html.veto .sqv .sqhl { transition: top .32s cubic-bezier(.3,.7,.2,1), height .32s cubic-bezier(.3,.7,.2,1); } }
