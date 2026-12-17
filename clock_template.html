@@ -1773,8 +1773,8 @@ html.eunyt main > section:not(#euSec), html.eunyt .pgsky { display: none !import
 .eumap path { stroke: var(--plot); stroke-width: 0.9; stroke-linejoin: round; }
 .eumap .eux { fill: color-mix(in srgb, var(--fg) 3%, var(--plot)); }
 .eumap .euc { fill: color-mix(in srgb, var(--fg) 7%, var(--plot)); cursor: pointer; transition: fill .3s; }
-.eumap .eusel { fill: none; stroke: var(--fg); stroke-width: 1.5; pointer-events: none; }
-.eumap .euhov { fill: none; stroke: var(--fg); stroke-width: 1; stroke-opacity: .5; pointer-events: none; }
+.eumap .eusel, .eumap .euhov { fill: none; stroke: #fff; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; transition: stroke-opacity .2s; }   /* valittu ja osoitettu maa: hento ääriviiva */
+.eumap .eusel { stroke-width: 1.5px; stroke-opacity: .85; } .eumap .euhov { stroke-width: 1px; stroke-opacity: .45; }
 .eutb { margin-top: var(--sp2); max-width: 520px; } .eutb output { min-width: 7ch; }
 .eutb .step:disabled { opacity: .3; cursor: default; background: none; }
 .eudot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: var(--sp2); vertical-align: 0; flex: none; }
@@ -4823,7 +4823,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const dots = Object.entries(DT).map(([k, o]) => `<path class="eud" data-g="${k}" d="${o.d}"/>`).join("");
     sec.innerHTML = `<div class="card eucard"><div class="phead"><span class="ph2"><h2>Eurooppa</h2></span></div>
       <div class="eugrid"><div class="eumapw">
-        <div class="eulgd" id="euLgd"></div><svg class="eumap" id="euMap" viewBox="14 4 976 994" role="img" aria-label="Euroopan kartta: ${d.label}"><g class="eudg">${dots}</g><g class="euhit">${paths}</g><g class="eumk" id="euMk"></g></svg><div class="eutip" id="euTip" aria-hidden="true"></div>
+        <div class="eulgd" id="euLgd"></div><svg class="eumap" id="euMap" viewBox="14 4 976 994" role="img" aria-label="Euroopan kartta: ${d.label}"><g class="eudg">${dots}</g><g class="euhit">${paths}</g><path class="euhov" id="euHovP" d=""/><path class="eusel" id="euSelP" d=""/><g class="eumk" id="euMk"></g></svg><div class="eutip" id="euTip" aria-hidden="true"></div>
         <div class="timebar eutb"><label for="euPer">Ajankohta</label><button class="step" id="euPrev" type="button" aria-label="Edellinen jakso">${EUSV}</button><div class="pertrk"><input type="range" id="euPer" min="0" max="${n - 1}" value="${euIdx}"></div><button class="step" id="euNext" type="button" aria-label="Seuraava jakso" style="transform:scaleX(-1)">${EUSV}</button><output id="euT" for="euPer"></output></div>
       </div><div class="euside"><div class="eupan eumain"><div class="euhd" id="euHd"></div><div class="mini eutabs" role="group" aria-label="Aihe">${EUTABS.map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${k === euTab}">${l}</button>`).join("")}</div><div class="eubody" id="euBody"></div></div></div></div>
       <details class="eusrc"><summary>Menetelmä ja lähteet</summary><p>${D.eu.phase ? `Suhdannetilanne lasketaan samalla menetelmällä kuin Suomen kokonaisindikaattori, mutta kevyemmästä sarjajoukosta, joka on saatavilla kaikista maista: ${Object.values(D.eu.phase.labels).join(", ").toLowerCase()}. Kunkin sarjan taso on kohinasuodatetun sarjan standardoitu poikkeama pitkän aikavälin trendistä, ja maan taso on sarjojen keskiarvo. Vaihe määräytyy tason ja sen muutoksen etumerkistä. Suomen luku poikkeaa etusivun kokonaisindikaattorista, joka perustuu laajempaan aineistoon (vuosina 2010–2026 sama vaihe 88 %:ssa kuukausista). ` : ""}Muut sarjat ovat kausitasoitettuja; BKT:n volyymin ja yhdenmukaistetun kuluttajahintaindeksin (YKHI) muutos edellisen vuoden vastaavasta jaksosta. Kartan väri kertoo eron EU:n lukuun samalla jaksolla (luottamusindikaattori: pitkän aikavälin keskiarvoon 100). Lähde: Eurostat (${[...new Set([...(D.eu.phase ? D.eu.phase.ds : []), ...D.eu.ind.map(x => x.ds)])].join(", ")}). Karttapohja: ${M.src}.</p></details></div>`;
@@ -4842,7 +4842,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   { let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (euNyt && $("euViz")) euFill(); }, 120); }); }   // kello mitoitetaan paneelin mukaan
   function euHov(g) {                                                  // kartan ja oikean palstan yhteinen korostus
     const mp = $("euMap"); if (!mp) return; mp.querySelectorAll(".hov").forEach(r => r.classList.remove("hov")); mp.classList.toggle("hovering", !!g);
-    if (g) mp.querySelectorAll(`[data-g="${g}"]`).forEach(r => r.classList.add("hov")); euTip(g);
+    if (g) mp.querySelectorAll(`[data-g="${g}"]`).forEach(r => r.classList.add("hov")); $("euHovP").setAttribute("d", (g && g !== euGeo && D.eu.map.p[g]) || ""); euTip(g);
     document.querySelectorAll("#euBody .hov").forEach(r => r.classList.remove("hov")); if (g) document.querySelectorAll(`#euBody [data-g="${g}"]`).forEach(r => r.classList.add("hov")); }
   let EUDOTS = null;
   function euDots() {                                                  // pisteruudukko; rajan vierestä yksi rivi pois, jolloin maat erottuvat
@@ -4910,7 +4910,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       p.style.fill = base; p.style.stroke = base; p.style.strokeWidth = c ? (1 + 3 * Math.max(0, Math.min(1, t))).toFixed(2) : ""; p.classList.toggle("on", !!c); p.classList.toggle("sel", k === euGeo);
       if (!c) return; const o = DT[k], q = d.ph && euQ(k, i), uusi = q && i > 0 && euQ(k, i - 1) && euQ(k, i - 1) !== q;
       mk += `<circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${k === euGeo ? 9 : 6.5}" data-g="${k}" class="${k === euGeo ? "sel" : ""}${uusi ? " uusi" : ""}" style="fill:${d.ph ? qcol(q) : base || c}"/>`; });
-    $("euMk").innerHTML = mk; euTip(euTip.g);
+    $("euMk").innerHTML = mk; $("euSelP").setAttribute("d", (euGeo && M.p[euGeo]) || ""); euTip(euTip.g);   // valitun maan ääriviiva
     if (d.ph) { const by = {}; QORDER.forEach(q => by[q] = 0); Object.keys(d.v).forEach(g => { const q = g in EUNIMI && g !== "EU27_2020" && euQ(g, i); if (q) by[q]++; });
       $("euLgd").innerHTML = `<b>Suhdannevaihe ${fmtP(d.t[i])}</b>` + ["up", "turn", "down", "rec"].map(q => `<span><i style="background:${qcol(q)}"></i>${Q[q].short} ${by[q]}</span>`).join(""); }
     euPanel(d, i);
