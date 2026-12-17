@@ -1859,6 +1859,7 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
   background: rgba(30, 34, 54, .58); border-color: rgba(255, 255, 255, .1); box-shadow: 0 12px 40px rgba(0, 0, 0, .3); }
 #euSec .eutg > div { background: rgba(255, 255, 255, .06); }
 @media (max-width: 960px) {
+  #euSec .eumain.euqg .euhd { padding-left: var(--sp3); box-shadow: inset 3px 0 0 var(--qc); }   /* kapealla vaihe värillisenä viivana nimen vieressä */
   #euSec .eumapw { margin: 0 -16px; padding: var(--sp4) var(--sp4) var(--sp2); background: linear-gradient(180deg, var(--yo1), var(--yo2)); }
   #euSec .eutb { background: none; border: 0; box-shadow: none; }
 }
@@ -1918,7 +1919,9 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
   #euSec .eupan { --fg: #eceef4; --muted: #9aa1b6; --plot: transparent; --line: rgba(255, 255, 255, .1); --grid: rgba(255, 255, 255, .08); color: var(--fg);
     padding: var(--sp5); border-radius: 16px; background: rgba(30, 34, 54, .58); border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 12px 40px rgba(0, 0, 0, .3);
     -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
-  #euSec .eumain { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  #euSec .eumain { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; transition: border-color .4s, box-shadow .4s; }
+  #euSec .eumain.euqg { border-color: color-mix(in srgb, var(--qc) 75%, transparent);   /* vaihe valaistuna reunana: ohut värillinen reuna, hehku ulos ja hento sisään */
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--qc) 25%, transparent), 0 0 36px color-mix(in srgb, var(--qc) 34%, transparent), inset 0 0 40px color-mix(in srgb, var(--qc) 12%, transparent), 0 12px 40px rgba(0, 0, 0, .3); }
   #euSec .eubody { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
   #euSec .eupv { flex: 1 1 0; min-height: 200px; display: flex; flex-direction: column; }
   #euSec .eupv #euViz { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
@@ -4927,7 +4930,8 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   function euPanel(d, i) {                                             // ilman maata: Eurooppa ja suhdannekello; valittu maa: nimi ja vaihe, aiheen mukainen sisältö
     const P = D.eu.phase, g = euGeo, pv = g && P && P.v[g], mon = euMon(d.t[i]), pi = P ? P.t.indexOf(mon) : -1, q = pi >= 0 ? euQ(g || "EU27_2020", pi) : null;
     const uusi = q && pi > 0 && euQ(g || "EU27_2020", pi - 1) && euQ(g || "EU27_2020", pi - 1) !== q;
-    const pill = q ? `<span class="eupl" style="--qc:${qcol(q)}"><i></i>${g ? "" : "EU: "}${Q[q].name}${uusi ? " · uusi vaihe" : ""}</span>` : P ? `<span class="eumon">Suhdannetilannetta ei lasketa</span>` : "";
+    const pill = q ? `<span class="vh">${g ? "" : "EU: "}${Q[q].name}${uusi ? ", uusi vaihe" : ""}</span>` : P && g ? `<span class="eumon">Suhdannetilannetta ei lasketa</span>` : "";   // vaihe näkyy paneelin valaistuna reunana
+    { const pm = $("euHd").parentElement; pm.classList.toggle("euqg", !!q); pm.style.setProperty("--qc", q ? qcol(q) : "transparent"); }
     const B = $("euBody"); B.classList.remove("euyl"); B.parentElement.classList.remove("euyl"); document.querySelector("#euSec .eutabs").hidden = !g; $("euHd").classList.toggle("euyl", !g);
     if (!g) {
       $("euHd").innerHTML = `<h3 class="eufh">Eurooppa</h3>${pill}<span class="eumon">${fmtP(d.t[i])}</span>`;
