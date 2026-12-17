@@ -1788,8 +1788,8 @@ html.eunyt main > section:not(#euSec), html.eunyt .pgsky { display: none !import
 .euclk .eql { font-size: 11px; fill: var(--muted); }
 .euclk .eupt { stroke: var(--plot); stroke-width: 1.5; cursor: pointer; transition: r .15s; }
 .euclk .eupt.hov { r: 6.5; } .euclk .eume { stroke: var(--fg); stroke-width: 2; }
-.euclk .eutr line { stroke-width: 2; stroke-linecap: round; pointer-events: none; }
-.euclk .eupolku line { stroke-width: 2.5; stroke-linecap: round; pointer-events: none; }
+.euclk .eutr path { fill: none; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.euclk .eupolku path { fill: none; stroke-width: 2.5; stroke-linecap: round; pointer-events: none; }
 .euclk .eupt, .euclk .eutr { transition: opacity .2s; } .euclk.eupk .eupt:not(.hov) { opacity: .25; } .euclk.eupk .eutr { opacity: .12; }
 .euclk .eueu { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 2 2; }
 .euclk .eulb { font-size: 11px; fill: var(--muted); pointer-events: none; } .euclk .eulbm { fill: var(--fg); font-weight: 600; font-size: 12px; }
@@ -4870,11 +4870,14 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const euPick = g => { euGeo = g === euGeo ? null : g; euHash(); euSync(); };   // uusi klikkaus samaan maahan palaa yleiskuvaan
   addEventListener("keydown", e => { if (e.key === "Escape" && euNyt && euGeo && !document.querySelector("dialog[open]")) euPick(null); });
   { let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (euNyt && $("euViz")) euFill(); }, 120); }); }   // kello mitoitetaan paneelin mukaan
+  const euCR = (P, j) => { const n = P.length, p = k => P[Math.max(0, Math.min(n - 1, k))], a = p(j - 1), b = p(j), c = p(j + 1), d = p(j + 2), f = v => v.toFixed(1);   // Catmull-Rom-pala pisteestä j seuraavaan
+    return `M${f(b[0])} ${f(b[1])}C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (d[0] - b[0]) / 6)} ${f(c[1] - (d[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`; };
   function euPolku(g) {                                                // yleiskuvan kellossa osoitetun maan kulku 24 kuukauden ajalta
     const svg = document.querySelector("#euBody .euclk"); if (!svg || !euClock.XY) return; svg.querySelector(".eupolku")?.remove(); svg.classList.toggle("eupk", !!g);
-    const P = D.eu.phase, v = g && g !== "EU27_2020" && P && P.v[g]; if (!v) return; const [X, Y, i] = euClock.XY; let t = "";
-    for (let k = Math.max(1, i - 23); k <= i; k++) { if (v.l[k - 1] == null || v.c[k - 1] == null || v.l[k] == null || v.c[k] == null) continue; const q = euQ(g, k);
-      t += `<line x1="${X(v.c[k - 1]).toFixed(1)}" y1="${Y(v.l[k - 1]).toFixed(1)}" x2="${X(v.c[k]).toFixed(1)}" y2="${Y(v.l[k]).toFixed(1)}" stroke="${q ? qcol(q) : "var(--muted)"}" stroke-opacity="${(0.25 + 0.7 * (k - i + 23) / 23).toFixed(2)}"/>`; }
+    const P = D.eu.phase, v = g && g !== "EU27_2020" && P && P.v[g]; if (!v) return; const [X, Y, i] = euClock.XY; let t = "", xy = [], ks = [];
+    const piirra = () => { xy.slice(1).forEach((_, j) => { const k = ks[j + 1], q = euQ(g, k);   // pehmeä käyrä (Catmull-Rom) kuten etusivun kellossa, väri kuukauden vaiheesta
+      t += `<path d="${euCR(xy, j)}" stroke="${q ? qcol(q) : "var(--muted)"}" stroke-opacity="${(0.25 + 0.7 * (k - i + 23) / 23).toFixed(2)}"/>`; }); xy = []; ks = []; };
+    for (let k = Math.max(0, i - 23); k <= i; k++) { if (v.l[k] == null || v.c[k] == null) { piirra(); continue; } xy.push([X(v.c[k]), Y(v.l[k])]); ks.push(k); } piirra();
     const g0 = document.createElementNS("http://www.w3.org/2000/svg", "g"); g0.setAttribute("class", "eupolku"); g0.innerHTML = t;
     const pt = svg.querySelector(`[data-g="${g}"]`); svg.insertBefore(g0, pt || null); }
   function euHov(g) {                                                  // kartan ja oikean palstan yhteinen korostus
@@ -4925,10 +4928,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       return `<rect x="${x}" y="${y}" width="${cx0}" height="${cy0}" fill="${qcol(q)}" fill-opacity=".07"/>`; }).join("");
     s += `<line x1="0" x2="${W}" y1="${cy0}" y2="${cy0}" class="eax"/><line y1="0" y2="${H}" x1="${cx0}" x2="${cx0}" class="eax"/>`;
     s += QORDER.map(q => { const [x, y, a] = QP[q]; return `<text x="${x}" y="${y}" text-anchor="${a}" class="eql"><tspan style="fill:${qcol(q)}">●</tspan> ${Q[q].short} ${by[q]}</text>`; }).join("");
-    s += pts.filter(o => o.g !== "EU27_2020").map(o => { const v = P.v[o.g]; let t = "";   // siirtymä: kolmen kuukauden jana pallon perässä, häivyttyen vanhempaan
-      for (let k = 1; k <= 3; k++) { const a = i - k, b = i - k + 1; if (a < 0 || v.l[a] == null || v.c[a] == null) break;
-        t += `<line x1="${X(v.c[a]).toFixed(1)}" y1="${Y(v.l[a]).toFixed(1)}" x2="${X(v.c[b]).toFixed(1)}" y2="${Y(v.l[b]).toFixed(1)}" stroke="${qcol(o.q)}" stroke-opacity="${(0.6 - 0.17 * k).toFixed(2)}"/>`; }
-      return t; }).join("").replace(/^/, '<g class="eutr">') + "</g>";
+    s += pts.filter(o => o.g !== "EU27_2020").map(o => { const v = P.v[o.g], xy = [];   // siirtymä: kolmen kuukauden pehmeä jana pallon perässä, häivyttyen vanhempaan
+      for (let a = i; a >= Math.max(0, i - 3) && v.l[a] != null && v.c[a] != null; a--) xy.unshift([X(v.c[a]), Y(v.l[a])]);
+      return xy.slice(1).map((_, j) => `<path d="${euCR(xy, j)}" stroke="${qcol(o.q)}" stroke-opacity="${(0.6 - 0.17 * (xy.length - 1 - j)).toFixed(2)}"/>`).join(""); }).join("").replace(/^/, '<g class="eutr">') + "</g>";
     s += pts.filter(o => o.g !== euGeo).map(o => o.g === "EU27_2020" ? `<circle cx="${X(o.c).toFixed(1)}" cy="${Y(o.l).toFixed(1)}" r="5" class="eueu" data-g="EU27_2020"/><text x="${(X(o.c) + 8).toFixed(1)}" y="${(Y(o.l) + 3.5).toFixed(1)}" class="eulb" data-f="EU27_2020">EU</text>`
       : `<circle cx="${X(o.c).toFixed(1)}" cy="${Y(o.l).toFixed(1)}" r="4.5" class="eupt" data-g="${o.g}" style="fill:${qcol(o.q)}" data-tip="${EUNIMI[o.g]}: ${Q[o.q].name}"/>`).join("");
     const me = pts.find(o => o.g === euGeo); if (me) s += `<circle cx="${X(me.c).toFixed(1)}" cy="${Y(me.l).toFixed(1)}" r="6.5" class="eupt eume" data-g="${me.g}" style="fill:${qcol(me.q)}"/><text x="${(X(me.c) + 10).toFixed(1)}" y="${(Y(me.l) + 4).toFixed(1)}" class="eulb eulbm" data-f="${me.g}">${EUNIMI[me.g]}</text>`;
