@@ -1434,27 +1434,17 @@ html.luonnos.tausta.maisema .wvsky > .jarvi::before { content: ""; position: abs
   background: radial-gradient(50% 100% at 50% 0, color-mix(in oklab, var(--s1) 55%, #fff) 0, color-mix(in oklab, var(--s2) 55%, transparent) 35%, transparent 100%); opacity: calc(.55 + .45 * var(--sl, .5)); filter: blur(4px); }
 html.luonnos.tausta.maisema .wvsky > .jarvi > .jg { left: -170px; width: 340px; height: 210px; z-index: 2; background: color-mix(in oklab, var(--s1) 50%, #fff); opacity: calc(.4 + .4 * var(--sl, .5)); filter: blur(.5px); }
 @media (max-width: 860px) { html.luonnos.tausta.maisema .wvsky > .jarvi > .jg { width: 180px; left: -90px; height: 60px; } html.luonnos.tausta.maisema .wvsky > .jarvi::before { width: 180px; left: calc(var(--sx, 50%) - 90px); } }
-/* luonnos (18.12.2026): pilvet ohuina vaakajuovina kaikissa vaiheissa, auringon kohdalta kirkkaampina (kuten iltataivaalla) */
-html.luonnos.maisema .wvsky > .pil { opacity: calc(.5 + .5 * var(--cl, 0)) !important; }
-html:root:root.luonnos.maisema .wvsky > .pil > i { left: -5%; width: 110%; transform: none; filter: blur(2px); animation: none;
-  background: radial-gradient(28% 400% at calc(var(--sx, 30%) + 5%) 50%, color-mix(in oklab, var(--s2) 75%, #fff), transparent 100%), color-mix(in oklab, var(--k2) 70%, #fff 12%);
-  -webkit-mask: radial-gradient(closest-side, #000 30%, transparent) 5% 55% / 16% 70% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 21% 40% / 24% 100% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 39% 60% / 12% 60% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 55% 45% / 28% 90% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 74% 60% / 11% 55% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 90% 45% / 20% 80% no-repeat;
-          mask: radial-gradient(closest-side, #000 30%, transparent) 5% 55% / 16% 70% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 21% 40% / 24% 100% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 39% 60% / 12% 60% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 55% 45% / 28% 90% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 74% 60% / 11% 55% no-repeat, radial-gradient(closest-side, #000 30%, transparent) 90% 45% / 20% 80% no-repeat; }
-html:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(1) { top: calc(var(--gH, 300px) * .2); height: 9px; opacity: .35; -webkit-mask-position: 12% 50%, 30% 40%, 47% 60%, 66% 45%, 80% 60%, 98% 45%; mask-position: 12% 50%, 30% 40%, 47% 60%, 66% 45%, 80% 60%, 98% 45%; }
-html:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(2) { top: calc(var(--gH, 300px) * .34); height: 18px; opacity: .5; }
-html:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(3) { top: calc(var(--gH, 300px) * .47); height: 7px; opacity: .45; -webkit-mask-position: 0% 50%, 16% 40%, 34% 60%, 49% 45%, 70% 60%, 85% 45%; mask-position: 0% 50%, 16% 40%, 34% 60%, 49% 45%, 70% 60%, 85% 45%; }
-html:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(4) { top: calc(var(--gH, 300px) * .63); height: 14px; opacity: .6; -webkit-mask-position: 8% 50%, 26% 40%, 44% 60%, 62% 45%, 79% 60%, 96% 45%; mask-position: 8% 50%, 26% 40%, 44% 60%, 62% 45%, 79% 60%, 96% 45%; }
-html:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(5) { top: calc(var(--gH, 300px) * .78); height: 8px; opacity: .55; -webkit-mask-position: 2% 50%, 19% 40%, 37% 60%, 52% 45%, 72% 60%, 88% 45%; mask-position: 2% 50%, 19% 40%, 37% 60%, 52% 45%, 72% 60%, 88% 45%; }
+/* luonnos (18.12.2026): pilvet fraktaalikohinasta (SVG feTurbulence, maski luodaan kerran): tummat siluetit, auringon ja kuun kohdalta valaistut */
+html.luonnos.maisema .wvsky > .pil { opacity: calc(.55 + .45 * var(--cl, 0)) !important; }
+html:root:root:root.luonnos.maisema .wvsky > .pil > i { display: none; }
+html:root:root:root.luonnos.maisema .wvsky > .pil > i:first-child { display: block; left: 0; top: 0; width: 100%; height: 100%; opacity: .9; transform: none; filter: none; animation: none;
+  background: radial-gradient(26% 30% at var(--sx, 20%) var(--sy, 70%), color-mix(in oklab, var(--s2) 45%, #fff), color-mix(in oklab, var(--s2) 70%, transparent) 45%, transparent 100%),
+    radial-gradient(14% 18% at var(--mx, 10%) var(--my, 20%), color-mix(in oklab, #e4eaff calc(var(--mo, 0) * 70%), transparent), transparent 100%),
+    linear-gradient(color-mix(in oklab, var(--k1) 85%, #000), color-mix(in oklab, var(--k2) 55%, var(--k1)) 85%); }
 html.luonnos.tausta .wvsky > .tkuu { position: absolute; left: -80px; top: -80px; width: 160px; height: 160px; z-index: 2; pointer-events: none; will-change: transform, opacity; opacity: 0; border-radius: 50%;   /* kuu: terävä kiekko, himmeät läikät ja kuulas kehä */
   background: radial-gradient(circle at 40% 38%, rgba(196,203,222,.35) 0 5%, transparent 6%), radial-gradient(circle at 56% 55%, rgba(196,203,222,.28) 0 7%, transparent 8%), radial-gradient(circle at 46% 60%, rgba(196,203,222,.22) 0 4%, transparent 5%),
     radial-gradient(closest-side, #fbfcff 0, #eef1f8 30%, #e6eaf4 32.5%, rgba(220,228,255,.35) 34%, rgba(200,212,255,.12) 60%, transparent 100%); }
 @media (max-width: 699px) { html.luonnos.tausta .wvsky > .tkuu { left: -36px; top: -36px; width: 72px; height: 72px; } }
-html:root:root:root.luonnos.maisema .wvsky > .pil > i { filter: none; left: -6%; width: 112%; }
-html:root:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(1) { top: calc(var(--gH, 300px) * .14); height: 38px; opacity: .6; }
-html:root:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(2) { top: calc(var(--gH, 300px) * .29); height: 54px; opacity: .75; }
-html:root:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(3) { top: calc(var(--gH, 300px) * .45); height: 34px; opacity: .6; }
-html:root:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(4) { top: calc(var(--gH, 300px) * .6); height: 48px; opacity: .8; }
-html:root:root:root.luonnos.maisema .wvsky > .pil > i:nth-child(5) { top: calc(var(--gH, 300px) * .76); height: 30px; opacity: .7; }
 /* luonnos: valopylväs ja usvavyö */
 html.uusi .wv.whist .hbm { pointer-events: none; opacity: .5; } html.uusi .wv.whist .hbm.w { opacity: .14; }
 html.uusi .hero.wvon:not(.htumma) .wv.whist .hbm { opacity: .75; } html.uusi .hero.wvon:not(.htumma) .wv.whist .hbm.w { opacity: .22; }
@@ -2589,14 +2579,15 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       for (let x = 0; x <= W + 8; x += 8) { const t = Math.min(1, Math.min(Math.abs(x - x0), Math.abs(x - x1)) / w), y = H - (d0 + (hm - d0) * Math.pow(t, .8) * (.82 + .18 * Math.sin(x / 47 + sd)) - 3 * rnd() * t); p += `L${x} ${y.toFixed(1)}`; } return p + `L${W + 8} ${H}Z`; };
     const svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="s1" d="${ridge(H * .95, W < 700 ? 110 : 280, 1, 6)}"/><path class="s2" d="${ridge(H * .58, W < 700 ? 70 : 180, 4, 2)}"/></svg>`;
     so.innerHTML = svg; if (sh) { sh.innerHTML = svg; sh.style.height = H + "px"; } }
-  function pilHarso(sk) {                                             // luonnos: pilvet hentoina harsoina (satunnaiset, mutta joka kerta samat ellipsiryhmät sumennettuna); väri ja valo tulevat CSS:stä
-    let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-    sk.querySelectorAll(":scope > .pil > i").forEach((el, n) => { let e = "";
-      for (let c = 0, nc = 2 + Math.floor(r() * 3); c < nc; c++) { const cx = 60 + r() * 880, cy = 30 + r() * 40, w = 120 + r() * 260, rot = (r() - .5) * 5;
-        for (let k = 0, nk = 4 + Math.floor(r() * 5); k < nk; k++) { const rx = w * (.15 + r() * .45), ry = 2 + r() * (k ? 7 : 11);
-          e += `<ellipse cx="${(cx + (r() - .5) * w).toFixed(0)}" cy="${(cy + (r() - .5) * 18).toFixed(1)}" rx="${rx.toFixed(0)}" ry="${ry.toFixed(1)}" opacity="${(.35 + r() * .65).toFixed(2)}" transform="rotate(${rot.toFixed(1)} ${cx.toFixed(0)} ${cy.toFixed(0)})"/>`; } }
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><filter id="b" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="${(2.5 + n % 2).toFixed(1)}"/></filter><g filter="url(#b)">${e}</g></svg>`;
-      const m = `url("data:image/svg+xml,${encodeURIComponent(svg)}") 0 0 / 100% 100% no-repeat`; el.style.webkitMask = m; el.style.mask = m; }); }
+  function pilHarso(sk) {                                             // luonnos: pilvikerros fraktaalikohinasta; harva kohina jakaa pilvet laikuiksi, tiheä antaa juovat; kiinteä siemen, joten pilvet ovat joka kerta samat
+    const el = sk.querySelector(":scope > .pil > i"); if (!el) return;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="none"><filter id="t" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
+      + `<feTurbulence type="fractalNoise" baseFrequency="0.0018 0.022" numOctaves="5" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0" result="na"/>`
+      + `<feTurbulence type="fractalNoise" baseFrequency="0.0009 0.006" numOctaves="2" seed="9" result="c"/><feColorMatrix in="c" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -1.1" result="ca"/>`
+      + `<feComposite in="na" in2="ca" operator="in"/><feComponentTransfer><feFuncA type="linear" slope="3" intercept="-.5"/></feComponentTransfer></filter>`
+      + `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".85" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`
+      + `<mask id="v"><rect width="1600" height="600" fill="url(#g)"/></mask><rect width="1600" height="600" filter="url(#t)" mask="url(#v)"/></svg>`;
+    const m = `url("data:image/svg+xml,${encodeURIComponent(svg)}") 0 0 / max(1600px, 100%) 100% repeat-x`; el.style.webkitMask = m; el.style.mask = m; }
   const kuuM = u => { const ss = t => (t = Math.max(0, Math.min(1, t)), t * t * (3 - 2 * t)); return u >= .5 ? ss((u - .7) / .08) : 1 - ss(u / .03); };   // yön osuus kaarella (lasku ja keskiyö): aurinko vaihtuu kuuhun
   // luonnos (SOLA): kaaren alin kohta vesirajassa, jolloin aurinko nousee ja laskee vuorten solaan
   const hSky = u => { const g = wvGeo; if (!g || g.hT == null) return { x: wvX(u), y: wvY(u) };   // taustavalon kaari koko taivaan levyisenä, ei laskeudu aallon päälle (aallon koordinaatteina)
@@ -2705,7 +2696,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       if (SOLA && wvGeo.gH) { const ku = hero.querySelector(":scope > .wvsky > .tkuu"), g2 = wvGeo; if (ku) {   // kuu nousee solasta auringon laskiessa, on yön korkealla ja laskee takaisin ennen aamua (vuoret peittävät sen matalalla)
         const ss = v => (v = Math.max(0, Math.min(1, v)), v * v * (3 - 2 * v)), u = p.u, t = Math.max(0, Math.min(1, (u >= .5 ? u - .7 : u + .3) / .33)), mob = g2.vw < 700, top = g2.hT + (mob ? 0 : 70), R = Math.max(40, g2.gH - top), sn = Math.sin(Math.PI * t),
           hi = top + R * (mob ? .03 - .02 * sn : .22 - .1 * sn), lo = g2.gH + (mob ? 40 : 80), f = t < .4 ? 1 - ss(t / .4) : t > .8 ? ss((t - .8) / .2) : 0, mo = u >= .5 ? ss((u - .69) / .02) : 1 - ss((u - .01) / .02);
-        ku.style.transform = `translate(${(solaX(g2) + (mob ? 30 : 70) * (.5 - t)).toFixed(1)}px, ${(hi + (lo - hi) * f).toFixed(1)}px)`; ku.style.opacity = mo.toFixed(3); } }
+        ku.style.transform = `translate(${(solaX(g2) + (mob ? 30 : 70) * (.5 - t)).toFixed(1)}px, ${(hi + (lo - hi) * f).toFixed(1)}px)`; ku.style.opacity = mo.toFixed(3); const pl = hero.querySelector(":scope > .wvsky > .pil"); if (pl) { pl.style.setProperty("--mx", (solaX(g2) + (mob ? 30 : 70) * (.5 - t)).toFixed(1) + "px"); pl.style.setProperty("--my", (hi + (lo - hi) * f).toFixed(1) + "px"); pl.style.setProperty("--mo", (mo * (1 - f)).toFixed(3)); } } }
       { const pl = hero.querySelector(":scope > .wvsky > .pil"); if (pl) { pl.style.setProperty("--sx", (wvGeo.x + p.x * wvGeo.k).toFixed(1) + "px"); pl.style.setProperty("--sy", (wvGeo.y + p.y * wvGeo.k).toFixed(1) + "px"); } } if (g) g.style.opacity = SOLA ? (o * (1 - kuuM(p.u))).toFixed(3) : o; } }   // kaaren alin kohta (keskiyö) häivytetään: hyppy reunasta toiseen ei näy
     if (MAISEMA) wvTint(hero, p, wvGlow.pc); }
   // taivas, auringon valo ja maa jatkuvasti auringon paikasta käyrällä (vaiheiden keskikohdissa vaiheen oma paletti, rajoilla pehmeä siirtymä)
