@@ -1727,7 +1727,7 @@ out$meta$upcoming <- c(out$meta$upcoming, lapply(bcs_up, function(d) {
 if (length(out$meta$upcoming)) out$meta$upcoming <- out$meta$upcoming[order(vapply(out$meta$upcoming, function(r) r$date, ""))]
 if (max(as.Date(BCS_DATES)) < Sys.Date() + 20) { CHECKS <- c(CHECKS, "BCS_DATES: päivitä komission julkaisukalenteri (pipeline.R)"); out$meta$checks <- CHECKS }
 
-# Revisiot kasvutaulukkoon: verrataan edelliseen ajoon (paikallinen clock.json tai julkaistu sivu). Kun rivin sarjaan (_qq/_yy)
+# Revisiot kasvutaulukkoon ja neljännestaulukoihin (qtable, ei kuukausitaulukoita): verrataan edelliseen ajoon (paikallinen clock.json tai julkaistu sivu). Kun rivin sarjaan (_qq/_yy)
 # tulee uusi jakso, edellisen ajon arvot viimeisilta 8 jaksolta tallennetaan pohjaksi (rev); muuten pohja siirtyy ajosta toiseen.
 # Sivu nayttaa revision = nykyinen arvo - pohja samalla jaksolla. Ei ulkoisia hakuja (paitsi edellinen tila verkosta CI:ssa).
 PREV_URL <- Sys.getenv("PREV_URL", "https://suhdannetilanne.fi/clock.json")
@@ -1736,10 +1736,19 @@ prev <- tryCatch(if (file.exists(OUT_PATH)) fromJSON(OUT_PATH, simplifyVector = 
 if (!is.null(prev)) {
   dir.create(CACHE_DIR, showWarnings = FALSE); writeLines(toJSON(prev, auto_unbox = TRUE, null = "null", digits = NA), file.path(CACHE_DIR, "clock_ed.json"))
   nrev <- 0
+  # Kertaluonteinen pohja neljännestaulukolle: revisiot alkoivat vasta julkaisun 17.12.2026 jälkeen, joten sen muutokset lasketaan
+  # arkiston tilasta 16.12.2026. Käytetään vain, jos sarjalla ei vielä ole pohjaa; poistetaan, kun taulukkoon on tullut uusi jakso.
+  SEED <- NULL; seed_set <- function(id) {
+    if (Sys.Date() > as.Date("2026-12-31")) return(NULL)
+    if (is.null(SEED)) SEED <<- tryCatch(local({ con <- gzcon(url("https://raw.githubusercontent.com/spesola/suhdannetilanne/arkisto/2026/2026-12-16.json.gz")); on.exit(close(con))
+      fromJSON(paste(readLines(con, encoding = "UTF-8", warn = FALSE), collapse = ""), simplifyVector = FALSE) }), error = function(e) { message("  VAROITUS revisioiden pohja: ", conditionMessage(e)); list(sets = list()) })
+    x <- Filter(function(z) identical(z$id, id), SEED$sets); if (length(x)) x[[1]] else NULL }
   for (si in seq_along(out$sets)) {
-    so <- out$sets[[si]]; if (!length(so$growth)) next
+    so <- out$sets[[si]]
+    qids <- unlist(lapply(so$charts, function(c) if (identical(c$type, "qtable") && !isTRUE(c$monthly)) vapply(c$rows, function(r) r$id, "")))   # neljännestaulukon tasosarjat: pohjaksi 12 neljännestä
+    if (!length(so$growth) && !length(qids)) next
     ps <- Filter(function(x) identical(x$id, so$id), prev$sets); if (!length(ps)) next; ps <- ps[[1]]
-    ids <- as.vector(outer(vapply(so$growth, function(r) r$id, ""), c("_qq", "_yy", "_cqq", "_cyy", "_pqq", "_pyy"), paste0))   # volyymi, arvo ja hinta
+    ids <- c(if (length(so$growth)) as.vector(outer(vapply(so$growth, function(r) r$id, ""), c("_qq", "_yy", "_cqq", "_cyy", "_pqq", "_pyy"), paste0)), qids)   # volyymi, arvo ja hinta
     # erittelysivujen tasosarjat (d_): pohjaksi pidempi jakso, jotta muutokset voidaan laskea pohjasta (v/v tarvitsee vuoden taaksepain)
     for (kind in c("series", "mseries")) {
       pl <- ps[[kind]]; if (!length(pl) || !length(so[[kind]])) next
@@ -1750,9 +1759,14 @@ if (!is.null(prev)) {
         p <- pser[[s$id]]; rv <- NULL
         if (!identical(p$last, s$last)) {                             # uusi jakso: edellisen ajon arvot pohjaksi
           pv <- vapply(p$values, function(v) if (is.null(v)) NA_real_ else as.numeric(v), 0)
-          j <- tail(which(!is.na(pv)), if (dl) nk + (if (kind == "series") 4 else 12) else 8)
+          j <- tail(which(!is.na(pv)), if (dl) nk + (if (kind == "series") 4 else 12) else if (s$id %in% qids) 12 else 8)
           if (length(j)) { rv <- list(date = format(Sys.Date()), last = p$last, vals = as.list(setNames(round(pv[j], 3), pper[j]))); nrev <- nrev + 1 }
         } else if (!is.null(p$rev)) rv <- p$rev                       # ei uutta jaksoa: pohja eteenpain
+        else if (s$id %in% qids && !is.null(z <- seed_set(so$id))) {   # neljännestaulukko ilman pohjaa: arkiston tila ennen edellistä julkaisua
+          zs <- Filter(function(x) identical(x$id, s$id), z[[kind]])
+          if (length(zs) && !identical(zs[[1]]$last, s$last)) {
+            zv <- vapply(zs[[1]]$values, function(v) if (is.null(v)) NA_real_ else as.numeric(v), 0); zp <- unlist(if (kind == "series") z$periods else z$mperiods)
+            j <- tail(which(!is.na(zv)), 12); if (length(j)) { rv <- list(date = "2026-12-17", last = zs[[1]]$last, vals = as.list(setNames(round(zv[j], 3), zp[j]))); nrev <- nrev + 1 } } }
         if (!is.null(rv)) out$sets[[si]][[kind]][[k]]$rev <- rv
       }
     }

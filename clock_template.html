@@ -4020,7 +4020,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   // Rivi vie kuvioon, jossa sarja on.
   function qtableCard(c, narrow, box) {
     const ser = id => set.series.find(x => x.id === id), P = set.periods, qi = P.map((p, k) => c.monthly || /-(03|06|09|12)$/.test(p) ? k : -1).filter(k => k >= 0);   // monthly: kaikki kuukaudet
-    const rows = c.rows.filter(r => ser(r.id));
+    const rows = c.rows.filter(r => ser(r.id)); let anyRev = false;
     const lastQ = Math.max(...rows.map(r => { const v = ser(r.id).values; for (let j = qi.length - 1; j >= 0; j--) if (v[qi[j]] != null) return j; return -1; }));
     const w = box.clientWidth || 1000, N = w > 1000 ? 12 : w > 760 ? 10 : 8, js = qi.slice(Math.max(0, lastQ - N + 1), lastQ + 1);
     const fq = k => c.monthly ? fmtP(P[k]) : "Q" + Math.ceil(+P[k].slice(5, 7) / 3) + "/" + P[k].slice(0, 4);
@@ -4031,15 +4031,23 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       const v = ser(r.id).values, k0 = qi.find(k => v[k] != null && v[k] !== 0) ?? 0;
       const hx = qi.filter(k => k >= k0 && v[k] != null && !/^202[01]/.test(P[k]) && (!c.meanFrom || P[k] >= String(c.meanFrom))).map(k => v[k]), mu = hx.reduce((s, x) => s + x, 0) / Math.max(1, hx.length);
       const sd = Math.sqrt(hx.reduce((s, x) => s + (x - mu) ** 2, 0) / Math.max(1, hx.length - 1)) || 1, dec = r.dec ?? c.dec ?? 1, yd = k => k >= 12 && v[k - 12] != null ? v[k] - v[k - 12] : null;
+      const rv = grRev && ser(r.id).rev; if (rv) anyRev = true;
       h += `<tr class="pick${r.tot ? " tot" : ""}" data-id="${r.id}"${r.sec ? ` data-sec="${escH(r.sec)}"` : ""} tabindex="0" title="${r.sec ? "Avaa erittely: " + escH(r.sec) : "Näytä kuvio"}"><th class="rl${r.sub ? " sub" : ""}">${r.label}<span class="ego" aria-hidden="true">›</span></th>` + js.map(k => {
         if (v[k] == null) return `<td class="na"></td>`;
         const e = v[k] - mu, tt = Math.min(1, Math.abs(e) / (2 * sd)), d = yd(k);
         const base = r.neutral ? "var(--accent)" : (e >= 0) !== !!r.inv ? "var(--q-up)" : "var(--q-down)";
-        const sub = d == null ? "" : `muutos vuodessa ${+d.toFixed(dec) > 0 ? "+" : ""}${fmtV(d, dec)} %-yks.`;
-        return `<td class="hc${tt < 0.35 ? " lo" : ""}" style="--hc:${base};--hp:${Math.round(6 + (r.neutral ? 26 : 40) * tt)}%;--hv:${Math.round(22 + 48 * tt)}%" data-tip="${r.label}, ${fq(k)}" data-sub="${sub}">${r.sign && +v[k].toFixed(dec) > 0 ? "+" : ""}${fmtV(v[k], dec)}</td>`; }).join("") + "</tr>" +
+        let sub = d == null ? "" : `muutos vuodessa ${+d.toFixed(dec) > 0 ? "+" : ""}${fmtV(d, dec)} %-yks.`, rl = "";
+        if (grRev) { const p = P[k];   // revisio kuten kasvutaulukossa: muutos edelliseen julkaisuun pienenä lukuna
+          if (rv && p > rv.last) rl = `<small class="rv z">uusi</small>`;
+          else if (!rv || rv.vals[p] == null) rl = `<small class="rv">&nbsp;</small>`;
+          else { const e2 = Math.round((v[k] - rv.vals[p]) * 10 ** dec) / 10 ** dec; rl = `<small class="rv${e2 === 0 ? " z" : ""}">${e2 > 0 ? "+" : ""}${fmtV(e2, dec)}</small>`;
+            if (e2 !== 0) sub += `${sub ? "\n" : ""}aiemmin ${r.sign && +rv.vals[p].toFixed(dec) > 0 ? "+" : ""}${fmtV(rv.vals[p], dec)}, revisio ${new Date(rv.date + "T12:00:00").toLocaleDateString("fi-FI")}`; } }
+        return `<td class="hc${tt < 0.35 ? " lo" : ""}" style="--hc:${base};--hp:${Math.round(6 + (r.neutral ? 26 : 40) * tt)}%;--hv:${Math.round(22 + 48 * tt)}%" data-tip="${r.label}, ${fq(k)}" data-sub="${sub}">${r.sign && +v[k].toFixed(dec) > 0 ? "+" : ""}${fmtV(v[k], dec)}${rl}</td>`; }).join("") + "</tr>" +
         (r.gap_after && ri < rows.length - 1 ? `<tr class="gap" aria-hidden="true"><td colspan="${js.length + 1}"></td></tr>` : "");
     });
     card.innerHTML = h + "</tbody></table></div>";
+    if (grRev && !c.monthly) { const fs = card.querySelector(".fsub") || card.querySelector(".fhead").insertAdjacentElement("afterend", document.createElement("p")); fs.className = "fsub";   // revisioiden selite näkyvissä, ei taitetussa huomautuksessa
+      fs.textContent = (c.sub ? c.sub + ". " : "") + (anyRev ? "Pieni luku: muutos edelliseen julkaisuun, %-yks." : "Revisiot näkyvät, kun taulukkoon julkaistaan seuraavan kerran uusi neljännes."); }
     const wr = card.querySelector(".hmwrap"); requestAnimationFrame(() => { wr.scrollLeft = wr.scrollWidth; });
     card.querySelectorAll("tr.pick").forEach(tr => { const go = () => {
         if (tr.dataset.sec && set.topics) return topicGo(tr.dataset.sec);   // rivi avaa aiheen erittelysivun (kuten reaalitaloudessa)
@@ -4049,6 +4057,8 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
         tg.scrollIntoView({ behavior: REDUCED.matches ? "auto" : "smooth", block: "center" }); tg.classList.remove("flash"); void tg.offsetWidth; tg.classList.add("flash"); };
       tr.onclick = go; tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (tr.dataset.sec && set.topics) topicGo(tr.dataset.sec, true); else go(); } }; });
     const fm = document.createElement("div"); fm.className = "fmeta";
+    if (!c.monthly) { const rb = document.createElement("button"); rb.type = "button"; rb.className = "dl ck"; rb.setAttribute("role", "menuitemcheckbox"); rb.setAttribute("aria-checked", String(grRev)); rb.textContent = "Näytä revisiot";   // sama valinta kuin kasvutaulukossa
+      rb.onclick = () => { grRev = !grRev; try { localStorage.setItem("grRev", grRev ? "1" : "0"); } catch (e) {} const nc = qtableCard(c, narrow, box); card.replaceWith(nc); menuize(nc); nc.querySelector(".more")?.focus({ preventScroll: true }); }; fm.appendChild(rb); }
     const db = document.createElement("button"); db.type = "button"; db.className = "dl"; db.textContent = "Lataa CSV";
     db.onclick = () => saveFile(`suhdannetilanne-${slug(c.title)}.csv`, toCSV([["Sarja", ...js.map(fq)], ...rows.map(r => [r.label, ...js.map(k => ser(r.id).values[k])])]));
     fm.appendChild(db); card.appendChild(fm);
