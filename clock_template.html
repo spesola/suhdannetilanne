@@ -1419,6 +1419,17 @@ html.uusi .hero.hyo .wvb .wvsq i { background: color-mix(in oklch, var(--qc), #f
 html.tausta .wv.whist .wvsun .wvd { fill: #fff; stroke: color-mix(in oklab, var(--sun) 70%, #000 10%); stroke-width: 2px; vector-effect: non-scaling-stroke; }   /* aallossa pieni merkki */ html.uusi .hstep { position: absolute; transform: translate(-100%, -50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: .7; display: grid; place-items: center; cursor: pointer; } html.uusi .hstep.r { transform: translate(0, -50%); }
 html.uusi .hstep:hover { opacity: 1; } html.uusi .hstep:disabled { opacity: .2; cursor: default; } html.uusi .hstep:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 html:root:root.uusi.maisema .hero.wvon .wvb { flex-wrap: wrap; height: auto; row-gap: var(--sp2); padding-top: var(--sp1); padding-bottom: var(--sp1); align-content: flex-start; }
+/* luonnos (18.12.2026): valo ja syvyys. Aurinko terävänä kiekkona hehkuineen, järvessä selvä heijastus auringon alla,
+   harjun takana kaukaiset vaaleat kummut (ilmaperspektiivi). Muutoin sama maisema ja samat värit vaiheen mukaan. */
+html.tausta.maisema .wvsky > .jarvi > .j0 { display: none; }
+html.luonnos.tausta.maisema .wvsky > .jarvi > .j0 { display: block; top: calc(-1 * var(--sh)); height: calc(2 * var(--sh)); background: color-mix(in oklab, var(--tr), var(--k3) 72%); }
+html.luonnos.tausta .wvsky > .tsun { left: -110px; top: -110px; width: 220px; height: 220px; opacity: 1; filter: none;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--sunC, #fff6e0), #fff 55%) 0, color-mix(in oklab, var(--sunC, #fff6e0), #fff 25%) 24%, var(--sunC, #ffc933) 39%, var(--sun, #ffc933) 40.5%, color-mix(in oklab, var(--sun, #ffc933) 38%, transparent) 42%, color-mix(in oklab, var(--sun, #ffc933) 14%, transparent) 62%, transparent 100%); }
+@media (max-width: 699px) { html.luonnos.tausta .wvsky > .tsun { left: -66px; top: -66px; width: 132px; height: 132px; } }
+html.luonnos.tausta.maisema .wvsky > .jarvi::before { content: ""; position: absolute; top: var(--sh); left: calc(var(--sx, 50%) - 170px); width: 340px; height: 75%; pointer-events: none; z-index: 1;   /* hehkuva vana veden pinnassa auringon alla */
+  background: radial-gradient(50% 100% at 50% 0, color-mix(in oklab, var(--s1) 55%, #fff) 0, color-mix(in oklab, var(--s2) 55%, transparent) 35%, transparent 100%); opacity: calc(.55 + .45 * var(--sl, .5)); filter: blur(4px); }
+html.luonnos.tausta.maisema .wvsky > .jarvi > .jg { left: -170px; width: 340px; height: 210px; z-index: 2; background: color-mix(in oklab, var(--s1) 50%, #fff); opacity: calc(.4 + .4 * var(--sl, .5)); filter: blur(.5px); }
+@media (max-width: 860px) { html.luonnos.tausta.maisema .wvsky > .jarvi > .jg { width: 180px; left: -90px; height: 60px; } html.luonnos.tausta.maisema .wvsky > .jarvi::before { width: 180px; left: calc(var(--sx, 50%) - 90px); } }
 /* luonnos: valopylväs ja usvavyö */
 html.uusi .wv.whist .hbm { pointer-events: none; opacity: .5; } html.uusi .wv.whist .hbm.w { opacity: .14; }
 html.uusi .hero.wvon:not(.htumma) .wv.whist .hbm { opacity: .75; } html.uusi .hero.wvon:not(.htumma) .wv.whist .hbm.w { opacity: .22; }
@@ -2539,8 +2550,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
         const h = h0 + (h1 - h0) * Math.min(1, Math.max(0, m * .7 + rnd() * .45)); d += kuusi(H, x, h); x += h * tih * (.6 + rnd() * .8); }
       return d; };
     const harju = H => { let d = `M0 ${H}`; for (let x = 0; x <= W; x += 16) { const y = H - (16 + 9 * Math.sin(x / 300 + 1) + 6 * Math.sin(x / 110 + 2) + 2.5 * Math.sin(x / 37)); d += `L${x} ${f(Math.min(H - 4, y))}`; } return d + `L${W} ${H}Z`; };   // kaukainen harju: loiva, hieman epätasainen
-    const j1 = url(56, harju(56)), j2 = url(56, metsa(56, 12, 30, .2, false)), j3 = url(56, metsa(56, 18, 54, .17, true));
-    return `<div class="jarvi"><i class="j1" style='--m:${j1}'></i><i class="j2" style='--m:${j2}'></i><i class="jv"></i><i class="jh" style='--m:${j3}'></i><i class="jg"></i><i class="j3" style='--m:${j3}'></i></div>`; }
+    const kumpu = H => { let d = `M0 ${H}`; for (let x = 0; x <= W; x += 16) { const y = H - (44 + 30 * Math.sin(x / 520 + 2.2) + 14 * Math.sin(x / 190 + .7) + 4 * Math.sin(x / 61)); d += `L${x} ${f(Math.min(H - 4, y))}`; } return d + `L${W} ${H}Z`; };   // luonnos: kaukaiset kummut harjun takana
+    const j1 = url(56, harju(56)), j2 = url(56, metsa(56, 12, 30, .2, false)), j3 = url(56, metsa(56, 18, 54, .17, true)), j0 = url(112, kumpu(112));
+    return `<div class="jarvi"><i class="j0" style='--m:${j0}'></i><i class="j1" style='--m:${j1}'></i><i class="j2" style='--m:${j2}'></i><i class="jv"></i><i class="jh" style='--m:${j3}'></i><i class="jg"></i><i class="j3" style='--m:${j3}'></i></div>`; }
   const hSky = u => { const g = wvGeo; if (!g || g.hT == null) return { x: wvX(u), y: wvY(u) };   // taustavalon kaari koko taivaan levyisenä, ei laskeudu aallon päälle (aallon koordinaatteina)
     const hz = g.y + (WV.mid - WV.amp) * g.k - (g.vw < 700 ? 10 : 75), top = g.hT + (g.vw < 700 ? 10 : 30), R = Math.max(40, hz - top), xs = g.xr ? g.vw * .1 + (g.xr - g.vw * .1) * u : g.vw * (.1 + .8 * u), ys = top + R * (.5 + .5 * Math.cos(TAU * u));   // kaari aallon yläpuolella: leveällä alin kohta auringon säteen verran huippujen yläpuolella
     return { x: (xs - g.x) / g.k, y: (ys - g.y) / g.k }; };
