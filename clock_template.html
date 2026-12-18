@@ -2238,7 +2238,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
         const R = document.documentElement; R.classList.add("vtx");
         try { document.startViewTransition(() => { go(); wvLayout(); }).finished.finally(() => R.classList.remove("vtx")); } catch (e) { R.classList.remove("vtx"); go(); } };
       box.insertBefore(b, box.querySelector(":scope > .sul")); });
-    if (EUON) { const b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="lg">Eurooppa</span><span class="sh">Eurooppa</span>';   // luonnos: Eurooppa-kartta omana välilehtenä
+    if (EUON) { const b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="lg">EU</span><span class="sh">EU</span>';   // luonnos: Eurooppa-kartta omana välilehtenä
       b.setAttribute("aria-pressed", euNyt); b.onclick = () => { if (euNyt) return; stopPlay(); euNyt = true; history.pushState(null, "", "#eurooppa" + (euGeo !== "FI" ? "/" + euGeo.toLowerCase() : "")); etuSync(); renderAll(); thColor(); scrollTo(0, 0); };
       box.insertBefore(b, box.querySelector(":scope > .sul")); }
     { const fd = () => { box.classList.toggle("fdr", box.scrollLeft + box.clientWidth < box.scrollWidth - 2); box.classList.toggle("fdl", box.scrollLeft > 2); };   // kapealla vieritettävä rivi: reuna häivytetään, valittu välilehti näkyviin
@@ -4852,9 +4852,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const d = euD(), M = D.eu.map, n = euLast(d) + 1; if (euIdx == null || euIdx >= n) euIdx = n - 1;
     const paths = Object.entries(M.p).map(([k, p]) => { const on = k in EUNIMI && k !== "EU27_2020" && !!d.v[k];
       return `<path d="${p}" class="${on ? "euc" : "eux"}" data-g="${k}"/>`; }).join("");
-    sec.innerHTML = `<div class="card eucard"><div class="phead"><span class="ph2"><h2>Eurooppa</h2></span></div>
+    sec.innerHTML = `<div class="card eucard"><div class="phead"><span class="ph2"><h2>EU</h2></span></div>
       <div class="eugrid"><div class="eumapw">
-        <svg class="eumap" id="euMap" viewBox="14 4 976 994" role="img" aria-label="Euroopan kartta: ${d.label}"><g class="euhit">${paths}</g><path class="euol s" id="euOlS"/><path class="euol h" id="euOlH"/><g class="eumk" id="euMk"></g></svg><p class="eumc" id="euMc" aria-live="polite"></p><div class="eutip" id="euTip" aria-hidden="true"></div>
+        <svg class="eumap" id="euMap" viewBox="14 4 976 994" role="img" aria-label="EU-maiden kartta: ${d.label}"><g class="euhit">${paths}</g><path class="euol s" id="euOlS"/><path class="euol h" id="euOlH"/><g class="eumk" id="euMk"></g></svg><p class="eumc" id="euMc" aria-live="polite"></p><div class="eutip" id="euTip" aria-hidden="true"></div>
         <div class="timebar eutb"><label for="euPer">Ajankohta</label><button class="step" id="euPrev" type="button" aria-label="Edellinen jakso">${EUSV}</button><div class="pertrk"><input type="range" id="euPer" min="0" max="${n - 1}" value="${euIdx}"></div><button class="step" id="euNext" type="button" aria-label="Seuraava jakso" style="transform:scaleX(-1)">${EUSV}</button><output id="euT" for="euPer"></output></div>
       </div><div class="euside"><div class="eupan eumain"><div class="euhd" id="euHd"></div><div class="mini eutabs" role="group" aria-label="Aihe">${EUTABS.map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${k === euTab}">${l}</button>`).join("")}</div><div class="eubody" id="euBody"></div></div></div></div>
       <details class="eusrc"><summary>Menetelmä ja lähteet</summary><p>${D.eu.phase ? `Suhdannetilanne lasketaan kuten Suomen kokonaisindikaattori, mutta ${Object.keys(D.eu.phase.labels).length} kuukausisarjasta, jotka ovat saatavilla kaikista maista (luottamuskyselyt, tuotanto, vähittäiskauppa ja työttömyysaste). Maan taso on sarjojen trendipoikkeamien keskiarvo, ja vaihe määräytyy tason ja sen muutoksen etumerkistä. Suomen vaihe on sama kuin etusivulla 88 %:ssa kuukausista 2010–2026. ` : ""}BKT ja inflaatio (YKHI): muutos vuodentakaisesta. Lähde: Eurostat (${[...new Set([...(D.eu.phase ? D.eu.phase.ds : []), ...D.eu.ind.map(x => x.ds)])].join(", ")}). Karttapohja: ${M.src}.</p></details></div>`;
@@ -5027,7 +5027,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const B = $("euBody"), vanha = {}; B.querySelectorAll(".euclk [data-g]").forEach(c => { const r = c.getBoundingClientRect(); vanha[c.dataset.g] = [r.x + r.width / 2, r.y + r.height / 2]; });
     B.classList.remove("euyl"); B.parentElement.classList.remove("euyl"); document.querySelector("#euSec .eutabs").hidden = !g; $("euHd").classList.toggle("euyl", !g);
     if (!g) {
-      $("euHd").innerHTML = `<h3 class="eufh">Eurooppa</h3>${pill}<span class="eumon">${fmtP(d.t[i])}</span>`;
+      $("euHd").innerHTML = `<h3 class="eufh">EU</h3>${pill}<span class="eumon">${fmtP(d.t[i])}</span>`;
       const ev = P && pi >= 0 && P.v.EU27_2020 ? P.v.EU27_2020.l[pi] : null;
       B.innerHTML = `<div class="eupv"><p class="eucap">Suhdannekello<span>vaaka: muutos, pysty: taso</span></p><div id="euViz"></div></div>`
         + `<div class="eurows"><div class="eurowf"><div class="eurh"><div><span class="eurt">EU:n kokonaisindikaattori</span><small>keskihajontoina trendistä</small></div><b>${ev != null ? fmtN(ev) : "–"}</b></div><div class="eucv" data-j="${i}"></div></div></div>`;
@@ -5039,7 +5039,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     }
     const geos = Object.keys(EUNIMI).filter(k => k !== "EU27_2020" && ((P && P.v[k]) || D.eu.ind.some(x => x.v[k])));
     const sel = `<select id="euSel" aria-label="Maa">${geos.sort((a, b) => EUNIMI[a].localeCompare(EUNIMI[b], "fi")).map(k => `<option value="${k}"${k === g ? " selected" : ""}>${EUNIMI[k]}</option>`).join("")}</select>`;
-    $("euHd").innerHTML = `<span class="eubk"><button type="button" class="euback" id="euX" aria-label="Takaisin koko Eurooppaan (Esc)">‹ Koko Eurooppa</button></span><h3 class="eufh">${sel}</h3>${pill}<span class="eumon">${fmtP(d.t[i])}</span>`;
+    $("euHd").innerHTML = `<span class="eubk"><button type="button" class="euback" id="euX" aria-label="Takaisin koko EU:hun (Esc)">‹ Koko EU</button></span><h3 class="eufh">${sel}</h3>${pill}<span class="eumon">${fmtP(d.t[i])}</span>`;
     $("euSel").onchange = e => { euGeo = e.target.value; euHash(); euSync(); }; $("euX").onclick = () => euPick(null);
     const lgd = `<div class="eulgt"><span><i></i>${EUNIMI[g]}</span><span><i class="e"></i>EU</span></div>`;
     if (euTab === "suhdanne") {
