@@ -1430,10 +1430,8 @@ html.tausta.maisema .wvsky > .jarvi > .solah { position: absolute; left: 0; righ
 html.uusi.tausta .wvsky > .tsun { left: -110px; top: -110px; width: 220px; height: 220px; opacity: 1; filter: none;
   background: radial-gradient(closest-side, color-mix(in oklab, var(--sunC, #fff6e0), #fff 55%) 0, color-mix(in oklab, var(--sunC, #fff6e0), #fff 25%) 24%, var(--sunC, #ffc933) 39%, var(--sun, #ffc933) 40.5%, color-mix(in oklab, var(--sun, #ffc933) 38%, transparent) 42%, color-mix(in oklab, var(--sun, #ffc933) 14%, transparent) 62%, transparent 100%); }
 @media (max-width: 699px) { html.uusi.tausta .wvsky > .tsun { left: -66px; top: -66px; width: 132px; height: 132px; } }
-html.uusi.tausta.maisema .wvsky > .jarvi::before { content: ""; position: absolute; top: var(--sh); left: calc(var(--sx, 50%) - 170px); width: 340px; height: 75%; pointer-events: none; z-index: 1;   /* hehkuva vana veden pinnassa auringon alla */
-  background: radial-gradient(50% 100% at 50% 0, color-mix(in oklab, var(--s1) 55%, #fff) 0, color-mix(in oklab, var(--s2) 55%, transparent) 35%, transparent 100%); opacity: calc(.55 + .45 * var(--sl, .5)); filter: blur(4px); }
 html.uusi.tausta.maisema .wvsky > .jarvi > .jg { left: -170px; width: 340px; height: 210px; z-index: 2; background: color-mix(in oklab, var(--s1) 50%, #fff); opacity: calc(.4 + .4 * var(--sl, .5)); filter: blur(.5px); }
-@media (max-width: 860px) { html.uusi.tausta.maisema .wvsky > .jarvi > .jg { width: 180px; left: -90px; height: 60px; } html.uusi.tausta.maisema .wvsky > .jarvi::before { width: 180px; left: calc(var(--sx, 50%) - 90px); } }
+@media (max-width: 860px) { html.uusi.tausta.maisema .wvsky > .jarvi > .jg { width: 180px; left: -90px; height: 60px; } }
 /* maisema (18.12.2026): pilvet fraktaalikohinasta (SVG feTurbulence, maski luodaan kerran): tummat siluetit, auringon ja kuun kohdalta valaistut */
 html.uusi.maisema .wvsky > .pil { opacity: calc(.55 + .45 * var(--cl, 0)) !important; }
 html:root:root:root.uusi.maisema .wvsky > .pil > i { display: none; }
@@ -1681,7 +1679,7 @@ html:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #ff
 /* etusivu: paneelien alareunassa hento hehku nykyisen suhdannevaiheen värillä, vaihtuu pehmeästi (15.12.2026) */
 @property --hg { syntax: "<color>"; inherits: false; initial-value: transparent; }   /* ei periydy: värin siirtymä ei pakota koko etusivun tyylejä uudelleen laskettaviksi joka ruudulla (veto tahmasi) */
 html.uusi.etu .hero .sqp, html.uusi.etu .hero .wvw.hwr::before { --hg: var(--q-rec); transition: --hg .8s ease; } html.uusi.etu .hero.hup .sqp, html.uusi.etu .hero.hup .wvw.hwr::before { --hg: var(--q-up); } html.uusi.etu .hero.hdusk .sqp, html.uusi.etu .hero.hdusk .wvw.hwr::before { --hg: var(--q-turn); } html.uusi.etu .hero.hdown .sqp, html.uusi.etu .hero.hdown .wvw.hwr::before { --hg: var(--q-down); }
-html:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root.uusi.etu .hero.wvon .sqp { background: rgba(255,255,255,.12); box-shadow: inset 0 0 30px -2px color-mix(in srgb, var(--hg) 75%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--hg) 35%, transparent), 0 0 30px -6px color-mix(in srgb, var(--hg) 45%, transparent), 0 10px 40px rgba(50,25,45,.12); }   /* hehku reunoilla ympäriinsä (15.12.2026; aiemmin vain alareunassa) */
+html:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root.uusi.etu .hero.wvon .sqp { background: rgba(36,22,52,.14); box-shadow: inset 0 0 30px -2px color-mix(in srgb, var(--hg) 75%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--hg) 35%, transparent), 0 0 30px -6px color-mix(in srgb, var(--hg) 45%, transparent), 0 10px 40px rgba(50,25,45,.12); }   /* hehku reunoilla ympäriinsä (15.12.2026; aiemmin vain alareunassa) */
 @media (prefers-reduced-motion: reduce) { html.uusi.etu .hero { transition: none; } }
 /* etusivu: vaiheneliöt aina yhdellä rivillä ja vakiokokoisina: kaikki indikaattorit mahtuvat samalle riville (15.12.2026); leveällä oikea palsta 370 px */
 @media (min-width: 1101px) {
@@ -1725,7 +1723,7 @@ html:root:root:root:root:root:root:root.uusi.etu .sqp.sqv::before { content: non
 html.tausta.maisema .wvsky > .pil { -webkit-mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 70px, #000 130px); mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 70px, #000 130px); }
 @media (max-width: 699px) { html.tausta.maisema .wvsky > .pil { -webkit-mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 40px, #000 76px); mask-image: radial-gradient(circle at var(--sx, -999px) var(--sy, -999px), transparent 0, transparent 40px, #000 76px); } }
 /* etusivu: vaalealla taivaalla (elpyminen, nousu) paneeleissa hento tumma sävy ja tulevan jakson käyrä ja vuosiluvut näkyvämpinä, jotta valkoiset tekstit erottuvat (15.12.2026) */
-html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp { background: rgba(30,45,95,.1); }
+html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp { background: rgba(30,45,95,.15); }
 html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .hfut { stroke-opacity: .7; } html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .htf { opacity: .6; }
 /* yläpalkki (17.12.2026): logo ja nimi vasemmalla, välilehdet tekstinä keskellä, haku oikealla; valittu välilehti täysvärisenä ja ohuella alleviivauksella */
 @media (min-width: 861px) {
