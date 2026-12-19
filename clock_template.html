@@ -1977,6 +1977,16 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
 }
 @media (max-width: 960px) { .eugrid, .eudet { grid-template-columns: 1fr; gap: var(--sp6); } .eumap { max-height: none; min-height: 0; } .eucard .phead .pmeta { width: 100%; overflow-x: auto; }
   .euside { max-width: 480px; } }
+/* ?luonnos: pelkistetty alatunniste */
+html:root footer#foot.fmin { padding-top: 64px; }
+html:root footer.fmin .fmrow { display: flex; align-items: center; justify-content: space-between; gap: var(--sp4) var(--sp6); flex-wrap: wrap; }
+html:root footer.fmin .fbrand { font-size: 1rem; font-weight: 600; gap: 10px; margin: 0; color: #fff; } html:root footer.fmin .fbrand svg { width: 20px; height: 20px; }
+html:root footer.fmin .fml { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+html:root footer.fmin .fml button { font: inherit; font-size: 0.85rem; color: #b9bfd0; background: none; border: 0; padding: 0; cursor: pointer; transition: color var(--t-s); }
+html:root footer.fmin .fml button:hover { color: #fff; } html:root footer.fmin .fml button:focus-visible { outline: 2px solid rgba(255,255,255,.7); outline-offset: 3px; border-radius: 2px; }
+html:root footer.fmin .fmupd { margin: 14px 0 0; font-size: 0.75rem; color: #8e95ad; }
+html:root footer.fmin .fbot { height: 72px; }
+@media (max-width: 600px) { html:root footer.fmin .fml { gap: 10px 20px; } html:root footer.fmin .fbot { height: 56px; } }
 </style>
 
 <header class="topbar">
@@ -3288,6 +3298,14 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     // nimi ja kuvaus vasemmalla, linkit otsikoiduissa sarakkeissa, alla tyhjää yötaivasta
     const tab = S => `<li><a href="#${HASH[S.id] || S.id}" data-go="#${HASH[S.id] || S.id}">${escH(S.id === "suhdanne" ? "Suhdanne" : S.label)}</a></li>`, bt = (a, t) => `<li><button type="button" ${a}>${t}</button></li>`;
     $("foot").classList.add("fnew");
+    if (document.documentElement.classList.contains("luonnos")) {   // ?luonnos: pelkistetty alatunniste (nimi, linkit yhdellä rivillä, päivitysaika)
+      $("foot").classList.add("fmin");
+      $("foot").innerHTML = yo + (NGU != null ? `<i class="ngd" aria-hidden="true" style="left:${(NGU * 100).toFixed(1)}%"></i>` : "") +
+        `<div class="fmrow"><div class="fbrand">${logo ? logo.outerHTML : ""}Suhdannetilanne</div><nav class="fml" aria-label="Sivusta">` +
+        `<button type="button" data-info="about">Tietoa sivusta</button><button type="button" data-info="met">Menetelmä</button><button type="button" data-info="src">Lähteet</button>` +
+        `<button type="button" data-upd="1">Julkaisut</button><button type="button" id="chgOpen">Muutokset</button></nav></div>` +
+        `<p class="fmupd">Avoimista tilastoista, päivittyy arkisin. Data päivitetty ${genTxt()}.</p><div class="fbot" aria-hidden="true"></div>`;
+    } else
     $("foot").innerHTML = yo + (NGU != null ? `<i class="ngd" aria-hidden="true" style="left:${(NGU * 100).toFixed(1)}%"></i>` : "") +
       `<div class="ftop"><div class="fintro"><div class="fbrand">${logo ? logo.outerHTML : ""}Suhdannetilanne</div><p>Suomen talouden suhdannetilanne avoimista tilastoista. Päivittyy arkisin.</p><p class="fupd">Data päivitetty ${genTxt()}.</p></div>` +
       `<nav class="fcol" aria-labelledby="fhT"><p class="fh" id="fhT">Välilehdet</p><ul>${D.sets.map(tab).join("")}</ul></nav>` +
