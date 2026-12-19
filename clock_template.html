@@ -1977,7 +1977,7 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
 }
 @media (max-width: 960px) { .eugrid, .eudet { grid-template-columns: 1fr; gap: var(--sp6); } .eumap { max-height: none; min-height: 0; } .eucard .phead .pmeta { width: 100%; overflow-x: auto; }
   .euside { max-width: 480px; } }
-/* ?luonnos: pelkistetty alatunniste */
+/* pelkistetty alatunniste (html.uusi) */
 html:root footer#foot.fmin { padding-top: 64px; }
 html:root footer.fmin .fmrow { display: flex; align-items: center; justify-content: space-between; gap: var(--sp4) var(--sp6); flex-wrap: wrap; }
 html:root footer.fmin .fbrand { font-size: 1rem; font-weight: 600; gap: 10px; margin: 0; color: #fff; } html:root footer.fmin .fbrand svg { width: 20px; height: 20px; }
@@ -3298,7 +3298,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     // nimi ja kuvaus vasemmalla, linkit otsikoiduissa sarakkeissa, alla tyhjää yötaivasta
     const tab = S => `<li><a href="#${HASH[S.id] || S.id}" data-go="#${HASH[S.id] || S.id}">${escH(S.id === "suhdanne" ? "Suhdanne" : S.label)}</a></li>`, bt = (a, t) => `<li><button type="button" ${a}>${t}</button></li>`;
     $("foot").classList.add("fnew");
-    if (document.documentElement.classList.contains("luonnos")) {   // ?luonnos: pelkistetty alatunniste (nimi, linkit yhdellä rivillä, päivitysaika)
+    if (KOKEILU) {   // pelkistetty alatunniste (nimi, linkit yhdellä rivillä, päivitysaika); ?vanha: entinen sarakkeellinen
       $("foot").classList.add("fmin");
       $("foot").innerHTML = yo + (NGU != null ? `<i class="ngd" aria-hidden="true" style="left:${(NGU * 100).toFixed(1)}%"></i>` : "") +
         `<div class="fmrow"><div class="fbrand">${logo ? logo.outerHTML : ""}Suhdannetilanne</div><nav class="fml" aria-label="Sivusta">` +
