@@ -5371,10 +5371,18 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const fold = (r, on) => { const g = r.dataset.g; on ? hmAuki.add(g) : hmAuki.delete(g); r.classList.toggle("auki", on); r.setAttribute("aria-expanded", on);
       t.querySelectorAll("tr.hgm").forEach(m => { if (m.dataset.g === g) m.hidden = !on; }); };
     const valitse = id => { picked.clear(); sel = id === "comp" ? null : id; update(); };   // valinta vaihtaa alakuvion
+    const liuku = (g, run) => {                                        // taitto liukuen (20.12.2026): rivit siirtyvät vanhoilta paikoiltaan (FLIP), avautuvat rivit häivyttyvät esiin porrastetusti, taulukon korkeus muuttuu pehmeästi
+      if (!motion()) return run(); const wrap = t.closest(".hmwrap"), rows = () => [...t.querySelectorAll("tr.tot, tr.hgv, tr.hgm")].filter(x => !x.hidden),
+        key = x => x.classList.contains("hgm") ? "s:" + x.dataset.id : x.classList.contains("hgv") ? "g:" + x.dataset.g : "tot", y0 = new Map(rows().map(x => [key(x), x.getBoundingClientRect().top])), h0 = wrap.offsetHeight;
+      run(); const h1 = wrap.offsetHeight, D = 280, E = "cubic-bezier(.2,.7,.2,1)"; let i = 0;
+      for (const x of rows()) { const a = y0.get(key(x)), b = x.getBoundingClientRect().top;
+        if (a == null) { if (x.dataset.g === g) x.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: D, delay: 40 + 28 * i++, easing: E, fill: "backwards" }); }
+        else if (Math.abs(a - b) > .5) x.animate([{ transform: `translateY(${(a - b).toFixed(1)}px)` }, { transform: "none" }], { duration: D, easing: E }); }
+      if (Math.abs(h1 - h0) > .5) { wrap.style.overflow = "hidden"; wrap.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: D, easing: E }).onfinish = () => { wrap.style.overflow = ""; }; } };
     t.addEventListener("click", e => { const r = e.target.closest("tr.tot, tr.hgv, tr.hgm"); if (!r) return;
       if (r.classList.contains("hgv")) { const id = "g:" + r.dataset.g, auki = hmAuki.has(r.dataset.g);
-        if (e.target.closest(".chev") || (sel || "comp") === id) return fold(r, !auki);   // nuoli tai jo valittu ryhmä: vain taitto
-        fold(r, true); return valitse(id); }
+        if (e.target.closest(".chev") || (sel || "comp") === id) return liuku(r.dataset.g, () => fold(r, !auki));   // nuoli tai jo valittu ryhmä: vain taitto
+        return liuku(auki ? null : r.dataset.g, () => { fold(r, true); valitse(id); }); }
       valitse(r.classList.contains("tot") ? "comp" : (sel === r.dataset.id ? "comp" : r.dataset.id)); });
     const hl = ids => { const p = document.querySelector("#summary .sqp"); if (!p) return; p.classList.toggle("hl", !!ids);
       p.querySelectorAll(".wvsq i").forEach(c => c.classList.toggle("hlon", !!ids && ids.includes(c.dataset.id))); };
