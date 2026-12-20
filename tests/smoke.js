@@ -21,11 +21,11 @@ let file;
     const p = await b.newPage({ viewport: { width: w, height: 900 } });
     p.on("pageerror", e => fails.push(`${w}px: JS-virhe: ${e.message}`));
     p.on("console", m => { if (m.type() === "error" && !/fonts\.g/.test(m.text())) fails.push(`${w}px: konsoli: ${m.text()}`); });
-    for (const h of ["#suhdanne", "#reaalitalous", "#rahoitus", "#julkinen-talous", "#julkinen-talous/velka", "#julkinen-talous/valtionhallinto"]) {
+    for (const h of ["#suhdanne", "#reaalitalous", "#rahoitus", "#rahoitus/luotonanto", "#julkinen-talous", "#julkinen-talous/velka", "#julkinen-talous/valtionhallinto"]) {
       await p.goto(file + h); await p.waitForTimeout(800);
       const r = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth,
         pts: document.querySelectorAll("#clock g.pt").length, rows: document.querySelectorAll("#grTable tr.pick").length,
-        charts: document.querySelectorAll("#charts .fcard, #grCharts .fcard").length }));
+        charts: document.querySelectorAll("#charts .fcard, #grCharts .fcard").length, osiot: document.querySelectorAll("#charts.osiot > .secnav button").length }));
       if (r.sw > r.iw + 1) fails.push(`${w}px ${h}: vaakavieritys ${r.sw} > ${r.iw}`);
       if (h === "#suhdanne") {                                         // etusivu: aalto, aurinko, taivas, pienoiskartta, indikaattoritaulukko ja alakuvio
         const wv = await p.evaluate(() => ({ sun: !!document.querySelector("svg.wv .wvsun"),
@@ -40,7 +40,8 @@ let file;
       }
       if (h !== "#suhdanne" && await p.evaluate(() => { const k = document.querySelector(".hero > .wvsky"); return !!k && getComputedStyle(k).display !== "none" && k.getBoundingClientRect().height > 50; })) fails.push(`${w}px ${h}: etusivun taivas näkyy väärällä välilehdellä`);
       if (h === "#reaalitalous" && r.rows < 5) fails.push(`${w}px ${h}: taulukossa vain ${r.rows} rivia`);
-      if (h === "#rahoitus" && r.charts < 5) fails.push(`${w}px ${h}: vain ${r.charts} kuviota`);
+      if (h === "#rahoitus" && (r.charts < 1 || r.osiot < 3)) fails.push(`${w}px ${h}: ensimmäinen osio puutteellinen (${r.charts} kuviota, ${r.osiot} osiopainiketta)`);   // osiot välilehtinä (20.12.2026)
+      if (h === "#rahoitus/luotonanto" && r.charts < 3) fails.push(`${w}px ${h}: osiossa vain ${r.charts} kuviota`);
       if (h === "#julkinen-talous" && r.charts < 1) fails.push(`${w}px ${h}: yleiskuvan taulukko puuttuu`);
       if (h === "#julkinen-talous/velka" && r.charts < 3) fails.push(`${w}px ${h}: aihesivulla vain ${r.charts} kuviota`);
       if (h === "#julkinen-talous/valtionhallinto" && r.charts < 6) fails.push(`${w}px ${h}: sektorisivulla vain ${r.charts} kuviota`);
