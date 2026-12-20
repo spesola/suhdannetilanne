@@ -5238,6 +5238,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       euNyt = e; if (e) { euGeo = g; return ch; } euCh = ch; }   // EU:sta poistuttaessa (myös takaisin-painikkeella) välilehti luetaan osoitteesta kuten muulloinkin
     const b = ({ tulot: "verotulot", menot: "julkisyhteisot", sosiaalietuudet: "julkisyhteisot", rahoitusasema: "julkisyhteisot" })[b0] || b0;   // vanhat osioiden nimet
     const s = D.sets.find(x => (HASH[x.id] || x.id) === a) || D.sets.find(x => x.default) || D.sets[0];
+    if (a && !D.sets.some(x => (HASH[x.id] || x.id) === a)) try { history.replaceState(null, "", location.pathname + location.search); } catch (x) {}   // tuntematon osoite (esim. #eu) etusivulle, ei vanhaa Suhdanne-näkymää (20.12.2026)
     // valinta: rivin id (#reaalitalous/tyottomat) tai aiheen id (vanhat linkit, #reaalitalous/tyomarkkinat)
     const tb = s.tabs && s.tabs.find(x => x.id === b);
     const row = s.growth ? ((s.growth.find(r => r.id === b) || {}).id || (tb && (tb.default || tb.rows[0])) || "bkt") : null;
