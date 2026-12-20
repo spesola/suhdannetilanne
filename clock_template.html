@@ -1626,12 +1626,9 @@ html.uusi .timebar.tb-k .perA { position: absolute; right: 100%; top: 0; bottom:
 /* vaakavieritettävä taulukko: nimisarakkeen reunaan häivytys, ettei katkennut solu näytä rikkinäiseltä */
 .hmwrap.sx .hm th.rl::after, .hmwrap.sx .hm thead th:first-child::after { content: ""; position: absolute; top: -2px; bottom: -2px; left: 100%; width: 40px; background: linear-gradient(to right, var(--surface) 20%, transparent); pointer-events: none; }
 /* luonnos (?luonnos): etusivun kuviot suoraan taivasta vasten ilman lasipaneeleja; pienoiskartan erottaa ohut pystyviiva */
-html:root:root:root:root.uusi.etu.luonnos .hero.wvon .wvw.hwr::before { content: none; }
-html:root:root:root:root.uusi.etu.luonnos .sqp { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-@media (min-width: 1101px) { html:root:root:root:root.uusi.etu.luonnos .sqp { border-left: 1px solid var(--ax); } }
 /* luonnos (?luonnos): lämpökartan rivit yhtenäisinä nauhoina, ei pystyvälejä solujen välissä */
-html.luonnos table.hm, html.luonnos .grpair table.hm, html.luonnos .qcard table.hm { border-spacing: 0 3px; }
-html.luonnos .hm td { border-radius: 0; } html.luonnos .hm td:first-of-type { border-radius: 4px 0 0 4px; } html.luonnos .hm td:last-child { border-radius: 0 4px 4px 0; } html.luonnos .hm td:only-of-type { border-radius: 4px; }
+html.uusi table.hm, html.uusi .grpair table.hm, html.uusi .qcard table.hm { border-spacing: 0 3px; }
+html.uusi .hm td { border-radius: 0; } html.uusi .hm td:first-of-type { border-radius: 4px 0 0 4px; } html.uusi .hm td:last-child { border-radius: 0 4px 4px 0; } html.uusi .hm td:only-of-type { border-radius: 4px; }
 /* etusivu: vaiheet allekkain neliöinä (15.12.2026, ennen pienoiskartta) */
 html:root:root:root:root.uusi.etu .sqp.sqv { display: flex; flex-direction: column; justify-content: center; gap: var(--sp2); padding: 0 var(--sp5) 0 var(--sp5); }
 html:root:root:root:root.uusi.etu .sqv .sqr { display: grid; grid-template-columns: 104px 1fr 24px; align-items: center; column-gap: var(--sp3); min-height: 30px; color: rgba(255,255,255,.88); }
@@ -1644,9 +1641,9 @@ html:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqr { color: rgb
 html:root:root:root:root.uusi.etu .sqv .sqr { position: relative; z-index: 1; }
 html:root:root:root:root.uusi.etu .sqv .sqhl { position: absolute; left: 14px; right: 14px; top: 0; height: 0; border-radius: 10px; background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); pointer-events: none; }   /* nykyisen vaiheen lasikorostus (paikka ja liuku skriptissä) */
 html:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqhl { background: rgba(255,255,255,.45); }
-@media (max-width: 1100px) { html:root:root:root:root.uusi.etu .sqv .sqhl { left: 8px; right: 8px; } html:root:root:root:root:root.uusi.etu.luonnos .sqv .sqhl { left: -8px; right: -8px; } }
+@media (max-width: 1100px) { html:root:root:root:root.uusi.etu .sqv .sqhl { left: 8px; right: 8px; } html:root:root:root:root:root.uusi.etu .sqv .sqhl { left: -8px; right: -8px; } }
 @media (max-width: 1100px) { html:root:root:root:root.uusi.etu .sqp.sqv { padding: var(--sp4) 20px; } }   /* kapealla paneeli aallon alla */
-@media (max-width: 1100px) { html:root:root:root:root:root.uusi.etu.luonnos .sqp.sqv { padding: 0 var(--sp1); } }   /* luonnos ilman paneelia: rivit palstan reunaan, maa lähemmäs */
+@media (max-width: 1100px) { html:root:root:root:root:root.uusi.etu .sqp.sqv { padding: 0 var(--sp1); } }   /* ilman paneelia: rivit palstan reunaan, maa lähemmäs */
 /* aikavalitsin lasikahvana, valojuova seuraa kahvaa, kuukausi pisteen yläpuolella (15.12.2026) */
 html.uusi .wv.whist { --hgC: #fff3e2; } html.uusi .hero.wvon:not(.htumma) .wv.whist { --hgC: #ff9f5c; }
 html.uusi .wv.whist .hgl { fill: none; stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; pointer-events: none; } html.uusi .wv.whist .hgl.w { stroke-width: 10px; opacity: .35; }
@@ -1987,21 +1984,23 @@ html:root footer.fmin .fml button:hover { color: #fff; } html:root footer.fmin .
 html:root footer.fmin .fmupd { margin: 14px 0 0; font-size: 0.75rem; color: #8e95ad; }
 html:root footer.fmin .fbot { height: 72px; }
 @media (max-width: 600px) { html:root footer.fmin .fml { gap: 10px 20px; } html:root footer.fmin .fbot { height: 56px; } }
-/* luonnos (?luonnos, 20.12.2026): kuviot ilman lasikortteja ja aikavalitsin valkoisena kuukausimerkkinä valojuovan päässä (nuolet näkyvät, kun osoitin on kuvion päällä tai nuoli on kohdistettu).
+/* etusivu (20.12.2026): kuviot ilman lasikortteja ja aikavalitsin valkoisena kuukausimerkkinä valojuovan päässä (nuolet näkyvät, kun osoitin on kuvion päällä tai nuoli on kohdistettu).
    Vaalealla taivaalla (nousu, elpyminen) tekstit, käyrä ja merkki tummina, jotta ne erottuvat ilman kortin tummaa sävyä. */
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .wvw.hwr::before { content: none; }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .sqp { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-@media (min-width: 1101px) { html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .sqp { border-left: 1px solid rgba(255,255,255,.35); } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .sqp { border-left-color: rgba(31,38,56,.22); } }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .hpill { background: none; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; min-width: 0; gap: 2px; }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .hpill .hcar { display: none; } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .wv.whist .hlab { display: none; }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .hpill span { display: block; padding: 3px 9px; border-radius: 999px; background: #fff; color: #3a2a44; font-size: .8125rem; font-weight: 600; line-height: 1.25; box-shadow: 0 0 16px 3px rgba(255,243,226,.55); }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .hpill .hstep { opacity: 0; transition: opacity .2s; } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .hwr:hover .hpill .hstep:not(:disabled), html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon .hpill .hstep:focus-visible { opacity: .9; }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .hpill span { background: #1f2638; color: #fff; box-shadow: 0 0 14px 2px rgba(255,255,255,.6); } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .hpill { color: #1f2638; }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .wv.whist .hln { stroke: #1f2638; } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .wv.whist .hln.hi { stroke-opacity: .85; } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .wv.whist .hfut { stroke-opacity: .35; }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .wv.whist .hyr { fill: #1f2638; fill-opacity: .7; filter: none; } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .wv.whist .htrd { stroke: #1f2638; }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .sqp, html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .sqp.sqv::before { color: #1f2638; text-shadow: none; } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .sqv .sqr { color: rgba(31,38,56,.72); } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .sqv .sqr.cur { color: #1f2638; } html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .hero.wvon:not(.htumma) .sqv .sqhl { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 1px rgba(31,38,56,.12); }
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .sqv .wvsq i { border-radius: 50%; background: color-mix(in oklch, var(--qc), #fff 4%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* luonnos: vaiheet pyöreinä pisteinä täydessä vaihevärissä valkoisella reunalla (erottuvat sekä hämärässä että vaalealla taivaalla) */
-html:root:root:root:root:root:root:root:root.uusi.etu.luonnos .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px color-mix(in srgb, var(--qc) 60%, transparent); }   /* vaihtunut indikaattori: värillinen rengas */
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before { content: none; }
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .sqp { background: none; border: 0; border-radius: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (min-width: 1101px) { html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .sqp { border-left: 1px solid rgba(255,255,255,.35); } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp { border-left-color: rgba(31,38,56,.22); } }
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill { background: none; border-color: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; min-width: 0; gap: 2px; }
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill .hcar { display: none; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .wv.whist .hlab { display: none; }
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill span { display: block; padding: 3px 9px; border-radius: 999px; background: #fff; color: #3a2a44; font-size: .8125rem; font-weight: 600; line-height: 1.25; box-shadow: 0 0 16px 3px rgba(255,243,226,.55); }
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill .hstep { opacity: 0; transition: opacity .2s; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hwr:hover .hpill .hstep:not(:disabled), html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill .hstep:focus-visible { opacity: .9; }
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill .hstep { position: absolute; top: 50%; transform: translateY(-50%); } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill .hstep:not(.r) { right: 100%; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill .hstep.r { left: 100%; transform: translateY(-50%); }   /* nuolet merkin vieressä: eivät levennä kahvaa (reunarajaus olettaa enintään 80 px leveän kahvan) */
+@media (hover: none), (max-width: 699px) { html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill .hstep { display: none; } }   /* kosketusnäytöllä ja kapealla ei osoitinta tai tilaa: aika vaihdetaan vetämällä, ei näkymättömiä nuolia */
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .hpill span { background: #1f2638; color: #fff; box-shadow: 0 0 14px 2px rgba(255,255,255,.6); } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .hpill { color: #1f2638; }
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .hln { stroke: #1f2638; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .hln.hi { stroke-opacity: .85; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .hfut { stroke-opacity: .35; }
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .hyr { fill: #1f2638; fill-opacity: .7; filter: none; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .htrd { stroke: #1f2638; }
+html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp, html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp.sqv::before { color: #1f2638; text-shadow: none; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqr { color: rgba(31,38,56,.72); } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqr.cur { color: #1f2638; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqhl { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 1px rgba(31,38,56,.12); }
+html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radius: 50%; background: color-mix(in oklch, var(--qc), #fff 4%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheet pyöreinä pisteinä täydessä vaihevärissä valkoisella reunalla (erottuvat sekä hämärässä että vaalealla taivaalla) */
+html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px color-mix(in srgb, var(--qc) 60%, transparent); }   /* vaihtunut indikaattori: värillinen rengas */
 </style>
 
 <header class="topbar">
@@ -2177,7 +2176,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const wvSettle = () => { wvAnim = false; if (heavyQ && !scrubbing) heavyRun(); };
   const KOKEILU = UUSI;   // uusi ulkoasu (html.uusi); entinen ?luonnos&tausta
   if (KOKEILU) document.documentElement.classList.add("uusi");
-  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset: kuviot ilman lasipaneeleja, lämpökartan rivit nauhoina
+  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset (ei kokeiluja 20.12.2026: kortiton etusivu ja nauhataulukko käytössä)
   const HIST = KOKEILU;   // luonnos: aalto historiana (vaiheen korkeus ajan funktiona), aikavalitsin aallossa
   const PASTELLI = KOKEILU && new URLSearchParams(location.search).has("pastelli");   // ?luonnos&tausta&pastelli: vaiheiden taivaat pastellipaleteista (elpyminen aurora, nousu usva, hidastuminen auringonlasku, lasku luumuyö)
   const MERI = KOKEILU && new URLSearchParams(location.search).has("meri");   // ?luonnos&meri (html.meri): valokuvamainen meritausta; ilman sitä luonnoksessa nykyinen maisema
