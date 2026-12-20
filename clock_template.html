@@ -805,6 +805,8 @@ tr.pick:hover th.rl .ego, tr.pick:focus-visible th.rl .ego { opacity: 1; }
 @keyframes eraIn { from { opacity: 0; transform: translateY(6px); } }
 #charts.tin > * { animation: eraIn .38s cubic-bezier(.2,.7,.3,1) both; animation-delay: calc(var(--ti, 0) * 45ms); }   /* aihesivun vaihto: kortit nousevat porrastetusti */
 @media (prefers-reduced-motion: reduce) { #charts.tin > * { animation: none; } }
+#charts.tin > .secnav { animation: none; }   /* osiorivi pysyy paikallaan osiota vaihdettaessa */
+#charts.osiot > h2.fsec { display: none; }   /* luonnos: osiot välilehtinä, valittu osio näkyy osiorivillä */
 @media (prefers-reduced-motion: reduce) { .era.ein, .grleft.ein { animation: none; } }
 .grleft, .grside { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
 .grside:empty { display: none; }
@@ -2176,7 +2178,8 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const wvSettle = () => { wvAnim = false; if (heavyQ && !scrubbing) heavyRun(); };
   const KOKEILU = UUSI;   // uusi ulkoasu (html.uusi); entinen ?luonnos&tausta
   if (KOKEILU) document.documentElement.classList.add("uusi");
-  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset (ei kokeiluja 20.12.2026: kortiton etusivu ja nauhataulukko käytössä)
+  if (new URLSearchParams(location.search).has("luonnos")) document.documentElement.classList.add("luonnos");
+  const OSIOT = new URLSearchParams(location.search).has("luonnos");   // luonnos (20.12.2026): pitkän välilehden (Rahoitusmarkkinat) osiorivi vaihtaa osion, ei vieritä; yksi osio kerrallaan   // ?luonnos (html.luonnos): kokeiltavat ulkoasumuutokset (ei kokeiluja 20.12.2026: kortiton etusivu ja nauhataulukko käytössä)
   const HIST = KOKEILU;   // luonnos: aalto historiana (vaiheen korkeus ajan funktiona), aikavalitsin aallossa
   const PASTELLI = KOKEILU && new URLSearchParams(location.search).has("pastelli");   // ?luonnos&tausta&pastelli: vaiheiden taivaat pastellipaleteista (elpyminen aurora, nousu usva, hidastuminen auringonlasku, lasku luumuyö)
   const MERI = KOKEILU && new URLSearchParams(location.search).has("meri");   // ?luonnos&meri (html.meri): valokuvamainen meritausta; ilman sitä luonnoksessa nykyinen maisema
@@ -3776,7 +3779,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   let chartHooks = [], secRaf = 0;
   function secSync() {                                                 // aktiivinen valilehti = auki oleva osio
     const nav = document.querySelector("#charts .secnav"); if (!nav || $("charts").hidden) return;
-    const hs = [...$("charts").querySelectorAll(":scope > .fsec")], k = Math.max(0, hs.findIndex(h => h.dataset.name === openSec[set.id]));
+    const k = Math.max(0, [...nav.querySelectorAll("button")].findIndex(b => b.textContent === openSec[set.id]));   // painike osion nimen mukaan (osiotilassa näkyy vain yksi väliotsikko)
     nav.querySelectorAll("button").forEach((b, j) => { const on = j === k; b.setAttribute("aria-pressed", on);
       if (on && !b.classList.contains("on") && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - nav.offsetLeft - 24, behavior: "smooth" });
       b.classList.toggle("on", on); });
@@ -4515,7 +4518,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   }
   addEventListener("scroll", () => { if (secRaf) return; secRaf = requestAnimationFrame(() => { secRaf = 0;
     if (Date.now() < secLock || set.growth || set.indicators) return;
-    const box = $("charts"); if (!box || box.hidden || !box.querySelector(":scope > .secnav")) return;
+    const box = $("charts"); if (!box || box.hidden || !box.querySelector(":scope > .secnav") || box.classList.contains("osiot")) return;   // osiotilassa valinta tulee osioriviltä, ei vierityksestä
     const hs = [...box.querySelectorAll(":scope > .fsec")], lim = secTop() + 40;
     let cur = hs[0]; hs.forEach(h => { if (h.getBoundingClientRect().top <= lim) cur = h; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) { const last = hs[hs.length - 1]; if (last.getBoundingClientRect().top < innerHeight) cur = last; }   // sivun loppu: viimeinen osio
@@ -4529,7 +4532,11 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       if (used + w > 6) flush(); row.push(c); used += w; if (used >= 6) flush(); });
     flush();
   }
-  const topLast = {};
+  const topLast = {}, osioLast = {};
+  function osioGo(sec) {                                               // luonnos: osiorivi vaihtaa osion; jos rivi on kiinnittynyt yläreunaan, sivu palaa osion alkuun
+    if (openSec[set.id] === sec) return; openSec[set.id] = sec; writeHash(); drawCharts();   // oma historiamerkintä: takaisin-painike palaa edelliseen osioon
+    const box = $("charts"), y = box.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60) - 20;
+    if (scrollY > y) scrollTo({ top: Math.max(0, y), behavior: "auto" }); }
   function topicGo(sec, kb) {                                          // aihesivulle ja takaisin yleiskuvaan
     openSec[set.id] = sec || secFirst[set.id]; writeHash(); drawCharts();
     const box = $("charts"), y = box.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60) - 20;
@@ -4584,10 +4591,18 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
         hd.querySelector("button").onclick = e => topicGo(null, !e.detail); box.appendChild(hd); }
       lastSec = topCur; }
     const secs = [...new Set(charts.map(c => c.section).filter(Boolean))];
+    const SECT = OSIOT && !TOP && !only && !col && box.id === "charts" && secs.length > 2; box.classList.toggle("osiot", SECT);   // luonnos: osiot välilehtinä
+    if (SECT) { secFirst[set.id] = secs[0];
+      if (secWant[set.id]) { const w = secs.find(x => slug1(x) === secWant[set.id]); delete secWant[set.id]; if (w) openSec[set.id] = w; }
+      const cur = secs.includes(openSec[set.id]) ? openSec[set.id] : secs[0]; openSec[set.id] = cur;
+      if (osioLast[set.id] !== undefined && osioLast[set.id] !== cur && motion()) requestAnimationFrame(() => {   // osion vaihto: kortit tulevat esiin kuten aihesivuilla
+        box.classList.remove("tin"); void box.offsetWidth; [...box.children].forEach((c, i) => c.style.setProperty("--ti", Math.min(i, 8))); box.classList.add("tin");
+        clearTimeout(box._tinT); box._tinT = setTimeout(() => box.classList.remove("tin"), 900); });
+      osioLast[set.id] = cur; charts = charts.filter(c => (c.section || secs[0]) === cur); }
     if (secs.length > 2) {                                               // pitka sivu: osioiden pikalinkit, kiinnittyy ylareunaan
       const nav = document.createElement("nav"); nav.className = "secnav"; nav.setAttribute("aria-label", "Osiot");
       secs.forEach((s, k) => { const b = document.createElement("button"); b.type = "button"; b.textContent = s;
-        b.onclick = () => secOpen(box, k); nav.appendChild(b); });
+        b.onclick = SECT ? () => osioGo(s) : () => secOpen(box, k); nav.appendChild(b); });
       box.appendChild(nav);
       secSync();
     }
