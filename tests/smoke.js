@@ -4,8 +4,8 @@ const { chromium } = require("playwright");
 const path = require("path"), fs = require("fs"), http = require("http");
 // sivu tarjoillaan paikallisella palvelimella kuten julkaisussa (fontit ja muut tiedostot samasta osoitteesta)
 const full = path.resolve(process.argv[2] || "public/index.html"), root = path.dirname(full);
-const TYPES = { ".html": "text/html; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml" };
-const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split("?")[0]), f = path.join(root, u === "/" ? path.basename(full) : u);
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml" };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split("?")[0]), f0 = path.join(root, u === "/" ? path.basename(full) : u), f = path.extname(f0) ? f0 : f0 + ".html";   // /reaalitalous -> reaalitalous.html kuten Cloudflaressa
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   r.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(r); });
 let file;
@@ -17,8 +17,8 @@ let file;
   const tap = async (p, sel, fails, lbl) => { await p.waitForSelector(sel, { state: "visible", timeout: 3000 }).catch(() => {});   // paluu erittelysivulta voi viedä hetken
     const ok = await p.$eval(sel, e => { e.scrollIntoView({ block: "center" }); const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.x + Math.min(20, r.width / 2), r.y + r.height / 2); return !!t && (t === e || e.contains(t)); });
     if (!ok) fails.push(`${lbl}: ${sel} on toisen elementin peittämä`); await p.click(sel, { force: true }); };
-  for (const w of [1440, 360]) {
-    const p = await b.newPage({ viewport: { width: w, height: 900 } });
+  await Promise.all([1440, 360].map(async w => {                       // leveydet rinnakkain, kumpikin omassa ikkunassaan
+    const p = await b.newPage({ viewport: { width: w, height: 900 } });   // oma konteksti: erillinen localStorage
     p.on("pageerror", e => fails.push(`${w}px: JS-virhe: ${e.message}`));
     p.on("console", m => { if (m.type() === "error" && !/fonts\.g/.test(m.text())) fails.push(`${w}px: konsoli: ${m.text()}`); });
     for (const h of ["#suhdanne", "#reaalitalous", "#rahoitus", "#rahoitus/luotonanto", "#julkinen-talous", "#julkinen-talous/velka", "#julkinen-talous/valtionhallinto"]) {
@@ -72,13 +72,22 @@ let file;
           if (!r) return null; r.scrollIntoView({ block: "center" }); const b = r.getBoundingClientRect(); return b.width > 4 && b.height > 4 ? { x: b.x + b.width / 2, y: b.y + b.height / 2 } : null; }, k);
         if (!pt) continue;
         await p.mouse.move(pt.x, pt.y); await p.mouse.move(pt.x + 3, pt.y); await p.waitForTimeout(80);
-        const e0 = fails.length; await p.goto(file + "#suhdanne"); await p.waitForTimeout(300);
+        const e0 = fails.length; await p.evaluate(() => { location.hash = "#suhdanne"; }); await p.waitForTimeout(300);   // samalla sivulla, ei uutta latausta
         if (fails.length > e0) fails.push(`${w}px ${h}: virhe, kun välilehti vaihtui hiiren ollessa kuvion ${k + 1}/${n} päällä`);
       }
     }
     await p.mouse.move(0, 0);
+    // välilehtien omat osoitteet (julkaistu sivu): oikea näkymä ja otsikko, vanhat #-linkit uuteen muotoon, välilehden vaihto ja Takaisin
+    if (await p.evaluate(() => document.documentElement.hasAttribute("data-polut"))) {
+      const tila = () => p.evaluate(() => ({ os: location.pathname + location.hash, ti: document.title, on: (document.querySelector('#sets button[aria-pressed="true"]') || {}).textContent || "" }));
+      const vrt = async (mista, os, ti, on) => { await p.waitForTimeout(600); const s = await tila(); if (s.os !== os || !s.ti.startsWith(ti) || !s.on.startsWith(on)) fails.push(`${w}px ${mista}: ${JSON.stringify(s)}, odotettu ${os} ${ti}`); };
+      for (const [u, os, ti, on] of [["reaalitalous", "/reaalitalous", "Reaalitalous |", "Reaalitalous"], ["julkinen-talous#velka", "/julkinen-talous#velka", "Julkinen talous |", "Julkinen talous"], ["eurooppa", "/eurooppa", "EU-maat |", "EU"],
+        ["#rahoitus/luotonanto", "/rahoitus#luotonanto", "Rahoitusmarkkinat |", "Rahoitusmarkkinat"], ["#eurooppa/swe", "/eurooppa#swe", "EU-maat |", "EU"], ["", "/", "Suhdannetilanne", "Suhdanne"]]) { await p.goto("about:blank"); await p.goto(file + u); await vrt("/" + u, os, ti, on); }
+      await p.click("#sets button:nth-of-type(2)"); await vrt("välilehden vaihto", "/reaalitalous", "Reaalitalous |", "Reaalitalous");
+      await p.goBack(); await vrt("Takaisin", "/", "Suhdannetilanne", "Suhdanne");
+    }
     await p.close();
-  }
+  }));
   await b.close(); srv.close();
   if (fails.length) { console.error("SAVUTESTI EPAONNISTUI:\n" + [...new Set(fails)].join("\n")); process.exit(1); }
   console.log("Savutesti ok");

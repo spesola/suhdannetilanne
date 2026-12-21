@@ -1,6 +1,14 @@
 # Upottaa clock.jsonin sivupohjaan (sama kasittely kuin pipeline.R:ssa): python3 tools/kokoa_sivu.py [pohja] [data] [ulos]
 # Lisaksi Muutokset-osion historia git-lokista (origin/main, jos saatavilla; valinta muutosloki.tsv ja traileri Muutosloki:), jos pohjassa on paikka /*__COMMITS__*/[].
-import sys, json, subprocess
+# Julkaisu: python3 tools/kokoa_sivu.py --julkaise public [pohja] [data]
+#   Skripti ja data omiin tiedostoihinsa public/v/<nimi>.<tiiviste>.<pääte> (nimi vaihtuu sisällön mukana, joten selain säilyttää ne pysyvästi),
+#   välilehdille omat sivut (/reaalitalous jne., otsikot ja kuvaukset pohjan sivut-lohkosta) ja sivustokartta.
+#   Edellisen julkaisun v/-tiedostot otetaan mukaan, jotta juuri julkaisun aikana ladattu sivu ei jää ilman niitä. Tyylit jäävät sivuun: niiden viittaukset
+#   SVG-liukuväreihin, url(#...), eivät toimi kaikissa selaimissa erillisestä tiedostosta.
+import sys, json, subprocess, os, re, hashlib, datetime, urllib.request
+JULK = None
+if "--julkaise" in sys.argv: i = sys.argv.index("--julkaise"); JULK = sys.argv[i + 1]; del sys.argv[i:i + 2]
+OSOITE = "https://suhdannetilanne.fi"
 pohja, data, ulos = (sys.argv[1:] + ["clock_template.html", "clock.json", "suhdannetilanne.html"][len(sys.argv) - 1:])[:3]
 t = open(pohja, encoding="utf-8").read()
 d = open(data, encoding="utf-8").read().rstrip("\n").replace("</", "<\\/")
@@ -42,5 +50,41 @@ PH = "/*__COMMITS__*/[]"
 if PH in t:
     c = commits(); t = t.replace(PH, json.dumps(c, ensure_ascii=False).replace("</", "<\\/"), 1)
     print(f"Muutoshistoria: {len(c)} committia")
-open(ulos, "w", encoding="utf-8").write(t.replace("__DATA__", d, 1))
-print("Kirjoitettu", ulos)
+
+def julkaise(t, kansio):
+    os.makedirs(f"{kansio}/v", exist_ok=True)
+    def v(nimi, paate, sis):
+        b = sis.encode("utf-8"); n = f"v/{nimi}.{hashlib.sha256(b).hexdigest()[:12]}.{paate}"
+        open(f"{kansio}/{n}", "wb").write(b); return n
+    suurin = lambda tag: max(re.finditer(rf"<{tag}>(.*?)</{tag}>", t, re.S), key=lambda m: len(m[1]))
+    dn = v("data", "json", open(data, encoding="utf-8").read().rstrip("\n"))
+    m = suurin("script"); jn = v("sivu", "js", m[1])
+    t = t[:m.start()] + f'<script src="{jn}"></script>' + t[m.end():]
+    t = t.replace("__DATA__", json.dumps({"lahde": dn}), 1)
+    r1 = lambda t, a, b: t.replace(a, b, 1) if t.count(a) == 1 else sys.exit(f"sivupohjassa pitaa olla tasan yksi {a}")
+    t = r1(t, '<html lang="fi">', '<html lang="fi" data-polut>')
+    t = r1(t, '<link rel="canonical"', f'<link rel="preload" href="{dn}" as="fetch" type="application/json" crossorigin>\n<link rel="preload" href="{jn}" as="script">\n<link rel="canonical"')
+    sivut = json.loads(re.search(r'<script id="sivut" type="application/json">(.*?)</script>', t, re.S)[1])
+    esc = lambda s: s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
+    open(f"{kansio}/index.html", "w", encoding="utf-8").write(t)
+    for polku, s in sivut.items():
+        u, o, k = f"{OSOITE}/{polku}", esc(s["otsikko"] + " | Suhdannetilanne"), esc(s["kuvaus"]); x = t
+        for a, b in [(r"<title>.*?</title>", f"<title>{o}</title>"), (r'<meta name="description" content=".*?">', f'<meta name="description" content="{k}">'),
+                     (r'<link rel="canonical" href=".*?">', f'<link rel="canonical" href="{u}">'), (r'<meta property="og:url" content=".*?">', f'<meta property="og:url" content="{u}">'),
+                     (r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{o}">'), (r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{k}">')]:
+            x, n = re.subn(a, lambda _: b, x, count=1); assert n == 1, a
+        open(f"{kansio}/{polku}.html", "w", encoding="utf-8").write(x)
+    pv = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    open(f"{kansio}/sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(f"<url><loc>{OSOITE}/{p}</loc><lastmod>{pv}</lastmod><changefreq>daily</changefreq></url>" for p in ["", *sivut]) + "</urlset>\n")
+    try:
+        hae = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "suhdannetilanne-julkaisu"}), timeout=30).read()
+        for n in sorted(set(re.findall(r"v/[a-z]+\.[0-9a-f]{12}\.(?:js|json)", hae(OSOITE + "/").decode("utf-8")))):
+            if not os.path.exists(f"{kansio}/{n}"): b = hae(f"{OSOITE}/{n}"); open(f"{kansio}/{n}", "wb").write(b); print("Edellisen julkaisun tiedosto", n)
+    except Exception as e: print("Edellisen julkaisun tiedostoja ei saatu:", e)
+    print("Julkaisu koottu:", kansio, jn, dn)
+
+if JULK: julkaise(t, JULK)
+else:
+    open(ulos, "w", encoding="utf-8").write(t.replace("__DATA__", d, 1))
+    print("Kirjoitettu", ulos)

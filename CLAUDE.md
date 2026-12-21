@@ -6,9 +6,11 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 - `series.json`: sarjat (lähde, muunnokset), välilehdet (`sets`), kuviot (`charts`), taulukot ja tekstit.
 - `pipeline.R`: hakee datan, laskee ja kirjoittaa `clock.json`. Tarkistukset kerätään `CHECKS`-listaan (`meta.checks`).
 - `clock_template.html`: koko sivu (CSS + JS) yhdessä tiedostossa. Data upotetaan paikkaan `__DATA__`, git-loki paikkaan `/*__COMMITS__*/[]`.
-- `tools/kokoa_sivu.py pohja data ulos`: kokoaa sivun. `tools/tarkistus_issue.py`: tarkistushuomiot GitHub-issueksi.
+- `tools/kokoa_sivu.py pohja data ulos`: kokoaa sivun yhdeksi tiedostoksi. `--julkaise public` kokoaa julkaisun: skripti ja data tiedostoihin `v/<nimi>.<tiiviste>`, välilehdille omat sivut ja sivustokartta. `tools/tarkistus_issue.py`: tarkistushuomiot GitHub-issueksi.
 - `src/worker.js` + `wrangler.jsonc`: Cloudflare Worker (staattinen sivu ja ajastus, joka käynnistää GitHub-ajon).
 - `.github/workflows/update.yml`: täysajo tai pikajulkaisu. `valvonta.yml`: issue, jos julkaistu data on yli 26 h vanha.
+
+- Osoitteet: julkaistulla sivulla `/nakyma#valinta~kuvio` (esim. `/julkinen-talous#velka`), yhden tiedoston versiossa ja koodin sisällä `#nakyma/valinta~kuvio`. Lue ja muuta osoitetta vain funktioilla `osNyt`, `osUrl`, `osVie` ja `osVaihda`. Välilehtien otsikot ja kuvaukset: pohjan `sivut`-lohko.
 
 ## Komennot
 - Muutokset pushataan suoraan mainiin (ei erillisiä haaroja eikä PR:iä). Push ei julkaise sivua: julkaisu pikajulkaisulla tai täysajolla (alla). Pelkät `?luonnos`-muutokset julkaistaan pikajulkaisulla heti pushin jälkeen kysymättä.

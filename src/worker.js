@@ -10,7 +10,13 @@ export default {
       url.hostname = "suhdannetilanne.fi"; url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
     }
+    const alias = { "/eu": "/eurooppa", "/suhdanne": "/" }[url.pathname.toLowerCase()];
+    if (alias) return Response.redirect(url.origin + alias + url.search, 301);
     const res = await env.ASSETS.fetch(request);
+    // v/-tiedostojen nimi vaihtuu sisallon mukana: selain sailyttaa ne pysyvasti; fontti kuukauden
+    const aika = url.pathname.startsWith("/v/") ? "public, max-age=31536000, immutable" : url.pathname.startsWith("/fonts/") ? "public, max-age=2592000" : null;
+    if (aika && (res.status === 200 || res.status === 304)) { const h = new Headers(res.headers); h.set("Cache-Control", aika); return new Response(res.body, { status: res.status, headers: h }); }
+    if (url.pathname.startsWith("/v/")) return res;   // puuttuva tiedosto: 404, ei ohjausta etusivulle
     // tuntematon osoite etusivulle
     if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) return Response.redirect(url.origin + "/", 302);
     return res;

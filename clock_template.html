@@ -16,6 +16,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Suhdannetilanne: Suomen talouden suhdanteet avoimista tilastoista">
 <meta name="twitter:card" content="summary_large_image">
+<script id="sivut" type="application/json">{
+  "reaalitalous": { "otsikko": "Reaalitalous", "kuvaus": "Suomen BKT ja sen erät, työllisyys ja työttömyys, inflaatio, ansiot ja asuntojen hinnat sekä talousennusteet. Avoimista tilastoista, päivittyy arkisin." },
+  "rahoitus": { "otsikko": "Rahoitusmarkkinat", "kuvaus": "Rahoitusolot, korot ja rahapolitiikka, valuutat ja raaka-aineet, luotonanto sekä riskit ja epävarmuus Suomen näkökulmasta. Avoimista tilastoista, päivittyy arkisin." },
+  "julkinen-talous": { "otsikko": "Julkinen talous", "kuvaus": "Suomen julkisen talouden rahoitusasema, velka, menot ja verotulot: valtio, kunnat, hyvinvointialueet ja sosiaaliturvarahastot. Avoimista tilastoista, päivittyy arkisin." },
+  "eurooppa": { "otsikko": "EU-maat", "kuvaus": "EU-maiden suhdannevaihe, reaalitalous ja julkinen talous kartalla ja maittain. Avoimista tilastoista, päivittyy arkisin." }
+}</script>
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="favicon-96.png" sizes="96x96">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -56,6 +62,10 @@ tr.pick:hover > th { color: var(--accent); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { background: var(--bg); }
+/* ennen datan latautumista: tyhjä runko piiloon, hitaalla yhteydellä teksti sekunnin jälkeen */
+html:not(.uusi):not(.virhe) :is(.topbar, .wrap) { visibility: hidden; }
+html:not(.uusi):not(.virhe)::after { content: "Ladataan tilastoja"; position: fixed; inset: 40vh 0 auto; text-align: center; font: 400 0.875rem var(--font-body); color: var(--muted); animation: latIn .3s 1s both; }
+@keyframes latIn { from { opacity: 0; } }
 body { font-variant-numeric: tabular-nums; background: var(--bg); min-height: 100%; color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
   padding-left: max(var(--sp4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp4), env(safe-area-inset-right, 0px));
   padding-block: 0 56px; }
@@ -2026,6 +2036,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     </div>
   </div>
 </header>
+<noscript><style>html:not(.uusi)::after { content: none !important; }</style><p style="padding: 24px">Sivu tarvitsee JavaScriptin. Data: <a href="https://suhdannetilanne.fi/clock.json">clock.json</a>.</p></noscript>
 <div class="wrap">
 <main>
 
@@ -2119,9 +2130,11 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   const embedded = document.getElementById("data").textContent.trim();
   let D;
   try {
-    D = embedded.startsWith("__") ? await (await fetch("clock.json", { cache: "no-cache" })).json() : JSON.parse(embedded);
+    const haku = async (u, o) => { const r = await fetch(u, o); if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }, varalla = () => haku("clock.json", { cache: "no-cache" });
+    const e0 = embedded.startsWith("__") ? null : JSON.parse(embedded);   // julkaistulla sivulla vain viittaus { lahde }: data omassa, pysyvästi välimuistiin jäävässä tiedostossa (tools/kokoa_sivu.py)
+    D = !e0 ? await varalla() : e0.lahde ? await haku(e0.lahde).catch(varalla) : e0;
   } catch (e) {
-    document.querySelector(".wrap").innerHTML = "<p>Dataa ei saatu ladattua. Aja pipeline.R ja avaa suhdannetilanne.html, tai tarjoile sivu palvelimelta clock.json:n vierestä.</p>";
+    document.documentElement.classList.add("virhe"); document.querySelector(".wrap").innerHTML = "<p>Dataa ei saatu ladattua. Aja pipeline.R ja avaa suhdannetilanne.html, tai tarjoile sivu palvelimelta clock.json:n vierestä.</p>";
     return;
   }
   const NS = "http://www.w3.org/2000/svg";
@@ -2184,7 +2197,16 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   
   const EUON = !!D.eu;   // EU-välilehti (#eurooppa), luonnoksesta käyttöön 18.12.2026
   let euNyt = false, euInd = "suhdanne", euGeo = null, euIdx = null, euTab = "suhdanne";
-  const etuNyt = () => !euNyt && (!location.hash || location.hash.split(/[\/~]/)[0] === "#suhdanne");   // etusivu omana näkymänä (osoite ilman #)
+  /* osoitteet: sisäinen muoto #nakyma/valinta~kuvio. Julkaistulla sivulla (html[data-polut]) välilehdillä on omat osoitteet: /nakyma#valinta~kuvio;
+     vanhat #nakyma-linkit toimivat ja muuttuvat uuteen muotoon. Paikallisesti yhtenä tiedostona osoite on sisäinen muoto. */
+  const POLUT = document.documentElement.hasAttribute("data-polut"), SIVUT = JSON.parse($("sivut").textContent), PERUS = "Suhdannetilanne";
+  const osNyt = () => { const h = location.hash, s = location.pathname.replace(/^\/|\/$/g, "");
+    if (!POLUT || !SIVUT[s]) return h; const a = h.slice(1).split(/[\/~]/)[0]; if (a === "suhdanne" || SIVUT[a]) return h;
+    return "#" + s + (h.length < 2 ? "" : (h[1] === "~" ? "" : "/") + h.slice(1)); };
+  const osUrl = (h, q = location.search) => { if (!POLUT) return h || location.pathname + q; if (h === "#suhdanne") h = ""; const m = /^#([^\/~]+)\/?(.*)$/.exec(h || "");
+    return m && SIVUT[m[1]] ? "/" + m[1] + q + (m[2] ? "#" + m[2] : "") : "/" + q + (h || ""); };
+  const osVie = h => history.pushState(null, "", osUrl(h)), osVaihda = h => { try { history.replaceState(null, "", osUrl(h)); } catch (e) {} };   // uusi historiamerkintä / nykyisen korvaus
+  const etuNyt = () => !euNyt && (!osNyt() || osNyt().split(/[\/~]/)[0] === "#suhdanne");   // etusivu omana näkymänä
   document.documentElement.classList.add("uusi", "tausta", "maisema");   // nykyinen ulkoasu (14.12.2026); tyylien etuliitteet
   const ANIM = new Map();                                            // kerran animoidut: näkymä + kortin otsikko -> "done" tai "pend" (odottaa vieritystä; uudelleenpiirretty kortti perii tilan)
   let rvIO = null, animQ = 0;
@@ -2282,7 +2304,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
         try { document.startViewTransition(() => { go(); wvLayout(); }).finished.finally(() => R.classList.remove("vtx")); } catch (e) { R.classList.remove("vtx"); go(); } };
       box.insertBefore(b, box.querySelector(":scope > .sul")); });
     if (EUON) { const b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="lg">EU</span><span class="sh">EU</span>';   // EU-kartta omana välilehtenä
-      b.setAttribute("aria-pressed", euNyt); b.onclick = () => { if (euNyt) return; stopPlay(); euNyt = true; history.pushState(null, "", "#eurooppa" + (euGeo ? "/" + euGeo.toLowerCase() : "")); etuSync(); renderAll(); thColor(); scrollTo(0, 0); };
+      b.setAttribute("aria-pressed", euNyt); b.onclick = () => { if (euNyt) return; stopPlay(); euNyt = true; osVie("#eurooppa" + (euGeo ? "/" + euGeo.toLowerCase() : "")); etuSync(); renderAll(); thColor(); scrollTo(0, 0); };
       box.insertBefore(b, box.querySelector(":scope > .sul")); }
     { const fd = () => { box.classList.toggle("fdr", box.scrollLeft + box.clientWidth < box.scrollWidth - 2); box.classList.toggle("fdl", box.scrollLeft > 2); };   // kapealla vieritettävä rivi: reuna häivytetään, valittu välilehti näkyviin
       if (!box._fd) { box._fd = 1; box.addEventListener("scroll", fd, { passive: true }); addEventListener("resize", fd); }
@@ -3153,7 +3175,6 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const yo = (() => { let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;   // valopisteet alatunnisteen yöhön
       return `<div class="yo" aria-hidden="true">${Array.from({ length: 13 }, () => `<i style="left:${(r() * 100).toFixed(1)}%;top:${(4 + r() * 90).toFixed(1)}%;--s:${(1.5 + r() * 1.6).toFixed(1)}px;--d:${(2.5 + r() * 4).toFixed(1)}s;--t:-${(r() * 6).toFixed(1)}s"></i>`).join("")}</div>`; })();
     // nimi ja kuvaus vasemmalla, linkit otsikoiduissa sarakkeissa, alla tyhjää yötaivasta
-    const tab = S => `<li><a href="#${HASH[S.id] || S.id}" data-go="#${HASH[S.id] || S.id}">${escH(S.id === "suhdanne" ? "Suhdanne" : S.label)}</a></li>`;
     $("foot").classList.add("fnew");
     // pelkistetty alatunniste (nimi, linkit yhdellä rivillä, päivitysaika); ?vanha: entinen sarakkeellinen
       $("foot").classList.add("fmin");
@@ -3295,7 +3316,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const wr = $("grTable").parentElement; wr.scrollLeft = wr.scrollWidth;   // kapealla uusimmat neljannekset nakyviin
     $("grTable").querySelectorAll("tr.pick").forEach(tr => {
       const go = kb => { if (eraHas(tr.dataset.id)) return eraGo(tr.dataset.id, kb);   // erittelysivu: oma nakyma taulukon tilalle
-        eraBkt = false; grSel = tr.dataset.id; renderGrowth(); drawCharts(); $("fcSec").hidden = !(set.forecast && grSel === "bkt"); if (location.hash !== hashFor()) history.pushState(null, "", hashFor());   // rivin vaihto historiaan: takaisin palaa edelliseen
+        eraBkt = false; grSel = tr.dataset.id; renderGrowth(); drawCharts(); $("fcSec").hidden = !(set.forecast && grSel === "bkt"); if (osNyt() !== hashFor()) osVie(hashFor());   // rivin vaihto historiaan: takaisin palaa edelliseen
         if (kb) { const f = $("grTable").querySelector(`tr[data-id="${grSel}"]`); if (f) f.focus(); return; }   // nappaimisto: kohdistus pysyy rivilla
         const col = $("grCharts"), r = col.getBoundingClientRect();     // kuvio taulukon alla: vieritetaan nakyviin, taulukon loppu jaa nakyviin
         if (r.top > innerHeight * 0.7) scrollBy({ top: r.top - innerHeight * 0.4, behavior: "smooth" }); };
@@ -3317,7 +3338,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   let eraShown = null, eraNoteOpen = false; const eraSt = {}, eraOpen = {};   // eraOpen: avatut alaryhmät erittelyittäin (detail.fold)
   const ERA_ROW = { inv_yks: "P51KXS13", inv_julk: "P51KS13" };   // aliaksen oma rivi korostetaan
   function eraGo(id, kb) { grSel = id; eraBkt = id === "bkt" && eraHas("bkt") && !kb?.back; renderGrowth(); drawCharts(); $("fcSec").hidden = !(set.forecast && grSel === "bkt");
-    if (location.hash !== hashFor()) history.pushState(null, "", hashFor());
+    if (osNyt() !== hashFor()) osVie(hashFor());
     const y = $("growthSec").getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 0) - 24;
     if (Math.abs(scrollY - y) > 40) scrollTo({ top: y, behavior: motion() ? "smooth" : "auto" });
     if (kb && (kb === true || kb.kb)) { const f = eraKeyOf(grSel) ? $("eraBack") : $("grTable").querySelector(`tr[data-id="${grSel}"]`); if (f) f.focus({ preventScroll: true }); } }
@@ -3765,7 +3786,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     return base + sec + (c.title ? "~" + slugAll(c.title) : ""); }
   function goTo(h) {
     const top = h.startsWith("#suhdanne");
-    if (location.hash !== h) location.hash = h; else { const k = h.split("~")[1]; if (k) { wantCard = k; goCard(); } }
+    if (osNyt() !== h) { osVie(h); osMuuttui(); } else { const k = h.split("~")[1]; if (k) { wantCard = k; goCard(); } }
     if (top) setTimeout(() => { const t = etuNyt() ? (sel ? $("detail") : null) : $("topSec"); if (!t) return scrollTo({ top: 0 }); const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
@@ -4284,8 +4305,8 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   const slug1 = t => fold1(t)[0] || "", slugAll = t => fold1(t).slice(0, 6).join("-");
   function toast(msg) { let t = $("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
     t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 1800); }
-  function copyLink(h) { const url = "https://suhdannetilanne.fi/" + h;
-    const ok = () => toast("Linkki kopioitu"), no = () => { try { history.replaceState(null, "", h); } catch (e) {} toast("Linkki päivitetty osoiteriville"); };
+  function copyLink(h) { const url = "https://suhdannetilanne.fi" + (POLUT ? osUrl(h, "") : "/" + h);
+    const ok = () => toast("Linkki kopioitu"), no = () => { osVaihda(h); toast("Linkki päivitetty osoiteriville"); };
     try { navigator.clipboard.writeText(url).then(ok, no); } catch (e) { no(); } }
   const siTag = (name, col, cls) => `<span class="si${cls ? " " + cls : ""}" style="--qc:${col}">${escH(name)}</span>`;
   function menuize(card) {
@@ -5026,7 +5047,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       if (Math.abs(dx) + Math.abs(dy) < 0.5) return; const k = [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "translate(0, 0)" }];
       c.animate(k, A); V.querySelectorAll(`.euclk [data-f="${c.dataset.g}"]`).forEach(t => t.animate(k, A)); });
     V.querySelectorAll(".euclk .eutr").forEach(t => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" })); }
-  const euHash = () => { const h = "#eurooppa" + (euGeo ? "/" + euGeo.toLowerCase() : ""); try { history.replaceState(null, "", h); } catch (e) {} };
+  const euHash = () => osVaihda("#eurooppa" + (euGeo ? "/" + euGeo.toLowerCase() : ""));
   function renderAll() { renderHeader(); if (EUON) renderEu(); if (!euNyt) update(); }
   (function () {                                                    // oma vihje [data-tip]-elementeille (selaimen title-laatikon sijaan)
     const t = document.createElement("div"); t.id = "tip"; t.setAttribute("aria-hidden", "true"); document.body.appendChild(t); let cur = null;   // vain osoittimelle, sama tieto data-tip-attribuutissa
@@ -5081,27 +5102,29 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     else if (openSec[set.id] && secFirst[set.id] && openSec[set.id] !== secFirst[set.id]) t = slug1(openSec[set.id]);
     return "#" + (HASH[set.id] || set.id) + (t ? "/" + t : ""); };
   function writeHash() { const h = hashFor();
-    if (set.id === "suhdanne") { if (location.hash) history.pushState(null, "", location.pathname + location.search); }   // luonnos: Suhdanne on etusivu
-    else if (location.hash !== h) history.pushState(null, "", h); etuSync(); }
+    if (set.id === "suhdanne") { if (osNyt()) osVie(""); }   // Suhdanne on etusivu
+    else if (osNyt() !== h) osVie(h); etuSync(); }
   function etuSync() {                                                 // luonnos: etusivu (html.etu) tai Suhdanne-välilehti ilman maisemaa (html.etuk + savy)
      const R = document.documentElement, e = etuNyt(), was = R.classList.contains("etu"); R.classList.add("etuon");
-    R.classList.toggle("etu", e); R.classList.toggle("etuk", !e); R.classList.toggle("savy", !e && !euNyt && set.id === "suhdanne"); return was !== e; }
+    R.classList.toggle("etu", e); R.classList.toggle("etuk", !e);
+    const S = SIVUT[osNyt().slice(1).split(/[\/~]/)[0]]; document.title = S ? S.otsikko + " | " + PERUS : PERUS; return was !== e; }
   function syncHash() {                                                // valinnan ja osion muutos osoitteeseen ilman uutta historiamerkintaa
     if (euNyt) return;
     if (set.id === "suhdanne") { const e = sel ? hashFor() : "";   // luonnos: etusivu, valinta osoitteeseen (#suhdanne/<sarja>)
-      if (location.hash.split("~")[0] !== e) try { history.replaceState(null, "", e || location.pathname + location.search); } catch (x) {} return; }
-    const h = hashFor(); if (location.hash.split("~")[0] === h) return;
-    if (!location.hash && set.default && h === "#" + (HASH[set.id] || set.id)) return;
-    try { history.replaceState(null, "", h); } catch (e) {} if (etuSync()) renderAll(); }
+      if (osNyt().split("~")[0] !== e) osVaihda(e); return; }
+    const h = hashFor(); if (osNyt().split("~")[0] === h) return;
+    if (!osNyt() && set.default && h === "#" + (HASH[set.id] || set.id)) return;
+    osVaihda(h); if (etuSync()) renderAll(); }
   let wantCard = null;
   function applyHash() {                                               // palauttaa tilan osoitteesta; tuntematon -> oletus
-    const [hp, kv] = decodeURIComponent(location.hash.slice(1)).split("~"), [a, b0] = hp.split("/"); if (kv) wantCard = kv;
+    if (POLUT && osUrl(osNyt()) !== location.pathname + location.search + location.hash) osVaihda(osNyt());   // vanha linkki (#nakyma/valinta) uuteen muotoon
+    const [hp, kv] = decodeURIComponent(osNyt().slice(1)).split("~"), [a, b0] = hp.split("/"); if (kv) wantCard = kv;
     let euCh = false;
     if (EUON) { const e = a === "eurooppa", g = e && b0 && EUNIMI[b0.toUpperCase()] ? b0.toUpperCase() : null, ch = e !== euNyt || (e && g !== euGeo);   // #eurooppa/<maa>
       euNyt = e; if (e) { euGeo = g; return ch; } euCh = ch; }   // EU:sta poistuttaessa (myös takaisin-painikkeella) välilehti luetaan osoitteesta kuten muulloinkin
     const b = ({ tulot: "verotulot", menot: "julkisyhteisot", sosiaalietuudet: "julkisyhteisot", rahoitusasema: "julkisyhteisot" })[b0] || b0;   // vanhat osioiden nimet
     const s = D.sets.find(x => (HASH[x.id] || x.id) === a) || D.sets.find(x => x.default) || D.sets[0];
-    if (a && !D.sets.some(x => (HASH[x.id] || x.id) === a)) try { history.replaceState(null, "", location.pathname + location.search); } catch (x) {}   // tuntematon osoite (esim. #eu) etusivulle, ei vanhaa Suhdanne-näkymää (20.12.2026)
+    if (a && !D.sets.some(x => (HASH[x.id] || x.id) === a)) osVaihda("");   // tuntematon osoite (esim. #eu) etusivulle, ei vanhaa Suhdanne-näkymää (20.12.2026)
     // valinta: rivin id (#reaalitalous/tyottomat) tai aiheen id (vanhat linkit, #reaalitalous/tyomarkkinat)
     const tb = s.tabs && s.tabs.find(x => x.id === b);
     const row = s.growth ? ((s.growth.find(r => r.id === b) || {}).id || (tb && (tb.default || tb.rows[0])) || "bkt") : null;
@@ -5128,8 +5151,8 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
       const nav = c.closest("#charts") && [...document.querySelectorAll("#charts .secnav")].find(n => n.offsetParent);
       scrollTo({ top: c.getBoundingClientRect().top + scrollY - bar - (nav ? nav.offsetHeight + 8 : 0) - 16 }); }, 350); }
-  addEventListener("popstate", () => { const c = applyHash(), e = etuSync(); if (c || e) renderAll(); if (e) scrollTo(0, 0); goCard(); });
-  addEventListener("hashchange", () => { const c = applyHash(), e = etuSync(); if (c || e) renderAll(); if (e) scrollTo(0, 0); goCard(); });
+  function osMuuttui() { const c = applyHash(), e = etuSync(); if (c || e) renderAll(); if (e) scrollTo(0, 0); goCard(); }
+  addEventListener("popstate", osMuuttui); addEventListener("hashchange", osMuuttui);
   // taulukoiden selite: pelkka nuoli, joka avaa selitteen (sama paneeli kuin kuvioissa)
   ["grNote", "hmNote"].forEach(id => { const p = $(id); if (!p) return;
     const pn = document.createElement("div"); pn.className = "fpanel tpanel"; pn.hidden = true; pn.id = id + "B"; p.before(pn); pn.appendChild(p);
@@ -5269,11 +5292,12 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   applyHash(); etuSync(); renderFoot(); renderAll(); thColor();
   if (etuNyt() && sel) setTimeout(() => { const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60; scrollTo({ top: $("detail").getBoundingClientRect().top + scrollY - bar - 16 }); }, 300);   // luonnos: syvälinkki taulukkoon
   { const nv = document.createElement("nav"); nv.className = "etul"; nv.setAttribute("aria-label", "Välilehdet");   // luonnos: etusivulta välilehdille avainlukuineen; logo vie etusivulle
-    nv.innerHTML = D.sets.map(s => `<a href="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span></a>`).join("");
+    nv.innerHTML = D.sets.map(s => `<a href="${escH(osUrl("#" + (HASH[s.id] || s.id)))}" data-os="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span></a>`).join("");
     document.querySelector("section.hero").after(nv);
+    if (POLUT) nv.onclick = e => { const a = e.target.closest("a[data-os]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); osVie(a.dataset.os); osMuuttui(); };   // ilman uutta sivulatausta
     const br = document.querySelector(".brand"); br.setAttribute("role", "link"); br.tabIndex = 0; br.title = "Etusivu";
     const koti = () => { if (etuNyt()) return; stopPlay(); const s = D.sets.find(x => x.default) || D.sets[0]; set = s; idx = defIdx(s); sel = null; picked.clear(); qf = null; wantCard = null;
-      history.pushState(null, "", location.pathname + location.search); etuSync(); renderAll(); thColor(); scrollTo(0, 0); };
+      osVie(""); etuSync(); renderAll(); thColor(); scrollTo(0, 0); };
     { const ln = br.querySelector("a.brandt"); if (ln) ln.href = "./" + location.search; }   // linkki säilyttää luonnosparametrit
     br.onclick = e => { e.preventDefault(); koti(); }; br.onkeydown = e => { if (e.key === "Enter" && e.target === br) koti(); }; }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (set.growth && set.view === "charts") drawCharts(); goCard(); }); else goCard();   // fontin latauksen jalkeen korkeudet uudelleen
