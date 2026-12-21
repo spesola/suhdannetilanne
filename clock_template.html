@@ -2146,6 +2146,26 @@ html:root #euSec .eumapw:hover .eutb .step:not(:disabled), html:root #euSec .eut
   html:root #euSec .eumet { margin: 0 -16px var(--sp4); padding: 0 16px; }
   html:root #euSec .eumc { margin-top: var(--sp3); }
 }
+/* ?luonnos: vaalea EU-näkymä (21.12.2026): sivun oma vaalea pohja, yötaivaan värit vaihdettu vaaleiksi */
+html.euvaal main > section:not(#euSec), html.euvaal .pgsky { display: none !important; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec { --g1: inherit; --g2: inherit; --g3: inherit; --g5: inherit; --g6: inherit; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec, html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec :is(.eupan, .eutip, .eutb, .eumc, .eusrc) { --fg: #161b22; --muted: #6b7380; --plot: #fbfbfc; --surface: #fbfbfc; --line: #e3e6ea; --grid: #eceef1; --yo1: #fbfbfc; --yo2: #fbfbfc; color: var(--fg); }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumap .euc { fill: #eef0f3; } html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumap .eux { stroke: rgba(22, 27, 34, .14); }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumap .euol.h { stroke: #6b7380; } html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumap .euol.s { stroke: #161b22; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumk circle.sel, html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumap .eumk circle.uusi { stroke: #161b22; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eutip { background: #fff; border-color: #e3e6ea; box-shadow: 0 4px 16px rgba(20, 25, 35, .12); }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumet button { color: var(--muted); box-shadow: inset 1px 0 0 #e3e6ea; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumet button:hover { color: var(--fg); background: none; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumet button[aria-pressed="true"] { color: var(--fg); box-shadow: inset 2px 0 0 var(--fg); }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eufh select { color-scheme: light; } html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eufh select option { background: #fff; color: #161b22; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eusk2 i b, html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eujr .ev { border-left-color: rgba(22, 27, 34, .6); }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eujr li:hover, html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eujr li.hov { background: rgba(22, 27, 34, .04); }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eujr li.fi .b { box-shadow: 0 0 0 1.5px #161b22; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eubody { scrollbar-color: rgba(22, 27, 34, .2) transparent; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eutb .pertrk::before { background: #e3e6ea; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eutb .eujuo { background: linear-gradient(90deg, rgba(38, 44, 69, 0), rgba(38, 44, 69, .55)); box-shadow: none; }
+html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eutb .euchip { background: #262c45; color: #fff; box-shadow: 0 2px 8px rgba(20, 25, 35, .18); }
+@media (max-width: 960px) { html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumet button { box-shadow: none; } html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumet button[aria-pressed="true"] { color: #fff; background: #262c45; } }
 </style>
 
 <header class="topbar">
@@ -5057,6 +5077,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     MT: "Malta", NL: "Alankomaat", PL: "Puola", PT: "Portugali", RO: "Romania", SE: "Ruotsi", SI: "Slovenia", SK: "Slovakia", IS: "Islanti",
     NO: "Norja", CH: "Sveitsi", EU27_2020: "EU" };
   const EULYH = { suhdanne: "Suhdanne", tyot: "Työttömyys", infl: "Inflaatio", bkt: "BKT", esi: "Luottamus", ht_kul: "Yksityinen kulutus", ht_jul: "Julkinen kulutus", ht_inv: "Investoinnit", ht_net: "Nettovienti", ht_muu: "Varastot ym.", alij: "Rahoitusasema", velka: "Velka", korko: "Korko" };
+  const EUVAAL = document.documentElement.classList.contains("luonnos");   // ?luonnos: vaalea EU-näkymä (21.12.2026)
   const EUSI = true;   // luonnoksesta käyttöön 21.12.2026: siivottu EU-näkymä: viisi tietoa pystylistana kartan vasemmalla, kello ilman selitystekstejä, EU:n kuvio pois, kuukausi vain aikavalitsimessa (21.12.2026)
   const EULU = true;   // luonnoksesta käyttöön 21.12.2026: kartan tieto valitaan aina, järjestyslista, uudet värit (20.12.2026)
   const EUMET = [["suhdanne", "Suhdannevaihe"], ["bkt", "BKT"], ["tyot", "Työttömyys"], ["infl", "Inflaatio"], ["esi", "Luottamus"], ["alij", "Rahoitusasema"], ["velka", "Velka"], ["korko", "Korko"]];
@@ -5077,7 +5098,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const euMid = (d, i) => d.mid != null ? d.mid : (d.v.EU27_2020 || [])[i];   // värin keskikohta: EU:n luku (ESI: pitkän aikavälin keskiarvo 100)
   const euSc = (d, i, m) => { const vals = Object.keys(d.v).filter(k => k !== "EU27_2020").map(k => d.v[k][i]).filter(x => x != null).map(x => Math.abs(x - m)).sort((a, b) => a - b);   // värin täysi voimakkuus: 85 % maista keskikohdan ±sc sisällä
     return Math.max(vals[Math.floor(vals.length * 0.85)] || 1, 0.5); };
-  const EUKESK = "#81848f";                                             // luonnos: EU:n tasolla oleva maa harmaana, selvästi taustaa vaaleampana
+  const EUKESK = EUVAAL ? "#d4d7de" : "#81848f";             // vaalealla pohjalla keskikohta vaaleanharmaa                                             // luonnos: EU:n tasolla oleva maa harmaana, selvästi taustaa vaaleampana
   const euPaa = (d, yli) => d.dir ? ((yli ? d.dir > 0 : d.dir < 0) ? "var(--q-up)" : "var(--q-down)") : (yli ? "var(--q-turn)" : "var(--q-rec)");
   function euCol(d, i, v, g) {
     if (EULU) { if (d.ph) { const q = euQ(g, i); return q ? qcol(q) : null; }   // vaihe täydellä värillä kuten etusivun pisteissä
@@ -5111,7 +5132,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const EUSV = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const euMon = p => /Q\d$/.test(p) ? p.slice(0, 4) + "-" + String(3 * +p.slice(-1)).padStart(2, "0") : p;   // jakso kuukaudeksi (neljännes: viimeinen kuukausi)
   function renderEu() {                                               // runko: kerran välilehdelle tultaessa ja tiedon vaihtuessa
-    const R = document.documentElement; R.classList.toggle("eunyt", euNyt); const sec = $("euSec"); sec.hidden = !euNyt; if (!euNyt) return;
+    const R = document.documentElement; R.classList.toggle(EUVAAL ? "euvaal" : "eunyt", euNyt); const sec = $("euSec"); sec.hidden = !euNyt; if (!euNyt) return;
     if (euInd !== euMapId()) return euSet(euMapId());
     const d = euD(), M = D.eu.map, n = euLast(d) + 1; if (euIdx == null || euIdx >= n) euIdx = n - 1;
     const paths = Object.entries(M.p).map(([k, p]) => { const on = k in EUNIMI && k !== "EU27_2020" && !!d.v[k];
