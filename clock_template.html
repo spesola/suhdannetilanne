@@ -708,6 +708,8 @@ html:root .utabs button { white-space: nowrap; } @media (max-width: 420px) { htm
 .updg .ud { font-size: 0.78rem; color: var(--muted); margin: var(--sp4) 0 2px; }
 .updg .ud.now { color: var(--fg); font-weight: 600; }
 #hm td[data-nw] { position: relative; }
+#hm td.hmk { font-size: 0.75rem; } #hm td.hmk[data-nw]::after { position: static; display: inline-block; margin-left: 4px; vertical-align: 1px; }   /* kesken olevassa kuukaudessa piste luvun vieressä */
+#hm thead .hmn { display: block; margin-top: 1px; font-size: 0.6875rem; font-weight: 400; color: var(--muted); cursor: default; }   /* kesken oleva kuukausi: julkaistut sarjat */
 #hm td[data-nw]::after { content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1.5px var(--plot); }
 .fresh { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: var(--sp2); vertical-align: 1px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
 .updg .us { font-size: 0.78rem; font-weight: 600; margin: var(--sp2) 0 0; }
@@ -3312,7 +3314,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     // oletuskohdassa taulukko jatkuu viimeisimpaan jaksoon, jolta on yksikin havainto (kokonaisindikaattori voi olla jaksoa jaljessa)
     const N = set.freq === "M" ? 12 : 8;
     let end = idx;
-    if (!ETU && idx >= defIdx(set)) for (let k = set.periods.length - 1; k > idx; k--) if (set.indicators.some(s => s.level[k] != null || (s.raw && s.raw[k] != null))) { end = k; break; }
+    if (idx >= defIdx(set)) for (let k = set.periods.length - 1; k > idx; k--) if (set.indicators.some(s => s.level[k] != null || (s.raw && s.raw[k] != null))) { end = k; break; }
     const start = Math.max(0, end - N + 1);
     const cols = set.periods.slice(start, end + 1), lvl = hmMode === "lvl", raw = hmMode === "raw";
     ["lvl", "chg", "raw"].forEach(m => $("hm-" + m).setAttribute("aria-pressed", hmMode === m));
@@ -3320,7 +3322,8 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     $("hmNote").textContent = raw ? "Lähteen julkaisema luku sarjan omassa yksikössä. Nuoli: suunta edelliseen jaksoon."
       : lvl ? "Nuoli: suunta edelliseen jaksoon." : "Standardoitu.";
     // uusi havainto (viim. 7 pv): piste sarjan uusimman havainnon soluun
-    const nwK = s => { if (s.comp || !seenOf(set.id, s.id)) return -1; const a = (raw ? s.raw : s.level) || []; for (let k = a.length - 1; k >= 0; k--) if (a[k] != null) return k; return -1; };
+    const viik = s => { const d = (D.meta.seen || {})[set.id + "/" + s.id]; return d && (Date.now() - new Date(d + "T12:00:00")) / 864e5 < 7; };   // etusivu: julkaistu viimeisen viikon aikana, vaikka sivulla olisi käyty sen jälkeen
+    const nwK = s => { if (s.comp || !(seenOf(set.id, s.id) || (ETU && viik(s)))) return -1; const a = (raw ? s.raw : s.level) || []; for (let k = a.length - 1; k >= 0; k--) if (a[k] != null) return k; return -1; };
     const nwA = (on, s) => on ? ` data-nw="1"` : "";
     // oma vihje soluille: nimi, vaihe ja jakso, taso ja muutos; sarjan uusimmassa solussa paivityspaiva (meta.seen)
     const lastK = s => { const a = (raw ? s.raw : s.level) || []; for (let k = a.length - 1; k >= 0; k--) if (a[k] != null) return k; return -1; };
@@ -3342,7 +3345,10 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       const ar = !lvl || c == null ? "" : `<span class="ar">${c >= 0 ? "▲" : "▼"}</span>`;
       return `<td class="hc${t < 0.35 ? " lo" : ""}" style="--hc:${base};--hp:${Math.round(8 + 45 * t)}%;--hv:${Math.round(22 + 48 * t)}%" ${s ? tipA(s, k, `taso ${l == null ? "–" : fmtN(l)}, muutos ${c == null ? "–" : fmtN(c)}`) : ""}${nw}>${fmtN(v)}${ar}</td>`;
     };
-    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${ETU && start + k === idx ? ' class="cur"' : ""}>${fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
+    const kS = set.indicators.filter(x => x.in_composite !== false), kN = Math.ceil(0.75 * kS.length);   // kokonaisindikaattorin sarjat; ennakkoluku, kun vähintään 75 % on saatavilla (pipeline.R)
+    const kesk = k => { if (!ETU || comp().level[k] != null) return ""; const n = kS.filter(x => x.level[k] != null).length;   // etusivu: kesken oleva kuukausi, montako sarjaa on jo julkaistu
+      return `<small class="hmn" data-tip="Julkaistu ${n}/${kS.length} sarjaa" data-sub="Kokonaisindikaattori lasketaan, kun vähintään ${kN} sarjaa on julkaistu.">${n}/${kS.length}</small>`; };
+    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${ETU && start + k === idx ? ' class="cur"' : ""}>${fmtP(p)}${kesk(start + k)}</th>`).join("")}</tr></thead><tbody>`;
     const nm = s => s.comp ? s.label : (s.list || s.label);
     const row = s => { const fk = nwK(s); if (fk >= start && fk < start + cols.length) anyNw = true;
       return raw
@@ -3353,8 +3359,11 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     h += ETU ? cr.replace("<tr>", `<tr class="tot${on("comp")}" tabindex="0">`) : cr;
     const GR = [...(set.groups || []), ...new Set(set.indicators.map(x => x.group))].filter((g, i, a) => a.indexOf(g) === i);   // listan ryhmat ja jarjestys
     GR.forEach(g => { const m = set.indicators.filter(x => x.group === g); if (!m.length) return;
+      // ryhmän rivillä piste, jos jäsenellä on uusi havainto (jäsenet taitettuina piilossa); kesken olevassa kuukaudessa julkaistujen sarjojen määrä
       if (ETU) { const o = grp(g), auki = hmAuki.has(g), ga = ` data-g="${esc(g)}"`;   // luonnos (etusivu): ryhmän oma arvo, jäsenet taittuvina
-        h += `<tr class="hgv${auki ? " auki" : ""}${on("g:" + g)}" tabindex="0"${ga} aria-expanded="${auki}"><th class="rl"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>${g}</th>${raw ? cols.map(() => `<td class="na">–</td>`).join("") + `<td class="unit"></td>` : cols.map((_, k) => cell(o.level[start + k], o.change[start + k], "", o, start + k)).join("")}</tr>`;
+        h += `<tr class="hgv${auki ? " auki" : ""}${on("g:" + g)}" tabindex="0"${ga} aria-expanded="${auki}"><th class="rl"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>${g}</th>${raw ? cols.map(() => `<td class="na">–</td>`).join("") + `<td class="unit"></td>` : cols.map((_, k0) => { const k = start + k0, nw = m.some(x => nwK(x) === k) ? ' data-nw="1"' : "";
+          if (o.level[k] == null && comp().level[k] == null) { const n = m.filter(x => x.level[k] != null).length; return `<td class="na hmk"${nw} data-tip="${esc(g)}" data-sub="Julkaistu ${n}/${m.length} sarjaa">${n}/${m.length}</td>`; }
+          return cell(o.level[k], o.change[k], nw, o, k); }).join("")}</tr>`;
         m.forEach(s => { h += row(s).replace("<tr>", `<tr class="hgm${on(s.id)}" tabindex="0"${ga} data-id="${esc(s.id)}"${auki ? "" : " hidden"}>`); }); return; }
       h += `<tr class="hg"><th class="rl">${g}</th><td colspan="${cols.length + (raw ? 1 : 0)}"></td></tr>`; m.forEach(s => { h += row(s); }); });
     h += "</tbody>";
@@ -3362,7 +3371,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     $("hm").innerHTML = h;
     if (fk) { const r = [...$("hm").querySelectorAll("tr[tabindex]")].find(r => (r.dataset.id || r.dataset.g || "tot") === fk); if (r) r.focus({ preventScroll: true }); }
     if (ETU) { const wr = $("hm").parentElement; wr.scrollLeft = wr.scrollWidth; }   // luonnos: kapealla uusimmat kuukaudet näkyviin kuten Reaalitaloudessa
-    if (anyNw) $("hmNote").textContent += " Sininen piste: uusi havainto edellisen käyntisi jälkeen.";
+    if (anyNw) $("hmNote").textContent += ETU ? " Sininen piste: julkaistu viimeisen viikon aikana tai edellisen käyntisi jälkeen." : " Sininen piste: uusi havainto edellisen käyntisi jälkeen.";
   }
 
   function setTab(t) { tab = t;
