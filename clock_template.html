@@ -2035,7 +2035,7 @@ html.luonnos .kpw small { font-size: 0.75rem; color: #9aa1b6; letter-spacing: .0
 html.luonnos .kpq { height: auto; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
 html.luonnos .kpq::placeholder { color: rgba(255, 255, 255, .32); font-weight: 500; }
 html.luonnos .kpt { flex: none; display: flex; gap: var(--sp2); padding: 0 var(--sp5) var(--sp3); overflow-x: auto; scrollbar-width: none; }
-html.luonnos .kpt button { flex: none; box-sizing: border-box; height: auto; min-height: 0; line-height: 1.3; padding: 4px 12px; border: 1px solid transparent; border-radius: 999px; background: none; color: #9aa1b6; font: inherit; font-size: 0.8125rem; cursor: pointer; transition: color .15s, background-color .15s, border-color .15s; }
+html.luonnos .kpt button { flex: none; box-sizing: border-box; display: inline-flex; align-items: center; height: 28px; min-height: 0; line-height: 1; padding: 0 12px; border: 1px solid transparent; border-radius: 999px; background: none; color: #9aa1b6; font: inherit; font-size: 0.8125rem; cursor: pointer; transition: color .15s, background-color .15s, border-color .15s; }
 html.luonnos .kpt button:hover { color: #fff; }
 html.luonnos .kpt button[aria-pressed="true"] { color: #fff; border-color: rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .06); }
 html.luonnos .kpl { padding: var(--sp1) var(--sp3) var(--sp4); border-top: 1px solid rgba(255, 255, 255, .07); }
@@ -2048,7 +2048,7 @@ html.luonnos .kpo:not(.kpch) { align-items: center; gap: var(--sp3); min-height:
 html.luonnos .kpic { box-sizing: border-box; padding: 0; margin: 0; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); color: #c9cfdd; }
 html.luonnos .kpm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 html.luonnos .kpm .t { max-width: none; font-size: 0.875rem; color: #eceef4; } html.luonnos .kpm .s { font-size: 0.75rem; }
-html.luonnos .kpo:not(.kpch) .r { align-self: center; font-variant-numeric: tabular-nums; color: #c9cfdd; }
+html.luonnos .kpo:not(.kpch) .r { align-self: center; font-size: 0.875rem; line-height: 21px; font-variant-numeric: tabular-nums; color: #c9cfdd; }   /* sama koko kuin otsikolla, jotta päivämäärä on samalla linjalla */
 html.luonnos .kpo:not(.kpch)[aria-selected="true"] { background: rgba(255, 255, 255, .06); }
 @media (max-width: 600px) { html.luonnos .kp { border-radius: 22px; } html.luonnos .kph { height: 60px; padding-right: var(--sp4); } html.luonnos .kpi { width: 38px; height: 38px; } html.luonnos .kpq { font-size: 1.0625rem; }
   html.luonnos .kpt { padding-left: var(--sp4); padding-right: var(--sp4); } html.luonnos .kpo:not(.kpch) { display: flex; } }
@@ -5463,7 +5463,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const KEY = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
     const sv = d => `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
     const IC = { haku: sv('<circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/>'), jul: sv('<path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9.5 2.5V5H12M6 8h4M6 10.5h4"/>'), tul: sv('<rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/>'),
-      tab: sv('<path d="M3 13.5V7l5-4 5 4v6.5H3z"/>'), kuv: sv('<path d="M2.5 13.5h11"/><path d="m3.5 10.5 3-3.5 2.5 2 3.5-5"/>'), ind: sv('<rect x="3" y="3" width="4" height="4" rx="1"/><rect x="9" y="3" width="4" height="4" rx="1"/><rect x="3" y="9" width="4" height="4" rx="1"/><rect x="9" y="9" width="4" height="4" rx="1"/>'),
+      tab: sv('<path d="M3 13.5V7l5-4 5 4v6.5H3z"/>'), kuv: sv('<path d="M2.5 12.5h11"/><path d="m3.5 9.5 3-3.5 2.5 2 3.5-4.5"/>'), ind: sv('<rect x="3" y="3" width="4" height="4" rx="1"/><rect x="9" y="3" width="4" height="4" rx="1"/><rect x="3" y="9" width="4" height="4" rx="1"/><rect x="9" y="9" width="4" height="4" rx="1"/>'),
       osa: sv('<path d="M3 4h10M3 8h10M3 12h6"/>') };
     const w = document.createElement("div"); w.className = "hk";
     w.innerHTML = `<div class="hkp"><button type="button" class="hkb" aria-label="Hae (${KEY})" title="Hae (${KEY})" aria-haspopup="dialog">${IC.haku}${document.documentElement.classList.contains("luonnos") ? `<span class="hkt">Hae</span>` : ""}</button></div>`;   // luonnos: leveä hakupalkki tekstillä
@@ -5471,7 +5471,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const KPLU = document.documentElement.classList.contains("luonnos");   // ?luonnos: hakupalkki lasipillerinä, joka avautuu paneeliksi; suodattimet, julkaisut siruina, rivit ikoneineen (21.12.2026)
     const SUO = [["all", "Kaikki"], ["ind", "Indikaattorit"], ["kuv", "Kuviot"], ["osa", "Osiot"]]; let suo = "all";
     const dlg = document.createElement("dialog"); dlg.className = "kp"; dlg.setAttribute("aria-label", "Haku");
-    if (KPLU) dlg.innerHTML = `<div class="kpb"><div class="kph"><span class="kpi">${IC.haku}</span><label class="kpw"><small>Hae Suhdannetilanteesta</small><input type="text" class="kpq" placeholder="Kuvio, sarja tai osio" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kpList" aria-autocomplete="list"></label><kbd>Esc</kbd></div>` +
+    if (KPLU) dlg.innerHTML = `<div class="kpb"><div class="kph"><span class="kpi">${IC.haku}</span><label class="kpw"><input type="text" class="kpq" placeholder="Hae kuviota, sarjaa tai osiota" aria-label="Hae kuviota, sarjaa tai osiota" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kpList" aria-autocomplete="list"></label><kbd>Esc</kbd></div>` +
       `<div class="kpt" role="group" aria-label="Rajaa">${SUO.map(([k, l]) => `<button type="button" data-s="${k}" aria-pressed="${k === suo}">${l}</button>`).join("")}</div>` +
       `<div class="kpl" id="kpList" role="listbox" aria-label="Hakutulokset"></div></div>`;
     else dlg.innerHTML = `<div class="kpb"><div class="kph">${IC.haku}<input type="text" class="kpq" placeholder="Hae kuviota, sarjaa tai osiota" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kpList" aria-autocomplete="list" aria-label="Hae kuviota, sarjaa tai osiota"><kbd>Esc</kbd></div>` +
