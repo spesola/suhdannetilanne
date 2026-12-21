@@ -2146,7 +2146,7 @@ html:root #euSec .eumapw:hover .eutb .step:not(:disabled), html:root #euSec .eut
   html:root #euSec .eumet { margin: 0 -16px var(--sp4); padding: 0 16px; }
   html:root #euSec .eumc { margin-top: var(--sp3); }
 }
-/* ?luonnos: vaalea EU-näkymä (21.12.2026): sivun oma vaalea pohja, yötaivaan värit vaihdettu vaaleiksi */
+/* Vaalea EU-näkymä (luonnoksesta käyttöön 21.12.2026): sivun oma vaalea pohja, yötaivaan värit vaihdettu vaaleiksi */
 html.euvaal main > section:not(#euSec), html.euvaal .pgsky { display: none !important; }
 html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec { --g1: inherit; --g2: inherit; --g3: inherit; --g5: inherit; --g6: inherit; }
 html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec, html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec :is(.eupan, .eutip, .eutb, .eumc, .eusrc) { --fg: #161b22; --muted: #6b7380; --plot: #fbfbfc; --surface: #fbfbfc; --line: #e3e6ea; --grid: #eceef1; --yo1: #fbfbfc; --yo2: #fbfbfc; color: var(--fg); }
@@ -5077,7 +5077,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     MT: "Malta", NL: "Alankomaat", PL: "Puola", PT: "Portugali", RO: "Romania", SE: "Ruotsi", SI: "Slovenia", SK: "Slovakia", IS: "Islanti",
     NO: "Norja", CH: "Sveitsi", EU27_2020: "EU" };
   const EULYH = { suhdanne: "Suhdanne", tyot: "Työttömyys", infl: "Inflaatio", bkt: "BKT", esi: "Luottamus", ht_kul: "Yksityinen kulutus", ht_jul: "Julkinen kulutus", ht_inv: "Investoinnit", ht_net: "Nettovienti", ht_muu: "Varastot ym.", alij: "Rahoitusasema", velka: "Velka", korko: "Korko" };
-  const EUVAAL = document.documentElement.classList.contains("luonnos");   // ?luonnos: vaalea EU-näkymä (21.12.2026)
+  const EUVAAL = true;   // vaalea EU-näkymä (luonnoksesta käyttöön 21.12.2026); false palauttaa tumman yötaivaan
   const EUSI = true;   // luonnoksesta käyttöön 21.12.2026: siivottu EU-näkymä: viisi tietoa pystylistana kartan vasemmalla, kello ilman selitystekstejä, EU:n kuvio pois, kuukausi vain aikavalitsimessa (21.12.2026)
   const EULU = true;   // luonnoksesta käyttöön 21.12.2026: kartan tieto valitaan aina, järjestyslista, uudet värit (20.12.2026)
   const EUMET = [["suhdanne", "Suhdannevaihe"], ["bkt", "BKT"], ["tyot", "Työttömyys"], ["infl", "Inflaatio"], ["esi", "Luottamus"], ["alij", "Rahoitusasema"], ["velka", "Velka"], ["korko", "Korko"]];
