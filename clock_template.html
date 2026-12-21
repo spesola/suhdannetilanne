@@ -2007,21 +2007,22 @@ html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radi
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px color-mix(in srgb, var(--qc) 60%, transparent); }   /* vaihtunut indikaattori: värillinen rengas */
 /* ?luonnos: siivottu EU-näkymä (21.12.2026): tiedot pystylistana kartan vasemmalla, ei pystyviivaa, kello täyttää paneelin, sisältö muiden välilehtien levyisenä */
 @media (min-width: 961px) {
-  html:root:root.luonnos #euSec .eumapw { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; column-gap: var(--sp5); align-items: start; justify-items: center;
-    --mw: min(100%, calc((clamp(620px, 100vh - 68px, 1100px) - 2 * var(--eupad) - 48px - var(--sp6) - var(--sp6)) * 976 / 994)); }
-  html:root:root.luonnos #euSec .eumet { grid-area: 1 / 1 / 4 / 2; justify-self: start; order: 0; width: auto; margin: 0; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 2px; overflow: visible; }
+  html:root:root.luonnos #euSec .eumapw { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; column-gap: var(--sp5); align-items: start; justify-items: stretch; --mw: 100%; }
+  html:root:root.luonnos #euSec .eumet { grid-area: 1 / 1 / 2 / 2; justify-self: start; order: 0; width: auto; margin: 0; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 2px; overflow: visible; }
   html:root:root.luonnos #euSec .eumet { gap: 0; }
   html:root:root.luonnos #euSec .eumet button { padding: 6px 0 6px 12px; border-radius: 0; background: none; font-size: 0.875rem; text-align: left; box-shadow: inset 1px 0 0 rgba(255, 255, 255, .14); }
   html:root:root.luonnos #euSec .eumet :is([data-m="bkt"], [data-m="alij"]) { margin-top: 16px; }   /* ryhmät kuten välilehdet: suhdanne, reaalitalous, julkinen talous; viiva katkeaa ryhmien välissä */
   html:root:root.luonnos #euSec .eumet button:hover { background: none; color: var(--fg); }
   html:root:root.luonnos #euSec .eumet button[aria-pressed="true"] { background: none; color: #fff; box-shadow: inset 2px 0 0 #fff; }
-  html:root:root.luonnos #euSec .eumap { grid-area: 1 / 2; align-self: stretch; }
-  html:root:root.luonnos #euSec .eumc { grid-area: 2 / 2; }
-  html:root:root.luonnos #euSec .eutb { grid-area: 3 / 2; }
+  html:root:root.luonnos #euSec .eumap { grid-area: 1 / 2; align-self: start; width: 100%; height: auto; aspect-ratio: 976 / 994; margin: 0; }   /* kartta luonnollisissa mittasuhteissa, ei kellu korkeassa laatikossa */
+  html:root:root.luonnos #euSec .eumc { grid-area: 2 / 2; margin: var(--sp3) 0 0; }
+  html:root:root.luonnos #euSec .eutb { grid-area: 3 / 2; margin: var(--sp4) 0 0; }
   html:root:root.luonnos #euSec .eupan { border-left: 0; }
-  html:root:root.luonnos #euSec .eubody.euyl .eupv { flex: 1 1 0; height: auto; }
+  html:root:root.luonnos #euSec .eubody.euyl .eupv, html:root:root.luonnos #euSec .eupv #euViz { flex: none; height: auto; min-height: 0; }
   html:root:root.luonnos #euSec .euval { margin-left: auto; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: help; } html:root:root.luonnos #euSec .euval small { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-  html:root:root.luonnos #euSec { --eug: max(24px, calc(50vw - 590px)); --eupw: clamp(400px, 32vw, 540px); }   /* sama leveys kuin muilla välilehdillä: yläpalkki ei siirry välilehteä vaihdettaessa */
+  html:root:root.luonnos #euSec { --eug: max(24px, calc(50vw - 590px)); --eupw: clamp(400px, 32vw, 540px); }
+  html:root:root.luonnos #euSec .eugrid { height: auto; min-height: 0; max-height: none; align-items: start; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }   /* korkeus sisällön mukaan; kartalle enemmän leveyttä kuin kellolle */
+  html:root:root.luonnos #euSec :is(.euside, .eumain, .eubody) { min-height: 0; overflow: visible; }   /* sama leveys kuin muilla välilehdillä: yläpalkki ei siirry välilehteä vaihdettaessa */
 }
 @media (max-width: 960px) { html:root:root.luonnos #euSec .euval { margin-left: auto; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; } }
 /* Yläpalkissa ei logoa eikä nimeä; välilehdet vasemmalla, oikealla leveä hakupalkki tekstillä (luonnoksesta käyttöön 21.12.2026) */
@@ -5189,9 +5190,11 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const euLim = i => { if (EULIM[i]) return EULIM[i]; const a = [];   // akselin raja valitun kuukauden ja sitä edeltävän vuoden 95. persentiilistä (aiemmin viimeiset 4 vuotta: vuosina 2020–2022 lähes kaikki maat kasautuivat reunalle, 21.12.2026)
     Object.values(D.eu.phase.v).forEach(x => ["l", "c"].forEach(k => { for (let j = Math.max(0, i - 11); j <= i; j++) if (x[k][j] != null) a.push(Math.abs(x[k][j])); }));
     a.sort((x, y) => x - y); return EULIM[i] = Math.max(0.75, Math.ceil((a[Math.floor(a.length * 0.95)] || 0) * 4) / 4); };
+  const euKorkeus = (V, W) => { const mp = document.querySelector("#euSec .eumap"); if (!mp) return W;   // luonnos: kello päättyy samalle linjalle kuin kartta, enintään 1,5 kertaa leveytensä
+    const h = Math.round(mp.getBoundingClientRect().bottom - V.getBoundingClientRect().top); return h > 200 ? Math.min(h, Math.round(W * 1.5)) : W; };
   function euClock(d, i) {                                             // suhdannekello: maat pisteinä (vaaka muutos, pysty taso) kuten etusivun kartassa
-    const V = $("euViz"), lev = V && V.clientHeight > 160 && matchMedia("(min-width: 961px)").matches;   // leveällä kello täyttää tilan, enintään neliö; kapealla neliö
-    const P = D.eu.phase, W = lev ? Math.round(V.clientWidth) : 400, H = lev ? Math.max(200, Math.min(EUSI ? Math.round(W * 1.2) : W, Math.round(V.clientHeight - (EUSI ? 4 : 22)))) : W, m = 14, L = euLim(i), cx0 = W / 2, cy0 = H / 2, k0 = 0.8 * L, cl = v => Math.abs(v) <= k0 ? v : Math.sign(v) * (k0 + (L - k0) * Math.tanh((Math.abs(v) - k0) / (L - k0)));   // rajan yli menevät puristuvat pehmeästi reunan sisäpuolelle järjestyksessään
+    const V = $("euViz"), lev = V && (EUSI || V.clientHeight > 160) && matchMedia("(min-width: 961px)").matches;   // leveällä kello täyttää tilan, enintään neliö; kapealla neliö
+    const P = D.eu.phase, W = lev ? Math.round(V.clientWidth) : 400, H = lev ? (EUSI ? euKorkeus(V, W) : Math.max(200, Math.min(W, Math.round(V.clientHeight - 22)))) : W, m = 14, L = euLim(i), cx0 = W / 2, cy0 = H / 2, k0 = 0.8 * L, cl = v => Math.abs(v) <= k0 ? v : Math.sign(v) * (k0 + (L - k0) * Math.tanh((Math.abs(v) - k0) / (L - k0)));   // rajan yli menevät puristuvat pehmeästi reunan sisäpuolelle järjestyksessään
     const X = v => cx0 + cl(v) * (cx0 - m) / L, Y = v => cy0 - cl(v) * (cy0 - m) / L; euClock.XY = [X, Y, i];
     const by = {}; QORDER.forEach(q => by[q] = 0);
     const pts = Object.keys(P.v).filter(g => g in EUNIMI).map(g => ({ g, l: P.v[g].l[i], c: P.v[g].c[i], q: euQ(g, i) })).filter(o => o.q);
