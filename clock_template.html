@@ -2014,9 +2014,6 @@ html.luonnos #euSec .eumet button { flex: none; padding: 5px 11px; border: 0; bo
 html.luonnos #euSec .eumet button:hover { color: var(--fg); background: rgba(255, 255, 255, .06); }
 html.luonnos #euSec .eumet button[aria-pressed="true"] { color: #1e2236; background: #eceef4; }
 html.luonnos #euSec .eumc { color: var(--muted); }
-html.luonnos #euSec .eulq { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: var(--sp1) var(--sp4); }
-html.luonnos #euSec .eulq span { display: inline-flex; align-items: center; gap: var(--sp2); color: var(--fg); }
-html.luonnos #euSec .eulq i { width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .9); }
 html.luonnos #euSec .eusk2 { display: inline-flex; align-items: center; gap: var(--sp2); color: var(--fg); }
 html.luonnos #euSec .eusk2 i { display: block; width: 160px; height: 8px; border-radius: 4px; }
 html.luonnos #euSec .eumc small { display: block; margin-top: 2px; font-size: 0.75rem; }
@@ -2031,6 +2028,22 @@ html.luonnos #euSec .eujr .tk { position: relative; height: 100%; }
 html.luonnos #euSec .eujr .b { position: absolute; top: 50%; height: 12px; margin-top: -6px; border-radius: 2px; }
 html.luonnos #euSec .eujr li.fi .b { box-shadow: 0 0 0 1.5px #fff; }
 html.luonnos #euSec .eujr .ev { position: absolute; top: 0; bottom: 0; border-left: 1px dashed rgba(255, 255, 255, .55); }
+/* luonnos: aikavalitsin kuten etusivulla: valojuova ja valkoinen kuukausimerkki, nuolet osoittimella */
+html.luonnos #euSec .eutb { position: relative; gap: var(--sp1); }
+html.luonnos #euSec .eutb output { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+html.luonnos #euSec .eutb .pertrk { --cw: 72px; height: 30px; }
+html.luonnos #euSec .eutb .pertrk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(255, 255, 255, .14); }
+html.luonnos #euSec .eutb .eujuo { position: absolute; left: 0; top: 50%; height: 2px; margin-top: -1px; width: calc(var(--cw) / 2 + (100% - var(--cw)) * var(--p, 1)); border-radius: 1px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 243, 226, 0), rgba(255, 243, 226, .9)); box-shadow: 0 0 8px rgba(255, 243, 226, .35); }
+html.luonnos #euSec .eutb .euchip { position: absolute; top: 50%; left: calc(var(--cw) / 2 + (100% - var(--cw)) * var(--p, 1)); transform: translate(-50%, -50%); padding: 3px 9px; border-radius: 999px; background: #fff; color: #3a2a44;
+  font-size: .8125rem; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; pointer-events: none; box-shadow: 0 0 16px 3px rgba(255, 243, 226, .45); }
+html.luonnos #euSec .eutb input[type=range] { position: relative; z-index: 1; height: 30px; margin: 0; background: none; opacity: 0; cursor: grab; }
+html.luonnos #euSec .eutb input[type=range]::-webkit-slider-thumb { width: var(--cw); height: 26px; }
+html.luonnos #euSec .eutb input[type=range]::-moz-range-thumb { width: var(--cw); height: 26px; }
+html.luonnos #euSec .eutb .pertrk:has(input:focus-visible) .euchip { outline: 2px solid var(--accent); outline-offset: 2px; }
+html.luonnos #euSec .eutb .step { opacity: 0; transition: opacity .2s; }
+html.luonnos #euSec .eumapw:hover .eutb .step:not(:disabled), html.luonnos #euSec .eutb .step:focus-visible { opacity: .9; }
+@media (hover: none) { html.luonnos #euSec .eutb .step { display: none; } }
 @media (min-width: 961px) {
   html.luonnos #euSec .eumapw { --mw: min(100%, calc((clamp(620px, 100vh - 68px, 1100px) - 2 * var(--eupad) - 48px - var(--sp6) - var(--sp6) - 64px) * 976 / 994)); }
   html.luonnos #euSec .eumet { flex: none; order: -2; width: 100%; margin: 0 0 var(--sp5); flex-wrap: wrap; justify-content: center; }
@@ -5013,7 +5026,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     sec.innerHTML = `<div class="card eucard"><div class="phead"><span class="ph2"><h2>EU</h2></span></div>
       <div class="eugrid"><div class="eumapw">${EULU ? `<div class="mini eumet" role="group" aria-label="Kartan tieto">${EUMET.filter(([k]) => euInds().some(x => x.id === k)).map(([k, l]) => `<button type="button" data-m="${k}" aria-pressed="${k === euInd}">${l}</button>`).join("")}</div>` : ""}
         <svg class="eumap" id="euMap" viewBox="14 4 976 994" role="img" aria-label="EU-maiden kartta: ${d.label}"><g class="euhit">${paths}</g><path class="euol s" id="euOlS"/><path class="euol h" id="euOlH"/><g class="eumk" id="euMk"></g></svg><p class="eumc" id="euMc" aria-live="polite"></p><div class="eutip" id="euTip" aria-hidden="true"></div>
-        <div class="timebar eutb"><label for="euPer">Ajankohta</label><button class="step" id="euPrev" type="button" aria-label="Edellinen jakso">${EUSV}</button><div class="pertrk"><input type="range" id="euPer" min="0" max="${n - 1}" value="${euIdx}"></div><button class="step" id="euNext" type="button" aria-label="Seuraava jakso" style="transform:scaleX(-1)">${EUSV}</button><output id="euT" for="euPer"></output></div>
+        <div class="timebar eutb"><label for="euPer">Ajankohta</label><button class="step" id="euPrev" type="button" aria-label="Edellinen jakso">${EUSV}</button><div class="pertrk">${EULU ? '<i class="eujuo" aria-hidden="true"></i><span class="euchip" aria-hidden="true"></span>' : ""}<input type="range" id="euPer" min="0" max="${n - 1}" value="${euIdx}"></div><button class="step" id="euNext" type="button" aria-label="Seuraava jakso" style="transform:scaleX(-1)">${EUSV}</button><output id="euT" for="euPer"></output></div>
       </div><div class="euside"><div class="eupan eumain"><div class="euhd" id="euHd"></div><div class="mini eutabs" role="group" aria-label="Aihe">${EUTABS.map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${k === euTab}">${l}</button>`).join("")}</div><div class="eubody" id="euBody"></div></div></div></div>
       <details class="eusrc"><summary>Menetelmä ja lähteet</summary><p>${D.eu.phase ? `Suhdannetilanne lasketaan kuten Suomen kokonaisindikaattori, mutta ${Object.keys(D.eu.phase.labels).length} kuukausisarjasta, jotka ovat saatavilla kaikista maista (luottamuskyselyt, tuotanto, vähittäiskauppa ja työttömyysaste). Maan taso on sarjojen trendipoikkeamien keskiarvo, ja vaihe määräytyy tason ja sen muutoksen etumerkistä. Suomen vaihe on sama kuin etusivulla 88 %:ssa kuukausista 2010–2026. ` : ""}BKT ja inflaatio (YKHI): muutos vuodentakaisesta. Lähde: Eurostat (${[...new Set([...(D.eu.phase ? D.eu.phase.ds : []), ...D.eu.ind.map(x => x.ds)])].join(", ")}). Karttapohja: ${M.src}.</p></details></div>`;
     sec.querySelectorAll(".eumet [data-m]").forEach(b => b.onclick = () => euMetSet(b.dataset.m));
@@ -5084,13 +5097,13 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     T.style.top = Math.max(top0 + 8, Math.min(lim - th - 8, y - th / 2)) + "px"; }
   const euMuut = (d, g, i) => { const v = d.v[g][i]; let j = i - 1; while (j >= 0 && d.v[g][j] == null) j--; if (v == null || j < 0) return "";   // luonnos: muutos edellisestä jaksosta
     const u = d.unit === "%" ? " %-yks." : d.unit ? " " + d.unit : ""; return `<small class="eute">${d.freq === "Q" ? "edellisestä neljänneksestä" : "edellisestä kuukaudesta"} ${fmtN(v - d.v[g][j])}${u}</small>`; };
-  let EULIM = null;
-  const euLim = () => { if (EULIM) return EULIM; const a = [], k0 = D.eu.phase.t.length - 48;   // akselin raja viimeisten 4 vuoden 95. persentiilistä, ei vaihdu aikaa selatessa; reunan yli menevät reunalle
-    Object.values(D.eu.phase.v).forEach(x => ["l", "c"].forEach(k => x[k].forEach((v, j) => { if (v != null && j >= k0) a.push(Math.abs(v)); })));
-    a.sort((x, y) => x - y); return EULIM = Math.max(0.75, Math.ceil(a[Math.floor(a.length * 0.95)] * 4) / 4); };
+  const EULIM = {};
+  const euLim = i => { if (EULIM[i]) return EULIM[i]; const a = [];   // akselin raja valitun kuukauden ja sitä edeltävän vuoden 95. persentiilistä (aiemmin viimeiset 4 vuotta: vuosina 2020–2022 lähes kaikki maat kasautuivat reunalle, 21.12.2026)
+    Object.values(D.eu.phase.v).forEach(x => ["l", "c"].forEach(k => { for (let j = Math.max(0, i - 11); j <= i; j++) if (x[k][j] != null) a.push(Math.abs(x[k][j])); }));
+    a.sort((x, y) => x - y); return EULIM[i] = Math.max(0.75, Math.ceil((a[Math.floor(a.length * 0.95)] || 0) * 4) / 4); };
   function euClock(d, i) {                                             // suhdannekello: maat pisteinä (vaaka muutos, pysty taso) kuten etusivun kartassa
     const V = $("euViz"), lev = V && V.clientHeight > 160 && matchMedia("(min-width: 961px)").matches;   // leveällä kello täyttää tilan, enintään neliö; kapealla neliö
-    const P = D.eu.phase, W = lev ? Math.round(V.clientWidth) : 400, H = lev ? Math.max(200, Math.min(W, Math.round(V.clientHeight - 22))) : W, m = 14, L = euLim(), cx0 = W / 2, cy0 = H / 2, cl = v => Math.max(-L, Math.min(L, v));
+    const P = D.eu.phase, W = lev ? Math.round(V.clientWidth) : 400, H = lev ? Math.max(200, Math.min(W, Math.round(V.clientHeight - 22))) : W, m = 14, L = euLim(i), cx0 = W / 2, cy0 = H / 2, k0 = 0.8 * L, cl = v => Math.abs(v) <= k0 ? v : Math.sign(v) * (k0 + (L - k0) * Math.tanh((Math.abs(v) - k0) / (L - k0)));   // rajan yli menevät puristuvat pehmeästi reunan sisäpuolelle järjestyksessään
     const X = v => cx0 + cl(v) * (cx0 - m) / L, Y = v => cy0 - cl(v) * (cy0 - m) / L; euClock.XY = [X, Y, i];
     const by = {}; QORDER.forEach(q => by[q] = 0);
     const pts = Object.keys(P.v).filter(g => g in EUNIMI).map(g => ({ g, l: P.v[g].l[i], c: P.v[g].c[i], q: euQ(g, i) })).filter(o => o.q);
@@ -5112,10 +5125,9 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const x = v => (100 * (v - lo) / (hi - lo)).toFixed(2) + "%";
     return `<ol class="eurk">${gs.map(g => `<li data-g="${g}"${g === euGeo ? ' class="on"' : ""}><span class="n">${EUNIMI[g]}</span><span class="tk">${ev != null ? `<i class="ev" style="left:${x(ev)}"></i>` : ""}<i class="dt" style="left:${x(d.v[g][i])};background:${euCol(d, i, d.v[g][i], g) || "var(--muted)"}"></i></span><span class="v">${euFmt({ ...d, unit: "" }, d.v[g][i])}</span></li>`).join("")}</ol>`;
   }
-  function euSel(d, i) {                                              // luonnos: vaiheet maamäärineen tai jatkuva asteikko, keskellä EU
+  function euSel(d, i) {                                              // luonnos: tunnusluvun jatkuva asteikko, keskellä EU
     const E = $("euMc"), gs = Object.keys(d.v).filter(g => g !== "EU27_2020" && g in EUNIMI);
-    if (d.ph) { const by = {}; gs.forEach(g => { const q = euQ(g, i); if (q) by[q] = (by[q] || 0) + 1; });
-      E.innerHTML = `<span class="eulq">${QORDER.map(q => `<span><i style="background:${qcol(q)}"></i>${Q[q].name} ${by[q] || 0}</span>`).join("")}</span>`; return; }
+    if (d.ph) { E.innerHTML = ""; return; }   // vaiheet näkyvät suhdannekellossa, ei erillistä selitettä
     const m = euMid(d, i); if (m == null) { E.innerHTML = ""; return; } const sc = euSc(d, i, m), n = v => euFmt(d, v).replace(/ .*$/, ""), vs = gs.map(k => d.v[k][i]).filter(x => x != null);
     const pa = yli => `color-mix(in oklab, ${euPaa(d, yli)}, #fff 12%)`;
     E.innerHTML = `<span class="eusk2"><span>${Math.min(...vs) < m - sc ? "≤ " : ""}${n(m - sc)}</span><i style="background:linear-gradient(90deg, ${pa(false)}, ${EUKESK}, ${pa(true)})"></i><span>${Math.max(...vs) > m + sc ? "≥ " : ""}${n(m + sc)}</span></span><small>keskellä ${d.mid != null ? "pitkän aikavälin keskiarvo" : "EU"} ${euFmt(d, m)}${d.dir ? `, ${d.dir > 0 ? "suurempi" : "pienempi"} on parempi` : ""}</small>`; }
@@ -5129,6 +5141,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const d = euD(), i = euIdx, M = D.eu.map, per = $("euPer");
     $("euT").textContent = fmtP(d.t[i]); per.style.setProperty("--pct", (100 * i / Math.max(1, +per.max)) + "%");
     $("euPrev").disabled = i <= 0; $("euNext").disabled = i >= +per.max;
+    if (EULU) { per.parentElement.style.setProperty("--p", i / Math.max(1, +per.max)); per.parentElement.querySelector(".euchip").textContent = fmtP(d.t[i]); }   // luonnos: kuukausi valkoisena merkkinä valojuovan päässä
     const uq = {}; $("euMap").querySelectorAll("path.euc").forEach(p => { const k = p.dataset.g, on = k in EUNIMI && d.v[k], v = on ? d.v[k][i] : null, c = on ? euCol(d, i, v, k) : null;
       const q8 = d.ph && c ? euQ(k, i) : null, q0 = euFill.q && euFill.q[k]; if (q8) uq[k] = q8;
       if (q8 && q0 && q0 !== q8 && motion()) p.animate([{ filter: "brightness(1)" }, { filter: "brightness(1.35)", offset: 0.3 }, { filter: "brightness(1)" }], { duration: 900, easing: "ease-out" });   // vaiheen vaihto: maa kirkastuu hetkeksi
