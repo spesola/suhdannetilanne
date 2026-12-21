@@ -61,7 +61,7 @@ html { background: var(--bg); }
 body { font-variant-numeric: tabular-nums; background: var(--bg); min-height: 100%; color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
   padding-left: max(var(--sp4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp4), env(safe-area-inset-right, 0px));
   padding-block: 0 56px; }
-:root { --sisw: 1180px; } html.luonnos { --sisw: clamp(1180px, 100vw - 240px, 1400px); }   /* sisältöpalstan leveys; ?luonnos: leveämpi palsta isolla näytöllä, reunoille aina vähintään 120 px (21.12.2026) */
+:root { --sisw: clamp(1180px, 100vw - 240px, 1400px); }   /* sisältöpalstan leveys: isolla näytöllä enintään 1400 px, reunoille aina vähintään 120 px (luonnoksesta käyttöön 21.12.2026) */
 .wrap { max-width: var(--sisw); margin: 0 auto; display: flex; flex-direction: column; gap: var(--sp7); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* vain ruudunlukijalle */
 .wrap > main { display: flex; flex-direction: column; gap: inherit; min-width: 0; }   /* maamerkki; osiovali kuten .wrapissa */
@@ -2006,29 +2006,29 @@ html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .w
 html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp, html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp.sqv::before { color: #1f2638; text-shadow: none; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqr { color: rgba(31,38,56,.72); } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqr.cur { color: #1f2638; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqhl { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 1px rgba(31,38,56,.12); }
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radius: 50%; background: color-mix(in oklch, var(--qc), #fff 4%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheet pyöreinä pisteinä täydessä vaihevärissä valkoisella reunalla (erottuvat sekä hämärässä että vaalealla taivaalla) */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px color-mix(in srgb, var(--qc) 60%, transparent); }   /* vaihtunut indikaattori: värillinen rengas */
-/* ?luonnos: siivottu EU-näkymä (21.12.2026): tiedot pystylistana kartan vasemmalla, ei pystyviivaa, kello täyttää paneelin, sisältö muiden välilehtien levyisenä */
+/* Siivottu EU-näkymä (luonnoksesta käyttöön 21.12.2026): tiedot pystylistana kartan vasemmalla, ei pystyviivaa, kello täyttää paneelin, sisältö muiden välilehtien levyisenä */
 @media (min-width: 961px) {
-  html:root:root.luonnos #euSec .eumapw { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; column-gap: var(--sp5); align-items: start; justify-items: stretch; --mw: 100%; }
-  html:root:root.luonnos #euSec .eumet { grid-area: 1 / 1 / 2 / 2; align-self: center;   /* pystysuunnassa kartan keskellä, erillään yläpalkin välilehdistä */ justify-self: start; order: 0; width: auto; margin: 0; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 2px; overflow: visible; }
-  html:root:root.luonnos #euSec .eumet { gap: 0; }
-  html:root:root.luonnos #euSec .eumet button { padding: 6px 0 6px 12px; border-radius: 0; background: none; font-size: 0.875rem; text-align: left; box-shadow: inset 1px 0 0 rgba(255, 255, 255, .14); }
-  html:root:root.luonnos #euSec .eumet :is([data-m="bkt"], [data-m="alij"]) { margin-top: 16px; }   /* ryhmät kuten välilehdet: suhdanne, reaalitalous, julkinen talous; viiva katkeaa ryhmien välissä */
-  html:root:root.luonnos #euSec .eumet button:hover { background: none; color: var(--fg); }
-  html:root:root.luonnos #euSec .eumet button[aria-pressed="true"] { background: none; color: #fff; box-shadow: inset 2px 0 0 #fff; }
-  html:root:root.luonnos #euSec .eumap { grid-area: 1 / 2; align-self: start; width: 100%; height: auto; aspect-ratio: 976 / 994; margin: 0; }   /* kartta luonnollisissa mittasuhteissa, ei kellu korkeassa laatikossa */
-  html:root:root.luonnos #euSec .eumc { grid-area: 2 / 2; margin: var(--sp3) 0 0; }
-  html:root:root.luonnos #euSec .eutb { grid-area: 3 / 2; margin: var(--sp4) 0 0; }
-  html:root:root.luonnos #euSec .eupan { border-left: 0; padding-left: 0; }
-  html:root:root.luonnos #euSec .eubody.euyl .eupv, html:root:root.luonnos #euSec .eupv #euViz { flex: none; height: auto; min-height: 0; }
-  html:root:root.luonnos #euSec .euval { margin-left: auto; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: help; } html:root:root.luonnos #euSec .euval small { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-  html:root:root.luonnos #euSec { --eug: max(24px, calc(50vw - var(--sisw) / 2)); --eupw: clamp(400px, 32vw, 540px); }
-  html:root:root.luonnos #euSec .eugrid { height: auto; min-height: 0; max-height: none; align-items: start; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }   /* korkeus sisällön mukaan; kartta ja kello lähes yhtä korkeat, kello lähes neliö */
-  html:root:root.luonnos #euSec :is(.euside, .eumain, .eubody) { min-height: 0; overflow: visible; }   /* sama leveys kuin muilla välilehdillä: yläpalkki ei siirry välilehteä vaihdettaessa */
+  html:root:root:root #euSec .eumapw { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; column-gap: var(--sp5); align-items: start; justify-items: stretch; --mw: 100%; }
+  html:root:root:root #euSec .eumet { grid-area: 1 / 1 / 2 / 2; align-self: center;   /* pystysuunnassa kartan keskellä, erillään yläpalkin välilehdistä */ justify-self: start; order: 0; width: auto; margin: 0; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 2px; overflow: visible; }
+  html:root:root:root #euSec .eumet { gap: 0; }
+  html:root:root:root #euSec .eumet button { padding: 6px 0 6px 12px; border-radius: 0; background: none; font-size: 0.875rem; text-align: left; box-shadow: inset 1px 0 0 rgba(255, 255, 255, .14); }
+  html:root:root:root #euSec .eumet :is([data-m="bkt"], [data-m="alij"]) { margin-top: 16px; }   /* ryhmät kuten välilehdet: suhdanne, reaalitalous, julkinen talous; viiva katkeaa ryhmien välissä */
+  html:root:root:root #euSec .eumet button:hover { background: none; color: var(--fg); }
+  html:root:root:root #euSec .eumet button[aria-pressed="true"] { background: none; color: #fff; box-shadow: inset 2px 0 0 #fff; }
+  html:root:root:root #euSec .eumap { grid-area: 1 / 2; align-self: start; width: 100%; height: auto; aspect-ratio: 976 / 994; margin: 0; }   /* kartta luonnollisissa mittasuhteissa, ei kellu korkeassa laatikossa */
+  html:root:root:root #euSec .eumc { grid-area: 2 / 2; margin: var(--sp3) 0 0; }
+  html:root:root:root #euSec .eutb { grid-area: 3 / 2; margin: var(--sp4) 0 0; }
+  html:root:root:root #euSec .eupan { border-left: 0; padding-left: 0; }
+  html:root:root:root #euSec .eubody.euyl .eupv, html:root:root:root #euSec .eupv #euViz { flex: none; height: auto; min-height: 0; }
+  html:root:root:root #euSec .euval { margin-left: auto; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: help; } html:root:root:root #euSec .euval small { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+  html:root:root:root #euSec { --eug: max(24px, calc(50vw - var(--sisw) / 2)); --eupw: clamp(400px, 32vw, 540px); }
+  html:root:root:root #euSec .eugrid { height: auto; min-height: 0; max-height: none; align-items: start; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }   /* korkeus sisällön mukaan; kartta ja kello lähes yhtä korkeat, kello lähes neliö */
+  html:root:root:root #euSec :is(.euside, .eumain, .eubody) { min-height: 0; overflow: visible; }   /* sama leveys kuin muilla välilehdillä: yläpalkki ei siirry välilehteä vaihdettaessa */
 }
-/* ?luonnos: EU-näkymässä koko sivun tausta osion värinen, jottei osion alle jää vaaleampaa kaistaa */
-html:root:root.luonnos.eunyt { --bg: var(--yo1); } html:root:root.luonnos.eunyt body { background: var(--yo1); }
-html:root:root:root:root:root:root:root:root.luonnos.uusi.eunyt footer#foot::before { background: linear-gradient(180deg, var(--yo1), var(--yo2)); }
-@media (max-width: 960px) { html:root:root.luonnos #euSec .euval { margin-left: auto; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; } }
+/* EU-näkymässä koko sivun tausta osion värinen, jottei osion alle jää vaaleampaa kaistaa */
+html:root:root:root.eunyt { --bg: var(--yo1); } html:root:root:root.eunyt body { background: var(--yo1); }
+html:root:root:root:root:root:root:root:root:root.uusi.eunyt footer#foot::before { background: linear-gradient(180deg, var(--yo1), var(--yo2)); }
+@media (max-width: 960px) { html:root:root:root #euSec .euval { margin-left: auto; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; } }
 /* Yläpalkissa ei logoa eikä nimeä; välilehdet vasemmalla, oikealla leveä hakupalkki tekstillä (luonnoksesta käyttöön 21.12.2026) */
 @media (min-width: 861px) {
   html:root:root:root:root:root:root:root:root.uusi .topbar { grid-template-columns: 1fr auto; }
@@ -5057,7 +5057,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     MT: "Malta", NL: "Alankomaat", PL: "Puola", PT: "Portugali", RO: "Romania", SE: "Ruotsi", SI: "Slovenia", SK: "Slovakia", IS: "Islanti",
     NO: "Norja", CH: "Sveitsi", EU27_2020: "EU" };
   const EULYH = { suhdanne: "Suhdanne", tyot: "Työttömyys", infl: "Inflaatio", bkt: "BKT", esi: "Luottamus", ht_kul: "Yksityinen kulutus", ht_jul: "Julkinen kulutus", ht_inv: "Investoinnit", ht_net: "Nettovienti", ht_muu: "Varastot ym.", alij: "Rahoitusasema", velka: "Velka", korko: "Korko" };
-  const EUSI = document.documentElement.classList.contains("luonnos");   // ?luonnos: siivottu EU-näkymä: viisi tietoa pystylistana kartan vasemmalla, kello ilman selitystekstejä, EU:n kuvio pois, kuukausi vain aikavalitsimessa (21.12.2026)
+  const EUSI = true;   // luonnoksesta käyttöön 21.12.2026: siivottu EU-näkymä: viisi tietoa pystylistana kartan vasemmalla, kello ilman selitystekstejä, EU:n kuvio pois, kuukausi vain aikavalitsimessa (21.12.2026)
   const EULU = true;   // luonnoksesta käyttöön 21.12.2026: kartan tieto valitaan aina, järjestyslista, uudet värit (20.12.2026)
   const EUMET = [["suhdanne", "Suhdannevaihe"], ["bkt", "BKT"], ["tyot", "Työttömyys"], ["infl", "Inflaatio"], ["esi", "Luottamus"], ["alij", "Rahoitusasema"], ["velka", "Velka"], ["korko", "Korko"]];
   let euMet = "suhdanne";                                              // luonnos: kartan tieto, ei riipu maan valinnasta
