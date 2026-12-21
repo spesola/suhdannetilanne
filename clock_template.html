@@ -2013,50 +2013,44 @@ html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-sha
   html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar > .hk { grid-area: 1 / 2; justify-self: end; width: auto; height: auto; }
   html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar .hkp, html:root:root:root:root:root:root:root:root.luonnos.uusi body.bwv .topbar:not(.scr) .hkp, html:root:root:root:root:root:root:root:root.luonnos.uusi.eunyt .topbar .hkp { width: 260px; height: 38px; border-radius: 999px; border: 1px solid transparent;
     background: color-mix(in srgb, currentColor 8%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-  html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar .hkp::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: .7;
-    background: conic-gradient(from 210deg, #f1d3a8, #ffffff 12%, #8fd0f5 26%, rgba(143, 208, 245, .2) 38%, #9fe0cf 52%, #f4dcb4 66%, rgba(255, 255, 255, .3) 80%, #f1d3a8);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-  html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar:is(.scr) .hkp::before, html:root:root:root:root:root:root:root:root.luonnos.uusi body:not(.bwv) .topbar .hkp::before { opacity: .9; filter: saturate(1.3) brightness(.85); }
+  html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar .hkp, html:root:root:root:root:root:root:root:root.luonnos.uusi body.bwv .topbar:not(.scr) .hkp, html:root:root:root:root:root:root:root:root.luonnos.uusi.eunyt .topbar .hkp { border-color: color-mix(in srgb, currentColor 22%, transparent); }
   html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar .hkp:hover { background: color-mix(in srgb, currentColor 13%, transparent); }
   html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar .hkb { width: 100%; height: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 0 6px 0 14px; border-radius: inherit; font: inherit; font-size: .875rem; }
   html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar .hkb svg { width: 16px; height: 16px; flex: none; }
   html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar .hkt { flex: 1; text-align: left; color: color-mix(in srgb, currentColor 72%, transparent); }
-  html:root:root:root:root:root:root:root:root.luonnos.uusi .topbar .hkk { flex: none; padding: 4px 8px; border: 0; border-radius: 999px; font: 500 .6875rem/1 var(--font-body); background: color-mix(in srgb, currentColor 10%, transparent); color: color-mix(in srgb, currentColor 70%, transparent); }
 }
-@media (max-width: 860px) { html.luonnos .topbar .hkt, html.luonnos .topbar .hkk { display: none; } }
+@media (max-width: 860px) { html.luonnos .topbar .hkt { display: none; } }
 /* ?luonnos: hakupalkki lasipillerinä, joka avautuu paneeliksi: värikimalteinen reuna, pyöreä ikoni, pieni otsake ja iso hakukenttä, suodatinsirut, julkaisut siruina, rivit ikoneineen (21.12.2026) */
-html.luonnos .kp { width: min(880px, calc(100vw - 24px)); max-height: min(680px, calc(100dvh - 24px)); margin: 12px auto auto; border: 0; border-radius: 26px; color: #eceef4; color-scheme: dark;   /* yläreunassa yläpalkin päällä, leveä; tumma vierityspalkki */
+html.luonnos .kp { width: min(680px, calc(100vw - 24px)); max-height: min(560px, calc(100dvh - 24px)); margin: 12px auto auto; border: 1px solid rgba(255, 255, 255, .14); border-radius: 22px; color: #eceef4; color-scheme: dark;   /* yläreunassa yläpalkin päällä, leveä; tumma vierityspalkki */
   background: radial-gradient(120% 90% at 100% 0%, rgba(58, 104, 160, .38), transparent 60%), radial-gradient(80% 60% at 0% 100%, rgba(150, 110, 70, .12), transparent 70%), rgba(16, 19, 28, .86);
-  box-shadow: 0 40px 100px -24px rgba(5, 6, 12, .75), 0 0 0 1px rgba(255, 255, 255, .04); }
-html.luonnos .kp::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from 210deg at 50% 50%, #f1d3a8, #ffffff 12%, #8fd0f5 26%, rgba(143, 208, 245, .15) 38%, #9fe0cf 52%, #f4dcb4 66%, rgba(255, 255, 255, .25) 80%, #f1d3a8);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  box-shadow: 0 40px 100px -24px rgba(5, 6, 12, .75), inset 0 1px 0 rgba(255, 255, 255, .08); }
+html.luonnos .kp::before { content: none; }
 html.luonnos .kp[open] { animation: kpAvaa .5s cubic-bezier(.2, .8, .2, 1) both; }   /* avautuu pilleristä paneeliksi */
 @keyframes kpAvaa { from { opacity: .4; transform: translateY(-10px); clip-path: inset(0 0 calc(100% - 84px) 0 round 42px); } 60% { opacity: 1; } to { clip-path: inset(0 0 0 0 round 26px); } }
-html.luonnos .kph { height: 84px; padding: 0 var(--sp5) 0 var(--sp3); gap: var(--sp4); border-bottom: 0; }
-html.luonnos .kpi { box-sizing: border-box; padding: 0; margin: 0; display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .08); }
-html.luonnos .kpi svg { margin: 0; width: 20px; height: 20px; color: #fff; stroke-width: 1.8; }
+html.luonnos .kph { height: 64px; padding: 0 var(--sp5) 0 var(--sp3); gap: var(--sp4); border-bottom: 0; }
+html.luonnos .kpi { box-sizing: border-box; padding: 0; margin: 0; display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), inset 0 1px 0 rgba(255, 255, 255, .08); }
+html.luonnos .kpi svg { margin: 0; width: 16px; height: 16px; color: #fff; stroke-width: 1.8; }
 html.luonnos .kpw { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; cursor: text; }
-html.luonnos .kpw small { font-size: 0.8125rem; color: #9aa1b6; letter-spacing: .01em; }
-html.luonnos .kpq { height: auto; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+html.luonnos .kpw small { font-size: 0.75rem; color: #9aa1b6; letter-spacing: .01em; }
+html.luonnos .kpq { height: auto; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
 html.luonnos .kpq::placeholder { color: rgba(255, 255, 255, .32); font-weight: 500; }
 html.luonnos .kpt { flex: none; display: flex; gap: var(--sp2); padding: 0 var(--sp5) var(--sp3); overflow-x: auto; scrollbar-width: none; }
-html.luonnos .kpt button { flex: none; box-sizing: border-box; height: auto; min-height: 0; line-height: 1.3; padding: 6px 14px; border: 1px solid transparent; border-radius: 999px; background: none; color: #9aa1b6; font: inherit; font-size: 0.8125rem; cursor: pointer; transition: color .15s, background-color .15s, border-color .15s; }
+html.luonnos .kpt button { flex: none; box-sizing: border-box; height: auto; min-height: 0; line-height: 1.3; padding: 4px 12px; border: 1px solid transparent; border-radius: 999px; background: none; color: #9aa1b6; font: inherit; font-size: 0.8125rem; cursor: pointer; transition: color .15s, background-color .15s, border-color .15s; }
 html.luonnos .kpt button:hover { color: #fff; }
 html.luonnos .kpt button[aria-pressed="true"] { color: #fff; border-color: rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .06); }
 html.luonnos .kpl { padding: var(--sp1) var(--sp3) var(--sp4); border-top: 1px solid rgba(255, 255, 255, .07); }
 html.luonnos .kpgh { padding: var(--sp4) var(--sp2) var(--sp2); font-size: 0.75rem; color: #8e94a6; }
 html.luonnos .kpcg { display: flex; flex-wrap: wrap; gap: var(--sp2); padding: 0 var(--sp2); } html.luonnos .kpcg .kpgh { flex: 0 0 100%; padding-left: 0; padding-right: 0; }
-html.luonnos .kpo.kpch { display: inline-flex; align-items: center; gap: var(--sp2); min-height: 0; padding: 6px 12px; border-radius: 999px; font-size: 0.8125rem; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+html.luonnos .kpo.kpch { display: inline-flex; align-items: center; gap: var(--sp2); min-height: 0; padding: 4px 10px; border-radius: 999px; font-size: 0.8125rem; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
 html.luonnos .kpo.kpch { box-sizing: border-box; max-width: 100%; } html.luonnos .kpo.kpch .t { flex: 0 1 auto; min-width: 0; max-width: 34ch; } html.luonnos .kpo.kpch svg { width: 13px; height: 13px; color: #9aa1b6; } html.luonnos .kpo.kpch .r { font-size: 0.75rem; }
 html.luonnos .kpo.kpch[aria-selected="true"] { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
-html.luonnos .kpo:not(.kpch) { align-items: center; gap: var(--sp3); min-height: 52px; padding: var(--sp2); border-radius: 12px; }
-html.luonnos .kpic { box-sizing: border-box; padding: 0; margin: 0; display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); color: #c9cfdd; }
+html.luonnos .kpo:not(.kpch) { align-items: center; gap: var(--sp3); min-height: 42px; padding: var(--sp2); border-radius: 12px; }
+html.luonnos .kpic { box-sizing: border-box; padding: 0; margin: 0; display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); color: #c9cfdd; }
 html.luonnos .kpm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-html.luonnos .kpm .t { max-width: none; font-size: 0.9375rem; color: #eceef4; } html.luonnos .kpm .s { font-size: 0.75rem; }
+html.luonnos .kpm .t { max-width: none; font-size: 0.875rem; color: #eceef4; } html.luonnos .kpm .s { font-size: 0.75rem; }
 html.luonnos .kpo:not(.kpch) .r { align-self: center; font-variant-numeric: tabular-nums; color: #c9cfdd; }
 html.luonnos .kpo:not(.kpch)[aria-selected="true"] { background: rgba(255, 255, 255, .06); }
-@media (max-width: 600px) { html.luonnos .kp { border-radius: 22px; } html.luonnos .kph { height: 72px; padding-right: var(--sp4); } html.luonnos .kpi { width: 46px; height: 46px; } html.luonnos .kpq { font-size: 1.25rem; }
+@media (max-width: 600px) { html.luonnos .kp { border-radius: 22px; } html.luonnos .kph { height: 60px; padding-right: var(--sp4); } html.luonnos .kpi { width: 38px; height: 38px; } html.luonnos .kpq { font-size: 1.0625rem; }
   html.luonnos .kpt { padding-left: var(--sp4); padding-right: var(--sp4); } html.luonnos .kpo:not(.kpch) { display: flex; } }
 @media (prefers-reduced-motion: reduce) { html.luonnos .kp[open] { animation: none; } }
 /* etusivun indikaattoritaulukko kuten Reaalitaloudessa (luonnoksesta käyttöön 21.12.2026): nimet samassa linjassa, nuoli nimen perässä, jäsenet sisennettyinä pienemmällä */
@@ -5472,7 +5466,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       tab: sv('<path d="M3 13.5V7l5-4 5 4v6.5H3z"/>'), kuv: sv('<path d="M2.5 13.5h11"/><path d="m3.5 10.5 3-3.5 2.5 2 3.5-5"/>'), ind: sv('<rect x="3" y="3" width="4" height="4" rx="1"/><rect x="9" y="3" width="4" height="4" rx="1"/><rect x="3" y="9" width="4" height="4" rx="1"/><rect x="9" y="9" width="4" height="4" rx="1"/>'),
       osa: sv('<path d="M3 4h10M3 8h10M3 12h6"/>') };
     const w = document.createElement("div"); w.className = "hk";
-    w.innerHTML = `<div class="hkp"><button type="button" class="hkb" aria-label="Hae (${KEY})" title="Hae (${KEY})" aria-haspopup="dialog">${IC.haku}${document.documentElement.classList.contains("luonnos") ? `<span class="hkt">Hae</span><kbd class="hkk">${KEY}</kbd>` : ""}</button></div>`;   // luonnos: leveä hakupalkki tekstillä
+    w.innerHTML = `<div class="hkp"><button type="button" class="hkb" aria-label="Hae (${KEY})" title="Hae (${KEY})" aria-haspopup="dialog">${IC.haku}${document.documentElement.classList.contains("luonnos") ? `<span class="hkt">Hae</span>` : ""}</button></div>`;   // luonnos: leveä hakupalkki tekstillä
     bw.after(w);
     const KPLU = document.documentElement.classList.contains("luonnos");   // ?luonnos: hakupalkki lasipillerinä, joka avautuu paneeliksi; suodattimet, julkaisut siruina, rivit ikoneineen (21.12.2026)
     const SUO = [["all", "Kaikki"], ["ind", "Indikaattorit"], ["kuv", "Kuviot"], ["osa", "Osiot"]]; let suo = "all";
