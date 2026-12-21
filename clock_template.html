@@ -2166,6 +2166,21 @@ html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eutb .pert
 html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eutb .eujuo { background: linear-gradient(90deg, rgba(38, 44, 69, 0), rgba(38, 44, 69, .55)); box-shadow: none; }
 html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eutb .euchip { background: #262c45; color: #fff; box-shadow: 0 2px 8px rgba(20, 25, 35, .18); }
 @media (max-width: 960px) { html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumet button { box-shadow: none; } html:root:root:root:root:root:root:root:root:root:root.euvaal #euSec .eumet button[aria-pressed="true"] { color: #fff; background: #262c45; } }
+/* ?luonnos: vaalea hakuikkuna (21.12.2026); tumma vain etusivun maiseman päällä */
+html:root:root:root .kp.kpv { --surface: rgba(251, 251, 252, .92); --fg: #161b22; --muted: #6b7380; --line: #e3e6ea; color: #161b22; color-scheme: light; border-color: rgba(22, 27, 34, .1);
+  background: rgba(251, 251, 252, .94); box-shadow: 0 30px 80px -20px rgba(20, 25, 40, .3), 0 2px 8px rgba(20, 25, 40, .06); }
+html:root:root:root .kp.kpv::backdrop { background: rgba(22, 27, 34, .16); }
+html:root:root:root .kp.kpv .kpi { background: rgba(22, 27, 34, .04); box-shadow: inset 0 0 0 1px rgba(22, 27, 34, .08); } html:root:root:root .kp.kpv .kpi svg { color: #161b22; }
+html:root:root:root .kp.kpv .kpw small, html:root:root:root .kp.kpv .kpgh { color: #6b7380; }
+html:root:root:root .kp.kpv .kpq { color: #161b22; } html:root:root:root .kp.kpv .kpq::placeholder { color: rgba(22, 27, 34, .38); }
+html:root:root:root .kp.kpv kbd { color: #6b7380; background: rgba(22, 27, 34, .03); border-color: rgba(22, 27, 34, .12); }
+html:root:root:root .kp.kpv .kpt button { color: #6b7380; } html:root:root:root .kp.kpv .kpt button:hover { color: #161b22; }
+html:root:root:root .kp.kpv .kpt button[aria-pressed="true"] { color: #161b22; border-color: rgba(22, 27, 34, .4); background: rgba(22, 27, 34, .04); }
+html:root:root:root .kp.kpv .kpl { border-top-color: rgba(22, 27, 34, .07); scrollbar-color: rgba(22, 27, 34, .2) transparent; }
+html:root:root:root .kp.kpv .kpic { background: rgba(22, 27, 34, .04); box-shadow: inset 0 0 0 1px rgba(22, 27, 34, .08); color: #4a5160; }
+html:root:root:root .kp.kpv .kpm .t, html:root:root:root .kp.kpv .kpo .t b { color: #161b22; } html:root:root:root .kp.kpv .kpo:not(.kpch) .r { color: #4a5160; }
+html:root:root:root .kp.kpv .kpo:not(.kpch)[aria-selected="true"], html:root:root:root .kp.kpv .kpo[aria-selected="true"] { background: rgba(22, 27, 34, .05); }
+html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-shadow: inset 0 0 0 1px rgba(22, 27, 34, .1); } html:root:root:root .kp.kpv .kpo.kpch svg { color: #6b7380; }
 </style>
 
 <header class="topbar">
@@ -5590,9 +5605,10 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
       list.innerHTML = h || `<p class="kpe">Ei osumia haulle ”${escH(inp.value.trim())}”.</p>`;
       list.querySelectorAll(".kpo").forEach(o => { const k = +o.dataset.k; o.onmousemove = () => { if (act !== k) setAct(k); }; o.onclick = () => choose(k); });
       list.scrollTop = 0; setAct(items.length ? 0 : -1); };
-    const RM = matchMedia("(prefers-reduced-motion: reduce)"); let shut = 0, tin = 0;   // sulkeminen animoidaan ennen close()-kutsua
+    const RM = matchMedia("(prefers-reduced-motion: reduce)"), R0 = document.documentElement; let shut = 0, tin = 0;   // sulkeminen animoidaan ennen close()-kutsua
     const done = () => { clearTimeout(shut); shut = 0; dlg.classList.remove("kpx"); };
     const open = () => { if (shut) { done(); return inp.focus(); } if (dlg.open) return inp.focus(); if (!IX) IX = build(); inp.value = ""; draw();
+      if (R0.classList.contains("luonnos")) { const hr = R0.classList.contains("etu") && document.querySelector(".hero"); dlg.classList.toggle("kpv", !(hr && hr.getBoundingClientRect().bottom > 120)); }   // ?luonnos: vaalea ikkuna, tumma vain etusivun maiseman päällä
       list.classList.add("kpin"); clearTimeout(tin); tin = setTimeout(() => list.classList.remove("kpin"), 500); dlg.showModal(); inp.focus(); };
     const close = () => { if (!dlg.open || shut) return; if (RM.matches) return dlg.close(); dlg.classList.add("kpx"); shut = setTimeout(() => { done(); dlg.close(); }, 160); };
     const choose = k => { const x = items[k]; if (!x) return; if (x.url) { window.open(x.url, "_blank", "noopener"); return; } close(); if (x.go) goTo(x.go); };
