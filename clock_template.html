@@ -5527,7 +5527,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const draw = () => { const q = nz(inp.value).trim(); let G;
       if (KPLU && suo !== "all") { const M = new Map(); IX.filter(e => e.ic === suo && (!q || score(e, q) >= 0)).sort((a, b) => q ? score(b, q) - score(a, q) : 0).slice(0, q ? 20 : 60)   // rajaus: tyhjänä kaikki tämän tyypin kohteet välilehdittäin
           .forEach(e => { if (!M.has(e.g)) M.set(e.g, []); M.get(e.g).push({ t: q ? mark(e.t, q) : escH(e.t), s: e.sub, ic: e.ic, go: e.h }); }); G = [...M]; }
-      else if (!q) G = [["Uudet julkaisut", KPLU ? recent().map(x => ({ ...x, chip: 1 })) : recent()], ["Tulevat julkaisut", coming()], ["Välilehdet", tabs()]];
+      else if (!q) G = [["Uudet julkaisut", recent()], ["Tulevat julkaisut", coming()], ["Välilehdet", tabs()]];
       else { const M = new Map(); IX.map(e => ({ e, s: score(e, q) })).filter(x => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 14)
           .forEach(({ e }) => { if (!M.has(e.g)) M.set(e.g, []); M.get(e.g).push({ t: mark(e.t, q), s: e.sub, ic: e.ic, go: e.h }); }); G = [...M]; }   // välilehdet parhaan osuman mukaan järjestyksessä
       items = []; let h = "";
