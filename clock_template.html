@@ -2023,7 +2023,9 @@ html:root #euSec .eumet button:hover { color: var(--fg); background: rgba(255, 2
 html:root #euSec .eumet button[aria-pressed="true"] { color: #1e2236; background: #eceef4; }
 html:root #euSec .eumc { color: var(--muted); }
 html:root #euSec .eusk2 { display: inline-flex; align-items: center; gap: var(--sp2); color: var(--fg); }
-html:root #euSec .eusk2 i { display: block; width: 160px; height: 8px; border-radius: 4px; }
+html:root #euSec .eusk2 i { position: relative; display: block; width: 160px; height: 8px; border-radius: 4px; }
+html:root #euSec .eusk2 i b { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 0; border-left: 1px dashed rgba(255, 255, 255, .85); }   /* EU kuten järjestyslistan katkoviiva */
+html:root #euSec .eusk2 i b::after { content: ""; position: absolute; inset: 0 -8px; }   /* vihjeen osuma-alue */
 html:root #euSec .eumc small { display: block; margin-top: 2px; font-size: 0.75rem; }
 html:root #euSec .eujr { list-style: none; margin: 0; padding: 0; font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 html:root #euSec .eujr li { display: grid; grid-template-columns: 104px minmax(0, 1fr) 44px; gap: var(--sp3); align-items: center; height: 22px; padding: 0 var(--sp1); cursor: pointer; border-radius: 4px; }
@@ -5147,7 +5149,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     if (d.ph) { E.innerHTML = ""; return; }   // vaiheet näkyvät suhdannekellossa, ei erillistä selitettä
     const m = euMid(d, i); if (m == null) { E.innerHTML = ""; return; } const sc = euSc(d, i, m), n = v => euFmt(d, v).replace(/ .*$/, ""), vs = gs.map(k => d.v[k][i]).filter(x => x != null);
     const pa = yli => `color-mix(in oklab, ${euPaa(d, yli)}, #fff 12%)`;
-    E.innerHTML = `<span class="eusk2"><span>${Math.min(...vs) < m - sc ? "≤ " : ""}${n(m - sc)}</span><i style="background:linear-gradient(90deg, ${pa(false)}, ${EUKESK}, ${pa(true)})"></i><span>${Math.max(...vs) > m + sc ? "≥ " : ""}${n(m + sc)}</span></span><small>keskellä ${d.mid != null ? "pitkän aikavälin keskiarvo" : "EU"} ${euFmt(d, m)}${d.dir ? `, ${d.dir > 0 ? "suurempi" : "pienempi"} on parempi` : ""}</small>`; }
+    E.innerHTML = `<span class="eusk2"><span>${Math.min(...vs) < m - sc ? "≤ " : ""}${n(m - sc)}</span><i class="eugr" style="background:linear-gradient(90deg, ${pa(false)}, ${EUKESK}, ${pa(true)})"><b data-tip="${d.mid != null ? "Pitkän aikavälin keskiarvo" : "EU"}" data-sub="${euFmt(d, m)}"></b></i><span>${Math.max(...vs) > m + sc ? "≥ " : ""}${n(m + sc)}</span></span>`; }   // keskikohta (EU) merkkinä asteikolla, ei selitystekstiä
   function euJarj(d, i) {                                              // luonnos: maat järjestyksessä palkkeina, EU katkoviivana
     const gs = Object.keys(d.v).filter(g => g !== "EU27_2020" && g in EUNIMI && d.v[g][i] != null).sort((a, b) => (d.dir || 1) * (d.v[b][i] - d.v[a][i]));
     const b0 = d.mid != null ? d.mid : 0, ev = euMid(d, i), vals = gs.map(g => d.v[g][i]);
