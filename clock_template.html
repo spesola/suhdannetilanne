@@ -2005,6 +2005,12 @@ html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .w
 html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp, html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp.sqv::before { color: #1f2638; text-shadow: none; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqr { color: rgba(31,38,56,.72); } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqr.cur { color: #1f2638; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqhl { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 1px rgba(31,38,56,.12); }
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radius: 50%; background: color-mix(in oklch, var(--qc), #fff 4%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheet pyöreinä pisteinä täydessä vaihevärissä valkoisella reunalla (erottuvat sekä hämärässä että vaalealla taivaalla) */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px color-mix(in srgb, var(--qc) 60%, transparent); }   /* vaihtunut indikaattori: värillinen rengas */
+/* ?luonnos: etusivun indikaattoritaulukko kuten Reaalitaloudessa: nimet samassa linjassa, nuoli nimen perässä, jäsenet sisennettyinä pienemmällä */
+html:root:root:root.luonnos.uusi.etu #hm tr.tot th.rl, html:root:root:root.luonnos.uusi.etu #hm tr.hgv th.rl { padding-left: 0; font-weight: 400; }
+html:root:root:root.luonnos.uusi.etu #hm tr.tot th.rl { font-weight: 600; } html:root:root:root.luonnos.uusi.etu #hm tr.hgv td { font-weight: 400; }
+html:root:root:root.luonnos.uusi.etu #hm tr.hgv th.rl .chev { width: auto; margin: 0 0 0 var(--sp1); color: var(--muted); }
+html:root:root:root.luonnos.uusi.etu #hm tr.hgv:hover th.rl .chev { color: currentColor; }
+html:root:root:root.luonnos.uusi.etu #hm tr.hgm th.rl.sub { padding-left: var(--sp3); font-size: 0.78rem; color: var(--muted); } html:root:root:root.luonnos.uusi.etu #hm tr.hgm:hover th.rl.sub, html:root:root:root.luonnos.uusi.etu #hm tr.hgm.on th.rl.sub { color: var(--accent); }
 /* ?luonnos: EU-kartan uudistus (20.12.2026): tiedon valitsin, järjestyslista, uudet värit, tumma myös kapealla */
 html.luonnos #euSec { --fg: #eceef4; --muted: #9aa1b6; --plot: transparent; --surface: var(--yo1); --line: rgba(255, 255, 255, .1); --grid: rgba(255, 255, 255, .08); color: var(--fg);
   --g1: #86a9dc; --g2: #e3b36b; --g3: #5fb3a5; --g6: #a9a6da; --g5: #c39d80; }
@@ -3310,6 +3316,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
   const fmtRaw = v => v == null ? "–" : Math.abs(v) >= 1000 ? (v < 0 ? "−" : "") + thou(String(Math.round(Math.abs(v))))
     : (+v.toFixed(1) < 0 ? "−" : "") + Math.abs(v).toFixed(1).replace(".", ",");
   const hmAuki = new Set();   // luonnos (etusivu): avatut ryhmät taulukossa
+  const HMLU = document.documentElement.classList.contains("luonnos");   // ?luonnos: taulukko kuten Reaalitaloudessa (nuoli nimen perässä), uusia lukuja sisältävät ryhmät auki (21.12.2026)
   function renderHM() {
     // oletuskohdassa taulukko jatkuu viimeisimpaan jaksoon, jolta on yksikin havainto (kokonaisindikaattori voi olla jaksoa jaljessa)
     const N = set.freq === "M" ? 12 : 8;
@@ -3360,13 +3367,14 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const GR = [...(set.groups || []), ...new Set(set.indicators.map(x => x.group))].filter((g, i, a) => a.indexOf(g) === i);   // listan ryhmat ja jarjestys
     GR.forEach(g => { const m = set.indicators.filter(x => x.group === g); if (!m.length) return;
       // ryhmän rivillä piste, jos jäsenellä on uusi havainto (jäsenet taitettuina piilossa); kesken olevassa kuukaudessa julkaistujen sarjojen määrä
+      if (ETU && HMLU && !renderHM.auki) m.some(x => nwK(x) >= 0) && hmAuki.add(g);   // luonnos: ensimmäisellä piirrolla auki ryhmät, joissa on uusi luku
       if (ETU) { const o = grp(g), auki = hmAuki.has(g), ga = ` data-g="${esc(g)}"`;   // luonnos (etusivu): ryhmän oma arvo, jäsenet taittuvina
-        h += `<tr class="hgv${auki ? " auki" : ""}${on("g:" + g)}" tabindex="0"${ga} aria-expanded="${auki}"><th class="rl"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>${g}</th>${raw ? cols.map(() => `<td class="na">–</td>`).join("") + `<td class="unit"></td>` : cols.map((_, k0) => { const k = start + k0, nw = m.some(x => nwK(x) === k) ? ' data-nw="1"' : "";
+        h += `<tr class="hgv${auki ? " auki" : ""}${on("g:" + g)}" tabindex="0"${ga} aria-expanded="${auki}"><th class="rl">${HMLU ? g : ""}<span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>${HMLU ? "" : g}</th>${raw ? cols.map(() => `<td class="na">–</td>`).join("") + `<td class="unit"></td>` : cols.map((_, k0) => { const k = start + k0, nw = m.some(x => nwK(x) === k) ? ' data-nw="1"' : "";
           if (o.level[k] == null && comp().level[k] == null) { const n = m.filter(x => x.level[k] != null).length; return `<td class="na hmk"${nw} data-tip="${esc(g)}" data-sub="Julkaistu ${n}/${m.length} sarjaa">${n}/${m.length}</td>`; }
           return cell(o.level[k], o.change[k], nw, o, k); }).join("")}</tr>`;
         m.forEach(s => { h += row(s).replace("<tr>", `<tr class="hgm${on(s.id)}" tabindex="0"${ga} data-id="${esc(s.id)}"${auki ? "" : " hidden"}>`); }); return; }
       h += `<tr class="hg"><th class="rl">${g}</th><td colspan="${cols.length + (raw ? 1 : 0)}"></td></tr>`; m.forEach(s => { h += row(s); }); });
-    h += "</tbody>";
+    h += "</tbody>"; if (ETU) renderHM.auki = true;
     const fr = ETU && document.activeElement && document.activeElement.closest && document.activeElement.closest("#hm tr"), fk = fr && (fr.dataset.id || fr.dataset.g || "tot");   // luonnos: fokus säilyy uudelleenpiirrossa
     $("hm").innerHTML = h;
     if (fk) { const r = [...$("hm").querySelectorAll("tr[tabindex]")].find(r => (r.dataset.id || r.dataset.g || "tot") === fk); if (r) r.focus({ preventScroll: true }); }
