@@ -34,6 +34,8 @@ STATFIN  <- "https://pxdata.stat.fi/PXWeb/api/v1/fi/StatFin/"
 EUROSTAT <- "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 ECB      <- "https://data-api.ecb.europa.eu/service/data/"
 FRED     <- "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
+FRED_API <- "https://api.stlouisfed.org/fred/series/observations"   # virallinen rajapinta, avain ymparistomuuttujassa FRED_API_KEY (GitHubin salaisuus)
+FRED_API_OK <- FALSE        # rajapintaa kaytettiin: ehtojen edellyttama huomautus Lahteet-osioon
 BOF      <- "https://api.boffsaopendata.fi/v4/observations/"
 
 # ---------------------------------------------------------------------
@@ -266,8 +268,22 @@ fetch_xlsx <- function(s) {
   data.frame(date = format(d[ok], "%Y-%m"), value = v[ok])
 }
 
+# FRED: ensisijaisesti virallinen rajapinta, koska kuvaajien CSV-osoite vastaa GitHubin ajokoneille ajoittain 403 (21.12.2026).
+# Ilman avainta tai rajapinnan virheessa CSV-osoite. fred_avg: paivasarjan kuukausikeskiarvo. Avainta ei kirjoiteta lokiin eika virheilmoituksiin.
+fetch_fred_api <- function(s, key) {
+  q <- list(series_id = s$fred_id, file_type = "json", api_key = key)
+  if (isTRUE(s$fred_avg)) q <- c(q, frequency = "m", aggregation_method = "avg")
+  r <- tryCatch(RETRY("GET", FRED_API, query = q, timeout(40), times = 3, pause_base = 2, quiet = TRUE, terminate_on = c(400, 401, 403)), error = function(e) stop("ei yhteytta", call. = FALSE))
+  if (status_code(r) != 200) stop("HTTP ", status_code(r), call. = FALSE)
+  o <- fromJSON(content(r, "text", encoding = "UTF-8"))$observations
+  if (!is.data.frame(o) || !nrow(o)) stop("ei havaintoja", call. = FALSE)
+  data.frame(d = o$date, v = o$value)
+}
 fetch_fred <- function(s) {
-  d <- read.csv(text = get_text(paste0(FRED, s$fred_id, if (isTRUE(s$fred_avg)) "&fq=Monthly&fam=avg" else "")))   # fred_avg: paivasarjan kuukausikeskiarvo
+  key <- trimws(Sys.getenv("FRED_API_KEY"))
+  d <- if (nzchar(key)) tryCatch({ x <- fetch_fred_api(s, key); FRED_API_OK <<- TRUE; x },
+    error = function(e) { message("  FRED-rajapinta ", s$fred_id, ": ", conditionMessage(e), ", kokeillaan CSV-osoitetta"); NULL })
+  if (is.null(d)) d <- read.csv(text = get_text(paste0(FRED, s$fred_id, if (isTRUE(s$fred_avg)) "&fq=Monthly&fam=avg" else "")))
   d <- data.frame(date = substr(d[[1]], 1, if (isTRUE(s$daily)) 10 else 7), value = suppressWarnings(as.numeric(d[[2]])))
   if (isTRUE(s$fred_avg)) d <- d[!is.na(d$value), ]   # kesken oleva kuukausi tyhja
   d
@@ -1505,7 +1521,7 @@ out <- list(
     caveat = paste0("Trendisuotimen loppupisteet tarkentuvat uuden datan myötä, ",
                     "joten viimeisimmät pisteet voivat siirtyä."),
     composite = paste0("Kokonaisindikaattori: sarjojen tasojen keskiarvo. Uusimmille kuukausille lasketaan ennakkoluku, kun vähintään 75 % sarjoista on saatavilla; puuttuvan sarjan tilalla käytetään sen viimeisintä arvoa. BKT ei ole mukana keskiarvossa. Käyttöaste, konkurssit ja tavaravienti näkyvät kartalla, mutta eivät ole mukana keskiarvossa; tavaravienti julkaistaan muita myöhemmin.", VALID_TXT),
-    sources = sources_out, links = src_links),
+    sources = sources_out, links = src_links, fred_api = FRED_API_OK),
   sets = sets_out)
 
 # ---------------------------------------------------------------------
@@ -1714,9 +1730,11 @@ out$meta$upcoming <- tryCatch({
                               url = paste0("https://stat.fi/tilasto/", r$statisticalPrograms[[1]]$statisticalProgramSlug)))
 }, error = function(e) { message("  VAROITUS julkaisukalenteri: ", conditionMessage(e)); list() })
 # Euroopan komission yritys- ja kuluttajabarometrit (EK:n luottamusindikaattorit Eurostatin kautta), klo 11 Brysselin aikaa.
-# Lahde: komission julkaisukalenteri (Publication dates 2026.pdf); paivitettava vuosittain, tarkistus muistuttaa.
+# Lahde: komission julkaisukalenteri (Publication dates 2026.pdf ja 2027.pdf); paivitettava vuosittain, tarkistus muistuttaa.
 BCS_DATES <- c("2026-01-29", "2026-02-26", "2026-03-30", "2026-04-29", "2026-05-28", "2026-06-29", "2026-07-30", "2026-08-28",
-               "2026-09-29", "2026-10-29", "2026-11-27", "2027-01-07")
+               "2026-09-29", "2026-10-29", "2026-11-27", "2027-01-07",
+               "2027-01-28", "2027-02-25", "2027-03-30", "2027-04-29", "2027-05-28", "2027-06-29", "2027-07-29", "2027-08-30",
+               "2027-09-29", "2027-10-28", "2027-11-29", "2028-01-06")
 KK_NIMI <- c("tammikuu", "helmikuu", "maaliskuu", "huhtikuu", "toukokuu", "kesäkuu", "heinäkuu", "elokuu", "syyskuu", "lokakuu", "marraskuu", "joulukuu")
 bcs_up <- Filter(function(d) d >= Sys.Date() && d <= Sys.Date() + 35, as.Date(BCS_DATES))
 out$meta$upcoming <- c(out$meta$upcoming, lapply(bcs_up, function(d) {

@@ -76,7 +76,7 @@ jobs:
         id: run
         if: ${{ !inputs.pika }}
         continue-on-error: true
-        env: { LANG: C.UTF-8, STRICT: "1" }
+        env: { LANG: C.UTF-8, STRICT: "1", FRED_API_KEY: "${{ secrets.FRED_API_KEY }}" }   # FRED-avain vapaaehtoinen: ilman sita CSV-osoite
         run: Rscript pipeline.R
 
       - name: Pikajulkaisu (data edellisestä julkaisusta)

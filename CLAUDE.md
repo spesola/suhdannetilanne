@@ -46,4 +46,5 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 ## Valvonta ja ajastus
 - Worker ajastaa arkisin (`mon-fri`; Cloudflaren cronissa 1 = sunnuntai, älä käytä `1-5`). GitHubin oma ajastus on varmistus ja viivästyy usein tunteja.
 - Täysajon tarkistushuomiot menevät issueen (label `tarkistus`), puuttuva ajo issueen (label `valvonta`). Issue sulkeutuu itsestään, kun kaikki on kunnossa.
-- Salaisuudet (GH_TOKEN, Cloudflare-avaimet) vain Cloudflaren ja GitHubin asetuksiin, ei repoon eikä keskusteluun.
+- FRED haetaan virallisesta rajapinnasta, jos GitHubin salaisuus `FRED_API_KEY` on asetettu, muuten CSV-osoitteesta, joka vastaa ajokoneille ajoittain 403.
+- Salaisuudet (GH_TOKEN, FRED_API_KEY, Cloudflare-avaimet) vain Cloudflaren ja GitHubin asetuksiin, ei repoon eikä keskusteluun.
