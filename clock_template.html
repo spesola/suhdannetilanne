@@ -61,13 +61,14 @@ html { background: var(--bg); }
 body { font-variant-numeric: tabular-nums; background: var(--bg); min-height: 100%; color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
   padding-left: max(var(--sp4), env(safe-area-inset-left, 0px)); padding-right: max(var(--sp4), env(safe-area-inset-right, 0px));
   padding-block: 0 56px; }
-.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--sp7); }
+:root { --sisw: 1180px; } html.luonnos { --sisw: clamp(1180px, 100vw - 240px, 1400px); }   /* sisältöpalstan leveys; ?luonnos: leveämpi palsta isolla näytöllä, reunoille aina vähintään 120 px (21.12.2026) */
+.wrap { max-width: var(--sisw); margin: 0 auto; display: flex; flex-direction: column; gap: var(--sp7); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* vain ruudunlukijalle */
 .wrap > main { display: flex; flex-direction: column; gap: inherit; min-width: 0; }   /* maamerkki; osiovali kuten .wrapissa */
 /* ylapalkki: koko levea, pysyy ylhaalla, lapikuultava ja sumentava */
 .topbar { position: sticky; top: 0; z-index: 50; display: flex; align-items: stretch; gap: 0 var(--sp6); min-height: 60px;
   margin: 0 calc(-1 * max(var(--sp4), env(safe-area-inset-right, 0px))) var(--sp6) calc(-1 * max(var(--sp4), env(safe-area-inset-left, 0px)));
-  padding-inline: calc(max(0px, (100% - 1180px) / 2) + max(var(--sp4), env(safe-area-inset-left, 0px))); }   /* nimi ja valikko sisaltopalstan reunoihin */
+  padding-inline: calc(max(0px, (100% - var(--sisw)) / 2) + max(var(--sp4), env(safe-area-inset-left, 0px))); }   /* nimi ja valikko sisaltopalstan reunoihin */
 .topbar::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;   /* erotus sisallosta: hiusviiva ja vieritettaessa pehmea varjo */
   background: color-mix(in srgb, var(--bg) 84%, transparent); border-bottom: 1px solid var(--line);
   -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); transition: box-shadow .2s; }
@@ -1247,7 +1248,7 @@ html.maisema .wvsky > .wsh { position: absolute; left: -1000px; width: 2000px; t
 /* etusivu leveällä: koko ensimmäinen ruutu, tekstit vasemmalla ja aalto oikealla (kapeampi palsta, joten käyrä jyrkempi) */
 @media (min-width: 861px) {
   html.maisema .hero.wvon { position: relative; min-height: calc(100svh - 128px); grid-template-rows: 1fr auto; align-items: stretch; }
-  html.maisema .hero.wvon { --wx: clamp(0px, min((100vw - 1180px) / 2 - 56px, (100svh - 820px) * 1.2), 300px); }   /* lisäleveys aallolle isolla näytöllä (puoliksi kumpaankin suuntaan), rajattu korkeuden mukaan */
+  html.maisema .hero.wvon { --wx: clamp(0px, min((100vw - var(--sisw)) / 2 - 56px, (100svh - 820px) * 1.2), 300px); }   /* lisäleveys aallolle isolla näytöllä (puoliksi kumpaankin suuntaan), rajattu korkeuden mukaan */
   html.maisema .hero.wvon > .hsum { grid-column: 1 / -1; justify-self: end; width: calc(62% + var(--wx)); margin-right: calc(-.5 * var(--wx)); display: flex; flex-direction: column; }
   html.maisema .hero.wvon #summary { flex: 1; display: flex; flex-direction: column; }
   html.maisema .hero.wvon { --nosto: 30px; }   /* aalto ja vaihenimet ylemmäs, aikavalitsin ja maa paikallaan */
@@ -2020,7 +2021,7 @@ html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-sha
   html:root:root.luonnos #euSec .eupan { border-left: 0; padding-left: 0; }
   html:root:root.luonnos #euSec .eubody.euyl .eupv, html:root:root.luonnos #euSec .eupv #euViz { flex: none; height: auto; min-height: 0; }
   html:root:root.luonnos #euSec .euval { margin-left: auto; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: help; } html:root:root.luonnos #euSec .euval small { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-  html:root:root.luonnos #euSec { --eug: max(24px, calc(50vw - 590px)); --eupw: clamp(400px, 32vw, 540px); }
+  html:root:root.luonnos #euSec { --eug: max(24px, calc(50vw - var(--sisw) / 2)); --eupw: clamp(400px, 32vw, 540px); }
   html:root:root.luonnos #euSec .eugrid { height: auto; min-height: 0; max-height: none; align-items: start; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }   /* korkeus sisällön mukaan; kartta ja kello lähes yhtä korkeat, kello lähes neliö */
   html:root:root.luonnos #euSec :is(.euside, .eumain, .eubody) { min-height: 0; overflow: visible; }   /* sama leveys kuin muilla välilehdillä: yläpalkki ei siirry välilehteä vaihdettaessa */
 }
