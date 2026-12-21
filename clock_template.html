@@ -5301,7 +5301,7 @@ const UUSI = !/[?&](vanha|vanha2)(=|&|$)/.test(location.search);   // uusi etusi
     const pill = q ? `<span class="vh">${g ? "" : "EU: "}${Q[q].name}${uusi ? ", uusi vaihe" : ""}</span>` : P && g ? `<span class="eumon">Suhdannetilannetta ei lasketa</span>` : "";   // vaihe näkyy paneelin valaistuna reunana
     { const pm = $("euHd").parentElement; pm.classList.toggle("euqg", !!q && !!d.ph); pm.classList.toggle("eusheet", !!g && matchMedia("(max-width: 960px)").matches); pm.style.setProperty("--qc", q && d.ph ? qcol(q) : "transparent"); }
     const B = $("euBody"), vanha = {}; B.querySelectorAll(".euclk [data-g]").forEach(c => { const r = c.getBoundingClientRect(); vanha[c.dataset.g] = [r.x + r.width / 2, r.y + r.height / 2]; });
-    B.classList.remove("euyl"); B.parentElement.classList.remove("euyl"); document.querySelector("#euSec .eutabs").hidden = !g; $("euHd").classList.toggle("euyl", !g);
+    B.classList.remove("euyl"); B.parentElement.classList.remove("euyl"); document.querySelector("#euSec .eutabs").hidden = !g || EUSI;   // luonnos: aihe valitaan vasemman listan kautta $("euHd").classList.toggle("euyl", !g);
     if (!g && EULU && !d.ph) {
       const ev = euMid(d, i); $("euHd").innerHTML = `<h3 class="eufh">${d.label}</h3>${EUSI ? (ev != null ? `<span class="euval" data-tip="${d.mid != null ? "Pitkän aikavälin keskiarvo" : "EU"} katkoviivana" data-sub="${fmtP(d.t[i])}"><small>${d.mid != null ? "ka." : "EU"}</small> ${euFmt(d, ev)}</span>` : "") : `<span class="eumon">${fmtP(d.t[i])}</span>`}`;
       B.innerHTML = `${EUSI ? "" : `<p class="eucap">${d.dir ? "Paras ylimpänä" : "Suurin ylimpänä"}<span>${ev != null ? `${d.mid != null ? "ka." : "EU"} ${euFmt(d, ev)} katkoviivana` : ""}</span></p>`}${euJarj(d, i)}`;
