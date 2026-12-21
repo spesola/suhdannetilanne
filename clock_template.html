@@ -2006,7 +2006,7 @@ html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .s
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radius: 50%; background: color-mix(in oklch, var(--qc), #fff 4%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheet pyöreinä pisteinä täydessä vaihevärissä valkoisella reunalla (erottuvat sekä hämärässä että vaalealla taivaalla) */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px color-mix(in srgb, var(--qc) 60%, transparent); }   /* vaihtunut indikaattori: värillinen rengas */
 /* ?luonnos: hakupalkki lasipillerinä, joka avautuu paneeliksi: värikimalteinen reuna, pyöreä ikoni, pieni otsake ja iso hakukenttä, suodatinsirut, julkaisut siruina, rivit ikoneineen (21.12.2026) */
-html.luonnos .kp { width: min(640px, calc(100vw - 24px)); border: 0; border-radius: 26px; color: #eceef4;
+html.luonnos .kp { width: min(880px, calc(100vw - 24px)); max-height: min(680px, calc(100dvh - 24px)); margin: 12px auto auto; border: 0; border-radius: 26px; color: #eceef4; color-scheme: dark;   /* yläreunassa yläpalkin päällä, leveä; tumma vierityspalkki */
   background: radial-gradient(120% 90% at 100% 0%, rgba(58, 104, 160, .38), transparent 60%), radial-gradient(80% 60% at 0% 100%, rgba(150, 110, 70, .12), transparent 70%), rgba(16, 19, 28, .86);
   box-shadow: 0 40px 100px -24px rgba(5, 6, 12, .75), 0 0 0 1px rgba(255, 255, 255, .04); }
 html.luonnos .kp::before { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; padding: 1.5px; pointer-events: none;
@@ -2029,7 +2029,7 @@ html.luonnos .kpl { padding: var(--sp1) var(--sp3) var(--sp4); border-top: 1px s
 html.luonnos .kpgh { padding: var(--sp4) var(--sp2) var(--sp2); font-size: 0.75rem; color: #8e94a6; }
 html.luonnos .kpcg { display: flex; flex-wrap: wrap; gap: var(--sp2); padding: 0 var(--sp2); } html.luonnos .kpcg .kpgh { flex: 0 0 100%; padding-left: 0; padding-right: 0; }
 html.luonnos .kpo.kpch { display: inline-flex; align-items: center; gap: var(--sp2); min-height: 0; padding: 6px 12px; border-radius: 999px; font-size: 0.8125rem; background: rgba(255, 255, 255, .04); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
-html.luonnos .kpo.kpch svg { width: 13px; height: 13px; color: #9aa1b6; } html.luonnos .kpo.kpch .r { font-size: 0.75rem; }
+html.luonnos .kpo.kpch { box-sizing: border-box; max-width: 100%; } html.luonnos .kpo.kpch .t { flex: 0 1 auto; min-width: 0; max-width: 34ch; } html.luonnos .kpo.kpch svg { width: 13px; height: 13px; color: #9aa1b6; } html.luonnos .kpo.kpch .r { font-size: 0.75rem; }
 html.luonnos .kpo.kpch[aria-selected="true"] { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
 html.luonnos .kpo:not(.kpch) { align-items: center; gap: var(--sp3); min-height: 52px; padding: var(--sp2); border-radius: 12px; }
 html.luonnos .kpic { box-sizing: border-box; padding: 0; margin: 0; display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); color: #c9cfdd; }
