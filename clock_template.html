@@ -2005,7 +2005,7 @@ html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .w
 html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp, html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp.sqv::before { color: #1f2638; text-shadow: none; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqr { color: rgba(31,38,56,.72); } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqr.cur { color: #1f2638; } html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .sqv .sqhl { background: rgba(255,255,255,.35); box-shadow: inset 0 0 0 1px rgba(31,38,56,.12); }
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radius: 50%; background: color-mix(in oklch, var(--qc), #fff 4%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheet pyöreinä pisteinä täydessä vaihevärissä valkoisella reunalla (erottuvat sekä hämärässä että vaalealla taivaalla) */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px color-mix(in srgb, var(--qc) 60%, transparent); }   /* vaihtunut indikaattori: värillinen rengas */
-/* ?luonnos: siivottu EU-näkymä (21.12.2026): tiedot pystylistana kartan vasemmalla, ei pystyviivaa, kello täyttää paneelin, yläpalkki sisällön levyiseksi */
+/* ?luonnos: siivottu EU-näkymä (21.12.2026): tiedot pystylistana kartan vasemmalla, ei pystyviivaa, kello täyttää paneelin, sisältö muiden välilehtien levyisenä */
 @media (min-width: 961px) {
   html:root:root.luonnos #euSec .eumapw { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; column-gap: var(--sp5); align-items: start; justify-items: center;
     --mw: min(100%, calc((clamp(620px, 100vh - 68px, 1100px) - 2 * var(--eupad) - 48px - var(--sp6) - var(--sp6)) * 976 / 994)); }
@@ -2019,7 +2019,7 @@ html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { box-sha
   html:root:root.luonnos #euSec .eupan { border-left: 0; }
   html:root:root.luonnos #euSec .eubody.euyl .eupv { flex: 1 1 0; height: auto; }
   html:root:root.luonnos #euSec .euval { margin-left: auto; font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: help; } html:root:root.luonnos #euSec .euval small { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-  html:root:root:root:root:root:root:root:root.luonnos.uusi.eunyt .topbar { padding-left: max(24px, calc(50vw - 700px)); padding-right: max(24px, calc(50vw - 700px)); max-width: none; }
+  html:root:root.luonnos #euSec { --eug: max(24px, calc(50vw - 590px)); --eupw: clamp(400px, 32vw, 540px); }   /* sama leveys kuin muilla välilehdillä: yläpalkki ei siirry välilehteä vaihdettaessa */
 }
 @media (max-width: 960px) { html:root:root.luonnos #euSec .euval { margin-left: auto; font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; } }
 /* Yläpalkissa ei logoa eikä nimeä; välilehdet vasemmalla, oikealla leveä hakupalkki tekstillä (luonnoksesta käyttöön 21.12.2026) */
