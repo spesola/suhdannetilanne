@@ -1462,7 +1462,7 @@ html.etu .etul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))
 .etul a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .etul .etn { display: flex; align-items: baseline; gap: var(--sp2); font-weight: 600; font-size: 1.125rem; letter-spacing: -.01em; }
 .etul .eta { color: var(--muted); transition: transform .2s ease, color .2s ease; } .etul a:hover .eta { transform: translateX(3px); color: var(--fg); }
-@media (min-width: 861px) { html:root:root.etu.maisema .hero.wvon { min-height: calc(100svh - 128px - 170px); } }   /* välilehtirivit ruudun alaosassa */
+@media (min-width: 861px) { html:root:root.etu.maisema .hero.wvon { min-height: calc(100svh - 128px - 170px + var(--selH, 0px)); } }   /* välilehtirivit ruudun alaosassa */
 @media (max-width: 860px) { html.etu .etul { grid-template-columns: minmax(0, 1fr); padding-top: var(--sp1); margin-top: var(--sp2); } html.etu .etul a { padding: var(--sp3) 0; border-bottom: 1px solid var(--line); } }
 html.etu body.bwv .topbar .sets .sul { opacity: 0; }   /* etusivulla mikään välilehti ei ole valittuna */
 html:root.etu footer#foot::before { top: -80px; background: linear-gradient(transparent 0, #f7ece6 25px, #efd8d1 50px, #d9b0b4 80px, #4f5878 150px, var(--yo1) 255px, var(--yo2) 100%); }   /* liukuma alkaa myöhemmin, joten värirajat siirretään: alatunnisteen vaalea teksti yötaivaalla eikä vaalealla pohjalla */
@@ -1642,7 +1642,7 @@ html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .t { display: b
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .p { display: block !important; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 .6875rem/1.2 var(--font-body) !important; color: var(--um) !important; opacity: 1 !important; font-variant-numeric: tabular-nums; }
 html:root:root:root:root:root:root:root .hero .ubox.ubx .ubl.ubm .fresh { display: inline-block !important; width: 5px; height: 5px; margin: 0 0 2px var(--sp2); border-radius: 50%; vertical-align: middle; background: #ffd9a0 !important; box-shadow: 0 0 6px 1px rgba(255,200,140,.7) !important; }
 @media (min-width: 861px) {
-  html:root:root:root:root:root:root:root .hero .ubox.ubx { top: max(-26px, calc((100% - 608px) / 2 - 50px)); box-sizing: border-box; padding: 0; }   /* ei korttia: lista suoraan taivaalla (16.12.2026); korkealla näytöllä paneelit laskeutuvat keskemmälle, lista seuraa niitä (väli noin 64 px; 16.12.2026 aiemmin 40 px) */
+  html:root:root:root:root:root:root:root .hero .ubox.ubx { top: max(-26px, calc((100% - 608px - var(--selH, 0px)) / 2 - 50px)); box-sizing: border-box; padding: 0; }   /* ei korttia: lista suoraan taivaalla (16.12.2026); korkealla näytöllä paneelit laskeutuvat keskemmälle, lista seuraa niitä (väli noin 64 px; 16.12.2026 aiemmin 40 px) */
   html:root:root:root:root:root:root:root .hero .ubox.ubx .ubh0 { padding: 0 2px 0 var(--sp1); }
 }
 @media (max-width: 860px) {
@@ -1849,14 +1849,17 @@ html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radi
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { background: linear-gradient(90deg, var(--q0) 50%, color-mix(in oklch, var(--qc), #fff 4%) 50%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheeseen siirtynyt: vasen puoli edellisen, oikea uuden vaiheen värissä */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq { align-items: center; }   /* pisteet pyöreinä myös kapeimmalla näytöllä */
 .wsel { display: none; }
-html.uusi.etu .wsel { display: block; position: absolute; left: calc(var(--x0) - 3px); top: calc(100% + var(--mb, 0px) + 6px); z-index: 6; color: #fff; }   /* käyrän alla: nuoli, joka avaa selitteen alaspäin maiseman päälle (ei siirrä muuta sisältöä) */
+html.uusi.etu .wsel { display: block; position: absolute; left: calc(var(--x0) - 3px); right: 0; top: calc(100% + var(--mb, 0px) + 6px); z-index: 6; color: #fff; pointer-events: none; } .wsel > * { pointer-events: auto; }   /* käyrän alla: nuoli, joka avaa selitteen kuten muilla välilehdillä; maisema siirtyy tekstin verran alas (--selH: wvLayout) */
 @media (max-width: 860px) { html.uusi.etu .wsel { left: 0; } }
 .wsel summary, .selr summary { display: grid; place-items: center start; width: 28px; height: 24px; cursor: pointer; list-style: none; } .wsel summary::-webkit-details-marker, .selr summary::-webkit-details-marker { display: none; }
 .wsel summary .fchev, .selr summary .fchev { margin: 0; } .wsel summary .fchev { color: inherit; } .wsel[open] .fchev svg, .selr[open] .fchev svg { transform: rotate(90deg); } .selr summary:hover .fchev { color: var(--fg); }
-.wselb { box-sizing: border-box; width: min(500px, calc(100vw - 32px)); padding: var(--sp3) var(--sp4); border-left: 2px solid rgba(255,255,255,.55); border-radius: 0 8px 8px 0; background: rgba(38,24,54,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: .8125rem; line-height: 1.5; }
-.wselb p { margin: 0 0 var(--sp2); } .wselb p:last-child { margin: 0; opacity: .85; } .wselb b { font-weight: 600; } .wselb ul { list-style: none; margin: 0 0 var(--sp3); padding: 0; } .wselb li { padding-left: 16px; } .wselb li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 8px 0 -16px; border-radius: 50%; background: var(--qc); box-shadow: 0 0 0 1px rgba(255,255,255,.8); }
-html.uusi.etu .hero.wvon:not(.htumma) .wsel { color: #1f2638; } html.uusi.etu .hero.wvon:not(.htumma) .wselb { background: rgba(255,255,255,.86); border-left-color: rgba(31,38,56,.35); }
-.selr { margin-top: var(--sp2); max-width: 760px; } .selr[open] { padding-bottom: var(--sp1); } .selr .fnote { margin: 0; padding: 0 0 var(--sp1) var(--sp4); border-left: 2px solid var(--line); line-height: 1.5; }
+.wselb { box-sizing: border-box; max-width: 680px; margin-top: var(--sp1); padding: 2px 0 2px var(--sp4); border-left: 2px solid rgba(255,255,255,.4); font-size: .8125rem; line-height: 1.5; }
+.wselb p { margin: 0 0 var(--sp1); } .wselb p:last-child { margin: 0; }
+html.uusi.etu .hero.wvon.htumma .wselb { text-shadow: 0 1px 2px rgba(30,14,30,.28); } html.uusi.etu .hero.wvon:not(.htumma) .wsel { color: #1f2638; } html.uusi.etu .hero.wvon:not(.htumma) .wselb { border-left-color: rgba(31,38,56,.25); }
+html:root:root:root:root:root:root.uusi.etu .hero.wvon .wvlr { box-sizing: content-box; padding-bottom: var(--selH, 0px); }
+@media (min-width: 861px) { html:root:root:root:root.uusi.etu.tausta.maisema .hero.wvon > .wvsky { height: max(calc(100svh + 60px + var(--selH, 0px)), calc(var(--gH, 300px) + 220px)); } }   /* järvi mahtuu häipymään myös selitteen ollessa auki ja matalalla näytöllä */
+@media (max-width: 1100px) { html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon .sqp { margin-top: var(--selH, 0px); } }   /* kapealla vaiheluettelo siirtyy selitteen alle */
+.selr { margin-top: var(--sp2); max-width: 680px; } .selr[open] { padding-bottom: var(--sp1); } .selr .fnote { margin: 0; padding: 0 0 var(--sp1) var(--sp4); border-left: 2px solid var(--line); line-height: 1.5; }
 /* Siivottu EU-näkymä (luonnoksesta käyttöön 21.12.2026): tiedot pystylistana kartan vasemmalla, ei pystyviivaa, kello täyttää paneelin, sisältö muiden välilehtien levyisenä */
 @media (min-width: 961px) {
   html:root:root:root #euSec .eumapw { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; column-gap: var(--sp5); align-items: start; justify-items: stretch; --mw: 100%; }
@@ -2655,6 +2658,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   function wvLayout(depth = 0) {                                       // taivas koko yläosan taustaksi; horisontti julkaisulistan alapuolelle
     const hero = document.querySelector(".hero"), sm = $("summary"), svg = sm && sm.querySelector("svg.wv"); if (!hero) return;
     hero.classList.toggle("wvon", !!svg); document.body.classList.toggle("bwv", !!svg); if (!svg) return;   // body-luokat :has()-valitsimien sijaan (ne pakottivat koko sivun tyylilaskennan joka DOM-muutoksella)
+    { const sb = sm.querySelector(".wsel[open] > .wselb"), v = (sb ? Math.max(0, sb.offsetHeight + (innerWidth > 1100 ? -28 : 8)) : 0) + "px"; if (hero.style.getPropertyValue("--selH") !== v) hero.style.setProperty("--selH", v); }   // avattu selite siirtää maisemaa alaspäin
     const r = svg.getBoundingClientRect(); if (!r.width) return; const k = r.width / WV.w, hz = r.top + WV.mid * k;
     const ub = hero.querySelector(".ubox:not([hidden]) .ubf") || hero.querySelector(".ubox:not([hidden]) .ubl"), wrap = svg.parentElement;
     if (depth < 4) { let m2 = 0; if (ub) { const u = ub.getBoundingClientRect(); if (u.left >= r.right - 1) m2 = Math.max(0, wvMt + u.bottom + 18 - hz); else { const bx = hero.querySelector(".ubox:not([hidden])").getBoundingClientRect(), ct = r.top + (WV.mid - WV.amp) * k; if (bx.top < ct && bx.left < r.right) m2 = Math.max(0, wvMt + bx.bottom + 16 - ct); } }   // tausta: aalto julkaisulistan alle, jos ne olisivat päällekkäin
@@ -2740,17 +2744,15 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     return `<div class="sqp sqv" role="group" aria-label="Indikaattorit vaiheittain" style="--n:${n};--g:${n > 10 ? 2 : 4}px"><div class="sqhl" aria-hidden="true"></div>${["rec", "up", "turn", "down"].map(q => `<div class="sqr${q === cq ? " cur" : ""}" style="--qc:${qcol(q)}"><span class="sqn">${Q[q].short}</span><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => uusi(y) - uusi(x) || x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sq || "")}" data-qc="${qcol(q)}" class="${x.cls.trim()}"${x.q0 ? ` style="--q0:${qcol(x.q0)}"` : ""}></i>`).join("")}</span><span class="sqc">${o.counts[q]}</span></div>`).join("")}</div>`;
   }
   let selAuki = false;   // käyrän selite auki (säilyy kuukautta vaihdettaessa)
-  $("summary").addEventListener("toggle", e => { if (e.target.matches(".wsel")) selAuki = e.target.open; }, true);
-  document.addEventListener("click", e => { const d = selAuki && e.isTrusted && e.target.id !== "summary" && !e.target.closest(".wsel, .hstep, .whist, .hpill") && $("summary").querySelector(".wsel"); if (d) d.open = false; });
-  document.addEventListener("keydown", e => { const d = e.key === "Escape" && selAuki && $("summary").querySelector(".wsel"); if (d) { d.open = false; d.querySelector("summary").focus({ preventScroll: true }); } });
+  $("summary").addEventListener("toggle", e => { if (e.target.matches(".wsel")) { selAuki = e.target.open; wvLayout(); } }, true);
   function selite(o, cq) {                                             // käyrän alla avattava rivi: vaihe ja sen alku, avattuna tilanne ja kuvion lukuohje
     const C = comp(), P = set.periods, cp = o.cp; let k = cp.i;
     while (k > 0 && C.level[k - 1] != null && C.change[k - 1] != null && quad(C.level[k - 1], C.change[k - 1]) === cq) k--;
     const m = Math.abs(cp.l), yl = cp.l >= 0, nou = cp.c >= 0, si = o.items.filter(x => /\bnew\b/.test(x.cls));
     const siS = ["rec", "up", "turn", "down"].map(q => [q, si.filter(x => x.q === q).map(x => escH(x.label))]).filter(x => x[1].length);
     return `<details class="wsel"${selAuki ? " open" : ""} style="--x0:${(histData().X(histData().k0) / WV.w * 100).toFixed(2)}%"><summary aria-label="Kuvion selitys"><span class="fchev"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></span></summary><div class="wselb">`
-      + `<p><b>Kokonaisindikaattori on ${m < .25 ? "hieman " : m >= 1 ? "selvästi " : ""}trendin ${yl ? "yläpuolella" : "alapuolella"}${yl === nou ? " ja" : ", mutta"} ${nou ? "nousussa" : "laskussa"} (${fmtP(P[cp.i])}).</b> ${Q[cq].name} alkoi ${fmtP(P[k])}.</p>`
-      + (siS.length ? `<p>Uuteen vaiheeseen siirtyi:</p><ul>${siS.map(([q, a]) => `<li style="--qc:${qcol(q)}">${QMIHIN[q]}: ${a.join(", ")}</li>`).join("")}</ul>` : "<p>Yksikään indikaattori ei siirtynyt uuteen vaiheeseen.</p>")
+      + `<p>Kokonaisindikaattori on ${m < .25 ? "hieman " : m >= 1 ? "selvästi " : ""}trendin ${yl ? "yläpuolella" : "alapuolella"}${yl === nou ? " ja" : ", mutta"} ${nou ? "nousussa" : "laskussa"} (${fmtP(P[cp.i])}). ${Q[cq].name} alkoi ${fmtP(P[k])}.</p>`
+      + (siS.length ? `<p>Uuteen vaiheeseen siirtyneet: ${siS.map(([q, a]) => `${a.join(", ")} (${QMIHIN[q]})`).join("; ")}.</p>` : "")
       + `<p>Käyrä on ${set.indicators.filter(s => s.in_composite).length} indikaattorin keskimääräinen poikkeama pitkän aikavälin trendistä (katkoviiva). Trendin yläpuolella vaihe on nousu tai hidastuminen, alapuolella lasku tai elpyminen sen mukaan, kumpaan suuntaan indikaattori liikkuu. Pisteet ovat yksittäisiä indikaattoreita. Kaksivärinen piste on vaihtanut vaihetta, ja sen vasen puoli on edellisen vaiheen väriä.</p></div></details>`;
   }
   function waveData(stay, mv, counts, cq, cp) {
