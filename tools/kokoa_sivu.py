@@ -79,7 +79,7 @@ def julkaise(t, kansio):
         + "".join(f"<url><loc>{OSOITE}/{p}</loc><lastmod>{pv}</lastmod><changefreq>daily</changefreq></url>" for p in ["", *sivut]) + "</urlset>\n")
     try:
         hae = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "suhdannetilanne-julkaisu"}), timeout=30).read()
-        for n in sorted(set(re.findall(r"v/[a-z]+\.[0-9a-f]{12}\.(?:js|json)", hae(OSOITE + "/").decode("utf-8")))):
+        for n in sorted(set(re.findall(r"v/[a-z]+\.[0-9a-f]{12}\.(?:json|js)", hae(OSOITE + "/").decode("utf-8")))):
             if not os.path.exists(f"{kansio}/{n}"): b = hae(f"{OSOITE}/{n}"); open(f"{kansio}/{n}", "wb").write(b); print("Edellisen julkaisun tiedosto", n)
     except Exception as e: print("Edellisen julkaisun tiedostoja ei saatu:", e)
     print("Julkaisu koottu:", kansio, jn, dn)

@@ -29,6 +29,7 @@ def problems():
                                      "Tarkista Cloudflare Workerin loki (ajastus ja GH_TOKEN) ja Actions-ajot."]
     f = next((p for p in ("public/clock.json", "clock.json") if os.path.exists(p)), None)
     checks = json.load(open(f)).get("meta", {}).get("checks", []) if f else []
+    if isinstance(checks, str): checks = [checks]   # R kirjoittaa yhden huomion merkkijonona
     if os.environ.get("OUTCOME") == "failure" and not checks:
         checks = ["Putki päättyi virheeseen ilman tarkistushuomioita: katso Aja putki -vaiheen loki."]
     if f is None: checks = ["Ajo ei tuottanut clock.json-tiedostoa."] + checks
