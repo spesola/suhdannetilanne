@@ -1848,30 +1848,15 @@ html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .s
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radius: 50%; background: color-mix(in oklch, var(--qc), #fff 4%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheet pyöreinä pisteinä täydessä vaihevärissä valkoisella reunalla (erottuvat sekä hämärässä että vaalealla taivaalla) */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { background: linear-gradient(90deg, var(--q0) 50%, color-mix(in oklch, var(--qc), #fff 4%) 50%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheeseen siirtynyt: vasen puoli edellisen, oikea uuden vaiheen värissä */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq { align-items: center; }   /* pisteet pyöreinä myös kapeimmalla näytöllä */
-/* luonnos (?luonnos, 22.12.2026): ranta ja vuodenajat. --hm: hämärän tummuus (wvTint), väri = vuodenajan sävy tummennettuna siluetin sävyllä */
-html.luonnos.etu.tausta.maisema .wvsky > .jarvi { --hv: calc(22% + var(--hm, 0) * 1%); --lu: color-mix(in oklab, #fff, var(--k2) calc(14% + var(--hm, 0) * .75%)); -webkit-mask-image: none !important; mask-image: none !important; }
-html.luonnos.etu.tausta.maisema .wvsky > .jarvi > :is(.j1, .j2, .j3, .jh) { display: none; } html.luonnos.etu.tausta.maisema .wvsky > .jarvi::after { bottom: 0; opacity: .2; }
-html:root:root:root:root:root:root.luonnos.etu.tausta.maisema .hero.wvon > .wvsky { height: calc(var(--gH) + var(--rD, 140px)); -webkit-mask-image: none; mask-image: none; }
-.ranta { position: absolute; left: 0; display: block; pointer-events: none; } .ranta.rb { z-index: 4; } .ranta.ra { z-index: 1; }
-.ranta .tk { fill: color-mix(in oklab, var(--tr), var(--k3) 52%); } .ranta .ku { fill: color-mix(in oklab, #1f3a30, var(--tr) var(--hv)); } .ranta .ml { fill: color-mix(in oklab, #2c4a3a, var(--tr) var(--hv)); } .ranta .mr { fill: color-mix(in oklab, #8a5238, var(--tr) var(--hv)); }
-.ranta .kr path:first-child { fill: color-mix(in oklab, #e9e4da, var(--tr) var(--hv)); } .ranta .oks { fill: none; stroke: color-mix(in oklab, #5a4640, var(--tr) var(--hv)); stroke-width: .8; stroke-linecap: round; }
-.ranta :is(.kl, .tor, .lum, .jaa, .jaar, .jl, .jlh, .kvl) { opacity: 0; transition: opacity .9s ease; }
-.ranta .kl.v1 { fill: color-mix(in oklab, #a9c96a, var(--tr) var(--hv)); } .ranta .kl.v2 { fill: color-mix(in oklab, #5f9350, var(--tr) var(--hv)); } .ranta .kl.v3 { fill: color-mix(in oklab, #f2a02a, var(--tr) calc(var(--hv) * .5)); }
-.ranta .lum, .ranta .kvl { fill: var(--lu); } [data-vk="talvi"] .ranta .kvi { fill: color-mix(in oklab, #8a8790, var(--tr) var(--hv)); } .ranta .rvi { fill: color-mix(in oklab, #3a3a34, var(--tr) var(--hv)); }
-.ranta .hei { opacity: .34; filter: blur(1.4px); transition: opacity .9s ease; }
-.ranta .jaa { fill: color-mix(in oklab, color-mix(in oklab, var(--lu), var(--k2) 26%), var(--k3) 25%); } .ranta .jaar { fill: none; stroke: var(--lu); stroke-width: 1.6; stroke-linecap: round; } .ranta .jl { fill: color-mix(in oklab, var(--lu), var(--k3) 12%); } .ranta .jlh { fill: color-mix(in oklab, var(--tr), var(--k2) 45%); }
-.ranta .kvi { fill: color-mix(in oklab, #6f6a6c, var(--tr) var(--hv)); } .ranta .kai { fill: none; stroke: color-mix(in oklab, #5f6d42, var(--tr) calc(var(--hv) + 14%)); stroke-width: 1; stroke-linecap: round; transition: stroke .9s ease; } .ranta .kat { fill: none; stroke: color-mix(in oklab, #5c3a26, var(--tr) var(--hv)); stroke-width: 2.1; stroke-linecap: round; }
-.ranta .tor.v1 { fill: color-mix(in oklab, #93b05c, var(--tr) var(--hv)); } .ranta .tor.v2 { fill: color-mix(in oklab, #5d8a4c, var(--tr) var(--hv)); } .ranta .tor.v3 { fill: color-mix(in oklab, #c98238, var(--tr) calc(var(--hv) * .7)); } .ranta .tor.v4 { fill: color-mix(in oklab, var(--lu), var(--k2) 8%); }
-.ranta .pap { fill: var(--bg); }
-[data-vk="talvi"] .ranta :is(.lum, .jaa, .kvl, .tor.v4) { opacity: 1; } [data-vk="talvi"] .ranta .jaar { opacity: .7; } [data-vk="talvi"] .ranta .hei { opacity: 0; } [data-vk="talvi"] .ranta .ku { fill: color-mix(in oklab, #2f4a48, var(--tr) var(--hv)); } [data-vk="talvi"] .jarvi > .jg { opacity: .35 !important; }
-[data-vk="kevat"] .ranta :is(.kl.v1, .tor.v1) { opacity: 1; } .lautat .ranta .kl.v1 { opacity: .45; } .lautat .ranta :is(.jl, .jlh) { opacity: .95; } .lautat .ranta .jlh { opacity: .5; }
-[data-vk="kesa"] .ranta :is(.kl.v2, .tor.v2) { opacity: 1; } [data-vk="syksy"] .ranta :is(.kl.v3, .tor.v3) { opacity: 1; } [data-vk="marras"] .ranta .tor.v3 { opacity: 1; }
-:is([data-vk="syksy"], [data-vk="marras"], [data-vk="talvi"], .lautat) .ranta .kai { stroke: color-mix(in oklab, #a98549, var(--tr) calc(var(--hv) + 8%)); }
-html:root:root:root.luonnos.maisema .wvsky > .jarvi > i.rv, html:root:root:root.luonnos.maisema .wvsky > .jarvi > i.rus { position: absolute; left: -80px; right: -80px; top: calc(var(--sh) + 2px); -webkit-mask: none; mask: none; z-index: 2; pointer-events: none; transition: opacity .9s ease; }
-html:root:root:root.luonnos.maisema .wvsky > .jarvi > i.rv { opacity: .5; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='90' fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Cpath stroke-opacity='.35' stroke-width='1' d='M20 6h46M190 11h70M420 8h38M560 14h40'/%3E%3Cpath stroke-opacity='.3' stroke-width='1.3' d='M90 24h90M330 30h64M500 26h84'/%3E%3Cpath stroke-opacity='.26' stroke-width='1.7' d='M10 48h110M240 54h140M470 46h90'/%3E%3Cpath stroke-opacity='.2' stroke-width='2.2' d='M120 76h160M400 80h150'/%3E%3C/svg%3E") 0 0 repeat-x; }
-html:root:root:root.luonnos.maisema .wvsky > .jarvi > i.rv.b { background-position: 290px 5px; opacity: .3; }
-html:root:root:root.luonnos.maisema .wvsky > .jarvi > i.rus { opacity: 0; top: calc(var(--sh) - 26px); height: 60px !important; filter: blur(9px); background: linear-gradient(transparent, color-mix(in oklab, var(--lu) 60%, transparent) 50%, transparent); } [data-vk="syksy"] .jarvi > i.rus, [data-vk="marras"] .jarvi > i.rus { opacity: .22 !important; } [data-vk="talvi"] .jarvi > i.rv { opacity: 0 !important; }
-@media (prefers-reduced-motion: no-preference) { html:root:root:root.luonnos.maisema .wvsky > .jarvi > i.rv { animation: vare 9s ease-in-out infinite alternate; } html:root:root:root.luonnos.maisema .wvsky > .jarvi > i.rv.b { animation-duration: 13s; animation-direction: alternate-reverse; } } @keyframes vare { from { transform: translateX(-26px); } to { transform: translateX(26px); } }
+/* luonnos (?luonnos, 22.12.2026): vuodenajat. Nykyinen maisema ennallaan, päällä vain lehtipuiden sävy, lumi ja jää */
+html.luonnos.tausta.maisema .wvsky > .jarvi > :is(.jk, .jl, .jj) { opacity: 0; transition: opacity .9s ease; }
+html.luonnos.tausta.maisema .wvsky > .jarvi > .jk { background: color-mix(in oklab, color-mix(in oklab, var(--lv, #4f7f52), var(--tr) 38%), var(--k3) 16%); }
+html.luonnos.tausta.maisema .wvsky > .jarvi > .jl { background: color-mix(in oklab, #fff, var(--k2) 22%); transform: translateY(-2px); clip-path: inset(0 0 9px); }
+html.luonnos.tausta.maisema .wvsky > .jarvi > .jj { top: var(--sh); bottom: 0; height: auto; -webkit-mask: none; mask: none; background: linear-gradient(color-mix(in oklab, #fff, var(--k2) 30%), color-mix(in oklab, #fff, var(--k2) 12%)); }
+html.luonnos .wvsky[data-vk="kevat"] { --lv: #a3c46c; } html.luonnos .wvsky[data-vk="syksy"] { --lv: #e8942a; }
+html.luonnos.tausta.maisema .wvsky:is([data-vk="kevat"], [data-vk="kesa"], [data-vk="syksy"]) > .jarvi > .jk { opacity: 1; }
+html.luonnos.tausta.maisema .wvsky[data-vk="talvi"] > .jarvi > .jl { opacity: .9; } html.luonnos.tausta.maisema .wvsky[data-vk="talvi"] > .jarvi > .jj { opacity: .72; }
+@media (max-width: 860px) { html.luonnos.tausta.maisema .wvsky > .jarvi > .jl { transform: translateY(-1.2px); clip-path: inset(0 0 5px); } }
 .wsel { display: none; }
 html.uusi.etu .wsel { display: block; position: absolute; left: calc(var(--x0) - 3px); top: calc(100% + var(--mb, 0px) + 6px); z-index: 6; color: #fff; }   /* käyrän alla: nuoli, joka avaa selitteen alaspäin maiseman päälle (ei siirrä muuta sisältöä) */
 @media (max-width: 860px) { html.uusi.etu .wsel { left: 0; } }
@@ -2571,7 +2556,14 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const harju = H => { let d = `M0 ${H}`; for (let x = 0; x <= W; x += 16) { const y = H - (16 + 9 * Math.sin(x / 300 + 1) + 6 * Math.sin(x / 110 + 2) + 2.5 * Math.sin(x / 37)); d += `L${x} ${f(Math.min(H - 4, y))}`; } return d + `L${W} ${H}Z`; };   // kaukainen harju: loiva, hieman epätasainen
     const kumpu = H => { let d = `M0 ${H}`; for (let x = 0; x <= W; x += 16) { const y = H - (44 + 30 * Math.sin(x / 520 + 2.2) + 14 * Math.sin(x / 190 + .7) + 4 * Math.sin(x / 61)); d += `L${x} ${f(Math.min(H - 4, y))}`; } return d + `L${W} ${H}Z`; };   // luonnos: kaukaiset kummut harjun takana
     const j1 = url(56, harju(56)), j2 = url(56, metsa(56, 12, 30, .2, false)), j3 = url(56, metsa(56, 18, 54, .17, true)), j0 = url(112, kumpu(112));
-    return `<div class="jarvi"><i class="j0" style='--m:${j0}'></i><i class="j1" style='--m:${j1}'></i><i class="j2" style='--m:${j2}'></i><i class="jv"></i><i class="jh" style='--m:${j3}'></i><i class="jg"></i><i class="j3" style='--m:${j3}'></i></div>`; }
+    let vk = ["", "", ""]; if (VUOSI) {                                // luonnos: lehtipuut kuusten takana, jää ja lumi
+      const el = (x, y, a, b) => `M${f(x - a)} ${f(y)}a${f(a)} ${f(b)} 0 1 0 ${f(2 * a)} 0a${f(a)} ${f(b)} 0 1 0 ${f(-2 * a)} 0Z`; let d = "";
+      for (let x = 20; x < W - 60;) { const n = 4 + Math.floor(rnd() * 9), c = 19 + rnd() * 9; for (let i = 0; i < n && x < W - 20; i++) { const h = c * (.75 + rnd() * .4) * (i && i < n - 1 ? 1 : .78); d += el(x, 56 - h * .5, h * .23, h * .5) + el(x - h * .14, 56 - h * .38, h * .19, h * .3) + el(x + h * .15, 56 - h * .42, h * .18, h * .3); x += h * (.36 + rnd() * .22); } x += 50 + rnd() * 170; }
+      vk = [`<i class="jk" style='--m:${url(56, d)}'></i>`, '<i class="jj"></i>', `<i class="jl" style='--m:${j3}'></i>`]; }
+    return `<div class="jarvi"><i class="j0" style='--m:${j0}'></i><i class="j1" style='--m:${j1}'></i><i class="j2" style='--m:${j2}'></i>${vk[0]}<i class="jv"></i>${vk[1]}<i class="jh" style='--m:${j3}'></i><i class="jg"></i>${vk[2]}<i class="j3" style='--m:${j3}'></i></div>`; }
+  const VUOSI = document.documentElement.classList.contains("luonnos"); let vkT = 0;   // luonnos (?luonnos): vuodenaika valitusta kuukaudesta
+  function vuosiSync(sk) { const m = +String(set.periods[idx] || "").slice(5, 7); if (!VUOSI || !sk || !m) return; clearTimeout(vkT);
+    const go = () => { sk.dataset.vk = m === 12 || m <= 3 ? "talvi" : m <= 5 ? "kevat" : m <= 8 ? "kesa" : m <= 10 ? "syksy" : "marras"; }; if (sk.dataset.vk) vkT = setTimeout(go, 280); else go(); }   // vaihtuu vasta vedon pysähtyessä
   const solaX = g => Math.max(70, Math.min(g.vw * .12, (g.hzA || g.vw * .12) - 60));   // sola ja auringon pystyrata kuvion vasemmalla puolella: aurinko ei kulje käyrän takana
   function solaDraw(hero) {                                            // vuorijonot, joiden solat ovat auringon kaaren alimmissa kohdissa (nousu vasemmalla, lasku oikealla); piirretään vain asettelun muuttuessa
     const sk = hero.querySelector(":scope > .wvsky"), g = wvGeo; if (!sk || !g || !g.gH) return; const W = Math.round(g.vw), x0 = solaX(g), x1 = x0, H = W < 700 ? 90 : 160, key = [W, Math.round(x0), Math.round(x1), H].join();
@@ -2582,54 +2574,6 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       for (let x = 0; x <= W + 8; x += 8) { const dx = Math.min(Math.abs(x - x0), Math.abs(x - x1)), t = Math.min(1, dx / w), v = f ? Math.max(0, 1 - Math.max(0, dx - w) / f) : 1, u = Math.min(1, Math.max(0, dx - w) / fd), k = 1 - (1 - lo) * u * u * (3 - 2 * u), y = H - (d0 + (hm - d0) * k * Math.pow(t, .8) * v * v * (3 - 2 * v) * (.82 + .18 * Math.sin(x / 47 + sd)) - 3 * rnd() * t); p += `L${x} ${y.toFixed(1)}`; } return p + `L${W + 8} ${H}Z`; };   // f: korkea jono laskee huipusta matalan taakse tällä matkalla (vain solan ympärillä korkeat vuoret, 20.12.2026); lo, fd: matala jono madaltuu solasta poispäin fd:n matkalla lo-kertaiseksi (21.12.2026)
     const svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path class="s1" d="${ridge(H * .95, W < 700 ? 110 : 280, 1, 6, W < 700 ? 180 : 520)}"/><path class="s2" d="${ridge(H * .58, W < 700 ? 70 : 180, 4, 2, 0, .55, W < 700 ? 260 : 760)}"/></svg>`;
     so.innerHTML = svg; if (sh) { sh.innerHTML = svg; sh.style.height = H + "px"; } }
-  /* luonnos (?luonnos): ranta ja vuodenajat. Metsä ryhmissä (kuusia, mäntyjä, koivuja), järvi tai jää ja ranta, joka päättää maiseman paperin väriseen töyrääseen; vuodenaika valitusta kuukaudesta */
-  const RANTA = document.documentElement.classList.contains("luonnos");
-  const vuodenaika = m => m === 12 || m <= 3 ? "talvi" : m <= 5 ? "kevat" : m <= 8 ? "kesa" : m <= 10 ? "syksy" : "marras";
-  let vkT = 0;
-  function rantaKausi() {                                              // vaihtuu vasta, kun kuukausi on pysähtynyt: veto ei välkytä maisemaa
-    if (!RANTA || set.freq !== "M") return; clearTimeout(vkT); const sk = document.querySelector(".hero > .wvsky"), m = +String(set.periods[idx] || "").slice(5, 7); if (!sk || !m) return;
-    const go = () => { sk.dataset.vk = vuodenaika(m); sk.classList.toggle("lautat", m === 4); }; if (sk.dataset.vk) vkT = setTimeout(go, 280); else go(); }
-  function rantaDraw(hero) {
-    const sk = hero.querySelector(":scope > .wvsky"), g = wvGeo, ja = sk && sk.querySelector(":scope > .jarvi"); if (!RANTA || !ja || !g || !g.gH) return; if (!sk.dataset.vk) rantaKausi();   // vuodenaika ennen ensimmäistä piirtoa
-   
-    const W = Math.round(g.vw), mob = W < 861, ub = hero.querySelector(".ubox:not([hidden])"), dt = $("detail"), y0 = hero.getBoundingClientRect().top - g.hT;   // y0: taivaan yläreuna ruudulla
-    const D = mob ? 150 : Math.max(110, Math.round((dt && !dt.hidden ? dt.getBoundingClientRect().top - y0 : g.gH + 170) - g.gH - 18));   // tila vesirajasta taulukkoon
-    const T = mob ? 64 : 170, H = T + D, S = mob ? .62 : 1, sx = solaX(g), key = [W, D, Math.round(sx)].join(); sk.style.setProperty("--rD", D + "px");
-    if (ja.dataset.r === key) return; ja.dataset.r = key; ja.querySelectorAll(":scope > .ranta, :scope > .rv").forEach(e => e.remove());
-    let sd = 23; const r = () => (sd = sd * 16807 % 2147483647) / 2147483647, f = v => v.toFixed(1), el = (x, y, a, b) => `M${f(x - a)} ${f(y)}a${f(a)} ${f(b)} 0 1 0 ${f(2 * a)} 0a${f(a)} ${f(b)} 0 1 0 ${f(-2 * a)} 0Z`;
-    const kuusi = (cx, h, b = T) => { const w = h * (.3 + r() * .1), k = Math.max(5, Math.round(h / 6.5)), hb = h * .95, L = []; for (let i = 0; i < k; i++) { const t = i / k, hw = w / 2 * Math.pow(1 - t, .85) * (.88 + r() * .24); L.push([cx - hw, b - hb * t - hb / k * .1]); L.push([cx - hw * .5, b - hb * (t + .55 / k) - hb / k * .25]); }
-      L.push([cx, b - h]); const R = L.slice(0, -1).reverse().map(([x, y]) => [2 * cx - x + (r() - .5) * w * .05, y]); return "M" + [...L, ...R].map(([x, y]) => f(x) + " " + f(y)).join("L") + "Z"; };
-    const manty = (cx, h, b = T) => { const v = (r() - .5) * h * .1, tw = Math.max(1, h * .022); let run = `M${f(cx - tw)} ${b}Q${f(cx + v - tw * .6)} ${f(b - h * .5)} ${f(cx + v * .6 - tw * .4)} ${f(b - h * .92)}L${f(cx + v * .6 + tw * .4)} ${f(b - h * .92)}Q${f(cx + v + tw * .6)} ${f(b - h * .5)} ${f(cx + tw)} ${b}Z`, la = "";   // mänty: paljas runko, litteät latvustupsut
-      const n = 7; for (let i = 0; i < n; i++) { const t = i / (n - 1), y = b - h * (.56 + .4 * t), a = h * (.17 - .09 * t) * (.8 + r() * .4); la += el(cx + v * .6 + (i % 2 ? 1 : -1) * a * (.75 - .5 * t), y, a, a * .4); } return [run, la]; };
-    const koivu = (cx, h, b = T) => { const tw = Math.max(.7, h * .014), v = (r() - .5) * h * .08; let la = "", ok = "";   // koivu: vaalea runko, pyöreä latvus; oksat näkyvät lehdettömänä
-      const run = `M${f(cx - tw)} ${b}L${f(cx + v - tw * .5)} ${f(b - h * .8)}L${f(cx + v + tw * .5)} ${f(b - h * .8)}L${f(cx + tw)} ${b}Z`;
-      la += el(cx + v * .55, b - h * .6, h * .115, h * .31);
-      for (let i = 0; i < 26; i++) { const t = i / 25, y = b - h * (.26 + .7 * t), wd = h * .17 * Math.pow(Math.sin(Math.PI * (.14 + .8 * t)), .8), s = (i % 2 ? 1 : -1) * wd * (.15 + r() * .85); la += el(cx + v * t + s, y + (r() - .5) * h * .04, h * (.035 + r() * .03), h * (.045 + r() * .03)); if (i % 3) ok += `M${f(cx + v * t)} ${f(y + h * .1)}Q${f(cx + v * t + s * .6)} ${f(y - h * .02)} ${f(cx + v * t + s * 1.15)} ${f(y - h * .06)}`; }
-      ok += `M${f(cx + v)} ${f(b - h * .78)}L${f(cx + v * 1.2)} ${f(b - h * .97)}`; return [run, la, ok]; };
-    // takametsä: matala yhtenäinen kaista, korkeus aaltoilee
-    let tk = `M0 ${T}V${f(T - 9 * S)}`; for (let x = 0; x <= W; x += 24) tk += `L${x} ${f(T - (9 + 4 * Math.sin(x / 140)) * S)}`; tk += `L${W} ${T}Z`;
-    for (let x = -4; x < W + 8;) { const h = (15 + 9 * (.5 + .5 * Math.sin(x / 170 + 1.3)) + 8 * r()) * S; tk += kuusi(x, h); x += h * (.2 + r() * .2); }
-    // etumetsä: ryhmiä ja aukkoja, auringon kohta auki
-    let ku = "", mr = "", ml = "", kr = "", kl = "", ko = ""; const puu = (x, h, laji) => { if (laji === "m") { const [a, b] = manty(x, h); mr += a; ml += b; } else if (laji === "k") { const [a, b, c] = koivu(x, h); kr += a; kl += b; ko += c; } else ku += kuusi(x, h); };
-    for (let x = mob ? -10 : 0; x < W + 20;) { const lev = (mob ? 40 + r() * 60 : 70 + r() * 190), hk = (34 + r() * 26) * S, p = r(); const auki = Math.abs(x + lev / 2 - sx) < lev / 2 + (mob ? 22 : 55);
-      if (!auki) for (let q = 0; q < lev;) { const t = q / lev, m = .5 + .5 * Math.sin(Math.PI * Math.min(1, Math.max(0, t))), h = hk * (.5 + .6 * m) * (.72 + r() * .5), u = r(), laji = p < .42 ? (u < .7 ? "k" : "e") : p < .6 ? (u < .5 ? "m" : u < .7 ? "k" : "e") : (u < .2 ? "k" : u < .27 ? "m" : "e"); puu(x + q, h, laji); q += h * (laji === "e" ? .17 : .27) * (.7 + r() * .7); }
-      x += lev + (mob ? 8 + r() * 26 : 16 + r() * 80); }
-    if (!mob && W > 1240) { const e = Math.min(110, (W - 1200) / 2 - 14);   // reunojen lähipuut kehystävät maiseman sisältöpalstan ulkopuolella
-      for (const [a, h, l] of [[.12, 150, "e"], [.42, 112, "m"], [.7, 88, "e"], [.95, 60, "k"]]) puu(W - e * a, h, l); for (const [a, h, l] of [[.05, 128, "e"], [.4, 84, "k"]]) puu(e * a, h, l); }
-    // ranta: värillinen kaista ja sen edessä paperin värinen töyräs, johon sivu jatkuu
-    const kr0 = mob ? 24 : D * .56, amp = mob ? 5 : Math.min(18, D * .1), crest = (x, o) => T + kr0 + o + amp * Math.sin(x / W * 5.2 + .5) + amp * .45 * Math.sin(x / W * 13 + 2) + (mob ? 1 : 2) * Math.sin(x / 47);
-    const top = o => { let d = ""; for (let x = 0; x <= W + 12; x += 12) d += `L${x} ${f(crest(x, o))}`; return d; }, bank = o => `M0 ${H + 2}${top(o)}L${W + 12} ${H + 2}Z`, bw = mob ? 6 : 11;
-    let kv = "", kvl = ""; for (let i = 0, n = mob ? 3 : Math.round(W / 210); i < n; i++) { const x = W * ((i + .2 + r() * .6) / n), a = (7 + r() * 15) * S, y = crest(x, -1), hh = a * (.5 + r() * .25); const k = `M${f(x - a)} ${f(y + 3)}Q${f(x - a * .9)} ${f(y - hh)} ${f(x - a * .1)} ${f(y - hh)}Q${f(x + a * .8)} ${f(y - hh * .95)} ${f(x + a)} ${f(y + 3)}Z`; kv += k; kvl += `M${f(x - a * .93)} ${f(y - hh * .3)}Q${f(x - a * .85)} ${f(y - hh * 1.12)} ${f(x - a * .1)} ${f(y - hh * 1.12)}Q${f(x + a * .75)} ${f(y - hh * 1.08)} ${f(x + a * .9)} ${f(y - hh * .28)}Q${f(x + a * .5)} ${f(y - hh * .2)} ${f(x + a * .2)} ${f(y - hh * .45)}Q${f(x - a * .3)} ${f(y - hh * .1)} ${f(x - a * .93)} ${f(y - hh * .3)}Z`; }
-    let ks = "", kt = ""; for (let i = 0, n = mob ? 4 : Math.round(W / 125); i < n; i++) { const c = W * ((i + r() * .9) / n); if (Math.abs(c - sx) < (mob ? 30 : 90)) continue; for (let j = 0, m = 7 + r() * 14; j < m; j++) { const x = c + (r() + r() - 1) * 34 * S, h = (9 + r() * 19) * S, y = crest(x, bw * .5), b = (r() - .4) * h * .4; ks += `M${f(x)} ${f(y)}Q${f(x)} ${f(y - h * .6)} ${f(x + b)} ${f(y - h)}`; if (h > 17 && r() < .28) kt += `M${f(x + b * .82)} ${f(y - h * .86)}L${f(x + b * .98)} ${f(y - h * .99)}`; } }
-    // jäälautat (huhtikuu)
-    let jl = ""; for (let i = 0, n = mob ? 7 : Math.round(W / 62); i < n; i++) { const t = Math.pow(r(), .8), y = T + 5 + t * (kr0 - amp - 6), a = (8 + 30 * t * r() + 8 * r()) * S, b = a * (.1 + .08 * t), x = r() * W, P = []; for (let j = 0; j < 8; j++) { const v = j / 8 * 6.283, q = .8 + r() * .35; P.push(`${f(x + Math.cos(v) * a * q)} ${f(y + Math.sin(v) * b * q)}`); } jl += "M" + P.join("L") + "Z"; }
-    let rl = ""; for (let i = 0, n = mob ? 6 : Math.round(W / 70); i < n; i++) { const y = T + 6 + r() * (kr0 - amp), x = r() * W, a = 20 + r() * 90; rl += `M${f(x)} ${f(y)}q${f(a / 2)} ${f(-1 - r() * 2)} ${f(a)} 0`; }   // jään tuulenvedot
-    const svg = (c, s) => `<svg class="ranta ${c}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="top:calc(var(--sh) - ${T}px)" aria-hidden="true">${s}</svg>`;
-    const metsa = `<g id="rnP"><g class="kr"><path d="${kr}"/><path class="oks" d="${ko}"/></g><path class="mr" d="${mr}"/><path class="ml" d="${ml}"/><path class="kl v1" d="${kl}"/><path class="kl v2" d="${kl}"/><path class="kl v3" d="${kl}"/><path class="lum" d="${ku}" transform="translate(-.6 -${mob ? 1.3 : 2.2})"/><path class="ku" d="${ku}"/></g>`;
-    ja.insertAdjacentHTML("beforeend", svg("ra", `<clipPath id="rnV"><rect y="${T}" width="${W}" height="${D}"/></clipPath><path class="lum" d="${tk}" transform="translate(0 -1.2)"/><path class="tk" d="${tk}"/><g clip-path="url(#rnV)"><g class="hei" transform="translate(0 ${f(T * 1.62)}) scale(1 -.62)"><path class="tk" d="${tk}"/><path class="ku" d="${ku}${ml}"/><path class="kl v1" d="${kl}"/><path class="kl v2" d="${kl}"/><path class="kl v3" d="${kl}"/></g><rect class="jaa" y="${T}" width="${W}" height="${D}"/><path class="jaar" d="${rl}"/><path class="jlh" d="${jl}" transform="translate(0 2)"/><path class="jl" d="${jl}"/></g>${metsa}<rect class="rvi" y="${T - 1}" width="${W}" height="${mob ? 1.5 : 2.5}"/>`)
-      + `<i class="rv a"></i><i class="rv b"></i><i class="rus"></i>`
-      + svg("rb", `<path class="kvi" d="${kv}"/><path class="kvl" d="${kvl}"/><path class="kai t" d="${ks}"/><path class="kat" d="${kt}"/><path class="tor v1" d="${bank(0)}"/><path class="tor v2" d="${bank(0)}"/><path class="tor v3" d="${bank(0)}"/><path class="tor v4" d="${bank(0)}"/><path class="pap" d="${bank(bw)}"/>`));
-    ja.querySelectorAll(":scope > .rv, :scope > .rus").forEach(e => { e.style.height = (kr0 + amp) + "px"; }); }
   function pilHarso(sk) {                                             // luonnos: pilvikerros fraktaalikohinasta; harva kohina jakaa pilvet laikuiksi, tiheä antaa juovat; kiinteä siemen, joten pilvet ovat joka kerta samat
     const el = sk.querySelector(":scope > .pil > i"); if (!el) return;
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="none"><filter id="t" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">`
@@ -2739,7 +2683,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       if (tb && tb.offsetHeight) d = Math.max(d, tb.getBoundingClientRect().bottom + 18 - hz);
       hero.style.setProperty("--maaD", Math.max(0, Math.round(d)) + "px"); var gH = hz - top + Math.max(0, Math.round(d)) + 26; }   // vesiraja taivaan koordinaateissa
     let xr = null; { const ux = hero.querySelector(".ubox:not([hidden])"), b = ux && ux.getBoundingClientRect(); if (b && b.width && b.bottom < hz) xr = b.left - 170; }   // taustavalon kaari julkaisulistan vasemmalle puolelle: hehkukaan ei osu listaan
-    wvGeo = { x: r.left, y: r.top - top, k, hT: T, vw: document.documentElement.clientWidth, xr, gH: typeof gH === "number" ? gH : null, hzA }; solaDraw(hero); rantaDraw(hero); { const gp = wvGlow.p; if (gp && gp.u != null) wvGlow({ ...hSky(gp.u), u: gp.u }, wvGlow.pc); else wvGlow(); }   // taustavalon kaari uuden asettelun mukaan
+    wvGeo = { x: r.left, y: r.top - top, k, hT: T, vw: document.documentElement.clientWidth, xr, gH: typeof gH === "number" ? gH : null, hzA }; solaDraw(hero); vuosiSync(hero.querySelector(":scope > .wvsky")); { const gp = wvGlow.p; if (gp && gp.u != null) wvGlow({ ...hSky(gp.u), u: gp.u }, wvGlow.pc); else wvGlow(); }   // taustavalon kaari uuden asettelun mukaan
   }
   function wvGlow(p, pc) { const hero = document.querySelector(".hero"); if (p) wvGlow.pc = pc || null; p = p || wvGlow.p; if (!hero || !wvGeo || !p) return; wvGlow.p = p;   // pc: taivaan värin paikka, jos eri kuin auringon (avausliike)
     const g = hero.querySelector(":scope > .wvsky > .wsg"); if (g) g.style.transform = `translate(${(wvGeo.x + p.x * wvGeo.k).toFixed(1)}px, ${(wvGeo.y + p.y * wvGeo.k).toFixed(1)}px)`;
@@ -2773,7 +2717,6 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     for (const el of sk.querySelectorAll(":scope > :is(.wsl:first-child, .wsg, .wsh, .va, .vesi, .usva, .jarvi, .sola)")) { for (let j = 0; j < 8; j++) { put(el, "--a" + (j + 1), A[j]); put(el, "--b" + (j + 1), B[j]); } put(el, "--e", String(eq)); }   // sekoitus CSS:ssä (oklch: sininen vaihtuu oranssiksi punertavan kautta, ei harmaan); arvot suoraan käyttäville kerroksille, ei taivaselementille: perityt muutokset piirtäisivät maan SVG-kuvat uudelleen
     const L = j => A[j] + (B[j] - A[j]) * eq, lt = Math.max(lo, L(10));
     wvMaa(sk, R[i], R[(i + 1) % 4], e);
-    if (RANTA) { const ja = sk.querySelector(":scope > .jarvi"); if (ja) put(ja, "--hm", L(8).toFixed(0)); }
        // luonnos: vaiheen kuva; seuraava häivyttyy päälle (kerrosjärjestys rec, up, turn, down)
     { const pl = sk.querySelector(":scope > .pil"); if (pl) { for (const j of [0, 1, 6, 7]) { put(pl, "--a" + (j + 1), A[j]); put(pl, "--b" + (j + 1), B[j]); } put(pl, "--e", String(eg)); put(pl, "--cl", L(11).toFixed(3)); } }   // pilvet karkeammin portain
     { const sg = hero.querySelector(".wv .wvsun"), cm = j => eq <= 0 ? A[j] : eq >= 1 ? B[j] : `color-mix(in oklch, ${A[j]}, ${B[j]} ${(eq * 100).toFixed(1)}%)`; if (sg) { put(sg, "--sun", cm(12)); put(sg, "--sunC", cm(13)); put(sg, "--sunE", cm(14)); } const ts = sk.querySelector(":scope > .tsun"); if (ts) { const n = Math.round(L(16) * 12) / 12; put(ts, "--sun", cm(12)); put(ts, "--sunC", cm(13)); put(ts, "--n", n.toFixed(3)); } }   // yöllä terävä kuu; koko vakio (15.12.2026)   // auringon (laskussa kuun) väri taivaan tahdissa
@@ -2875,7 +2818,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       // vedon aikana vain muuttuneet osat: käyrä, maskit ja liukuvärit säilyvät (koko aallon uudelleenluonti joka ruudulla nyki puhelimissa)
     { const sqA = motion() && !playT && (!panLast || panLast.set !== set || panLast.idx !== idx); panLast = { set, idx };   // neliöt syttyvät porrastetusti, kun kuukausi vaihtuu (ei suodatuksessa eikä toistossa)
       const x = $("summary").querySelector(".phx"); if (sqA && x) { x.querySelectorAll(".sq i").forEach((e, k) => e.style.setProperty("--k", k)); x.classList.add("anim"); } }
-    wvLayout(); rantaKausi(); if (!WV_ON) wvSky(null); if (WV_ON) { histPlay(wvd); $("summary").querySelectorAll(".wvsq i").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; }); $("summary").querySelectorAll(".wvq").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; });
+    wvLayout(); if (!WV_ON) wvSky(null); if (WV_ON) { histPlay(wvd); $("summary").querySelectorAll(".wvsq i").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; }); $("summary").querySelectorAll(".wvq").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; });
       $("summary").querySelectorAll(".wvq").forEach(r => r.onclick = () => { const id = r.dataset.id;
         if (sel === id && picked.size === 1) { clearPicks(); return; } qf = null; picked.clear(); sel = null; pick(id); }); }
     { const lb = $("summary").querySelector(".phleg");                 // selitteet nuolen takana; tila sailyy kuukautta vaihdettaessa
@@ -3352,6 +3295,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   var ubMen = true;   // (var: luetaan jo ennen tätä riviä) julkaisulistassa uudet (true, oletus) vai tulevat
 
   function update() {
+    if (euNyt) return;                                                 // viivästetty päivitys (asettelun seuranta) ei palauta etusivun taivastilaa EU-näkymän alle
     syncHash();
     const charts = set.view === "charts", clock = !!(set.indicators && set.indicators.length) && !set.growth;   // kasvunakyma: taulukko ja kuviot kartan sijaan
     $("topSec").hidden = !clock; $("tsSec").hidden = !clock; $("detail").hidden = charts; $("charts").hidden = !charts;
@@ -5153,7 +5097,8 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       c.animate(k, A); V.querySelectorAll(`.euclk [data-f="${c.dataset.g}"]`).forEach(t => t.animate(k, A)); });
     V.querySelectorAll(".euclk .eutr").forEach(t => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" })); }
   const euHash = () => osVaihda("#eurooppa" + (euGeo ? "/" + euGeo.toLowerCase() : ""));
-  function renderAll() { renderHeader(); if (EUON) renderEu(); if (!euNyt) update(); }
+  function renderAll() { if (euNyt || !set.indicators) document.body.classList.remove("bwv");   // etusivun taivastila pois muilta sivuilta: yläpalkin teksti jäi valkoiseksi (EU suoraan etusivulta, 22.12.2026)
+    renderHeader(); if (EUON) renderEu(); if (!euNyt) update(); }
   (function () {                                                    // oma vihje [data-tip]-elementeille (selaimen title-laatikon sijaan)
     const t = document.createElement("div"); t.id = "tip"; t.setAttribute("aria-hidden", "true"); document.body.appendChild(t); let cur = null;   // vain osoittimelle, sama tieto data-tip-attribuutissa
     const hide = () => { cur = null; t.classList.remove("on"); };
