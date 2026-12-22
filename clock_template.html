@@ -1848,6 +1848,9 @@ html:root:root:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .s
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radius: 50%; background: color-mix(in oklch, var(--qc), #fff 4%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheet pyöreinä pisteinä täydessä vaihevärissä valkoisella reunalla (erottuvat sekä hämärässä että vaalealla taivaalla) */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { background: linear-gradient(90deg, var(--q0) 50%, color-mix(in oklch, var(--qc), #fff 4%) 50%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheeseen siirtynyt: vasen puoli edellisen, oikea uuden vaiheen värissä */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq { align-items: center; }   /* pisteet pyöreinä myös kapeimmalla näytöllä */
+/* EU: mittarin vaihdon siirtymät (euPehm) */
+#euSec .eumv { display: none; } @media (min-width: 961px) { #euSec .eumet { position: relative; } #euSec .eumv { display: block; position: absolute; left: 0; width: 2px; background: var(--fg); pointer-events: none; } html:root:root:root:root:root:root:root:root:root:root:root #euSec .eumet.liuku button[aria-pressed="true"] { box-shadow: inset 1px 0 0 #e3e6ea; } }
+#euSec .euside { position: relative; } #euSec .euhaamu { position: absolute !important; inset: 0; pointer-events: none; overflow: hidden; }
 .wsel { display: none; }
 html.uusi.etu .wsel { display: block; position: absolute; left: calc(var(--x0) - 3px); right: 0; top: calc(100% + var(--mb, 0px) + 6px); z-index: 6; color: #fff; pointer-events: none; } .wsel > * { pointer-events: auto; }   /* käyrän alla: nuoli, joka avaa selitteen kuten muilla välilehdillä; maisema siirtyy tekstin verran alas (--selH: wvLayout) */
 @media (max-width: 860px) { html.uusi.etu .wsel { left: 0; } }
@@ -4860,7 +4863,26 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const d = euD(), k = mon ? d.t.findIndex(p => euMon(p) >= mon) : -1; euIdx = k >= 0 && k <= euLast(d) ? k : null; renderEu(); };
   const euMapId = () => EULU ? (euInds().some(x => x.id === euMet) ? euMet : "suhdanne") : euGeo && euTab !== "suhdanne" && euKpi[euTab] ? euKpi[euTab] : "suhdanne";   // kartalla valitun maan valittu tunnusluku, yleiskuvassa ja Suhdanne-aiheessa vaihe
   const euMetSet = id => { euMet = id; const t = id === "suhdanne" ? "suhdanne" : Object.keys(EUAIH).find(k => EUAIH[k].includes(id));   // aihe seuraa kartan tietoa
-    if (t) { euTab = t; if (t !== "suhdanne") euKpi[t] = id; } euSync(); };
+    if (t) { euTab = t; if (t !== "suhdanne") euKpi[t] = id; } if (id === euInd) return euSync(); const s = euKuva(); euSync(); euPehm(s); };
+  // mittarin vaihto pehmeästi: osio rakennetaan uudelleen, joten vanha tila otetaan talteen ja uusi liukuu siitä paikoilleen
+  function euKuva() { const sec = $("euSec"), m = sec.querySelector(".eumet"), b = m && m.querySelector('[aria-pressed="true"]'), pm = sec.querySelector(".eumain"), s = { vari: {}, rivi: {}, m: b && { y: b.offsetTop, h: b.offsetHeight }, sl: m ? m.scrollLeft : 0, fok: !!m && m.contains(document.activeElement), pm: pm && !pm.classList.contains("eusheet") ? pm : null, st: pm ? pm.querySelector(".eubody").scrollTop : 0 };
+    sec.querySelectorAll("path.euc").forEach(p => s.vari[p.dataset.g] = getComputedStyle(p).fill);
+    sec.querySelectorAll(".eujr li").forEach(l => { const i = l.querySelector(".b"), c = getComputedStyle(i), w = i.parentElement.clientWidth || 1; s.rivi[l.dataset.g] = { y: l.getBoundingClientRect().top, l: 100 * parseFloat(c.left) / w, w: 100 * parseFloat(c.width) / w, c: c.backgroundColor }; }); return s; }
+  function euPehm(s) { const sec = $("euSec"), m = sec.querySelector(".eumet"), b = m && m.querySelector('[aria-pressed="true"]');
+    if (m) m.scrollLeft = s.sl; if (b) { if (s.fok) b.focus({ preventScroll: true }); if (m.scrollWidth > m.clientWidth) m.scrollTo({ left: b.offsetLeft - (m.clientWidth - b.offsetWidth) / 2, behavior: motion() ? "smooth" : "auto" }); }   // kohdistus ja kapean näytön vieritys säilyvät
+    const sh = sec.querySelector(".eusheet"); if (sh) sh.style.animation = "none";   // auki oleva alapaneeli ei nouse uudelleen
+    if (!motion()) return; const E = "cubic-bezier(.3, .7, .2, 1)", o = { duration: 480, easing: E }, tulo = (e, y = 0, viive = 0) => e && e.animate([{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: "none" }], { duration: 320, delay: viive, easing: "ease-out", fill: "backwards" });
+    if (b && s.m && getComputedStyle(m).flexDirection === "column") { const v = document.createElement("i"); v.className = "eumv"; v.style.cssText = `top:${b.offsetTop}px;height:${b.offsetHeight}px`; m.appendChild(v); m.classList.add("liuku");   // merkkiviiva liukuu uuteen valintaan
+      const loppu = () => { v.remove(); if (!m.querySelector(".eumv")) m.classList.remove("liuku"); }; v.animate([{ transform: `translateY(${s.m.y - b.offsetTop}px)`, height: s.m.h + "px" }, { transform: "none", height: b.offsetHeight + "px" }], { duration: 320, easing: E }).finished.then(loppu, loppu); }
+    sec.querySelectorAll("path.euc").forEach(p => { const c = getComputedStyle(p).fill, v = s.vari[p.dataset.g]; if (v !== c) p.animate([{ fill: v || getComputedStyle(sec).backgroundColor, fillOpacity: v ? 1 : 0 }, { fill: c, fillOpacity: 1 }], { duration: 480, easing: "ease-in-out" }); });
+    tulo($("euMc")); const L = [...sec.querySelectorAll(".eujr li")];
+    if (L.length && Object.keys(s.rivi).length) { tulo($("euHd"));                     // lista listaksi: rivit uusille sijoille, palkit uuteen pituuteen
+      const Y = L.map(l => l.getBoundingClientRect().top);
+      L.forEach((l, k) => { const v = s.rivi[l.dataset.g]; if (!v) return tulo(l); const i = l.querySelector(".b"), dy = v.y - Y[k]; if (dy) l.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], o);
+        i.animate([{ left: v.l + "%", width: v.w + "%", backgroundColor: v.c }, { left: i.style.left, width: i.style.width, backgroundColor: getComputedStyle(i).backgroundColor }], o); tulo(l.querySelector(".v")); tulo(l.querySelector(".ev")); });
+    } else { tulo($("euHd"), 0, 110); tulo($("euBody"), 6, 110); const uusi = sec.querySelector(".euside");
+      if (s.pm && uusi) { const h = s.pm; h.querySelectorAll("[id]").forEach(e => e.removeAttribute("id")); h.classList.add("euhaamu"); h.setAttribute("aria-hidden", "true"); h.inert = true; uusi.appendChild(h); h.querySelector(".eubody").scrollTop = s.st;   // vanha sisältö häipyy uuden alta
+        const pois = () => h.remove(); h.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 150, easing: "ease-out", fill: "forwards" }).finished.then(pois, pois); } } }
   const euSync = () => { if (euMapId() !== euInd) euSet(euMapId()); else euFill(); };
   const euPick = g => { euGeo = g === euGeo ? null : g; euHash(); euSync(); };   // uusi klikkaus samaan maahan palaa yleiskuvaan
   addEventListener("keydown", e => { if (e.key === "Escape" && euNyt && euGeo && !document.querySelector("dialog[open]")) euPick(null); });
@@ -5021,7 +5043,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const P = D.eu.phase, g = euGeo, pv = g && P && P.v[g], mon = euMon(d.t[i]), pi = P ? P.t.indexOf(mon) : -1, q = pi >= 0 ? euQ(g || "EU27_2020", pi) : null;
     const uusi = q && pi > 0 && euQ(g || "EU27_2020", pi - 1) && euQ(g || "EU27_2020", pi - 1) !== q;
     const pill = q ? `<span class="vh">${g ? "" : "EU: "}${Q[q].name}${uusi ? ", uusi vaihe" : ""}</span>` : P && g ? `<span class="eumon">Suhdannetilannetta ei lasketa</span>` : "";   // vaihe näkyy paneelin valaistuna reunana
-    { const pm = $("euHd").parentElement; pm.classList.toggle("euqg", !!q && !!d.ph); pm.classList.toggle("eusheet", !!g && matchMedia("(max-width: 960px)").matches); pm.style.setProperty("--qc", q && d.ph ? qcol(q) : "transparent"); }
+    { const pm = $("euHd").parentElement; pm.classList.toggle("euqg", !!q && !!d.ph); pm.classList.toggle("eusheet", !!g && matchMedia("(max-width: 960px)").matches); if (!g) pm.style.animation = ""; pm.style.setProperty("--qc", q && d.ph ? qcol(q) : "transparent"); }
     const B = $("euBody"), vanha = {}; B.querySelectorAll(".euclk [data-g]").forEach(c => { const r = c.getBoundingClientRect(); vanha[c.dataset.g] = [r.x + r.width / 2, r.y + r.height / 2]; });
     B.classList.remove("euyl"); B.parentElement.classList.remove("euyl"); document.querySelector("#euSec .eutabs").hidden = !g || EUSI;   // luonnos: aihe valitaan vasemman listan kautta $("euHd").classList.toggle("euyl", !g);
     if (!g && EULU && !d.ph) {
