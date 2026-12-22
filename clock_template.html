@@ -1428,7 +1428,7 @@ html:root:root.uusi.etu .etul { display: none; }   /* luonnos (etusivu): välile
 html:root:root:root.uusi.etu .hero.wvon .hpill { height: 24px; border-radius: 12px; padding: 0 1px; gap: 0; } html:root:root:root.uusi.etu .hero.wvon .hpill .hstep { width: 20px; height: 20px; } html:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill span { font-size: .8125rem; }   /* luonnos (etusivu): pienempi aikavalitsin */
 /* luonnos (etusivu): Suhdanne-välilehden lista maiseman alle, iso kartta pois; kapealla pienoiskartta aallon alle */
 html:root.uusi.etu main > #detail, html:root.uusi.etu main > #tsSec { display: block !important; } /* luonnos: Suhdanne-sisältö etusivulla maiseman alla: taulukko ja ryhmien osuudet */
-html:root.uusi.etu #detail { margin-top: var(--sp7); } @media (min-width: 861px) { html:root.uusi.etu #detail { margin-top: 80px; } } html:root:root.uusi.etu #hmNote, html:root:root.uusi.etu #detail .tchev { display: none !important; } html:root.uusi.etu #hmHead .chev, html:root.uusi.etu #tsHead, html:root.uusi.etu #tsSec .tsmain { display: none; }
+html:root.uusi.etu #detail { margin-top: var(--sp7); } @media (min-width: 861px) { html:root.uusi.etu #detail { margin-top: 80px; } } html:root:root.uusi.etu #detail .tchev { display: none !important; } html:root.uusi.etu #hmHead .chev, html:root.uusi.etu #tsHead, html:root.uusi.etu #tsSec .tsmain { display: none; }
 .brk .lsw { display: inline-block; width: 14px; margin: 0 var(--sp2) 0 0; vertical-align: middle; border-top: 2px solid var(--qc); }   /* viivakuvion erittely: viivan merkki */
 html:root.uusi.etu .hm tr:is(.tot, .hgv, .hgm) { cursor: pointer; } html:root.uusi.etu .hm tr:is(.tot, .hgv, .hgm):hover th.rl { color: var(--accent); } html:root.uusi.etu .hm tr.on th.rl { color: var(--accent); box-shadow: none; } html:root.uusi.etu .hm tr[tabindex]:focus { outline: none; } html:root.uusi.etu .hm tr[tabindex]:focus-visible th.rl { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }   /* luonnos: rivi valitsee alakuvion */
 html:root.uusi.etu #hmHead .hbtn { cursor: default; display: flex; flex-direction: column; align-items: flex-start; text-align: left; } html:root:root.uusi.etu #hmHead .hmsub { display: block; margin: -3px 0 0; font-size: 0.78rem; font-weight: 400; color: var(--muted); }   /* arvon tyyppi alaotsikkona kuten Reaalitaloudessa */ html:root.uusi.etu .tsgrid { grid-template-columns: minmax(0, 1fr); } html:root.uusi.etu #tsContrib { grid-template-columns: repeat(6, minmax(0, 1fr)); } html:root.uusi.etu #tsContrib .card { border-top: 0; padding-top: 0; }
@@ -1849,6 +1849,14 @@ html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radi
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { background: #fff; box-shadow: 0 0 0 1.5px #fff, 0 0 0 3.5px var(--qc), 0 1px 5px 3px rgba(30,15,40,.3); margin: 0 3px; }   /* vaiheeseen siirtynyt: valkoinen piste, nuoli ja rengas vaihevärissä */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new::before { content: ""; display: block; width: 100%; height: 100%; background: color-mix(in oklch, var(--qc), #000 22%); -webkit-mask: var(--nuoli) center / 100% no-repeat; mask: var(--nuoli) center / 100% no-repeat; --nuoli: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 7h9M8 3.5 11.5 7 8 10.5'/%3E%3C/svg%3E"); }
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq { align-items: center; }   /* pisteet pyöreinä myös kapeimmalla näytöllä */
+.wsel { display: none; }
+html.uusi.etu .wsel { display: block; position: absolute; left: 0; top: calc(100% + var(--mb, 0px) + 6px); z-index: 6; color: #fff; }   /* käyrän alla: avattava selite, avattuna maiseman päällä (ei siirrä muuta sisältöä) */
+.wsel summary, .selr summary { cursor: pointer; font-size: .8125rem; list-style: none; width: max-content; max-width: 100%; padding: 4px 0; } .wsel summary::-webkit-details-marker, .selr summary::-webkit-details-marker { display: none; }
+.wsel summary::before, .selr summary::before { content: "›"; display: inline-block; width: 14px; transform-origin: 3px 58%; transition: transform .2s; } .wsel[open] summary::before, .selr[open] summary::before { transform: rotate(90deg); }
+.wselb { box-sizing: border-box; width: min(520px, calc(100vw - 32px)); margin-top: var(--sp1); padding: var(--sp4); border-radius: 12px; background: var(--bg); color: var(--fg); font-size: .8125rem; line-height: 1.5; box-shadow: 0 10px 40px rgba(20,10,30,.28); }
+.wselb p { margin: 0 0 var(--sp2); } .wselb p:last-child { margin: 0; color: var(--muted); } .wselb b { font-weight: 600; } .wselb ul { list-style: none; margin: 0 0 var(--sp3); padding: 0; } .wselb li { padding-left: 16px; } .wselb li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 8px 0 -16px; border-radius: 50%; background: var(--qc); }
+html.uusi.etu .hero.wvon .wsel summary { text-shadow: 0 1px 3px rgba(40,20,40,.45); } html.uusi.etu .hero.wvon:not(.htumma) .wsel summary { color: #1f2638; text-shadow: none; }
+.selr { margin-top: var(--sp3); max-width: 760px; } .selr summary { color: var(--muted); } .selr summary:hover { color: var(--fg); } .selr .fnote { margin: var(--sp1) 0 0 14px; line-height: 1.5; }
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .sqn small { margin-left: var(--sp2); font-size: .75rem; font-weight: 500; opacity: .85; }
 /* Siivottu EU-näkymä (luonnoksesta käyttöön 21.12.2026): tiedot pystylistana kartan vasemmalla, ei pystyviivaa, kello täyttää paneelin, sisältö muiden välilehtien levyisenä */
 @media (min-width: 961px) {
@@ -2117,7 +2125,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
         <div class="hmctl">
           <div class="mini" role="group" aria-label="Taulukon arvo"><button type="button" id="hm-chg" aria-pressed="true">Muutos</button><button type="button" id="hm-lvl" aria-pressed="false">Taso</button><button type="button" id="hm-raw" aria-pressed="false">Arvo</button></div><span class="tdots"><button type="button" class="more" aria-haspopup="true" aria-expanded="false" aria-label="Taulukon toiminnot" title="Lataa"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="cmenu" hidden><button type="button" class="dl" id="hm-dl">Lataa CSV</button></div></span></div></div>
       <div id="hmBody"><div class="hmwrap"><table class="hm" id="hm"></table></div>
-      <p class="fnote" id="hmNote"></p></div>
+      <details class="selr" id="hmSel"><summary>Lukujen selitys</summary><p class="fnote" id="hmNote"></p><p class="fnote" id="hmNote2"></p></details></div>
     </div>
   </section>
 
@@ -2602,7 +2610,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     { const G = hGlow(p, yb); g += `<text class="hlab" x="${G.lx}" y="${G.ly}" font-size="${(13 * sk).toFixed(1)}">${escH(o.sun.per)}</text>`; }
     const lbl = `Kokonaisindikaattorin poikkeama trendistä ${fmtP(P[H.k0])}–${fmtP(P[H.k1])}. Valittuna ${o.sun.per}: ${o.sun.sub.replace("\n", ", ").toLowerCase()}. Vedä tai käytä nuolinäppäimiä ajan vaihtamiseen.`;
     const ar = d => `<button type="button" class="hstep${d > 0 ? " r" : ""}" data-d="${d}" aria-label="${d < 0 ? "Edellinen" : "Seuraava"} kuukausi"${(d < 0 ? kc <= Math.max(H.k0, minIdx()) : kc >= H.k1) ? " disabled" : ""}><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="${d < 0 ? "M7.5 2.5L4 6l3.5 3.5" : "M4.5 2.5L8 6l-3.5 3.5"}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
-    return `<div class="wvw hwr${ip == null ? "" : " intro"}" style="margin-top:${wvMt}px;margin-bottom:${Math.max(0, Math.round((pb + 16 * sk - h) * WV.k))}px;--mb:${Math.max(0, Math.round((pb + 16 * sk - h) * WV.k))}px${ip == null ? "" : `;--sd:${Math.max(0, .85 - ip * 1.1).toFixed(2)}s`}"><svg class="wv whist${ip == null ? "" : " intro"}" viewBox="0 0 ${w} ${h}" role="slider" tabindex="0" aria-label="${escH(lbl)}" aria-valuemin="${H.k0}" aria-valuemax="${H.k1}" aria-valuenow="${kc}" aria-valuetext="${escH(o.sun.per + ": " + Q[cq].short)}">${g}</svg>${phaseRows(o, cq)}<div class="hpill" style="left:${hPL(p.x)};top:${(pb / h * 100).toFixed(2)}%;--qc:${qcol(cq)}">${ar(-1)}<span aria-hidden="true">${escH(o.sun.per)}</span><i class="hcar" aria-hidden="true"></i>${ar(1)}</div></div>`
+    return `<div class="wvw hwr${ip == null ? "" : " intro"}" style="margin-top:${wvMt}px;margin-bottom:${Math.max(0, Math.round((pb + 16 * sk - h) * WV.k))}px;--mb:${Math.max(0, Math.round((pb + 16 * sk - h) * WV.k))}px${ip == null ? "" : `;--sd:${Math.max(0, .85 - ip * 1.1).toFixed(2)}s`}"><svg class="wv whist${ip == null ? "" : " intro"}" viewBox="0 0 ${w} ${h}" role="slider" tabindex="0" aria-label="${escH(lbl)}" aria-valuemin="${H.k0}" aria-valuemax="${H.k1}" aria-valuenow="${kc}" aria-valuetext="${escH(o.sun.per + ": " + Q[cq].short)}">${g}</svg>${phaseRows(o, cq)}${selite(o, cq)}<div class="hpill" style="left:${hPL(p.x)};top:${(pb / h * 100).toFixed(2)}%;--qc:${qcol(cq)}">${ar(-1)}<span aria-hidden="true">${escH(o.sun.per)}</span><i class="hcar" aria-hidden="true"></i>${ar(1)}</div></div>`
       + `<div class="wvlr"><div class="wvl">${["rec", "up", "turn", "down"].map(q => `<button type="button" class="wvb${q === cq ? " cur" : ""}${o.qf === q ? " on" : ""}" data-q="${q}" style="--qc:${qcol(q)}" aria-pressed="${o.qf === q}" aria-label="${Q[q].name}: ${o.counts[q]}. Klikkaa suodattaaksesi.">${Q[q].short} <b>${o.counts[q]}</b><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sub)}" data-qc="${qcol(q)}" class="${x.cls.trim()}"></i>`).join("")}</span></button>`).join("")}</div></div>`;
   }
   let hRun = null, hFocus = false, hMov = false, hDrag = false;   // hMov: aurinko liikkeessä (mäkien reunavalo päivitetään vasta pysähdyttyä: sumennetut mäet piirrettäisiin joka ruudulla)
@@ -2731,6 +2739,20 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const uusi = x => /\bnew\b/.test(x.cls);   // siirtyi vaiheeseen valittuna kuukautena: rivin alkuun, nuoli pisteessä ja määrä nimen perässä
     const tot = ["rec", "up", "turn", "down"].reduce((a, q) => a + (o.counts[q] || 0), 0), n = sqN[set.id] = Math.max(1, sqN[set.id] || 0, tot);   // neliöt yhdelle riville: koko vaiheisiin luettavien indikaattorien määrästä (suurin nähty), ei muutu kuukaudesta toiseen
     return `<div class="sqp sqv" role="group" aria-label="Indikaattorit vaiheittain" style="--n:${n};--g:${n > 10 ? 2 : 4}px"><div class="sqhl" aria-hidden="true"></div>${["rec", "up", "turn", "down"].map(q => `<div class="sqr${q === cq ? " cur" : ""}" style="--qc:${qcol(q)}"><span class="sqn">${Q[q].short}${(k => k ? `<small>${k} ${k === 1 ? "uusi" : "uutta"}</small>` : "")(o.items.filter(x => x.q === q && uusi(x)).length)}</span><span class="wvsq">${o.items.filter(x => x.q === q).sort((x, y) => uusi(y) - uusi(x) || x.u - y.u).map(x => `<i data-id="${escH(x.id)}" data-tip="${escH(x.label)}" data-sub="${escH(x.sq || "")}" data-qc="${qcol(q)}" class="${x.cls.trim()}"></i>`).join("")}</span><span class="sqc">${o.counts[q]}</span></div>`).join("")}</div>`;
+  }
+  let selAuki = false;   // käyrän selite auki (säilyy kuukautta vaihdettaessa)
+  $("summary").addEventListener("toggle", e => { if (e.target.matches(".wsel")) selAuki = e.target.open; }, true);
+  document.addEventListener("click", e => { const d = selAuki && e.isTrusted && e.target.id !== "summary" && !e.target.closest(".wsel, .hstep, .whist, .hpill") && $("summary").querySelector(".wsel"); if (d) d.open = false; });
+  document.addEventListener("keydown", e => { const d = e.key === "Escape" && selAuki && $("summary").querySelector(".wsel"); if (d) { d.open = false; d.querySelector("summary").focus({ preventScroll: true }); } });
+  function selite(o, cq) {                                             // käyrän alla avattava rivi: vaihe ja sen alku, avattuna tilanne ja kuvion lukuohje
+    const C = comp(), P = set.periods, cp = o.cp; let k = cp.i;
+    while (k > 0 && C.level[k - 1] != null && C.change[k - 1] != null && quad(C.level[k - 1], C.change[k - 1]) === cq) k--;
+    const m = Math.abs(cp.l), yl = cp.l >= 0, nou = cp.c >= 0, si = o.items.filter(x => /\bnew\b/.test(x.cls));
+    const siS = ["rec", "up", "turn", "down"].map(q => [q, si.filter(x => x.q === q).map(x => escH(x.label))]).filter(x => x[1].length);
+    return `<details class="wsel"${selAuki ? " open" : ""}><summary>${Q[cq].short} ${fmtP(P[k])} alkaen</summary><div class="wselb">`
+      + `<p><b>Kokonaisindikaattori on ${m < .25 ? "hieman " : m >= 1 ? "selvästi " : ""}trendin ${yl ? "yläpuolella" : "alapuolella"}${yl === nou ? " ja" : ", mutta"} ${nou ? "nousussa" : "laskussa"} (${fmtP(P[cp.i])}).</b></p>`
+      + (siS.length ? `<p>Uuteen vaiheeseen siirtyi:</p><ul>${siS.map(([q, a]) => `<li style="--qc:${qcol(q)}">${QMIHIN[q]}: ${a.join(", ")}</li>`).join("")}</ul>` : "<p>Yksikään indikaattori ei siirtynyt uuteen vaiheeseen.</p>")
+      + `<p>Käyrä on ${set.indicators.filter(s => s.in_composite).length} indikaattorin keskimääräinen poikkeama pitkän aikavälin trendistä (katkoviiva). Trendin yläpuolella vaihe on nousu tai hidastuminen, alapuolella lasku tai elpyminen sen mukaan, kumpaan suuntaan indikaattori liikkuu. Pisteet ovat yksittäisiä indikaattoreita omissa vaiheissaan.</p></div></details>`;
   }
   function waveData(stay, mv, counts, cq, cp) {
     { const nw = wvWant(), lv = wvLev(), na = lv ? 80 : 68; if (nw !== WV.w || na !== WV.amp) { WV.w = nw; WV.amp = na; WV.mid = lv ? (na + 32) : na + 36; WV.h = lv ? (2 * na + 64) : 2 * na + 70; }   /* etusivu (luonnos): matala aalto, taivas väljäksi */   /* tausta: korkeampi aalto täyttää tyhjän yläosan */   /* luonnos: loiva kaari näyttöpikseleinä */ WV.k = wvCw() / WV.w; WV.sq = (wvCw() < 520 ? 9.5 : 11) / WV.k;   /* kapealla 10 neliötä mahtuu vaiheeseensa */ WV.so = -(WV.sq / 2 + 7 / WV.k); }   // merkit näyttöpikseleinä
@@ -3115,9 +3137,15 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const start = Math.max(0, end - N + 1);
     const cols = set.periods.slice(start, end + 1), lvl = hmMode === "lvl", raw = hmMode === "raw";
     ["lvl", "chg", "raw"].forEach(m => $("hm-" + m).setAttribute("aria-pressed", hmMode === m));
-    $("hmTitle").textContent = raw ? "Julkaistu arvo" : lvl ? "Poikkeama trendistä" : `Muutos edellisestä ${set.freq === "M" ? "kuukaudesta" : "neljänneksestä"}`;
+    $("hmTitle").textContent = raw ? "Julkaistu arvo" : lvl ? "Poikkeama trendistä" : `${set.freq === "M" ? "Kuukausimuutos" : "Neljännesmuutos"} keskihajontoina`;
     $("hmNote").textContent = raw ? "Lähteen julkaisema luku sarjan omassa yksikössä. Nuoli: suunta edelliseen jaksoon."
-      : lvl ? "Nuoli: suunta edelliseen jaksoon." : "Standardoitu.";
+      : lvl ? "Sarjan poikkeama pitkän aikavälin trendistä, keskihajontoina. Nuoli: suunta edelliseen jaksoon."
+      : (() => { const C = comp(), k = Math.min(idx, C ? C.level.length - 1 : -1), a = k > 0 ? C.level[k - 1] : null, b = k > 0 ? C.level[k] : null;   // esimerkki: tason muutos ja sitä vastaava taulukon luku
+        return `${set.freq === "M" ? "Kuukausimuutos jaettuna kuukausimuutosten" : "Neljännesmuutos jaettuna neljännesmuutosten"} keskihajonnalla, joten eri sarjojen luvut ovat vertailukelpoisia.`
+          + (a != null && b != null && C.change[k] != null ? ` Esimerkiksi ${fmtP(set.periods[k])} kokonaisindikaattorin taso muuttui luvusta ${fmt2(a)} lukuun ${fmt2(b)}, mikä näkyy taulukossa lukuna ${fmtN(C.change[k])}.` : ""); })();
+    if (!raw) $("hmNote").textContent += " Plusmerkki on aina suhdanteen kannalta hyvä suunta, myös työttömyydessä ja konkursseissa.";
+    { const ul = set.indicators.filter(s => !s.in_composite), ko = ul.filter(s => s.group === "Kokeelliset"), mu = ul.filter(s => s.group !== "Kokeelliset").map(s => s.label.toLowerCase());
+      $("hmNote2").textContent = ul.length ? `Kokonaisindikaattorissa eivät ole mukana ${[...mu, ...(ko.length ? ["kokeelliset sarjat"] : [])].join(", ").replace(/, ([^,]*)$/, " ja $1")}.` : ""; }
     // uusi havainto (viim. 7 pv): piste sarjan uusimman havainnon soluun
     const viik = s => { const d = (D.meta.seen || {})[set.id + "/" + s.id]; return d && (Date.now() - new Date(d + "T12:00:00")) / 864e5 < 7; };   // etusivu: julkaistu viimeisen viikon aikana, vaikka sivulla olisi käyty sen jälkeen
     const nwK = s => { if (s.comp || !(seenOf(set.id, s.id) || (viik(s)))) return -1; const a = (raw ? s.raw : s.level) || []; for (let k = a.length - 1; k >= 0; k--) if (a[k] != null) return k; return -1; };
@@ -5067,7 +5095,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       if (el.dataset.side) { x = r.right + 10; if (x + w > innerWidth - 8) x = r.left - w - 10; y = r.top + r.height / 2 - h / 2; }   // kartan piste: vihje sivulle
       else { x = r.left + r.width / 2 - w / 2; y = r.top - h - 8; if (y < 8) y = r.bottom + 8; }
       t.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + "px"; t.style.top = Math.max(8, y) + "px"; });
-    addEventListener("scroll", hide, { passive: true }); document.addEventListener("pointerdown", hide);
+    addEventListener("scroll", hide, { passive: true }); document.addEventListener("pointerdown", e => { if (e.pointerType !== "touch" || !e.target.closest(".sqv i[data-tip]")) hide(); });   // kosketuksella etusivun pisteen nimi jää näkyviin
   })();
   (function () {                                                    // valikko: avaus painikkeesta, sulku ulkopuolelta tai Escillä
     const b = $("smBtn"), m = $("siteMenu"); if (!b || !m) return;
@@ -5159,7 +5187,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   function osMuuttui() { const c = applyHash(), e = etuSync(); if (c || e) renderAll(); if (e) scrollTo(0, 0); goCard(); }
   addEventListener("popstate", osMuuttui); addEventListener("hashchange", osMuuttui);
   // taulukoiden selite: pelkka nuoli, joka avaa selitteen (sama paneeli kuin kuvioissa)
-  ["grNote", "hmNote"].forEach(id => { const p = $(id); if (!p) return;
+  ["grNote"].forEach(id => { const p = $(id); if (!p) return;
     const pn = document.createElement("div"); pn.className = "fpanel tpanel"; pn.hidden = true; pn.id = id + "B"; p.before(pn); pn.appendChild(p);
     const b = document.createElement("button"); b.type = "button"; b.className = "fchev tchev"; b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", pn.id);
     b.setAttribute("aria-label", "Näytä selite"); b.innerHTML = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg>';
