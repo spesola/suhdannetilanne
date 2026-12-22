@@ -1664,7 +1664,7 @@ html.eunyt main > section:not(#euSec), html.eunyt .pgsky { display: none !import
 .eucap span { font-weight: 400; color: var(--muted); }
 .euclk { display: block; width: 100%; height: auto; overflow: visible; }
 .euclk .eax { stroke: var(--muted); stroke-opacity: .35; stroke-width: 1; }
-.euclk .eql { font-size: 11px; fill: var(--muted); }
+.euclk .eql, .euclk .eakn { font-size: 11px; fill: var(--muted); } .euclk .eakn { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
 .euclk .eupt { stroke: var(--plot); stroke-width: 1.5; cursor: pointer; transition: r .15s; }
 .euclk .eupt.hov { r: 6.5; } .euclk .eume { stroke: var(--fg); stroke-width: 2; }
 .euclk .eutr path { fill: none; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
@@ -4967,9 +4967,11 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const pts = Object.keys(P.v).filter(g => g in EUNIMI).map(g => ({ g, l: P.v[g].l[i], c: P.v[g].c[i], q: euQ(g, i) })).filter(o => o.q);
     pts.forEach(o => { if (o.g !== "EU27_2020") by[o.q]++; });
     const QP = { turn: [m + 4, m + 14, "start"], up: [W - m - 4, m + 14, "end"], down: [m + 4, H - m - 6, "start"], rec: [W - m - 4, H - m - 6, "end"] };
-    let s = QORDER.map(q => { const [x, y] = [q === "turn" || q === "down" ? 0 : cx0, q === "turn" || q === "up" ? 0 : cy0];
+    if (euDa()) { QP.turn[0] = QP.down[0] = 0; QP.up[0] = QP.rec[0] = W; }
+    let s = euDa() ? "" : QORDER.map(q => { const [x, y] = [q === "turn" || q === "down" ? 0 : cx0, q === "turn" || q === "up" ? 0 : cy0];
       return `<rect x="${x}" y="${y}" width="${cx0}" height="${cy0}" fill="${qcol(q)}" fill-opacity=".07"/>`; }).join("");
     s += `<line x1="0" x2="${W}" y1="${cy0}" y2="${cy0}" class="eax"/><line y1="0" y2="${H}" x1="${cx0}" x2="${cx0}" class="eax"/>`;
+    if (euDa()) s += `<text x="${cx0 + 8}" y="11" class="eakn">taso ↑</text><text x="${W}" y="${cy0 + 15}" text-anchor="end" class="eakn">muutos →</text>`;   // akselien nimet akselien päissä
     s += QORDER.map(q => { const [x, y, a] = QP[q]; return `<text x="${x}" y="${y}" text-anchor="${a}" class="eql"><tspan style="fill:${qcol(q)}">●</tspan> ${Q[q].short}${EUSI ? "" : " " + by[q]}</text>`; }).join("");
     const fo = euDa() ? euGeo || "FI" : euGeo; s += pts.filter(o => o.g !== fo).map(o => o.g === "EU27_2020" ? `<circle cx="${X(o.c).toFixed(1)}" cy="${Y(o.l).toFixed(1)}" r="5" class="eueu" data-g="EU27_2020"/><text x="${(X(o.c) + 8).toFixed(1)}" y="${(Y(o.l) + 3.5).toFixed(1)}" class="eulb" data-f="EU27_2020">EU</text>`
       : `<circle cx="${X(o.c).toFixed(1)}" cy="${Y(o.l).toFixed(1)}" r="4.5" class="eupt" data-g="${o.g}" style="fill:${qcol(o.q)}" data-tip="${EUNIMI[o.g]}: ${Q[o.q].name}"/>`).join("");
@@ -5071,7 +5073,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const geos = Object.keys(EUNIMI).filter(k => k !== "EU27_2020" && ((P && P.v[k]) || D.eu.ind.some(x => x.v[k]))).sort((a, b) => EUNIMI[a].localeCompare(EUNIMI[b], "fi")), v = (d.v[f] || [])[i], ev = euMid(d, i);
     const ots = d.ph ? "Kokonaisindikaattori" : d.label;
     let ala;
-    if (d.ph) ala = `<section class="edm edk"><h4>Maat suhdannekierrossa<span>pysty: taso, vaaka: muutos</span></h4><div id="euViz" class="edz"></div></section>`;
+    if (d.ph) ala = `<section class="edm edk"><h4>Maat suhdannekierrossa</h4><div id="euViz" class="edz"></div></section>`;
     else ala = `<section class="edm edl"><h4>Maat järjestyksessä<span>${ev != null ? `${d.mid != null ? "ka." : "EU"} ${euFmt(d, ev)} katkoviivana` : ""}</span></h4>${euJarj(d, i)}</section>`;
     B.innerHTML = `<section class="edm"><h4>${ots}<span>${d.ph ? "keskihajontoina trendistä" : fmtP(d.t[i])}</span></h4><div class="edh"><span class="edf"><select id="euSel" aria-label="Maa">${geos.map(k => `<option value="${k}"${k === f ? " selected" : ""}>${EUNIMI[k]}</option>`).join("")}</select><b>${kok(d, v)}</b></span><span class="ede">EU <b>${kok(d, (d.v.EU27_2020 || [])[i])}</b></span></div><div class="edc"></div></section>${ala}`;
     $("euSel").onchange = e => { euGeo = e.target.value; euHash(); euSync(); };
