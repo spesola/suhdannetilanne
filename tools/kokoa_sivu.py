@@ -59,7 +59,9 @@ def julkaise(t, kansio):
     suurin = lambda tag: max(re.finditer(rf"<{tag}>(.*?)</{tag}>", t, re.S), key=lambda m: len(m[1]))
     dn = v("data", "json", open(data, encoding="utf-8").read().rstrip("\n"))
     m = suurin("script"); jn = v("sivu", "js", m[1])
-    t = t[:m.start()] + f'<script src="{jn}"></script>' + t[m.end():]
+    # julkaisun hetkellä uusi skripti voi puuttua osalta palvelimista (404): kuusi uutta yritystä noin 20 sekunnin aikana
+    uusi = "(function y(k,s){setTimeout(function(){var e=document.createElement('script');e.src=s+'?y='+k;if(k<6)e.onerror=function(){y(k+1,s)};document.body.appendChild(e)},k*1000)})(1,this.src)"
+    t = t[:m.start()] + f'<script src="{jn}" onerror="{uusi}"></script>' + t[m.end():]
     t = t.replace("__DATA__", json.dumps({"lahde": dn}), 1)
     r1 = lambda t, a, b: t.replace(a, b, 1) if t.count(a) == 1 else sys.exit(f"sivupohjassa pitaa olla tasan yksi {a}")
     t = r1(t, '<html lang="fi">', '<html lang="fi" data-polut>')
