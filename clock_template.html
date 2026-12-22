@@ -1849,13 +1849,14 @@ html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i { border-radi
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq i.new { background: linear-gradient(90deg, var(--q0) 50%, color-mix(in oklch, var(--qc), #fff 4%) 50%); box-shadow: 0 0 0 1.5px rgba(255,255,255,.95), 0 1px 3px rgba(30,15,40,.3); }   /* vaiheeseen siirtynyt: vasen puoli edellisen, oikea uuden vaiheen värissä */
 html:root:root:root:root:root:root:root:root.uusi.etu .sqv .wvsq { align-items: center; }   /* pisteet pyöreinä myös kapeimmalla näytöllä */
 .wsel { display: none; }
-html.uusi.etu .wsel { display: block; position: absolute; left: 0; top: calc(100% + var(--mb, 0px) + 6px); z-index: 6; color: #fff; }   /* käyrän alla: avattava selite, avattuna maiseman päällä (ei siirrä muuta sisältöä) */
-.wsel summary, .selr summary { cursor: pointer; font-size: .8125rem; list-style: none; width: max-content; max-width: 100%; padding: 4px 0; } .wsel summary::-webkit-details-marker, .selr summary::-webkit-details-marker { display: none; }
-.wsel summary::before, .selr summary::before { content: "›"; display: inline-block; width: 14px; transform-origin: 3px 58%; transition: transform .2s; } .wsel[open] summary::before, .selr[open] summary::before { transform: rotate(90deg); }
-.wselb { box-sizing: border-box; width: min(520px, calc(100vw - 32px)); margin-top: var(--sp1); padding: var(--sp4); border-radius: 12px; background: var(--bg); color: var(--fg); font-size: .8125rem; line-height: 1.5; box-shadow: 0 10px 40px rgba(20,10,30,.28); }
-.wselb p { margin: 0 0 var(--sp2); } .wselb p:last-child { margin: 0; color: var(--muted); } .wselb b { font-weight: 600; } .wselb ul { list-style: none; margin: 0 0 var(--sp3); padding: 0; } .wselb li { padding-left: 16px; } .wselb li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 8px 0 -16px; border-radius: 50%; background: var(--qc); }
-html.uusi.etu .hero.wvon .wsel summary { text-shadow: 0 1px 3px rgba(40,20,40,.45); } html.uusi.etu .hero.wvon:not(.htumma) .wsel summary { color: #1f2638; text-shadow: none; }
-.selr { margin-top: var(--sp3); max-width: 760px; } .selr summary { color: var(--muted); } .selr summary:hover { color: var(--fg); } .selr .fnote { margin: var(--sp1) 0 0 14px; line-height: 1.5; }
+html.uusi.etu .wsel { display: block; position: absolute; left: calc(var(--x0) - 3px); top: calc(100% + var(--mb, 0px) + 6px); z-index: 6; color: #fff; }   /* käyrän alla: nuoli, joka avaa selitteen alaspäin maiseman päälle (ei siirrä muuta sisältöä) */
+@media (max-width: 860px) { html.uusi.etu .wsel { left: 0; } }
+.wsel summary, .selr summary { display: grid; place-items: center start; width: 28px; height: 24px; cursor: pointer; list-style: none; } .wsel summary::-webkit-details-marker, .selr summary::-webkit-details-marker { display: none; }
+.wsel summary .fchev, .selr summary .fchev { margin: 0; } .wsel summary .fchev { color: inherit; } .wsel[open] .fchev svg, .selr[open] .fchev svg { transform: rotate(90deg); } .selr summary:hover .fchev { color: var(--fg); }
+.wselb { box-sizing: border-box; width: min(500px, calc(100vw - 32px)); padding: var(--sp3) var(--sp4); border-left: 2px solid rgba(255,255,255,.55); border-radius: 0 8px 8px 0; background: rgba(38,24,54,.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); font-size: .8125rem; line-height: 1.5; }
+.wselb p { margin: 0 0 var(--sp2); } .wselb p:last-child { margin: 0; opacity: .85; } .wselb b { font-weight: 600; } .wselb ul { list-style: none; margin: 0 0 var(--sp3); padding: 0; } .wselb li { padding-left: 16px; } .wselb li::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 8px 0 -16px; border-radius: 50%; background: var(--qc); box-shadow: 0 0 0 1px rgba(255,255,255,.8); }
+html.uusi.etu .hero.wvon:not(.htumma) .wsel { color: #1f2638; } html.uusi.etu .hero.wvon:not(.htumma) .wselb { background: rgba(255,255,255,.86); border-left-color: rgba(31,38,56,.35); }
+.selr { margin-top: var(--sp2); max-width: 760px; } .selr[open] { padding-bottom: var(--sp1); } .selr .fnote { margin: 0; padding: 0 0 var(--sp1) var(--sp4); border-left: 2px solid var(--line); line-height: 1.5; }
 /* Siivottu EU-näkymä (luonnoksesta käyttöön 21.12.2026): tiedot pystylistana kartan vasemmalla, ei pystyviivaa, kello täyttää paneelin, sisältö muiden välilehtien levyisenä */
 @media (min-width: 961px) {
   html:root:root:root #euSec .eumapw { display: grid; grid-template-columns: max-content minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; column-gap: var(--sp5); align-items: start; justify-items: stretch; --mw: 100%; }
@@ -2123,7 +2124,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
         <div class="hmctl">
           <div class="mini" role="group" aria-label="Taulukon arvo"><button type="button" id="hm-chg" aria-pressed="true">Muutos</button><button type="button" id="hm-lvl" aria-pressed="false">Taso</button><button type="button" id="hm-raw" aria-pressed="false">Arvo</button></div><span class="tdots"><button type="button" class="more" aria-haspopup="true" aria-expanded="false" aria-label="Taulukon toiminnot" title="Lataa"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="cmenu" hidden><button type="button" class="dl" id="hm-dl">Lataa CSV</button></div></span></div></div>
       <div id="hmBody"><div class="hmwrap"><table class="hm" id="hm"></table></div>
-      <details class="selr" id="hmSel"><summary>Lukujen selitys</summary><p class="fnote" id="hmNote"></p><p class="fnote" id="hmNote2"></p></details></div>
+      <details class="selr" id="hmSel"><summary aria-label="Lukujen selitys"><span class="fchev"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></span></summary><p class="fnote" id="hmNote"></p><p class="fnote" id="hmNote2"></p></details></div>
     </div>
   </section>
 
@@ -2521,7 +2522,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const C = comp(), key = set.id + "|" + WV.w + "|" + WV.amp + "|" + WV.mid + "|" + WV.k; if (HC.key === key) return HC.d;
     const ok = k => C.level[k] != null && C.change[k] != null, P = set.periods; let k0 = 0; while (k0 < P.length - 1 && !ok(k0)) k0++; let k1 = P.length - 1; while (k1 > k0 && !ok(k1)) k1--;
     const ys = []; let mx = 0; for (let k = k0; k <= k1; k++) { const l = C.level[k] ?? (k > k0 ? ys[k - k0 - 1] : 0); ys.push(l); mx = Math.max(mx, Math.abs(l)); }
-    const m0 = 40 / WV.k, m1 = m0, X = k => m0 + (k - k0) / Math.max(1, k1 - k0) * (WV.w - m0 - m1), Y = k => WV.mid - WV.amp * ys[k - k0] / (mx || 1);
+    const m0 = Math.max(40, wvLev() ? WV.w * WV.k * .1 : 0) / WV.k, m1 = m0, X = k => m0 + (k - k0) / Math.max(1, k1 - k0) * (WV.w - m0 - m1), Y = k => WV.mid - WV.amp * ys[k - k0] / (mx || 1);
     let d = ""; for (let k = k0; k <= k1; k++) d += (k > k0 ? "L" : "M") + X(k).toFixed(1) + " " + Y(k).toFixed(1);
     const seg = []; for (let k = k0; k <= k1;) { if (!ok(k)) { k++; continue; } const q = quad(C.level[k], C.change[k]); let e = k; while (e < k1 && ok(e + 1) && quad(C.level[e + 1], C.change[e + 1]) === q) e++; seg.push([k, e, q]); k = e + 1; }
     return HC.key = key, HC.d = { k0, k1, X, Y, d, seg, ok };
@@ -2747,8 +2748,8 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     while (k > 0 && C.level[k - 1] != null && C.change[k - 1] != null && quad(C.level[k - 1], C.change[k - 1]) === cq) k--;
     const m = Math.abs(cp.l), yl = cp.l >= 0, nou = cp.c >= 0, si = o.items.filter(x => /\bnew\b/.test(x.cls));
     const siS = ["rec", "up", "turn", "down"].map(q => [q, si.filter(x => x.q === q).map(x => escH(x.label))]).filter(x => x[1].length);
-    return `<details class="wsel"${selAuki ? " open" : ""}><summary>${Q[cq].short} ${fmtP(P[k])} alkaen</summary><div class="wselb">`
-      + `<p><b>Kokonaisindikaattori on ${m < .25 ? "hieman " : m >= 1 ? "selvästi " : ""}trendin ${yl ? "yläpuolella" : "alapuolella"}${yl === nou ? " ja" : ", mutta"} ${nou ? "nousussa" : "laskussa"} (${fmtP(P[cp.i])}).</b></p>`
+    return `<details class="wsel"${selAuki ? " open" : ""} style="--x0:${(histData().X(histData().k0) / WV.w * 100).toFixed(2)}%"><summary aria-label="Kuvion selitys"><span class="fchev"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></span></summary><div class="wselb">`
+      + `<p><b>Kokonaisindikaattori on ${m < .25 ? "hieman " : m >= 1 ? "selvästi " : ""}trendin ${yl ? "yläpuolella" : "alapuolella"}${yl === nou ? " ja" : ", mutta"} ${nou ? "nousussa" : "laskussa"} (${fmtP(P[cp.i])}).</b> ${Q[cq].name} alkoi ${fmtP(P[k])}.</p>`
       + (siS.length ? `<p>Uuteen vaiheeseen siirtyi:</p><ul>${siS.map(([q, a]) => `<li style="--qc:${qcol(q)}">${QMIHIN[q]}: ${a.join(", ")}</li>`).join("")}</ul>` : "<p>Yksikään indikaattori ei siirtynyt uuteen vaiheeseen.</p>")
       + `<p>Käyrä on ${set.indicators.filter(s => s.in_composite).length} indikaattorin keskimääräinen poikkeama pitkän aikavälin trendistä (katkoviiva). Trendin yläpuolella vaihe on nousu tai hidastuminen, alapuolella lasku tai elpyminen sen mukaan, kumpaan suuntaan indikaattori liikkuu. Pisteet ovat yksittäisiä indikaattoreita. Kaksivärinen piste on vaihtanut vaihetta, ja sen vasen puoli on edellisen vaiheen väriä.</p></div></details>`;
   }
