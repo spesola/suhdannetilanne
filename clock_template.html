@@ -1697,7 +1697,6 @@ html.skyoff .wvsky, html.skyoff .wvsky *, html:not(.footon) footer#foot .yo i, h
 .eutn { display: block; font-size: 0.9375rem; font-weight: 600; }
 .eupl { display: inline-flex; align-items: center; gap: var(--sp2); margin-top: 2px; font-size: 0.8125rem; color: var(--muted); }
 .eupl i { width: 8px; height: 8px; border-radius: 50%; background: var(--qc); }
-.eutv { display: block; margin-top: 2px; font-size: 0.8125rem; color: var(--muted); } .eutv b { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; } .eute { display: block; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; } .eute:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .eutip { transition: none; } }
 /* Eurooppa: kartta yötaivaalla (sama sävy kuin alatunnisteessa), yläreunassa alatunnisteen horisonttiviiva */
 #euSec .eumk circle:not(.uusi):not(.sel) { stroke: var(--yo2); stroke-width: 2.5; }
@@ -4877,27 +4876,22 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const fix = { FR: [0, -10], HR: [8, -16], NO: [-40, 70], SE: [0, 40], GR: [-6, -10] };   // painopiste pääalueelle (saaret ja pitkät muodot)
     Object.entries(fix).forEach(([k, [dx, dy]]) => { if (out[k]) { out[k].x += dx; out[k].y += dy; } });
     return EUDOTS = out; }
-  function euTip(g) {                                                  // lasikortti pallon vieressä: vaihe ja tunnusluvut valitulta kuukaudelta
+  function euTip(g) {                                                  // osoitetun maan vihje: vaihe ja tunnusluvut valittuna ajankohtana
     euTip.g = g; const T = $("euTip"), mp = $("euMap"); if (!T || !mp) return;
     const d = euD(), o = g && euDots()[g]; if (!o || (g === euGeo && !EUV) || !(d.v[g] || []).some(v => v != null)) { T.classList.remove("on"); return; }
     const i = euIdx, mon = euMon(d.t[i]), P = D.eu.phase, pi = P ? P.t.indexOf(mon) : -1, q = pi >= 0 ? euQ(g, pi) : null;
-    const uusi = q && pi > 0 && euQ(g, pi - 1) && euQ(g, pi - 1) !== q;
-    const v = d.ph ? null : d.v[g][i], ev = d.ph ? null : (d.v.EU27_2020 || [])[i], sj = d.ph ? "" : euSija(d, g, i);   // tunnuslukukartalla vain sen luku, vaihekartalla vaihe
-    if (EUV) T.innerHTML = euProf(d, g, i, mon, pi, q); else T.innerHTML = `<b class="eutn">${EUNIMI[g]}</b>${d.ph ? (q ? `<span class="eupl" style="--qc:${qcol(q)}"><i></i>${Q[q].name}${uusi ? ", uusi vaihe" : ""}</span>` : "")
-      : `<span class="eutv">${EULYH[d.id] || d.label} <b>${euFmt(d, v)}</b></span><small class="eute">${ev != null ? "EU " + euFmt(d, ev) : ""}${sj ? ` · sija ${sj}` : ""}</small>${euMuut(d, g, i)}`}`;
+    T.innerHTML = euProf(d, g, i, mon, pi, q);
     const W = mp.parentElement.getBoundingClientRect(), R = new DOMPoint(o.x, o.y).matrixTransform(mp.getScreenCTM()), y = R.y - W.top;   // pystysuunnassa maan painopiste, vaakasuunnassa maan viereen
     const bb = (mp.querySelector(`path.euc[data-g="${g}"]`) || mp).getBoundingClientRect(), xr = Math.min(bb.right, R.x + 60) - W.left, xl = Math.max(bb.left, R.x - 60) - W.left;
     T.classList.add("on"); const tw = T.offsetWidth, th = T.offsetHeight, left = xr + 14 + tw > W.width && xl - 14 - tw > 0;
     T.style.left = Math.max(4, Math.min(W.width - tw - 4, left ? xl - 14 - tw : xr + 14)) + "px"; const M = mp.getBoundingClientRect(), top0 = M.top - W.top, lim = M.bottom - W.top;   // kortti pysyy kartan alueella, ei aikavalitsimen päällä
     T.style.top = Math.max(top0 + 8, Math.min(lim - th - 8, y - th / 2)) + "px"; }
-  function euProf(d, g, i, mon, pi, q) {                               // ?luonnos: maan tilanne kaikilla mittareilla EU:n rinnalla, valittu mittari korostettuna
+  function euProf(d, g, i, mon, pi, q) {                               // maan tilanne kaikilla mittareilla EU:n rinnalla, valittu mittari korostettuna
     let k = pi; while (q && k > 0 && euQ(g, k - 1) === q) k--;
     const rivit = EUMET.filter(([id]) => ["bkt", "tyot", "infl", "alij", "velka"].includes(id)).map(([id, l]) => { const x = euInds().find(y => y.id === id); if (!x || !x.v[g]) return "";
       let j = id === d.id ? i : x.t.length - 1; if (id !== d.id) while (j >= 0 && (euMon(x.t[j]) > mon || x.v[g][j] == null)) j--;   // viimeisin luku valittuun ajankohtaan mennessä
       return j < 0 ? "" : `<tr${id === d.id ? ' class="on"' : ""}><th>${l}</th><td>${euFmt({ ...x, unit: "" }, x.v[g][j])}</td><td>${euFmt({ ...x, unit: "" }, (x.v.EU27_2020 || [])[j])}</td></tr>`; }).join("");
     return `<b class="eutn">${EUNIMI[g]}</b>${q ? `<span class="eupl" style="--qc:${qcol(q)}"><i></i>${Q[q].name}${k > 0 ? `, alkoi ${fmtP(D.eu.phase.t[k])}` : ""}</span>` : ""}<table class="eupr"><tr><td></td><td>%</td><td>EU</td></tr>${rivit}</table>`; }
-  const euMuut = (d, g, i) => { const v = d.v[g][i]; let j = i - 1; while (j >= 0 && d.v[g][j] == null) j--; if (v == null || j < 0) return "";   // luonnos: muutos edellisestä jaksosta
-    const u = d.unit === "%" ? " %-yks." : d.unit ? " " + d.unit : ""; return `<small class="eute">${d.freq === "Q" ? "edellisestä neljänneksestä" : "edellisestä kuukaudesta"} ${fmtN(v - d.v[g][j])}${u}</small>`; };
   const EULIM = {};
   const euLim = i => { if (EULIM[i]) return EULIM[i]; const a = [];   // akselin raja valitun kuukauden ja sitä edeltävän vuoden 95. persentiilistä (aiemmin viimeiset 4 vuotta: vuosina 2020–2022 lähes kaikki maat kasautuivat reunalle, 21.12.2026)
     Object.values(D.eu.phase.v).forEach(x => ["l", "c"].forEach(k => { for (let j = Math.max(0, i - 11); j <= i; j++) if (x[k][j] != null) a.push(Math.abs(x[k][j])); }));
@@ -5048,7 +5042,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     if (!c || !k0 || !euChart.geo) return; const k1 = euChart.geo.dom, n = B.querySelector(".edf b"), v0 = (d.v[f0] || [])[i], v1 = (d.v[f] || [])[i], t0 = performance.now();
     const askel = now => { if (!c.isConnected) return; const p = Math.min(1, Math.max(0, (now - t0) / 480)), e = 1 - (1 - p) ** 3; if (n && v0 != null && v1 != null) n.textContent = luku(d, p < 1 ? v0 + (v1 - v0) * e : v1);
       if (p >= 1) return euKuvio(c, d, f, i); euKuvio(c, d, f, i, { fr: f0, p: e, ala: euAla(k0, k1, e), dom: k0.map((x, k) => x + (k1[k] - x) * e) }); euVert.r = requestAnimationFrame(askel); }; askel(t0); }
-  const EUV = document.documentElement.classList.contains("luonnos") && matchMedia("(hover: hover)").matches;   // ?luonnos: osoitettu maa vertailuun
+  const EUV = matchMedia("(hover: hover)").matches;   // osoitettu maa vertailuun (vain hiirellä)
   function euVert(g) {                                                 // osoitetun maan viiva kuvioon Suomen (tai valitun maan) ja EU:n rinnalle, asteikko liukuu
     if (!EUV) return; clearTimeout(euVert.t); euVert.t = setTimeout(() => { const c = document.querySelector("#euBody .edc"), d = euD(), f = euGeo || "FI", i = euIdx; if (!c || !euChart.geo) return;
       const u = g && g !== f && g !== "EU27_2020" && (d.v[g] || []).some(v => v != null) ? g : null, v = euVert.g || null; if (u === v) return; euVert.g = u; cancelAnimationFrame(euVert.r); { const n = document.querySelector("#euBody .edf b"), w = (d.v[f] || [])[i]; if (n && w != null) n.textContent = d.ph ? fmtN(Math.abs(w) < 0.05 ? 0 : w) : euFmt(d, w); }   // kesken jäänyt maan vaihto valmiiksi
