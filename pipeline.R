@@ -1001,7 +1001,7 @@ fc_oecd <- function(ys) {
   x <- read.csv(text = get_text(sprintf("https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO,/FIN.%s.A?startPeriod=%d&endPeriod=%d&format=csvfile",
                                         paste(ms, collapse = "+"), min(ys), max(ys))), stringsAsFactors = FALSE)
   df <- get_text("https://sdmx.oecd.org/public/rest/dataflow/OECD.ECO.MAD/DSD_EO@DF_EO/latest")
-  vin <- regmatches(df, regexpr("Economic Outlook [0-9]+", df))
+  vin <- sub("No ", "", regmatches(df, regexpr("Economic Outlook (No )?[0-9]+", df)))   # nimi joko "Economic Outlook 119" tai "Economic Outlook No 120"
   v <- lapply(ms, function(m) vapply(ys, function(y) { z <- x$OBS_VALUE[x$MEASURE == m & x$TIME_PERIOD == y]; if (length(z)) as.numeric(z[1]) else NA_real_ }, 0))
   list(v = v, vintage = if (length(vin)) vin else NULL)
 }

@@ -1519,6 +1519,60 @@
         "note": "Volyymin muutos, %. Keskiarvo ja vaihteluväli alle neljä kuukautta vanhoista ennusteista. Lähteet: Tilastokeskus, ennustelaitokset.",
         "rows": [
           {
+            "who": "POP Pankki",
+            "date": "2026-12-22",
+            "v": [
+              1.3,
+              1.7
+            ],
+            "url": "https://www.sttinfo.fi/tiedote/72612252/pop-pankin-ennuste-suomen-talouskasvu-vahvistuu-mutta-kotitalouksien-epavarmuus-jarruttaa-elpymista?lang=fi"
+          },
+          {
+            "who": "Suomen Pankki",
+            "date": "2026-12-18",
+            "v": [
+              1.3,
+              1.6
+            ],
+            "url": "https://www.eurojatalous.fi/artikkeli/ennuste/2026/viennista-vauhtia-talouteen/"
+          },
+          {
+            "who": "Valtiovarainministeriö",
+            "date": "2026-12-17",
+            "v": [
+              1.4,
+              1.8
+            ],
+            "url": "https://urn.fi/URN:ISBN:978-952-367-102-7"
+          },
+          {
+            "who": "Kuntarahoitus",
+            "date": "2026-12-15",
+            "v": [
+              1.3,
+              2.0
+            ],
+            "url": "https://www.sttinfo.fi/tiedote/72591343/kuntarahoituksen-suhdanne-ennuste-q42026-suhdannenousun-karki-on-suurissa-investointihankkeissa-ja-vientiteollisuudessa?lang=fi"
+          },
+          {
+            "who": "OECD",
+            "date": "2026-12-04",
+            "v": [
+              1.4,
+              1.6
+            ],
+            "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/7d1b78b8-en.pdf"
+          },
+          {
+            "who": "Danske Bank",
+            "date": "2026-12-03",
+            "v": [
+              1.6,
+              2.1
+            ],
+            "url": "https://www.sttinfo.fi/tiedote/72557330/suhdannekatsaus-kasvu-jatkuu-kotimaassa?lang=fi"
+          },
+          {
             "who": "Euroopan komissio",
             "date": "2026-11-17",
             "v": [
@@ -1526,6 +1580,15 @@
               1.6
             ],
             "url": "https://www.sttinfo.fi/tiedote/72510420/syksyn-2026-talousennuste-eun-talouskasvu-jatkuu-kiihtyneesta-inflaatiosta-huolimatta-suomen-talouskasvu-on-piristynyt?publisherId=66001268"
+          },
+          {
+            "who": "Swedbank",
+            "date": "2026-11-10",
+            "v": [
+              1.8,
+              2.0
+            ],
+            "url": "https://www.swedbank-research.com/english/swedbank_economic_outlook/2026/q3/seo_november_2026_eng_final.pdf"
           },
           {
             "who": "OP",
@@ -1561,14 +1624,6 @@
             "url": "https://www.sttinfo.fi/tiedote/72387382/s-pankin-talousennuste-suomen-talouskasvu-kiihtyy-investointien-vauhdittamana?lang=fi"
           },
           {
-            "who": "Valtiovarainministeriö",
-            "date": "2026-09-21",
-            "v": [
-              1.6,
-              1.8
-            ]
-          },
-          {
             "who": "Etla",
             "date": "2026-09-17",
             "v": [
@@ -1587,23 +1642,6 @@
             "url": "https://www.sttinfo.fi/tiedote/72354096/labores-economic-forecast-2026-2028-growth-gains-promising-momentum-across-the-economy?lang=fi"
           },
           {
-            "who": "Suomen Pankki",
-            "date": "2026-09-15",
-            "v": [
-              1.7,
-              1.6
-            ],
-            "url": "https://www.sttinfo.fi/tiedote/72321420/suomen-pankin-valiennuste-suomen-talouden-hyva-vire-jatkuu?lang=fi"
-          },
-          {
-            "who": "Kuntarahoitus",
-            "date": "2026-09-10",
-            "v": [
-              1.8,
-              2.0
-            ]
-          },
-          {
             "who": "PTT",
             "date": "2026-09-10",
             "v": [
@@ -1613,15 +1651,6 @@
             "url": "https://www.sttinfo.fi/tiedote/72307068/ennuste-suomen-talous-kasvaa-mutta-kasvun-jatkuvuus-on-hataralla-pohjalla?lang=fi"
           },
           {
-            "who": "Danske Bank",
-            "date": "2026-09-03",
-            "v": [
-              1.8,
-              1.4
-            ],
-            "url": "https://www.sttinfo.fi/tiedote/72287200/suhdannekatsaus-suomen-talous-tarjosi-kasvuyllatyksen?lang=fi"
-          },
-          {
             "who": "Nordea",
             "date": "2026-09-02",
             "v": [
@@ -1629,14 +1658,6 @@
               2.0
             ],
             "url": "https://www.nordea.com/fi/media/2026-09-02/nordea-suomen-talouskasvu-vahvistuu-ja-nakymat-kirkastuvat"
-          },
-          {
-            "who": "Swedbank",
-            "date": "2026-08-25",
-            "v": [
-              2.2,
-              1.8
-            ]
           },
           {
             "who": "Aktia",
@@ -1652,22 +1673,6 @@
             "v": [
               1.5,
               1.7
-            ]
-          },
-          {
-            "who": "POP Pankki",
-            "date": "2026-06-30",
-            "v": [
-              0.9,
-              1.3
-            ]
-          },
-          {
-            "who": "OECD",
-            "date": "2026-06-03",
-            "v": [
-              0.8,
-              1.2
             ]
           }
         ],
@@ -1713,36 +1718,164 @@
           "rows": [
             {
               "who": "Valtiovarainministeriö",
-              "date": "2026-09-21",
-              "url": "https://urn.fi/URN:ISBN:978-952-367-415-8",
+              "date": "2026-12-17",
+              "url": "https://urn.fi/URN:ISBN:978-952-367-102-7",
               "v": {
                 "bkt": [
-                  1.6,
+                  1.4,
                   1.8
                 ],
                 "yks": [
-                  1.1,
-                  1.6
+                  0.5,
+                  1.4
                 ],
                 "julk": [
-                  -0.4,
-                  0.1
+                  0.1,
+                  0.0
                 ],
                 "inv": [
-                  7.8,
-                  4.4
+                  8.6,
+                  5.5
                 ],
                 "vienti": [
-                  2.1,
-                  1.6
+                  4.3,
+                  2.0
                 ],
                 "tuonti": [
-                  4.0,
-                  1.7
+                  7.5,
+                  2.3
                 ],
                 "rah": [
-                  -4.2,
-                  -4.5
+                  -3.7,
+                  -4.6
+                ]
+              }
+            },
+            {
+              "who": "Suomen Pankki",
+              "date": "2026-12-18",
+              "url": "https://www.eurojatalous.fi/artikkeli/ennuste/2026/viennista-vauhtia-talouteen/",
+              "v": {
+                "bkt": [
+                  1.3,
+                  1.6
+                ],
+                "yks": [
+                  0.5,
+                  0.9
+                ],
+                "julk": [
+                  0.6,
+                  0.0
+                ],
+                "inv": [
+                  6.6,
+                  4.9
+                ],
+                "vienti": [
+                  4.3,
+                  3.9
+                ],
+                "tuonti": [
+                  9.0,
+                  4.5
+                ],
+                "rah": [
+                  -4.1,
+                  -4.7
+                ]
+              }
+            },
+            {
+              "who": "Danske Bank",
+              "date": "2026-12-03",
+              "url": "https://www.sttinfo.fi/tiedote/72557330/suhdannekatsaus-kasvu-jatkuu-kotimaassa?lang=fi",
+              "v": {
+                "bkt": [
+                  1.6,
+                  2.1
+                ],
+                "yks": [
+                  0.5,
+                  0.7
+                ],
+                "julk": [
+                  0.3,
+                  -0.2
+                ],
+                "inv": [
+                  8.2,
+                  3.9
+                ],
+                "vienti": [
+                  4.3,
+                  3.0
+                ],
+                "tuonti": [
+                  8.3,
+                  4.5
+                ],
+                "rah": [
+                  -4.9,
+                  -4.4
+                ]
+              }
+            },
+            {
+              "who": "Kuntarahoitus",
+              "date": "2026-12-15",
+              "url": "https://www.sttinfo.fi/tiedote/72591343/kuntarahoituksen-suhdanne-ennuste-q42026-suhdannenousun-karki-on-suurissa-investointihankkeissa-ja-vientiteollisuudessa?lang=fi",
+              "v": {
+                "bkt": [
+                  1.3,
+                  2.0
+                ],
+                "yks": [
+                  0.5,
+                  1.5
+                ],
+                "julk": [
+                  0.5,
+                  0.5
+                ],
+                "inv": [
+                  7.5,
+                  6.0
+                ],
+                "vienti": [
+                  4.5,
+                  3.5
+                ],
+                "tuonti": [
+                  8.0,
+                  4.0
+                ]
+              }
+            },
+            {
+              "who": "POP Pankki",
+              "date": "2026-12-22",
+              "url": "https://www.sttinfo.fi/tiedote/72612252/pop-pankin-ennuste-suomen-talouskasvu-vahvistuu-mutta-kotitalouksien-epavarmuus-jarruttaa-elpymista?lang=fi",
+              "v": {
+                "bkt": [
+                  1.3,
+                  1.7
+                ],
+                "yks": [
+                  0.6,
+                  0.7
+                ],
+                "inv": [
+                  6.4,
+                  2.1
+                ],
+                "vienti": [
+                  5.5,
+                  4.1
+                ],
+                "tuonti": [
+                  8.5,
+                  3.0
                 ]
               }
             },
@@ -1857,14 +1990,14 @@
               "who": "Euroopan komissio",
               "src": "ameco",
               "date": "2026-11-17",
-              "vintage": "2026-11-17",
+              "vintage": "2026-11-24",
               "url": "https://economy-finance.ec.europa.eu/economic-surveillance-eu-member-states/country-pages-including-country-reports/finland/economic-forecast-finland_en"
             },
             {
               "who": "OECD",
               "src": "oecd",
-              "date": "2026-06-03",
-              "vintage": "Economic Outlook 119",
+              "date": "2026-12-04",
+              "vintage": "Economic Outlook 120",
               "url": "https://www.oecd.org/en/topics/sub-issues/economic-outlook.html"
             },
             {
