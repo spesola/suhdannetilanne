@@ -51,11 +51,33 @@ idx_per <- function(i, freq) {
   else             sprintf("%04d-Q%d",  i %/% 4,  i %% 4 + 1)
 }
 
-# EKP: edellisen ajon kayttamat osoitteet haetaan ajon alussa rinnakkain (ECB_PRE); muut haut kuten ennenkin
+# EKP: edellisen ajon kayttamat osoitteet haetaan ajon alussa rinnakkain (ECB_PRE); muut haut kuten ennenkin.
+# Palvelin vastaa uuteen kyselyyn hitaasti (5-60 s) koosta riippumatta, joten saman aineiston sarjat haetaan yhdella kyselylla.
 ECB_PRE <- new.env(); ECB_LOG <- character()
 get_text <- function(url) {
   if (startsWith(url, ECB)) { ECB_LOG <<- c(ECB_LOG, url); if (!is.null(ECB_PRE[[url]])) return(ECB_PRE[[url]]) }
   get_text_net(url)
+}
+# Osoitteet nippuihin: sama aineisto ja kysely, avaimet eroavat vain yhdessa ulottuvuudessa (SDMX: A+B+C)
+ecb_niput <- function(u, enint = 20) {
+  m <- regmatches(u, regexec("^(.*/data/[^/]+)/([^?]+)(\\?.*)$", u)); out <- list()
+  for (g in split(seq_along(u), vapply(m, function(x) paste(x[2], x[4]), ""))) {
+    left <- g
+    while (length(left)) {
+      k <- strsplit(vapply(m[left], `[`, "", 3), ".", fixed = TRUE); n <- length(k[[1]]); best <- left[1]; bp <- n
+      if (length(left) > 1 && all(lengths(k) == n)) for (p in n:1) {   # eniten sarjoja yhdistava ulottuvuus
+        sig <- vapply(k, function(x) paste(x[-p], collapse = "."), ""); w <- left[sig == names(which.max(table(sig)))]
+        if (length(w) > length(best)) { best <- w; bp <- p } }
+      best <- head(best, enint); kk <- do.call(rbind, strsplit(vapply(m[best], `[`, "", 3), ".", fixed = TRUE)); key <- kk[1, ]; key[bp] <- paste(unique(kk[, bp]), collapse = "+")
+      x <- m[[best[1]]]; out <- c(out, list(list(url = paste0(x[2], "/", paste(key, collapse = "."), x[4]), osat = u[best], alku = paste0(basename(x[2]), ".", vapply(m[best], `[`, "", 3), ","))))
+      left <- setdiff(left, best) } }
+  out
+}
+# Nipun CSV takaisin sarjoittain (KEY-sarake ensimmaisena); sarja, jota vastauksessa ei ole, jaa pois ja haetaan erikseen
+ecb_pura <- function(txt, nippu) {
+  l <- strsplit(txt, "\r?\n")[[1]]; if (!length(l) || !startsWith(l[1], "KEY,")) return(list())
+  z <- lapply(nippu$alku, function(a) l[startsWith(l, a)]); ok <- lengths(z) > 0
+  setNames(lapply(z[ok], function(x) paste(c(l[1], x), collapse = "\n")), nippu$osat[ok])
 }
 get_text_net <- function(url) {
   px <- grepl("pxdata.stat.fi", url, fixed = TRUE)   # Tilastokeskus rajoittaa kyselytiheytta (429): odota rajoitusikkuna yli
@@ -217,7 +239,7 @@ fetch_eurostat <- function(s, geo = "FI") {
 }
 
 fetch_ecb <- function(s) {
-  d <- read.csv(text = get_text(sprintf("%s%s/%s?format=csvdata%s", ECB, s$flow, s$key,
+  d <- read.csv(text = get_text(sprintf("%s%s/%s?format=csvdata&detail=dataonly%s", ECB, s$flow, s$key,
                                         if (is.null(s$start)) "" else paste0("&startPeriod=", s$start))))
   d <- data.frame(date = d$TIME_PERIOD, value = as.numeric(d$OBS_VALUE))
   if (all(grepl("^\\d{4}-W\\d{2}$", d$date))) {      # viikkodata (esim. Eurojarjestelman tase): viikon perjantai paivamaaraksi
@@ -866,19 +888,24 @@ clock_series <- function(d, s, freq) {
 cfg  <- fromJSON(CFG_PATH, simplifyVector = FALSE)
 r3   <- function(x) ifelse(is.na(x), NA, round(x, 3))
 
+TABLE_START <- format(Sys.Date() - 430, "%Y-%m-%d")    # paivasarjoista haetaan vain runsas vuosi
 ECB_URLS <- file.path(CACHE_DIR, "ecb_urls.txt")
 if (file.exists(ECB_URLS) && .Platform$OS.type == "unix") local({
-  u <- unique(readLines(ECB_URLS)); t0 <- Sys.time()
-  r <- parallel::mclapply(u, function(x) tryCatch(get_text_net(x), error = function(e) NULL), mc.cores = 4)
-  ok <- 0; for (k in seq_along(u)) if (is.character(r[[k]])) { assign(u[k], r[[k]], envir = ECB_PRE); ok <- ok + 1 }
-  message(sprintf("EKP: %d/%d hakua rinnakkain, %.0f s", ok, length(u), as.numeric(difftime(Sys.time(), t0, units = "secs")))) })
+  # edellisen ajon osoitteet tamanpaivaisiksi: paivakohtainen alkupaiva on TABLE_START, joka siirtyy joka paiva
+  u <- sub("format=csvdata(&detail=dataonly)?", "format=csvdata&detail=dataonly", readLines(ECB_URLS))
+  u <- unique(sub("startPeriod=\\d{4}-\\d{2}-\\d{2}$", paste0("startPeriod=", TABLE_START), u)); t0 <- Sys.time()
+  hae <- function(v) parallel::mclapply(v, function(x) tryCatch(get_text_net(x), error = function(e) NULL), mc.cores = 4, mc.preschedule = FALSE)
+  N <- ecb_niput(u); r <- hae(vapply(N, function(n) n$url, ""))
+  for (k in seq_along(N)) if (is.character(r[[k]])) { z <- ecb_pura(r[[k]], N[[k]]); for (x in names(z)) assign(x, z[[x]], envir = ECB_PRE) }
+  left <- setdiff(u, ls(ECB_PRE)); r <- hae(left)                    # puuttuvat yksitellen
+  for (k in seq_along(left)) if (is.character(r[[k]])) assign(left[k], r[[k]], envir = ECB_PRE)
+  message(sprintf("EKP: %d/%d sarjaa rinnakkain, %d kyselya, %.0f s", length(ls(ECB_PRE)), length(u), length(N) + length(left), as.numeric(difftime(Sys.time(), t0, units = "secs")))) })
 sets_out <- list()
 # ---------------------------------------------------------------------
 # Tilannetaulukko: viimeisin arvo ja muutos 1 pv, 1 vk ja vuoden alusta
 # chg: "kp" (korot, korkopisteina), "pct" (kurssit ja hinnat, %), "abs" (indeksit)
 # kuukausisarjoille vain muutos vuoden alusta (edellisen vuoden joulukuusta)
 # ---------------------------------------------------------------------
-TABLE_START <- format(Sys.Date() - 430, "%Y-%m-%d")    # paivasarjoista haetaan vain runsas vuosi
 # valinnaiset sarjat (optional): jos lahde ei vastaa eika valimuistia ole, sarja jatetaan pois (kuvio piirretaan ilman sita)
 for (k in rev(seq_along(cfg$series))) { s <- cfg$series[[k]]
   if (isTRUE(s$optional) && !isFALSE(s$enabled) && !file.exists(file.path(CACHE_DIR, paste0(s$id, ".csv")))) {
