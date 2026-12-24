@@ -791,6 +791,11 @@ tr.pick:hover th.rl .ego, tr.pick:focus-visible th.rl .ego { opacity: 1; }
 .snap.fct tbody th a:hover { color: var(--accent); text-decoration: underline; }
 .snap.fct td.d { color: var(--muted); font-size: 0.78rem; }
 .fcsec .fnote a { color: inherit; }
+.fcyks .snap.fct small { display: inline-block; width: 2.6em; text-align: right; font-size: 0.75rem; color: var(--muted); }   /* ?luonnos: ennusteosion yksi taulukko */
+.fcyks .tcard .snap.fct tr.pick th { padding-left: 0; } .fcyks .tcard .snap.fct tr.on th { box-shadow: none; font-weight: 600; }
+.fcyks .snap.fct td.d a { color: inherit; text-decoration: none; } .fcyks .snap.fct td.d a:hover { color: var(--accent); text-decoration: underline; }
+@media (min-width: 981px) { .fcyks > .fcvsel { grid-row: 1; } .fcyks > .fcard.tt { grid-row: 2; } .fcyks > .fcard.fchist { grid-row: 3; } .fcyks > .tcard { grid-row: 2 / span 2; } }
+@media (prefers-reduced-motion: no-preference) { .fcyks .fcv { animation: fcvis .35s ease-out; } @keyframes fcvis { from { opacity: 0; } } }
 .snap.fct tr.avg th, .snap.fct tr.avg td { font-weight: 600; border-bottom: 0; border-top: 1px solid var(--fg); }
 .grmore .fhead h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 0; }   /* tasakorkeat kortit */
 .grmore .fsub:not(.lgd) { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.4em; }
@@ -3508,11 +3513,12 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const st = FY.map((y, k) => { const v = inc.map(r => r.v[k]).filter(x => x != null);
       return v.length ? { y, mean: v.reduce((s, x) => s + x, 0) / v.length, lo: Math.min(...v), hi: Math.max(...v), v } : null; });
     const narrow = box.clientWidth < 640, pc = v => fmtV(v, 1).replace(/^-/, "−");
+    const LU = document.documentElement.classList.contains("luonnos"), yks = LU && fcVar === "bkt" && !!F0.history;   // ?luonnos: yksi taulukko molemmille kuvioille, ei pisteitä
     // kuvio
     const card = document.createElement("div"); card.className = "card fcard" + (narrow ? "" : " tt");
     const sub = st.filter(Boolean).map(s => `${s.y} <b>${pc(s.mean)} ${F.unit}</b> (${pc(s.lo)}…${pc(s.hi)})`).join(", ");
     card.innerHTML = `<div class="fhead"><h3>${F.title}</h3></div><p class="fsub">${sub ? `Keskiarvo ${sub}, ${inc.length} ennustetta.` : "Ei tuoreita ennusteita."}</p>`;
-    const W = narrow ? 420 : 760, H = narrow ? 260 : 320, fs = narrow ? 13 : 11, ml = 44, mr = 34, mt = 14, mb = 35;
+    const W = narrow ? 420 : 760, H = narrow ? 260 : yks ? 270 : 320, fs = narrow ? 13 : 11, ml = 44, mr = yks ? 48 : 34, mt = 14, mb = 35;
     const Y0 = F.from, Y1 = Math.max(...FY), n = Y1 - Y0 + 1;
     const vals = [...A.values, ...st.filter(Boolean).flatMap(s => s.v), 0];
     let lo = Math.min(...vals), hi = Math.max(...vals); const step = niceStep(hi - lo); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
@@ -3533,7 +3539,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     if (S.length) {                                                     // vaihteluvali: ylin ja alin ennuste
       const up = S.map(s => [xs(s.y), ys(s.hi)]), dn = S.map(s => [xs(s.y), ys(s.lo)]).reverse();
       el("path", { d: "M" + [...base, ...up, ...dn].map(q => q.map(z => z.toFixed(1)).join(" ")).join("L") + "Z", fill: "var(--accent)", "fill-opacity": 0.14 }, svg);
-      inc.forEach(r => FY.forEach((y, k) => { if (r.v[k] == null) return;
+      if (!LU) inc.forEach(r => FY.forEach((y, k) => { if (r.v[k] == null) return;
         const c = el("circle", { cx: xs(y), cy: ys(r.v[k]), r: 2.6, fill: "var(--accent)", "fill-opacity": 0.4 }, svg);
         el("title", {}, c).textContent = `${r.who} (${fmtD(r.date)}): ${y} ${pc(r.v[k])} %`; }));
       const mp = [...base, ...S.map(s => [xs(s.y), ys(s.mean)])];
@@ -3565,8 +3571,10 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     db.onclick = () => saveFile(`suhdannetilanne-${slug(F.title)}.csv`, toCSV([["Ennustaja", "Julkaistu", ...FY.map(String), "Keskiarvossa"],
       ...rows.map(r => [r.who, r.date, ...r.v, inc.includes(r) ? "kyllä" : "ei"]), [], ["Toteutunut", "", "Vuosi", "Muutos %"], ...A.years.map((y, i) => ["", "", y, A.values[i]])]));
     fm.appendChild(db); addPng(db, card); card.appendChild(fm);
-    const nt = document.createElement("p"); nt.className = "fnote"; nt.textContent = F.note; card.appendChild(nt);
+    const nt = document.createElement("p"); nt.className = "fnote"; nt.textContent = F.note; if (LU) noteInto(card, null, F.note, null, {}); else card.appendChild(nt);
     box.appendChild(card);
+    if (yks) { box.classList.add("fcyks"); fcHistory(F0, box, narrow, true); fcTaulu(F0, box, narrow, inc, st, now); menuize(card); return; }
+    box.classList.remove("fcyks");
     // taulukko: mukana olevat ennusteet uusimmasta alkaen, vanhat alaviitteeseen
     const tc = document.createElement("div"); tc.className = "card fcard tcard";
     const nm = r => r.url ? `<a href="${r.url}" target="_blank" rel="noopener">${r.who}</a>` : r.who;
@@ -3580,7 +3588,23 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   }
   // miten ennusteet ovat muuttuneet: laitosten voimassa olleiden ennusteiden keskiarvo ajassa, valittu laitos porrasviivana
   let fcHY = 0, fcHW = null;
-  function fcHistory(F, box, narrow) {
+  // ?luonnos: yksi taulukko; luvun vieressä muutos laitoksen edellisestä ennusteesta, päivä vie julkaisuun, rivi valitsee laitoksen muutoskuvioon
+  function fcTaulu(F, box, narrow, inc, st, now) {
+    const pc = v => fmtV(v, 1).replace(/^-/, "−"), dd = d => +d.slice(0, 4) === now.getFullYear() ? `${+d.slice(8, 10)}.${+d.slice(5, 7)}.` : fmtD(d);
+    const H = new Map(F.history.rows.map(h => [h.who, h.v]));
+    const cell = (r, k) => { const v = r.v[k], h = (H.get(r.who) || []).filter(x => x[0] < r.date).pop(), e = v != null && h && h[1 + k] != null ? Math.round((v - h[1 + k]) * 10) / 10 : null;
+      return `<td>${v == null ? "–" : pc(v)}<small>${e == null ? "" : e === 0 ? "0,0" : (e > 0 ? "+" : "") + pc(e)}</small></td>`; };
+    const tc = document.createElement("div"); tc.className = "card fcard tcard";
+    tc.innerHTML = `<div class="fhead"><h3>Ennustajat</h3></div><p class="fsub">Pieni luku: muutos edellisestä. Valitse laitos kuvioon.</p><table class="snap fct"><thead><tr><th><span class="vh">Ennustaja</span></th><th>Julkaistu</th>${F.years.map(y => `<th>${y}<small></small></th>`).join("")}</tr></thead><tbody>` +
+      inc.map(r => `<tr${H.has(r.who) ? ` class="pick${fcHW === r.who ? " on" : ""}" data-w="${escH(r.who)}" tabindex="0" title="Näytä kuviossa"` : ""}><th>${r.who}</th><td class="d">${r.url ? `<a href="${r.url}" target="_blank" rel="noopener" title="Avaa julkaisu">${dd(r.date)}</a>` : dd(r.date)}</td>${F.years.map((y, k) => cell(r, k)).join("")}</tr>`).join("") +
+      `<tr class="avg"><th>Keskiarvo</th><td></td>${st.map(s => `<td>${s ? pc(s.mean) : "–"}<small></small></td>`).join("")}</tr></tbody></table>`;
+    const go = tr => { fcHW = fcHW === tr.dataset.w ? null : tr.dataset.w; tc.querySelectorAll("tr.pick").forEach(x => { const on = x.dataset.w === fcHW; x.classList.toggle("on", on); on ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"); });
+      const old = box.querySelector(".fchist"); fcHistory(F, box, narrow, true); old.replaceWith(box.lastElementChild); };
+    tc.querySelectorAll("tr.pick").forEach(tr => { tr.onclick = e => { if (!e.target.closest("a")) go(tr); };
+      tr.onkeydown = e => { if (e.target === tr && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(tr); } }; });
+    box.appendChild(tc);
+  }
+  function fcHistory(F, box, narrow, yks) {
     const pc = v => fmtV(v, 1).replace(/^-/, "−"), iso = d => d.toISOString().slice(0, 10), T = d => Date.parse(d + "T12:00:00Z"), k = fcHY, yr = F.years[k];
     const R = F.history.rows.map(h => { const c = F.rows.find(r => r.who === h.who), v = c && !h.v.some(x => x[0] === c.date) ? [...h.v, [c.date, ...c.v]] : h.v;
       return { who: h.who, v: v.map(x => ({ d: x[0], y: x[1 + k] })).filter(x => x.y != null).sort((a, b) => a.d < b.d ? -1 : 1) }; });
@@ -3591,9 +3615,10 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const d0 = mp[0].d, sel = R.find(r => r.who === fcHW), pts = R.flatMap(r => r.v.filter(x => x.d >= d0).map(x => ({ ...x, who: r.who })));
     const card = document.createElement("div"); card.className = "card fcard fchist" + (narrow ? "" : " tt");
     card.innerHTML = `<div class="fhead"><h3>Miten ennusteet ovat muuttuneet</h3></div><div class="mini" role="group" aria-label="Ennustettava vuosi">${F.years.map((y, i) => `<button type="button" data-i="${i}" aria-pressed="${i === k}">${y}</button>`).join("")}</div>`;
-    const redraw = q => { const a = box.querySelector(".fchist"), b = box.querySelector(".fchtab"), y = scrollY; a.remove(); b.remove(); fcHistory(F, box, narrow); scrollTo(0, y); const f = box.querySelector(q); if (f) f.focus({ preventScroll: true }); };
+    const redraw = q => { if (yks) { const o = box.querySelector(".fchist"); fcHistory(F, box, narrow, true); const u = box.lastElementChild; o.replaceWith(u); const f = u.querySelector(q.replace(".fchist ", "")); if (f) f.focus({ preventScroll: true }); return; }
+      const a = box.querySelector(".fchist"), b = box.querySelector(".fchtab"), y = scrollY; a.remove(); b.remove(); fcHistory(F, box, narrow); scrollTo(0, y); const f = box.querySelector(q); if (f) f.focus({ preventScroll: true }); };
     card.querySelectorAll(".mini button").forEach(b => b.onclick = () => { fcHY = +b.dataset.i; redraw(`.fchist .mini button[data-i="${b.dataset.i}"]`); });
-    const W = narrow ? 420 : 760, H = narrow ? 250 : 300, fs = narrow ? 13 : 11, ml = 40, mr = 46, mt = 14, mb = 30, t0 = T(d0), t1 = T(today);
+    const W = narrow ? 420 : 760, H = narrow ? 250 : yks ? 270 : 300, fs = narrow ? 13 : 11, ml = yks ? 44 : 40, mr = yks ? 24 : 46, mt = 14, mb = 30, t0 = T(d0), t1 = T(today);
     const vals = [...pts.map(p => p.y), ...mp.map(p => p.y), 0], step = 0.5, hi = Math.ceil(Math.max(...vals) / step + 0.2) * step, lo = Math.floor(Math.min(...vals) / step) * step;
     const xs = d => ml + (T(d) - t0) / (t1 - t0) * (W - ml - mr), ys = v => mt + (hi - v) / (hi - lo) * (H - mb - mt);
     const svg = el("svg", { class: "fc", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `BKT:n kasvuennusteet vuodelle ${yr} julkaisupäivän mukaan` }, card);
@@ -3605,11 +3630,16 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
         el("text", { x: xs(d), y: H - mb + 7 + fs, "text-anchor": "middle", "font-size": fs, fill: "var(--muted)" }, svg).textContent = `${m}/${y}`; }
       if (++m > 12) { m = 1; y++; } }
     const stairs = P => P.map((p, i) => i ? `H${xs(p.d).toFixed(1)}V${ys(p.y).toFixed(1)}` : `M${xs(p.d).toFixed(1)} ${ys(p.y).toFixed(1)}`).join("") + `H${xs(today).toFixed(1)}`;
-    pts.forEach(p => { if (!sel) el("circle", { cx: xs(p.d), cy: ys(p.y), r: 2.8, fill: "var(--accent)", "fill-opacity": 0.35 }, svg); });
+    if (yks && !sel) {                                                  // vaihteluväli: voimassa olevista ennusteista ylin ja alin; ei valitun laitoksen kanssa
+      const bp = mp.map(p => { const v = R.map(r => at(r, p.d)).filter(x => x != null); return { d: p.d, lo: Math.min(...v), hi: Math.max(...v) }; }), X = d => xs(d).toFixed(1), Y = v => ys(v).toFixed(1);
+      let q = stairs(bp.map(b => ({ d: b.d, y: b.hi }))) + `V${Y(bp[bp.length - 1].lo)}`;
+      for (let i = bp.length - 1; i >= 0; i--) q += `H${X(bp[i].d)}` + (i ? `V${Y(bp[i - 1].lo)}` : "");
+      el("path", { d: q + "Z", fill: "var(--accent)", "fill-opacity": 0.07 }, svg); }
+    pts.forEach(p => { if (!sel && !yks) el("circle", { cx: xs(p.d), cy: ys(p.y), r: 2.8, fill: "var(--accent)", "fill-opacity": 0.35 }, svg); });
     el("path", { d: stairs(mp), fill: "none", stroke: "var(--accent)", "stroke-width": sel ? 1.4 : 2.2, "stroke-opacity": sel ? 0.55 : 1, "stroke-linejoin": "round" }, svg);
-    const last = mp[mp.length - 1].y, lab = (v, col, dy) => { el("text", { x: W - mr + 6, y: ys(v) + 4 + dy, "font-size": fs, "font-weight": 600, fill: col }, svg).textContent = pc(v); };
+    const last = mp[mp.length - 1].y, lab = (v, col, dy) => {  el("text", { x: W - mr + (yks ? 4 : 6), y: ys(v) + 4 + dy, "font-size": fs, "font-weight": 600, fill: col }, svg).textContent = pc(v); };
     if (sel) { const v0 = at(sel, d0), P = [...(v0 != null ? [{ d: d0, y: v0 }] : []), ...sel.v.filter(x => x.d > d0)];
-      if (P.length) { el("path", { d: stairs(P), fill: "none", stroke: "var(--fg)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+      if (P.length) { el("path", { d: stairs(P), class: "fcv", fill: "none", stroke: "var(--fg)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
         P.forEach(p => { if (sel.v.some(x => x.d === p.d)) el("circle", { cx: xs(p.d), cy: ys(p.y), r: 3.2, fill: "var(--fg)" }, svg); });
         const v = P[P.length - 1].y, dy = Math.abs(ys(v) - ys(last)) < fs + 2 ? (v >= last ? -(fs + 2 - Math.abs(ys(v) - ys(last))) / 2 : (fs + 2 - Math.abs(ys(v) - ys(last))) / 2) : 0;
         lab(v, "var(--fg)", dy); lab(last, "var(--accent)", -dy); } else lab(last, "var(--accent)", 0); }
@@ -3622,11 +3652,12 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       cur.setAttribute("x1", xs(d)); cur.setAttribute("x2", xs(d)); cur.setAttribute("visibility", "visible"); hm.show(xs(d), it, fmtD(d)); });
     hit.addEventListener("pointerleave", () => { cur.setAttribute("visibility", "hidden"); hm.hide(); });
     const fm = document.createElement("div"); fm.className = "fmeta";
-    fm.innerHTML = `<div class="legend"><span style="--qc:var(--accent)">Keskiarvo</span>${sel ? `<span style="--qc:var(--fg)">${sel.who}</span>` : `<span class="sq" style="--qc:color-mix(in srgb, var(--accent) 35%, var(--surface))">Yksittäinen ennuste</span>`}</div>`;
+    fm.innerHTML = `<div class="legend"><span style="--qc:var(--accent)">${yks ? R.length + " laitoksen keskiarvo" : "Keskiarvo"}</span>${sel ? `<span style="--qc:var(--fg)">${sel.who}</span>` : ""}${yks && !sel ? `<span class="sq" style="--qc:color-mix(in srgb, var(--accent) 18%, var(--surface))">Vaihteluväli</span>` : sel || yks ? "" : `<span class="sq" style="--qc:color-mix(in srgb, var(--accent) 35%, var(--surface))">Yksittäinen ennuste</span>`}</div>`;
     const db = document.createElement("button"); db.type = "button"; db.className = "dl"; db.textContent = "Lataa CSV";
     db.onclick = () => saveFile(`suhdannetilanne-ennusteiden-muutokset-${yr}.csv`, toCSV([["Ennustaja", "Julkaistu", String(yr)], ...R.flatMap(r => r.v.map(x => [r.who, x.d, x.y]))]));
     fm.appendChild(db); addPng(db, card); card.appendChild(fm);
-    noteInto(card, null, F.history.note, null, {}); box.appendChild(card);
+    noteInto(card, null, yks ? F.history.note.replace(", pisteet yksittäisiä ennusteita", "") : F.history.note, null, {}); box.appendChild(card);
+    if (yks) { menuize(card); return; }
     // taulukko: ennuste vuosi sitten, puoli vuotta sitten ja nyt; rivi valitsee laitoksen kuvioon
     const back = m => { const d = new Date(); d.setUTCMonth(d.getUTCMonth() - m); return iso(d); }, C = [back(12), back(6), today], c1 = v => `<td>${v == null ? "–" : pc(v)}</td>`;
     const tc = document.createElement("div"); tc.className = "card fcard tcard fchtab";
