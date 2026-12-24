@@ -1473,6 +1473,26 @@ html.luonnos:not(.etu) #euSec svg text { stroke: none !important; }
 html.luonnos:not(.etu) body:not(.bwv) .topbar:not(.scr) > .sets button:not([aria-pressed="true"]) { color: color-mix(in srgb, var(--fg) 82%, transparent) !important; }
 @media (max-width: 860px) { html.luonnos:not(.etu) body > .vvalo { height: 340px; } html.luonnos .vvalo::before { width: 420px; height: 420px; left: 80%; } }
 @media print { .vvalo { display: none !important; } }
+/* ?luonnos: välilehdet puhelimella kelluvassa alapalkissa, yläreunaan jää haku. Palkki väistyy alas vieritettäessä */
+.alap { display: none; }
+@media (max-width: 860px) {
+  html.luonnos { --barv: 0px !important; }
+  html:root:root:root:root:root.luonnos .topbar { position: relative; top: 0 !important; justify-content: flex-end; }
+  html:root:root:root:root:root.luonnos .topbar > .sets { display: none; } html.luonnos .topbar::before { background: none !important; box-shadow: none !important; border: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.luonnos .alap { position: fixed; z-index: 55; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(calc(100vw - 24px), 440px); transform: translateX(-50%); display: grid; grid-template-columns: repeat(var(--n), 1fr); padding: 5px; border-radius: 999px;
+    background: rgba(253,253,254,.8); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), 0 0 0 .5px rgba(20,25,40,.14), 0 8px 28px -6px rgba(20,25,45,.28); transition: transform .32s var(--e-out), opacity .2s; }
+  html.luonnos .alap.pois { transform: translate(-50%, calc(100% + 40px)); opacity: 0; }
+  .alap button { position: relative; min-width: 0; min-height: 50px; padding: 5px 0 4px; border: 0; border-radius: 999px; background: none; color: #4b5363; font: 500 .65625rem/1.2 var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s; }
+  .alap button[aria-current] { color: #161b22; font-weight: 600; } .alap button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .alap svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .alap svg .t { fill: currentColor; stroke: none; }
+  .alap .alv { position: absolute; left: 5px; top: 5px; bottom: 5px; width: calc((100% - 10px) / var(--n)); border-radius: 999px; background: rgba(28,34,52,.09); transform: translateX(calc(100% * var(--i))); transition: transform .38s var(--e-out); }
+  html.vtx.luonnos .alap { view-transition-name: alapalkki; }
+  html.luonnos footer#foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; } html.luonnos #toast { bottom: 96px; }
+}
+@media (max-width: 359px) { .alap button { font-size: .59375rem; letter-spacing: -.02em; } }
+@media (prefers-reduced-motion: reduce) { html.luonnos .alap, .alap .alv { transition: none; } }
+@media print { html .alap { display: none !important; } }
+::view-transition-group(alapalkki) { z-index: 4; } ::view-transition-old(alapalkki) { display: none; } ::view-transition-new(alapalkki) { animation: none; }
 html:root:root.etuk .hero.wvon { display: none; }   /* Suhdanne-välilehti alkaa suoraan kartasta: aalto ja vaihe ovat etusivulla, kartalla oma aikavalitsin */
 html:root.etuk body.bwv #topSec { margin-top: var(--sp6); }
 /* luonnos: etusivullakin yläpalkissa vain välilehdet vasemmalla ja haku oikealla (logo ja nimi pois) */
@@ -2311,7 +2331,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     { const fd = () => { box.classList.toggle("fdr", box.scrollLeft + box.clientWidth < box.scrollWidth - 2); box.classList.toggle("fdl", box.scrollLeft > 2); };   // kapealla vieritettävä rivi: reuna häivytetään, valittu välilehti näkyviin
       if (!box._fd) { box._fd = 1; box.addEventListener("scroll", fd, { passive: true }); addEventListener("resize", fd); }
       const a = box.querySelector('button[aria-pressed="true"]'); if (a && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, a.offsetLeft + a.offsetWidth / 2 - box.clientWidth / 2); fd(); }
-    requestAnimationFrame(() => placeUL(box, box.querySelector('button[aria-pressed="true"]')));
+    requestAnimationFrame(() => placeUL(box, box.querySelector('button[aria-pressed="true"]'))); alaSync();
   }
 
   /* ---------- kello ---------- */
@@ -5218,6 +5238,23 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     if (!v) { v = document.createElement("div"); v.setAttribute("aria-hidden", "true"); document.body.prepend(v); }
     v.className = "vvalo" + (o ? " v-" + quad(o.l, o.c) : ""); v.hidden = !o; if (!o) return;
     v.style.setProperty("--vv", (0.62 + 0.38 * Math.min(1, Math.hypot(o.l, o.c))).toFixed(2)); v.style.setProperty("--vy", Math.round(110 - 70 * Math.max(-1, Math.min(1, o.l))) + "px");   // korkea taso: aurinko ylempänä
+  }
+  // ?luonnos: puhelimen alapalkki. Kohdat luetaan yläpalkin välilehdistä, joten valinta ja siirtymä ovat samat
+  const ALAK = ['<path d="M2.5 15c3 0 3.6-8 7-8s3.4 9 6.5 9c2 0 2.8-2 3.5-4"/><circle class="t" cx="20" cy="10.5" r="2.2"/>', '<path d="M4 20v-6M9.5 20V9M15 20v-8M20.5 20V4"/>', '<path d="M7 3.500v3M7 15v5.500M17 3.500V9M17 17v3.5"/><rect x="4.5" y="6.5" width="5" height="8.5" rx="1"/><rect x="14.5" y="9" width="5" height="8" rx="1"/>',
+    '<path d="m3.5 9 8.5-5 8.5 5zM6 9v8M10 9v8M14 9v8M18 9v8M3.5 20h17"/>', [...Array(12)].map((_, k) => `<circle class="t" cx="${(12 + 8.6 * Math.sin(k * Math.PI / 6)).toFixed(1)}" cy="${(12 - 8.6 * Math.cos(k * Math.PI / 6)).toFixed(1)}" r="1.35"/>`).join("")];
+  function alaSync() {
+    if (!document.documentElement.classList.contains("luonnos")) return;
+    const T = [...$("sets").querySelectorAll(":scope > button")]; let n = document.querySelector(".alap");
+    if (!n) { n = document.createElement("nav"); n.className = "alap"; n.setAttribute("aria-label", "Välilehdet"); n.style.setProperty("--n", T.length);
+      n.innerHTML = '<span class="alv" aria-hidden="true"></span>' + T.map((b, k) => `<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true">${ALAK[k] || ""}</svg><span>${b.querySelector(".sh").textContent}</span></button>`).join(""); document.body.appendChild(n);
+      n.querySelectorAll("button").forEach((b, k) => b.onclick = () => { if (b.hasAttribute("aria-current")) return scrollTo({ top: 0, behavior: motion() ? "smooth" : "auto" });   // valittu kohta vie sivun alkuun
+        n._alku = true; $("sets").querySelectorAll(":scope > button")[k].click(); });
+      let y0 = scrollY; addEventListener("scroll", () => { const mx = document.documentElement.scrollHeight - innerHeight, y = Math.max(0, Math.min(scrollY, mx)), d = y - y0, reuna = y <= 60 || y > mx - 40; if (performance.now() - n._t < 500) { y0 = y; return; } if (!reuna && Math.abs(d) < 8) return;   // selaimen palauttama vierityskohta, iOS:n reunajousto ja pienet liikkeet eivät vaikuta; sivun alussa ja lopussa palkki on näkyvissä
+        n.classList.toggle("pois", !reuna && d > 0); y0 = y; }, { passive: true });
+      n.addEventListener("focusin", () => n.classList.remove("pois")); }
+    n._t = performance.now(); if (n._alku) { n._alku = false; scrollTo(0, 0); }                 // uusi välilehti alkaa ylhäältä, vieritys siirtymän sisällä
+    const i = Math.max(0, T.findIndex(b => b.getAttribute("aria-pressed") === "true")); n.style.setProperty("--i", i); n.classList.remove("pois");
+    n.querySelectorAll("button").forEach((b, k) => k === i ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   }
   function etuSync() {                                                 // luonnos: etusivu (html.etu) tai Suhdanne-välilehti ilman maisemaa (html.etuk + savy)
      const R = document.documentElement, e = etuNyt(), was = R.classList.contains("etu"); R.classList.add("etuon");
