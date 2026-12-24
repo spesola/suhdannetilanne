@@ -32,6 +32,9 @@ let file;
           sky: (() => { const k = document.querySelector(".hero > .wvsky"); return !!k && k.getBoundingClientRect().height > 50; })(),
           sq: document.querySelectorAll("#summary .sqv .wvsq i").length, grp: document.querySelectorAll("#hm tr.hgv").length, ts: document.querySelectorAll("#tsContrib svg").length }));
         if (!wv.sun || !wv.sky || wv.sq < 5 || wv.grp < 3 || !wv.ts) fails.push(`${w}px ${h}: etusivu puutteellinen ${JSON.stringify(wv)}`);
+        if (w <= 860) {                                                // kapealla julkaisulista on kuvion alla: ei saa häipyä vieritettäessä
+          const ub = await p.evaluate(async () => { const u = document.querySelector(".hero .ubox"); if (!u) return "puuttuu"; u.scrollIntoView({ block: "center" }); await new Promise(ok => setTimeout(ok, 300)); const c = getComputedStyle(u); return c.visibility === "visible" && +c.opacity > .99 ? "" : `opacity ${c.opacity}, ${c.visibility}`; });
+          if (ub) fails.push(`${w}px ${h}: julkaisulista ei näy (${ub})`); await p.evaluate(() => scrollTo(0, 0)); }
         const t0 = await p.evaluate(() => (document.querySelector("#tsContrib h3") || {}).textContent);   // rivin valinta vaihtaa alakuvion
         await p.click("#hm tr.hgv th.rl", { position: { x: 60, y: 6 } });
         await p.waitForFunction(t0 => { const h = document.querySelector("#tsContrib h3"); return !!h && h.textContent !== t0; }, t0, { timeout: 8000 }).catch(() => {});

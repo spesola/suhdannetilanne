@@ -1054,7 +1054,7 @@ html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky, html.vtx
   html:root.maisema .hero.wvon > .wvsky > .pil { --py: 50px; animation: syv linear both; animation-timeline: scroll(root); animation-range: 0 100vh; } } }   /* pilvet jäävät jälkeen */
 /* etusivu: vierittäessä 200 px:n aikana etusivun tekstit, vaiherajat ja trenditaso häipyvät; jäljelle jäävät aaltokäyrä, aurinko ja neliöt */
 @keyframes hvHaivy { to { opacity: 0; } } @keyframes hvTasaa { from { opacity: .58; } }   /* pelkkä opacity: häivytys näytönohjaimella (visibility pakotti pääsäikeelle) */
-@supports (animation-timeline: scroll()) { @media (prefers-reduced-motion: no-preference) {
+@supports (animation-timeline: scroll()) { @media (min-width: 861px) and (prefers-reduced-motion: no-preference) {   /* vain leveällä: kapealla yläpalkki ei kulje mukana ja julkaisulista on vasta kuvion alla */
   html.maisema .hero.wvon :is(.phx.wvx > .phb, .ubox, .wvlr, .phn), html.maisema .hero.wvon > .tb-hero, html.maisema .hero.wvon > .wvsky::after { animation: hvHaivy linear both; animation-timeline: scroll(root); animation-range: 0 200px; }
   html.maisema .hero.wvon .phx.wvx > .phb { animation-range: 0 90px; }   /* vaiheen nimi on ylimpänä: häipyy ennen kuin ehtii yläpalkin alle */
   html.maisema .hero.wvon .wv .wvc:not(.hi) { stroke-opacity: .95; animation: hvTasaa linear both; animation-timeline: scroll(root); animation-range: 0 200px; }   /* käyrä tasavahvaksi, kun trenditaso on poissa: alussa .58 × .95 = .55 kuten ennen */
