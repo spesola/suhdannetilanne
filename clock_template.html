@@ -1038,7 +1038,7 @@ html:root.maisema .wvsky > .maa > .m2::after { content: ""; position: absolute; 
 :root { --e-out: cubic-bezier(.2, .7, .3, 1); --e-io: cubic-bezier(.45, 0, .25, 1); --t-s: .15s; --t-m: .32s; --t-l: .5s; }
 html:root .zoom[open] { animation-timing-function: var(--e-out); } html:root .wipe.go { transition-timing-function: var(--e-out); } html:root .sul.mv { transition-timing-function: var(--e-out); } html:root .topbar::after { animation-timing-function: var(--e-out); }
 html.vtx .topbar { view-transition-name: ylapalkki; } html.vtx main { view-transition-name: sisalto; }   /* nimet vain siirtymän ajaksi: nimetty elementti estäisi yläpalkin lasisumennuksen (backdrop root) */
-html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky { view-transition-name: taivas; }   /* etusivun maisema ja aihesivun taivasnauha ovat sama elementti siirtymässä */
+html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky, html.vtx.luonnos body:not(.bwv) > .vvalo { view-transition-name: taivas; }   /* etusivun maisema ja aihesivun taivasnauha ovat sama elementti siirtymässä */
 ::view-transition-group(*) { animation-duration: var(--t-l); animation-timing-function: var(--e-io); }
 ::view-transition-group(taivas) { z-index: 1; overflow: hidden; } ::view-transition-group(sisalto) { z-index: 2; } ::view-transition-group(ylapalkki) { z-index: 3; }
 ::view-transition-old(taivas), ::view-transition-new(taivas) { height: 100%; object-fit: cover; object-position: top; animation-duration: var(--t-l); -webkit-mask-image: linear-gradient(#000 calc(100% - 160px), transparent); mask-image: linear-gradient(#000 calc(100% - 160px), transparent); }   /* maisema rajautuu alhaalta nauhaksi, ei veny; reuna pehmeänä */
@@ -1461,6 +1461,18 @@ html.etu body.bwv .topbar .sets .sul { opacity: 0; }   /* etusivulla mikään v�
 html:root.etu footer#foot::before { top: -80px; background: linear-gradient(transparent 0, #f7ece6 25px, #efd8d1 50px, #d9b0b4 80px, #4f5878 150px, var(--yo1) 255px, var(--yo2) 100%); }   /* liukuma alkaa myöhemmin, joten värirajat siirretään: alatunnisteen vaalea teksti yötaivaalla eikä vaalealla pohjalla */
 @media (min-width: 861px) { html:root:root.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 86px), calc(100svh - 190px))); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 86px), calc(100svh - 190px))); } }   /* järvi jatkuu alas ja häipyy juuri ennen välilehtirivejä */   /* lyhyellä etusivulla alatunnisteen liukuma ei peitä järveä */
 html:root.etuk body > .pgsky { display: none; }   /* välilehdet ilman taivasliukumaa: maisema vain etusivulla */
+/* ?luonnos: välilehden valo. Väri aihealueen suhdannevaiheesta, voimakkuus (--vv) etäisyydestä trendiin ja auringon korkeus (--vy) tasosta; häipyy ennen sisältöä */
+.vvalo { display: none; }
+html.luonnos:not(.etu) body > .vvalo { display: block; position: absolute; inset: 0 0 auto; height: 460px; z-index: -1; pointer-events: none; overflow: hidden; opacity: var(--vv, 1);
+  background: linear-gradient(var(--v1), var(--v2) 38%, var(--v3) 68%, transparent); -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
+html.luonnos .vvalo::before { content: ""; position: absolute; left: 74%; top: var(--vy, 120px); width: 620px; height: 620px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, var(--v4) 0, color-mix(in srgb, var(--v4) 62%, transparent) 14%, color-mix(in srgb, var(--v4) 24%, transparent) 42%, transparent); }
+.vvalo.v-up { --v1: #8fc6ea; --v2: #cbe6f1; --v3: #f3f7ee; --v4: #fff6d2; } .vvalo.v-turn { --v1: #cbbdea; --v2: #f7d0bd; --v3: #fdebd6; --v4: #ffd19a; }
+.vvalo.v-down { --v1: #b4badf; --v2: #dfcbe0; --v3: #f8e2dc; --v4: #ffbfa8; } .vvalo.v-rec { --v1: #b4c6f3; --v2: #e3d4f1; --v3: #fce7d6; --v4: #ffdfae; }
+html.luonnos:not(.etu) body:not(.bwv), html:root:root:root:root:root:root:root:root:root:root:root:root:root:root.luonnos:not(.etu) #euSec { --muted: #485061; }   /* harmaa teksti luettava sävyn päällä */
+html.luonnos:not(.etu) #euSec svg text { stroke: none !important; }
+html.luonnos:not(.etu) body:not(.bwv) .topbar:not(.scr) > .sets button:not([aria-pressed="true"]) { color: color-mix(in srgb, var(--fg) 82%, transparent) !important; }
+@media (max-width: 860px) { html.luonnos:not(.etu) body > .vvalo { height: 340px; } html.luonnos .vvalo::before { width: 420px; height: 420px; left: 80%; } }
+@media print { .vvalo { display: none !important; } }
 html:root:root.etuk .hero.wvon { display: none; }   /* Suhdanne-välilehti alkaa suoraan kartasta: aalto ja vaihe ovat etusivulla, kartalla oma aikavalitsin */
 html:root.etuk body.bwv #topSec { margin-top: var(--sp6); }
 /* luonnos: etusivullakin yläpalkissa vain välilehdet vasemmalla ja haku oikealla (logo ja nimi pois) */
@@ -2889,7 +2901,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   }
   function thColor() {                                                 // selaimen osoiterivi taivaan yläreunan värissä (theme-color; Android Chrome)
     requestAnimationFrame(() => {
-      const bgOf = e => getComputedStyle(e).backgroundImage, sk = document.body.classList.contains("bwv") ? [...document.querySelectorAll(".hero > .wvsky > .wsl")].find(e => bgOf(e) !== "none") : document.querySelector("body > .pgsky");   // maisemassa liukuma on yhdellä kerroksella
+      const bgOf = e => getComputedStyle(e).backgroundImage, sk = document.body.classList.contains("bwv") ? [...document.querySelectorAll(".hero > .wvsky > .wsl")].find(e => bgOf(e) !== "none") : document.querySelector("html.luonnos:not(.etu) body > .vvalo:not([hidden])") || document.querySelector("body > .pgsky");   // maisemassa liukuma on yhdellä kerroksella
       const bg = sk ? bgOf(sk) : "", a = bg.indexOf("gradient(") + 9; if (a < 9) return;   // liukuman ensimmäinen väri (laskettu arvo)
       let d = 0, k = a; for (; k < bg.length; k++) { const ch = bg[k]; if (ch === "(") d++; else if (ch === ")") { if (!d) break; d--; } else if (!d && (ch === " " || ch === ",") && k > a) break; }
       const c = bg.slice(a, k); if (!c || /^\d|deg$|^to /.test(c)) return;
@@ -5131,7 +5143,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     V.querySelectorAll(".euclk .eutr").forEach(t => t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: "ease-out" })); }
   const euHash = () => osVaihda("#eurooppa" + (euGeo ? "/" + euGeo.toLowerCase() : ""));
   function renderAll() { if (euNyt || !set.indicators) document.body.classList.remove("bwv");   // etusivun taivastila pois muilta sivuilta: yläpalkin teksti jäi valkoiseksi (EU suoraan etusivulta, 22.12.2026)
-    renderHeader(); if (EUON) renderEu(); if (!euNyt) update(); }
+    renderHeader(); if (EUON) renderEu(); if (!euNyt) update(); valoSync(); }
   (function () {                                                    // oma vihje [data-tip]-elementeille (selaimen title-laatikon sijaan)
     const t = document.createElement("div"); t.id = "tip"; t.setAttribute("aria-hidden", "true"); document.body.appendChild(t); let cur = null;   // vain osoittimelle, sama tieto data-tip-attribuutissa
     const hide = () => { cur = null; t.classList.remove("on"); };
@@ -5187,6 +5199,26 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   function writeHash() { const h = hashFor();
     if (set.id === "suhdanne") { if (osNyt()) osVie(""); }   // Suhdanne on etusivu
     else if (osNyt() !== h) osVie(h); etuSync(); }
+  // ?luonnos: välilehden oma tilanne (l = taso, c = muutos, keskihajontoina) yläosan valoa varten
+  const VV = {};
+  function valoTila(id) {
+    if (id in VV) return VV[id]; const S = k => D.sets.find(s => s.id === k), viim = (v, k) => { while (k >= 0 && v[k] == null) k--; return k; };
+    const z = (s, sid, alku) => { const x = s.series.find(q => q.id === sid); if (!x) return null; const h = x.values.filter((v, k) => v != null && s.periods[k] >= (alku || "2000") && !/^202[01]/.test(s.periods[k])), m = h.reduce((a, b) => a + b, 0) / h.length, sd = Math.sqrt(h.reduce((a, b) => a + (b - m) ** 2, 0) / (h.length - 1)) || 1;
+      return k => { const j = viim(x.values, k); return j < 0 ? null : (x.values[j] - m) / sd; }; };
+    let o = null;
+    if (id === "eu") { const e = D.eu && D.eu.phase && D.eu.phase.v.EU27_2020, k = e ? viim(e.l, e.l.length - 1) : -1; if (k >= 0) o = { l: e.l[k], c: e.c[k] }; }                      // EU:n kokonaisindikaattori
+    else if (id === "bkt") { const s = D.sets.find(x => x.indicators), x = s && s.indicators.find(q => q.id === "tsk"), k = x ? viim(x.level, x.level.length - 1) : -1; if (k >= 0) o = { l: x.level[k], c: x.change[k] }; }   // tuotannon suhdannekuvaaja
+    else if (id === "rahoitus") { const s = S(id), c = s && s.charts.find(q => q.id === "r_olot");                                                                            // rahoitusolojen keskiarvo, muutos puolessa vuodessa
+      if (c) { const Z = c.rows.map(q => [z(s, q.id), q.inv ? -1 : 1]).filter(q => q[0]), n = s.periods.length - 1, ka = k => { const v = Z.map(([f, e]) => { const y = f(k); return y == null ? null : e * y; }).filter(y => y != null); return v.reduce((a, b) => a + b, 0) / v.length; }; o = { l: ka(n), c: ka(n) - ka(n - 6) }; } }
+    else if (id === "julkinen") { const s = S(id), f = s && z(s, "jt_b9"), x = f && s.series.find(q => q.id === "jt_b9"), k = x ? viim(x.values, x.values.length - 1) : -1; if (k >= 12) o = { l: f(k), c: f(k) - f(k - 12) }; }   // julkisyhteisöjen rahoitusasema, muutos vuodessa
+    return VV[id] = o && isFinite(o.l) && isFinite(o.c) ? o : null;
+  }
+  function valoSync() {
+    if (!document.documentElement.classList.contains("luonnos")) return; const o = etuNyt() ? null : valoTila(euNyt ? "eu" : set.id); let v = document.querySelector("body > .vvalo");
+    if (!v) { v = document.createElement("div"); v.setAttribute("aria-hidden", "true"); document.body.prepend(v); }
+    v.className = "vvalo" + (o ? " v-" + quad(o.l, o.c) : ""); v.hidden = !o; if (!o) return;
+    v.style.setProperty("--vv", (0.62 + 0.38 * Math.min(1, Math.hypot(o.l, o.c))).toFixed(2)); v.style.setProperty("--vy", Math.round(110 - 70 * Math.max(-1, Math.min(1, o.l))) + "px");   // korkea taso: aurinko ylempänä
+  }
   function etuSync() {                                                 // luonnos: etusivu (html.etu) tai Suhdanne-välilehti ilman maisemaa (html.etuk + savy)
      const R = document.documentElement, e = etuNyt(), was = R.classList.contains("etu"); R.classList.add("etuon");
     R.classList.toggle("etu", e); R.classList.toggle("etuk", !e);
