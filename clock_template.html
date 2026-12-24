@@ -1038,7 +1038,7 @@ html:root.maisema .wvsky > .maa > .m2::after { content: ""; position: absolute; 
 :root { --e-out: cubic-bezier(.2, .7, .3, 1); --e-io: cubic-bezier(.45, 0, .25, 1); --t-s: .15s; --t-m: .32s; --t-l: .5s; }
 html:root .zoom[open] { animation-timing-function: var(--e-out); } html:root .wipe.go { transition-timing-function: var(--e-out); } html:root .sul.mv { transition-timing-function: var(--e-out); } html:root .topbar::after { animation-timing-function: var(--e-out); }
 html.vtx .topbar { view-transition-name: ylapalkki; } html.vtx main { view-transition-name: sisalto; }   /* nimet vain siirtymän ajaksi: nimetty elementti estäisi yläpalkin lasisumennuksen (backdrop root) */
-html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky, html.vtx.luonnos body:not(.bwv) > .vvalo { view-transition-name: taivas; }   /* etusivun maisema ja aihesivun taivasnauha ovat sama elementti siirtymässä */
+html.vtx body.bwv .hero > .wvsky, html.vtx body.bpg:not(.bwv) > .pgsky, html.vtx.uusi body:not(.bwv) > .vvalo { view-transition-name: taivas; }   /* etusivun maisema ja aihesivun taivasnauha ovat sama elementti siirtymässä */
 ::view-transition-group(*) { animation-duration: var(--t-l); animation-timing-function: var(--e-io); }
 ::view-transition-group(taivas) { z-index: 1; overflow: hidden; } ::view-transition-group(sisalto) { z-index: 2; } ::view-transition-group(ylapalkki) { z-index: 3; }
 ::view-transition-old(taivas), ::view-transition-new(taivas) { height: 100%; object-fit: cover; object-position: top; animation-duration: var(--t-l); -webkit-mask-image: linear-gradient(#000 calc(100% - 160px), transparent); mask-image: linear-gradient(#000 calc(100% - 160px), transparent); }   /* maisema rajautuu alhaalta nauhaksi, ei veny; reuna pehmeänä */
@@ -1461,36 +1461,36 @@ html.etu body.bwv .topbar .sets .sul { opacity: 0; }   /* etusivulla mikään v�
 html:root.etu footer#foot::before { top: -80px; background: linear-gradient(transparent 0, #f7ece6 25px, #efd8d1 50px, #d9b0b4 80px, #4f5878 150px, var(--yo1) 255px, var(--yo2) 100%); }   /* liukuma alkaa myöhemmin, joten värirajat siirretään: alatunnisteen vaalea teksti yötaivaalla eikä vaalealla pohjalla */
 @media (min-width: 861px) { html:root:root.etu.tausta.maisema .hero.wvon > .wvsky { -webkit-mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 86px), calc(100svh - 190px))); mask-image: linear-gradient(#000 calc(var(--gH, 300px) + 26px), transparent max(calc(var(--gH, 300px) + 86px), calc(100svh - 190px))); } }   /* järvi jatkuu alas ja häipyy juuri ennen välilehtirivejä */   /* lyhyellä etusivulla alatunnisteen liukuma ei peitä järveä */
 html:root.etuk body > .pgsky { display: none; }   /* välilehdet ilman taivasliukumaa: maisema vain etusivulla */
-/* ?luonnos: välilehden valo. Väri aihealueen suhdannevaiheesta, voimakkuus (--vv) etäisyydestä trendiin ja auringon korkeus (--vy) tasosta; häipyy ennen sisältöä */
+/* välilehden valo: Väri aihealueen suhdannevaiheesta, voimakkuus (--vv) etäisyydestä trendiin ja auringon korkeus (--vy) tasosta; häipyy ennen sisältöä */
 .vvalo { display: none; }
-html.luonnos:not(.etu) body > .vvalo { display: block; position: absolute; inset: 0 0 auto; height: 460px; z-index: -1; pointer-events: none; overflow: hidden; opacity: var(--vv, 1);
+html.uusi:not(.etu) body > .vvalo { display: block; position: absolute; inset: 0 0 auto; height: 460px; z-index: -1; pointer-events: none; overflow: hidden; opacity: var(--vv, 1);
   background: linear-gradient(var(--v1), var(--v2) 38%, var(--v3) 68%, transparent); -webkit-mask: linear-gradient(#000 45%, transparent); mask: linear-gradient(#000 45%, transparent); }
-html.luonnos .vvalo::before { content: ""; position: absolute; left: 74%; top: var(--vy, 120px); width: 620px; height: 620px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, var(--v4) 0, color-mix(in srgb, var(--v4) 62%, transparent) 14%, color-mix(in srgb, var(--v4) 24%, transparent) 42%, transparent); }
+html.uusi .vvalo::before { content: ""; position: absolute; left: 74%; top: var(--vy, 120px); width: 620px; height: 620px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, var(--v4) 0, color-mix(in srgb, var(--v4) 62%, transparent) 14%, color-mix(in srgb, var(--v4) 24%, transparent) 42%, transparent); }
 .vvalo.v-up { --v1: #8fc6ea; --v2: #cbe6f1; --v3: #f3f7ee; --v4: #fff6d2; } .vvalo.v-turn { --v1: #cbbdea; --v2: #f7d0bd; --v3: #fdebd6; --v4: #ffd19a; }
 .vvalo.v-down { --v1: #b4badf; --v2: #dfcbe0; --v3: #f8e2dc; --v4: #ffbfa8; } .vvalo.v-rec { --v1: #b4c6f3; --v2: #e3d4f1; --v3: #fce7d6; --v4: #ffdfae; }
-html.luonnos:not(.etu) body:not(.bwv), html:root:root:root:root:root:root:root:root:root:root:root:root:root:root.luonnos:not(.etu) #euSec { --muted: #485061; }   /* harmaa teksti luettava sävyn päällä */
-html.luonnos:not(.etu) #euSec svg text { stroke: none !important; }
-html.luonnos:not(.etu) body:not(.bwv) .topbar:not(.scr) > .sets button:not([aria-pressed="true"]) { color: color-mix(in srgb, var(--fg) 82%, transparent) !important; }
-@media (max-width: 860px) { html.luonnos:not(.etu) body > .vvalo { height: 340px; } html.luonnos .vvalo::before { width: 420px; height: 420px; left: 80%; } }
+html.uusi:not(.etu) body:not(.bwv), html:root:root:root:root:root:root:root:root:root:root:root:root:root:root.uusi:not(.etu) #euSec { --muted: #485061; }   /* harmaa teksti luettava sävyn päällä */
+html.uusi:not(.etu) #euSec svg text { stroke: none !important; }
+html.uusi:not(.etu) body:not(.bwv) .topbar:not(.scr) > .sets button:not([aria-pressed="true"]) { color: color-mix(in srgb, var(--fg) 82%, transparent) !important; }
+@media (max-width: 860px) { html.uusi:not(.etu) body > .vvalo { height: 340px; } html.uusi .vvalo::before { width: 420px; height: 420px; left: 80%; } }
 @media print { .vvalo { display: none !important; } }
-/* ?luonnos: välilehdet puhelimella kelluvassa alapalkissa, yläreunaan jää haku. Palkki väistyy alas vieritettäessä */
+/* välilehdet puhelimella kelluvassa alapalkissa, yläreunaan jää haku. Palkki väistyy alas vieritettäessä */
 .alap { display: none; }
 @media (max-width: 860px) {
-  html.luonnos { --barv: 0px !important; }
-  html:root:root:root:root:root.luonnos .topbar { position: relative; top: 0 !important; justify-content: flex-end; }
-  html:root:root:root:root:root.luonnos .topbar > .sets { display: none; } html.luonnos .topbar::before { background: none !important; box-shadow: none !important; border: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-  html.luonnos .alap { position: fixed; z-index: 55; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(calc(100vw - 24px), 440px); transform: translateX(-50%); display: grid; grid-template-columns: repeat(var(--n), 1fr); padding: 5px; border-radius: 999px;
+  html.uusi { --barv: 0px !important; }
+  html:root:root:root:root:root.uusi .topbar { position: relative; top: 0 !important; justify-content: flex-end; }
+  html:root:root:root:root:root.uusi .topbar > .sets { display: none; } html.uusi .topbar::before { background: none !important; box-shadow: none !important; border: 0 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html.uusi .alap { position: fixed; z-index: 55; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(calc(100vw - 24px), 440px); transform: translateX(-50%); display: grid; grid-template-columns: repeat(var(--n), 1fr); padding: 5px; border-radius: 999px;
     background: rgba(253,253,254,.8); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), 0 0 0 .5px rgba(20,25,40,.14), 0 8px 28px -6px rgba(20,25,45,.28); transition: transform .32s var(--e-out), opacity .2s; }
-  html.luonnos .alap.pois { transform: translate(-50%, calc(100% + 40px)); opacity: 0; }
+  html.uusi .alap.pois { transform: translate(-50%, calc(100% + 40px)); opacity: 0; }
   .alap button { position: relative; min-width: 0; min-height: 50px; padding: 5px 0 4px; border: 0; border-radius: 999px; background: none; color: #4b5363; font: 500 .65625rem/1.2 var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s; }
   .alap button[aria-current] { color: #161b22; font-weight: 600; } .alap button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .alap svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .alap svg .t { fill: currentColor; stroke: none; }
   .alap .alv { position: absolute; left: 5px; top: 5px; bottom: 5px; width: calc((100% - 10px) / var(--n)); border-radius: 999px; background: rgba(28,34,52,.09); transform: translateX(calc(100% * var(--i))); transition: transform .38s var(--e-out); }
-  html.vtx.luonnos .alap { view-transition-name: alapalkki; }
-  html.luonnos footer#foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; } html.luonnos #toast { bottom: 96px; }
+  html.vtx.uusi .alap { view-transition-name: alapalkki; }
+  html.uusi footer#foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; } html.uusi #toast { bottom: 96px; }
 }
 @media (max-width: 359px) { .alap button { font-size: .59375rem; letter-spacing: -.02em; } }
-@media (prefers-reduced-motion: reduce) { html.luonnos .alap, .alap .alv { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html.uusi .alap, .alap .alv { transition: none; } }
 @media print { html .alap { display: none !important; } }
 ::view-transition-group(alapalkki) { z-index: 4; } ::view-transition-old(alapalkki) { display: none; } ::view-transition-new(alapalkki) { animation: none; }
 html:root:root.etuk .hero.wvon { display: none; }   /* Suhdanne-välilehti alkaa suoraan kartasta: aalto ja vaihe ovat etusivulla, kartalla oma aikavalitsin */
@@ -2921,7 +2921,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   }
   function thColor() {                                                 // selaimen osoiterivi taivaan yläreunan värissä (theme-color; Android Chrome)
     requestAnimationFrame(() => {
-      const bgOf = e => getComputedStyle(e).backgroundImage, sk = document.body.classList.contains("bwv") ? [...document.querySelectorAll(".hero > .wvsky > .wsl")].find(e => bgOf(e) !== "none") : document.querySelector("html.luonnos:not(.etu) body > .vvalo:not([hidden])") || document.querySelector("body > .pgsky");   // maisemassa liukuma on yhdellä kerroksella
+      const bgOf = e => getComputedStyle(e).backgroundImage, sk = document.body.classList.contains("bwv") ? [...document.querySelectorAll(".hero > .wvsky > .wsl")].find(e => bgOf(e) !== "none") : document.querySelector("html:not(.etu) body > .vvalo:not([hidden])") || document.querySelector("body > .pgsky");   // maisemassa liukuma on yhdellä kerroksella
       const bg = sk ? bgOf(sk) : "", a = bg.indexOf("gradient(") + 9; if (a < 9) return;   // liukuman ensimmäinen väri (laskettu arvo)
       let d = 0, k = a; for (; k < bg.length; k++) { const ch = bg[k]; if (ch === "(") d++; else if (ch === ")") { if (!d) break; d--; } else if (!d && (ch === " " || ch === ",") && k > a) break; }
       const c = bg.slice(a, k); if (!c || /^\d|deg$|^to /.test(c)) return;
@@ -3229,6 +3229,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       <p>Laskelmien ja suhdannevaiheiden menetelmät on kuvattu Menetelmä-osiossa ja tietolähteet Lähteet-osiossa. Tilastot tarkentuvat jälkikäteen, joten aiemmin esitetyt luvut voivat muuttua. Sivuston muutokset on kirjattu Muutokset-osioon.</p>
       <p>Sivulla ei ole mainoksia eikä evästeitä. Kävijämääriä seurataan evästeettömällä Cloudflare Web Analytics -palvelulla. Selaimeen tallennetaan vain sivun asetukset ja edellisen käynnin tiedot uusien havaintojen merkitsemiseksi.</p>` };
     INFO.met = { t: "Menetelmä", h: `<p>${D.meta.method}</p><p>${D.meta.composite}</p><p>${D.meta.growth || ""}</p><p>${D.meta.charts || ""}</p>
+      <p>Välilehtien yläosan väri kuvaa alueen omaa tilannetta samoilla neljällä vaiheella: nousu sininen, hidastuminen persikka, lasku iltarusko ja elpyminen aamunsini. Väri on sitä voimakkaampi, mitä kauempana tavanomaisesta tasosta ollaan. Reaalitalouden väri perustuu tuotannon suhdannekuvaajaan ja EU:n väri EU:n kokonaisindikaattoriin. Rahoitusmarkkinoilla käytetään rahoitusolojen sarjojen keskiarvoa ja sen muutosta puolessa vuodessa, julkisessa taloudessa julkisyhteisöjen rahoitusasemaa ja sen muutosta vuodessa. Näiden tasoa verrataan vuoden 2000 jälkeiseen keskiarvoon ilman vuosia 2020 ja 2021.</p>
       <p><b>Huomio.</b> ${D.meta.caveat} Kartan suurin piste on kokonaisindikaattori, ja viiva näyttää sen kulun kuuden kuukauden ajalta. Pisteen vihje kertoo, jos sarjan viimeisin havainto on valittua ajankohtaa vanhempi tai jos sarja ei ole mukana kokonaisindikaattorissa.</p>` };
     INFO.src = { t: "Lähteet", h: `<dl class="srcl">${(D.meta.sources || []).map(x => `<dt>${x.name}</dt><dd>${[].concat(x.items).join(", ")}</dd>`).join("")}</dl>${D.meta.fred_api ? `<p lang="en">This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis. <a href="https://fred.stlouisfed.org/docs/api/terms_of_use.html" target="_blank" rel="noopener">FRED® API Terms of Use</a></p>` : ""}
       <p><b>Käyttöehdot.</b> Tilastokeskuksen ja Maailmanpankin aineistot CC BY 4.0. Muut aineistot lähteiden käyttöehtojen mukaisesti, lähde mainiten. Epävarmuusindeksi: Baker, Bloom ja Davis, policyuncertainty.com. Laskelmat ja esitystapa ovat omia.</p>
@@ -5219,7 +5220,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   function writeHash() { const h = hashFor();
     if (set.id === "suhdanne") { if (osNyt()) osVie(""); }   // Suhdanne on etusivu
     else if (osNyt() !== h) osVie(h); etuSync(); }
-  // ?luonnos: välilehden oma tilanne (l = taso, c = muutos, keskihajontoina) yläosan valoa varten
+  // välilehden oma tilanne (l = taso, c = muutos, keskihajontoina) yläosan valoa varten
   const VV = {};
   function valoTila(id) {
     if (id in VV) return VV[id]; const S = k => D.sets.find(s => s.id === k), viim = (v, k) => { while (k >= 0 && v[k] == null) k--; return k; };
@@ -5234,16 +5235,15 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     return VV[id] = o && isFinite(o.l) && isFinite(o.c) ? o : null;
   }
   function valoSync() {
-    if (!document.documentElement.classList.contains("luonnos")) return; const o = etuNyt() ? null : valoTila(euNyt ? "eu" : set.id); let v = document.querySelector("body > .vvalo");
+    const o = etuNyt() ? null : valoTila(euNyt ? "eu" : set.id); let v = document.querySelector("body > .vvalo");
     if (!v) { v = document.createElement("div"); v.setAttribute("aria-hidden", "true"); document.body.prepend(v); }
     v.className = "vvalo" + (o ? " v-" + quad(o.l, o.c) : ""); v.hidden = !o; if (!o) return;
     v.style.setProperty("--vv", (0.62 + 0.38 * Math.min(1, Math.hypot(o.l, o.c))).toFixed(2)); v.style.setProperty("--vy", Math.round(110 - 70 * Math.max(-1, Math.min(1, o.l))) + "px");   // korkea taso: aurinko ylempänä
   }
-  // ?luonnos: puhelimen alapalkki. Kohdat luetaan yläpalkin välilehdistä, joten valinta ja siirtymä ovat samat
+  // puhelimen alapalkki. Kohdat luetaan yläpalkin välilehdistä, joten valinta ja siirtymä ovat samat
   const ALAK = ['<path d="M2.5 15c3 0 3.6-8 7-8s3.4 9 6.5 9c2 0 2.8-2 3.5-4"/><circle class="t" cx="20" cy="10.5" r="2.2"/>', '<path d="M4 20v-6M9.5 20V9M15 20v-8M20.5 20V4"/>', '<path d="M7 3.500v3M7 15v5.500M17 3.500V9M17 17v3.5"/><rect x="4.5" y="6.5" width="5" height="8.5" rx="1"/><rect x="14.5" y="9" width="5" height="8" rx="1"/>',
     '<path d="m3.5 9 8.5-5 8.5 5zM6 9v8M10 9v8M14 9v8M18 9v8M3.5 20h17"/>', [...Array(12)].map((_, k) => `<circle class="t" cx="${(12 + 8.6 * Math.sin(k * Math.PI / 6)).toFixed(1)}" cy="${(12 - 8.6 * Math.cos(k * Math.PI / 6)).toFixed(1)}" r="1.35"/>`).join("")];
   function alaSync() {
-    if (!document.documentElement.classList.contains("luonnos")) return;
     const T = [...$("sets").querySelectorAll(":scope > button")]; let n = document.querySelector(".alap");
     if (!n) { n = document.createElement("nav"); n.className = "alap"; n.setAttribute("aria-label", "Välilehdet"); n.style.setProperty("--n", T.length);
       n.innerHTML = '<span class="alv" aria-hidden="true"></span>' + T.map((b, k) => `<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true">${ALAK[k] || ""}</svg><span>${b.querySelector(".sh").textContent}</span></button>`).join(""); document.body.appendChild(n);
