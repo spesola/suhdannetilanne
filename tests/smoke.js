@@ -83,7 +83,9 @@ let file;
       const vrt = async (mista, os, ti, on) => { await p.waitForTimeout(600); const s = await tila(); if (s.os !== os || !s.ti.startsWith(ti) || !s.on.startsWith(on)) fails.push(`${w}px ${mista}: ${JSON.stringify(s)}, odotettu ${os} ${ti}`); };
       for (const [u, os, ti, on] of [["reaalitalous", "/reaalitalous", "Reaalitalous |", "Reaalitalous"], ["julkinen-talous#velka", "/julkinen-talous#velka", "Julkinen talous |", "Julkinen talous"], ["eurooppa", "/eurooppa", "EU-maat |", "EU"],
         ["#rahoitus/luotonanto", "/rahoitus#luotonanto", "Rahoitusmarkkinat |", "Rahoitusmarkkinat"], ["#eurooppa/swe", "/eurooppa#swe", "EU-maat |", "EU"], ["", "/", "Suhdannetilanne", "Suhdanne"]]) { await p.goto("about:blank"); await p.goto(file + u); await vrt("/" + u, os, ti, on); }
-      await p.click("#sets button:nth-of-type(2)"); await vrt("välilehden vaihto", "/reaalitalous", "Reaalitalous |", "Reaalitalous");
+      const ala = await p.evaluate(() => { const n = document.querySelector(".alap"); return !!n && n.getClientRects().length > 0 && n.querySelectorAll("button").length === document.querySelectorAll("#sets > button").length; });   // kapealla välilehdet alapalkissa
+      if (ala !== (w <= 860)) fails.push(`${w}px: alapalkki ${ala ? "näkyy leveällä" : "puuttuu tai on vajaa"}`);
+      await p.click(ala ? ".alap button:nth-of-type(2)" : "#sets button:nth-of-type(2)"); await vrt("välilehden vaihto", "/reaalitalous", "Reaalitalous |", "Reaalitalous");
       await p.goBack(); await vrt("Takaisin", "/", "Suhdannetilanne", "Suhdanne");
     }
     await p.close();
