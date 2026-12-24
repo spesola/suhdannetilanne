@@ -3516,8 +3516,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const yks = fcVar === "bkt" && !!F0.history;   // BKT: yksi taulukko ennuste- ja muutoskuviolle
     // kuvio
     const card = document.createElement("div"); card.className = "card fcard" + (narrow ? "" : " tt");
-    const sub = st.filter(Boolean).map(s => `${s.y} <b>${pc(s.mean)} ${F.unit}</b> (${pc(s.lo)}…${pc(s.hi)})`).join(", ");
-    card.innerHTML = `<div class="fhead"><h3>${F.title}</h3></div><p class="fsub">${sub ? `Keskiarvo ${sub}, ${inc.length} ennustetta.` : "Ei tuoreita ennusteita."}</p>`;
+    card.innerHTML = `<div class="fhead"><h3>${F.title}</h3></div><p class="fsub">${inc.length ? "Keskiarvo" : "Ei tuoreita ennusteita."}</p>`;
     const W = narrow ? 420 : 760, H = narrow ? 260 : yks ? 270 : 320, fs = narrow ? 13 : 11, ml = 44, mr = yks ? 48 : 34, mt = 14, mb = 35;
     const Y0 = F.from, Y1 = Math.max(...FY), n = Y1 - Y0 + 1;
     const vals = [...A.values, ...st.filter(Boolean).flatMap(s => s.v), 0];
