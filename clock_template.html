@@ -653,7 +653,6 @@ html:root .utabs button { white-space: nowrap; } @media (max-width: 420px) { htm
 @media (max-width: 700px) { .updg { grid-template-columns: minmax(0, 1fr); } }
 #hm td[data-nw] { position: relative; }
 #hm td.hmk { font-size: 0.75rem; } #hm td.hmk[data-nw]::after { position: static; display: inline-block; margin-left: 4px; vertical-align: 1px; }   /* kesken olevassa kuukaudessa piste luvun vieressä */
-#hm thead .hmn { display: block; margin-top: 1px; font-size: 0.6875rem; font-weight: 400; color: var(--muted); cursor: default; }   /* kesken oleva kuukausi: julkaistut sarjat */
 #hm td[data-nw]::after { content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1.5px var(--plot); }
 .fresh { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: var(--sp2); vertical-align: 1px; box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent); }
 .updg .us { font-size: 0.78rem; font-weight: 600; margin: var(--sp2) 0 0; }
@@ -3176,15 +3175,16 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       return `<td class="hc${t < 0.35 ? " lo" : ""}" style="--hc:${base};--hp:${Math.round(8 + 45 * t)}%;--hv:${Math.round(22 + 48 * t)}%" ${s ? tipA(s, k, `taso ${l == null ? "–" : fmtN(l)}, muutos ${c == null ? "–" : fmtN(c)}`) : ""}${nw}>${fmtN(v)}${ar}</td>`;
     };
     const kS = set.indicators.filter(x => x.in_composite !== false), kN = Math.ceil(0.75 * kS.length);   // kokonaisindikaattorin sarjat; ennakkoluku, kun vähintään 75 % on saatavilla (pipeline.R)
-    const kesk = k => { if (comp().level[k] != null) return ""; const n = kS.filter(x => x.level[k] != null).length;   // etusivu: kesken oleva kuukausi, montako sarjaa on jo julkaistu
-      return `<small class="hmn" data-tip="Julkaistu ${n}/${kS.length} sarjaa" data-sub="Kokonaisindikaattori lasketaan, kun vähintään ${kN} sarjaa on julkaistu.">${n}/${kS.length}</small>`; };
-    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${start + k === idx ? ' class="cur"' : ""}>${fmtP(p)}${kesk(start + k)}</th>`).join("")}</tr></thead><tbody>`;
+    let ks = null;   // kesken oleva kuukausi: kokonaisindikaattorin rivillä julkaistujen sarjojen määrä arvon paikalla
+    const kesk = k => { if (comp().level[k] != null) return null; const n = kS.filter(x => x.level[k] != null).length; if (!n) return null; ks = `${n}/${kS.length}`;
+      return `<td class="na hmk" data-tip="Julkaistu ${n}/${kS.length} sarjaa" data-sub="Kokonaisindikaattori lasketaan, kun vähintään ${kN} sarjaa on julkaistu.">${n}/${kS.length}</td>`; };
+    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${start + k === idx ? ' class="cur"' : ""}>${fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
     const nm = s => s.comp ? s.label : (s.list || s.label);
     const row = s => { const fk = nwK(s); if (fk >= start && fk < start + cols.length) anyNw = true;
       return raw
       ? `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => rawCell(s.raw, start + k, nwA(start + k === fk, s), s)).join("")}<td class="unit">${s.unit || ""}</td></tr>`
-      : `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k)).join("")}</tr>`; };
-    const cr = raw ? `<tr><th class="rl">${comp().label}</th>${cols.map(() => `<td class="na">–</td>`).join("")}<td class="unit"></td></tr>` : row(comp());
+      : `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => (s.comp && kesk(start + k)) || cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k)).join("")}</tr>`; };
+    const cr = raw ? `<tr><th class="rl">${comp().label}</th>${cols.map((_, k) => kesk(start + k) || `<td class="na">–</td>`).join("")}<td class="unit"></td></tr>` : row(comp());
     const on = id => (sel || "comp") === id ? " on" : "";   // luonnos (etusivu): valittu rivi
     h += cr.replace("<tr>", `<tr class="tot${on("comp")}" tabindex="0">`);
     const GR = [...(set.groups || []), ...new Set(set.indicators.map(x => x.group))].filter((g, i, a) => a.indexOf(g) === i);   // listan ryhmat ja jarjestys
@@ -3202,6 +3202,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     $("hm").innerHTML = h;
     if (fk) { const r = [...$("hm").querySelectorAll("tr[tabindex]")].find(r => (r.dataset.id || r.dataset.g || "tot") === fk); if (r) r.focus({ preventScroll: true }); }
     { const wr = $("hm").parentElement; wr.scrollLeft = wr.scrollWidth; }   // luonnos: kapealla uusimmat kuukaudet näkyviin kuten Reaalitaloudessa
+    if (ks) $("hmNote").textContent += ` Kokonaisindikaattori lasketaan, kun vähintään ${kN} sen ${kS.length} sarjasta on julkaistu. Sitä ennen rivillä on julkaistujen sarjojen määrä (${ks}).`;
     if (anyNw) $("hmNote").textContent += " Sininen piste: julkaistu viimeisen viikon aikana tai edellisen käyntisi jälkeen.";
   }
 
@@ -5178,7 +5179,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       if (el.dataset.side) { x = r.right + 10; if (x + w > innerWidth - 8) x = r.left - w - 10; y = r.top + r.height / 2 - h / 2; }   // kartan piste: vihje sivulle
       else { x = r.left + r.width / 2 - w / 2; y = r.top - h - 8; if (y < 8) y = r.bottom + 8; }
       t.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + "px"; t.style.top = Math.max(8, y) + "px"; });
-    addEventListener("scroll", hide, { passive: true }); document.addEventListener("pointerdown", e => { if (e.pointerType !== "touch" || !e.target.closest(".sqv i[data-tip]")) hide(); });   // kosketuksella etusivun pisteen nimi jää näkyviin
+    addEventListener("scroll", hide, { passive: true }); document.addEventListener("pointerdown", e => { if (e.pointerType !== "touch" || !e.target.closest(".sqv i[data-tip], #hm td.hmk[data-tip]")) hide(); });   // kosketuksella etusivun pisteen nimi jää näkyviin
   })();
   (function () {                                                    // valikko: avaus painikkeesta, sulku ulkopuolelta tai Escillä
     const b = $("smBtn"), m = $("siteMenu"); if (!b || !m) return;
