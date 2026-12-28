@@ -27,6 +27,8 @@ let file;
         pts: document.querySelectorAll("#clock g.pt").length, rows: document.querySelectorAll("#grTable tr.pick").length,
         charts: document.querySelectorAll("#charts .fcard, #grCharts .fcard").length, osiot: document.querySelectorAll("#charts.osiot > .secnav button").length }));
       if (r.sw > r.iw + 1) fails.push(`${w}px ${h}: vaakavieritys ${r.sw} > ${r.iw}`);
+      const pii = await p.evaluate(() => [...document.querySelectorAll("dialog[id]")].filter(d => { if (d.open) return false; d.showModal(); const b = d.getBoundingClientRect(); d.close(); return b.width < 100 || b.height < 20; }).map(d => d.id));   // näkymätön avattu ikkuna jumittaisi sivun
+      if (pii.length) fails.push(`${w}px ${h}: ikkuna avautuu näkymättömänä (${pii.join(", ")})`);
       if (h === "#suhdanne") {                                         // etusivu: aalto, aurinko, taivas, pienoiskartta, indikaattoritaulukko ja alakuvio
         const wv = await p.evaluate(() => ({ sun: !!document.querySelector("svg.wv .wvsun"),
           sky: (() => { const k = document.querySelector(".hero > .wvsky"); return !!k && k.getBoundingClientRect().height > 50; })(),

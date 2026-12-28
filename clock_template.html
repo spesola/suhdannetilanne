@@ -1400,7 +1400,7 @@ html.uusi .wvb .wvsq i.new { box-shadow: 0 0 0 1.5px #fff; }
 html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) :is(.brand, .smb, .hkp) { color: var(--fg); border-color: var(--line); } html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets button { color: var(--muted); }   /* yläpalkki vaalealla taustalla kuten muilla sivuilla */
 html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets button:hover, html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets button[aria-pressed="true"] { color: var(--fg); border-bottom-color: var(--fg); } html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets .sul { background: var(--fg); }   /* puurajan väli pois */
 /* luonnos (?luonnos&tausta): etusivu omana näkymänä. Etusivulla maisema ja välilehtirivit, Suhdanne-välilehdellä aalto ilman maisemaa ja kartta heti alla */
-html.etu main > :not(.hero):not(.etul) { display: none !important; }
+html.etu main > :not(.hero):not(.etul):not(dialog) { display: none !important; }   /* ikkunat eivät piiloon: näkymätön avattu ikkuna estäisi sivun käytön */
 /* luonnos (etusivu): vaihenimirivi pois, aalto lasipaneelin päällä */
 html:root:root.uusi.etu .hero.wvon .wvlr { visibility: hidden; height: 84px; min-height: 0; margin: 0; padding: 0; overflow: hidden; }   /* tyhjä tila pitää maan paneelin alapuolella */
 html:root:root.uusi.etu .hero.wvon .wvw.hwr { position: relative; isolation: isolate; margin-top: 76px !important; }
