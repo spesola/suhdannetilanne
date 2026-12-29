@@ -732,8 +732,8 @@ button.dl:hover { text-decoration-color: var(--fg); }
 @keyframes flash { 0%, 30% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent); } 100% { box-shadow: 0 0 0 2px transparent; } }
 /* erittelysivu: kasvutaulukon rivin osaerat (series.json: detail) */
 /* nuoli rivin lopussa: rivi avaa erittelyn tai vie kuvioon */
-html.uusi .hm td.rgo, html.uusi .hm th.rgo { width: 22px; min-width: 22px; padding: 0; text-align: right; color: var(--muted); background: none; } .hm td.rgo svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: -1px; transition: transform .15s; }
-html.uusi tr.pick:hover > td.rgo, html.uusi tr.pick:focus-visible > td.rgo { color: var(--accent); filter: none; } tr.pick:hover > td.rgo svg { transform: translateX(2px); }
+html.uusi .hm td.rgo, html.uusi .hm th.rgo { width: 22px; min-width: 22px; padding: 0; text-align: right; color: var(--muted); background: none; } .hm td.rgo svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: -1px; transform: translateX(-2px); transition: transform .15s; }   /* osoitettaessa siirtyy omalle paikalleen: ei yli reunan, muuten taulukkoon tulisi vierityspalkki */
+html.uusi tr.pick:hover > td.rgo, html.uusi tr.pick:focus-visible > td.rgo { color: var(--accent); filter: none; } html.uusi tr.pick:hover > td.rgo svg { transform: none; }
 html.uusi .hm td:has(+ .rgo), html.uusi .hm td:has(+ .unit) { border-radius: 0 4px 4px 0; }
 .era .eback { margin: 0 0 var(--sp2); font-size: 0.875rem; }
 .era .eback .lnk { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
@@ -906,7 +906,7 @@ table.hm { border-collapse: separate; border-spacing: 2px; font-variant-numeric:
 .hm td.na { color: var(--muted); }
 .hm tr.tot th.rl { font-weight: 600; }
 .hm td.rawc { background: color-mix(in srgb, var(--fg) 4%, var(--surface)); }
-.hm th.rl .hu { display: none; color: var(--muted); font-size: 0.72rem; } @media (max-width: 560px) { #hm td.unit { display: none; } .hm th.rl .hu { display: block; } }   /* puhelimella yksikkö nimen alla */
+.hm th.rl .hu { display: none; color: var(--muted); font-size: 0.72rem; } @media (max-width: 1240px) { #hm td.unit { display: none; } .hm th.rl .hu { display: inline; } } @media (max-width: 560px) { .hm th.rl .hu { display: block; } }   /* kapeassa ikkunassa yksikkö nimen perässä, puhelimella nimen alla */
 .hm td.unit { background: none; text-align: left; font-size: 0.78rem; color: var(--muted); white-space: nowrap; padding-left: var(--sp2); }
 .hm tr.gap td { height: 12px; padding: 0; background: none; border: 0; }
 .hm th.rl.sub { padding-left: var(--sp4); font-size: 0.78rem; color: var(--muted); }
@@ -3138,7 +3138,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   const HMLU = true;   // luonnoksesta käyttöön 21.12.2026: taulukko kuten Reaalitaloudessa (nuoli nimen perässä), ryhmät oletuksena auki (puhelimella kiinni 29.12.2026), ryhmän riville ei julkaistujen määrää (21.12.2026)
   function renderHM() {
     // oletuskohdassa taulukko jatkuu viimeisimpaan jaksoon, jolta on yksikin havainto (kokonaisindikaattori voi olla jaksoa jaljessa)
-    const N = set.freq === "M" ? 12 : 8;
+    const N = set.freq === "M" ? (hmMode === "raw" && innerWidth > 560 && innerWidth <= 1240 ? 9 : 12) : 8;   // kapeassa ikkunassa vähemmän kuukausia, jotta yksiköt mahtuvat ilman vieritystä
     let end = idx;
     if (idx >= defIdx(set)) for (let k = set.periods.length - 1; k > idx; k--) if (set.indicators.some(s => s.level[k] != null || (s.raw && s.raw[k] != null))) { end = k; break; }
     const start = Math.max(0, end - N + 1);
@@ -3181,7 +3181,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     let ks = null;   // kesken oleva kuukausi: kokonaisindikaattorin rivillä julkaistujen sarjojen määrä arvon paikalla
     const kesk = k => { if (comp().level[k] != null) return null; const n = kS.filter(x => x.level[k] != null).length; if (!n) return null; ks = `${n}/${kS.length}`;
       return `<td class="na hmk" data-tip="Julkaistu ${n}/${kS.length} sarjaa" data-sub="Kokonaisindikaattori lasketaan, kun vähintään ${kN} sarjaa on julkaistu.">${n}/${kS.length}</td>`; };
-    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${start + k === idx ? ' class="cur"' : ""} title="${fmtP(p)}">${innerWidth <= 560 ? fmtP(p).replace(/\/20(\d\d)$/, "/$1") : fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
+    let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${start + k === idx ? ' class="cur"' : ""} title="${fmtP(p)}">${innerWidth <= 1240 ? fmtP(p).replace(/\/20(\d\d)$/, "/$1") : fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
     const nm = s => s.comp ? s.label : (s.list || s.label);
     const row = s => { const fk = nwK(s); if (fk >= start && fk < start + cols.length) anyNw = true;
       return raw
