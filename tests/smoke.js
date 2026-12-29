@@ -61,11 +61,20 @@ let file;
           if (await p.evaluate(() => !document.getElementById("eraSec").hidden)) {   // erittelysivu: taulukko ja paluu
             const er = await p.evaluate(() => document.querySelectorAll("#eraSec td.hc").length);
             if (er < 3) fails.push(`${w}px rivi ${id}: erittelytaulukko tyhja (${er})`);
-            await tap(p, "#eraBack", fails, `${w}px rivi ${id}`); await p.waitForTimeout(150); await settle(p);
+            await tap(p, "#eraNav .back", fails, `${w}px rivi ${id}`); await p.waitForTimeout(150); await settle(p);
             if (await p.evaluate(() => document.querySelector("#growthSec .grleft").hidden)) fails.push(`${w}px rivi ${id}: paluu kasvutaulukkoon ei toimi`); }
         }
       }
     }
+    // rahoitusolojen taulukko: rivi avaa osion, jossa sarjan kuvio on (oma kuvio tai osion taulukon parikuvio)
+    for (const id of ["euribor3m", "riskilisa"]) {
+      await p.goto("about:blank"); await p.goto(file + "#rahoitus"); await p.waitForSelector(`.qcard tr[data-id="${id}"]`, { timeout: 8000 });
+      await p.evaluate(id => document.querySelector(`.qcard tr[data-id="${id}"] th`).click(), id);
+      await p.waitForSelector(".fcard.flash", { timeout: 4000 }).catch(() => fails.push(`${w}px rahoitus: rivi ${id} ei avaa kuviota`)); }
+    // aihevalikko: julkisen talouden aiheesta toiseen
+    await p.goto("about:blank"); await p.goto(file + "#julkinen-talous/velka"); await p.waitForSelector("#charts .aihen button", { timeout: 8000 });
+    await p.evaluate(() => [...document.querySelectorAll("#charts .aihen button")].find(b => b.textContent === "Verotulot").click()); await p.waitForTimeout(300);
+    if (!/verotulot$/.test(await p.evaluate(() => location.hash))) fails.push(`${w}px aihevalikko ei vaihda aihetta`);
     // hiiri kuvion päällä ja välilehti vaihtuu (esim. selaimen Takaisin): vanhan kuvion pointerleave ei saa kaatua
     for (const h of ["#julkinen-talous", "#julkinen-talous/velka", "#reaalitalous", "#rahoitus"]) {
       await p.goto(file + h); await p.waitForTimeout(500);

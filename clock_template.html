@@ -735,11 +735,14 @@ button.dl:hover { text-decoration-color: var(--fg); }
 html.uusi .hm td.rgo, html.uusi .hm th.rgo { width: 22px; min-width: 22px; padding: 0; text-align: right; color: var(--muted); background: none; } .hm td.rgo svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: -1px; transform: translateX(-2px); transition: transform .15s; }   /* osoitettaessa siirtyy omalle paikalleen: ei yli reunan, muuten taulukkoon tulisi vierityspalkki */
 html.uusi tr.pick:hover > td.rgo, html.uusi tr.pick:focus-visible > td.rgo { color: var(--accent); filter: none; } html.uusi tr.pick:hover > td.rgo svg { transform: none; }
 html.uusi .hm td:has(+ .rgo), html.uusi .hm td:has(+ .unit) { border-radius: 0 4px 4px 0; }
-.era .eback { margin: 0 0 var(--sp2); font-size: 0.875rem; }
-.era .eback .lnk { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: none; }
-.era .eback .lnk:hover { color: var(--fg); }
-.tback { grid-column: 1 / -1; margin-bottom: -12px; } .tback .eback { margin: 0 0 var(--sp2); font-size: 0.875rem; } .tback .lnk { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; } .tback .lnk:hover { color: var(--fg); }
-.tback h2 { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }   /* aihesivun otsikko (julkinen talous) */
+/* aihevalikko: aihesivulta suoraan toiselle, sama ulkoasu kuin osiorivillä */
+.aihen { grid-column: 1 / -1; position: sticky; top: var(--barv, 60px); z-index: 5; display: flex; gap: var(--sp5); overflow-x: auto; scrollbar-width: none; min-width: 0; padding: var(--sp3) 0; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+.aihen::-webkit-scrollbar { display: none; } .aihen[hidden] { display: none; }
+.aihen button { flex: none; font: inherit; font-size: 0.875rem; white-space: nowrap; color: var(--muted); background: none; border: 0; border-bottom: 1.5px solid transparent; padding: 2px 0; cursor: pointer; }
+.aihen button:hover { color: var(--fg); } .aihen button[aria-current] { color: var(--fg); border-bottom-color: var(--fg); }
+#charts > .aihen { margin: -10px 0 18px; } #charts.tin > .aihen { animation: none; } html.uusi #growthSec > .aihen + .era { border-top: 0; padding-top: 0; }
+.aihen .back { position: sticky; left: 0; z-index: 1; background: var(--bg); } .aihen .back span { margin-left: 4px; }
+@media (max-width: 760px) { .aihen .back span { display: none; } .aihen .back { padding: 2px 6px 2px 0; } .aihen .back::after { content: ""; position: absolute; top: 0; bottom: 0; left: 100%; width: 24px; background: linear-gradient(to right, var(--bg), transparent); pointer-events: none; } }   /* kapealla pelkkä nuoli, pysyy näkyvissä vieritettäessä */
 .era .hm th.rl { white-space: normal; line-height: 1.25; }
 .era tr.fp > th.rl { cursor: pointer; } .era .efold { font: inherit; border: 0; background: none; padding: 0; margin: 0 0 0 var(--sp1); color: var(--muted); cursor: pointer; vertical-align: -1px; line-height: 0; }   /* avattavat alaryhmät */
 .era .efold svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; } .era .efold[aria-expanded="true"] svg { transform: rotate(90deg); }
@@ -2111,6 +2114,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
 
   <section class="tiles" id="tiles" hidden></section>
   <section class="grpair" id="growthSec" hidden>
+    <nav class="aihen" id="eraNav" aria-label="Aiheet" hidden></nav>
     <div class="card grtab era" id="eraSec" hidden></div>
     <div class="grleft"><div class="card grtab">
       <div class="phead"><div><h2 id="grTitle">Kasvu</h2><p class="grsub" id="grSub"></p></div>
@@ -3377,6 +3381,11 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   // v/v tyopaivakorjatusta, q/q kausitasoitetusta sarjasta; hinta = kaypa / volyymi. Rivi voi olla myos alias (esim. yksityiset investoinnit).
   const RGO = '<td class="rgo" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M3.5 2 7 5l-3.5 3"/></svg></td>';   // rivin nuoli: rivistä aukeaa erittely tai kuvio
   let eraBkt = false;                                                // BKT:n erittely avattu (BKT on myos kasvutaulukon oletusvalinta)
+  // aihevalikko (reaalitalouden erittelyt ja julkisen talouden aihesivut): items [[tunnus, nimi]], go(tunnus, näppäimistö); ensimmäisenä paluu yleiskuvaan
+  function aiheNav(nav, items, cur, go) {
+    const x = nav.scrollLeft; nav.innerHTML = `<button type="button" class="back" data-k="" aria-label="Palaa yleiskuvaan" title="Palaa yleiskuvaan">←<span>Palaa</span></button>` + items.map(([k, l]) => `<button type="button" data-k="${escH(k)}"${k === cur ? ' aria-current="page"' : ""}>${escH(l)}</button>`).join("");
+    nav.onclick = e => { const b = e.target.closest("button"); if (b && !b.hasAttribute("aria-current")) go(b.dataset.k, !e.detail); };
+    requestAnimationFrame(() => { nav.scrollLeft = x; const b = nav.querySelector("[aria-current]"); if (b && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - nav.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: motion() ? "smooth" : "auto" }); }); }   // valittu näkyviin kapealla
   const eraHas = id => !!(set.growth && set.detail && (set.detail[id] || Object.values(set.detail).some(E => (E.aliases || []).includes(id))));
   const eraKeyOf = id => { const DT = set.detail; if (!set.growth || !DT) return null; if (id === "bkt") return eraBkt && DT.bkt ? "bkt" : null; if (DT[id]) return id;
     for (const k in DT) if ((DT[k].aliases || []).includes(id)) return k; return null; };
@@ -3386,9 +3395,9 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     if (osNyt() !== hashFor()) osVie(hashFor());
     const y = $("growthSec").getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 0) - 24;
     if (Math.abs(scrollY - y) > 40) scrollTo({ top: y, behavior: motion() ? "smooth" : "auto" });
-    if (kb && (kb === true || kb.kb)) { const f = eraKeyOf(grSel) ? $("eraBack") : $("grTable").querySelector(`tr[data-id="${grSel}"]`); if (f) f.focus({ preventScroll: true }); } }
+    if (kb && (kb === true || kb.kb)) { const f = eraKeyOf(grSel) ? $("eraNav").querySelector("[aria-current]") : $("grTable").querySelector(`tr[data-id="${grSel}"]`); if (f) f.focus({ preventScroll: true }); } }
   function renderEra() {
-    const box = $("eraSec"), EK = eraKeyOf(grSel), gl = $("growthSec").querySelector(".grleft"); box.hidden = !EK; gl.hidden = !!EK;
+    const box = $("eraSec"), EK = eraKeyOf(grSel), gl = $("growthSec").querySelector(".grleft"); box.hidden = !EK; gl.hidden = !!EK; $("eraNav").hidden = !EK;
     if (EK !== eraShown) { const back = !EK && eraShown; eraShown = EK; const an = EK ? box : back ? gl : null;   // sama liuku erittelyyn mentaessa ja taulukkoon palattaessa
       if (an && motion()) { an.classList.remove("ein"); void an.offsetWidth; an.classList.add("ein"); } }
     $("grMore").classList.toggle("eraopen", !!EK);
@@ -3459,14 +3468,15 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
           return `<td class="hc${tt < 0.35 ? " lo" : ""}" style="--hc:${base};--hp:${Math.round(6 + (neu ? 30 : 40) * tt)}%;--hv:${Math.round(22 + 48 * tt)}%"${tip}>${+v.toFixed(1) > 0 ? "+" : ""}${fmtV(v, 1)}${rl}</td>`; }).join("") + "</tr>"; });
     const anyRev = rows.some(x => x.rv);
     if (grRev) note = (anyRev ? "Pieni luku: revisio eli muutos edelliseen julkaisuun. " : "Revisiot näkyvät, kun sarjaan julkaistaan seuraavan kerran uusi jakso. ") + note;
-    box.innerHTML = `<p class="eback"><button type="button" class="lnk" id="eraBack">← Palaa</button></p>
-      <div class="phead"><div><h2>${escH(E.title)}</h2><p class="grsub">${sub}</p></div>
+    { const ai = [], on = new Set(); [...set.growth].sort((a, b) => (b.id === "bkt") - (a.id === "bkt")).forEach(r => { const k = Object.keys(set.detail).find(k => k === r.id || (set.detail[k].aliases || []).includes(r.id));   // aiheet kasvutaulukon järjestyksessä
+        if (k && !on.has(k) && !r.sub) { on.add(k); ai.push([k, { tyotunnit: "Työtunnit", asuntohinnat: "Asuntohinnat" }[k] || r.label.replace(/ \(.*\)$/, "")]); } });
+      aiheNav($("eraNav"), ai, EK, (k, kb) => k ? eraGo(k, kb) : eraGo("bkt", { back: true, kb })); }
+    box.innerHTML = `<div class="phead"><div><h2>${escH(E.title)}</h2><p class="grsub">${sub}</p></div>
         <div class="hmctl">${ctl}<div class="mini" role="group" aria-label="Revisiot"><button type="button" id="eraRev" aria-pressed="${grRev}" title="Näytä muutos edelliseen julkaisuun">Revisio</button></div></div></div>
       <div class="hmwrap"><table class="hm">${h}</tbody></table></div>
       <button type="button" class="fchev tchev" id="eraNoteT" aria-expanded="${eraNoteOpen}" aria-controls="eraNoteB" aria-label="${eraNoteOpen ? "Piilota selite" : "Näytä selite"}"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></button><div class="fpanel tpanel" id="eraNoteB"${eraNoteOpen ? "" : " hidden"}><p class="fnote">${note}</p></div>`;
     $("eraNoteT").onclick = () => { eraNoteOpen = !eraNoteOpen; $("eraNoteB").hidden = !eraNoteOpen; $("eraNoteT").setAttribute("aria-expanded", String(eraNoteOpen)); $("eraNoteT").setAttribute("aria-label", eraNoteOpen ? "Piilota selite" : "Näytä selite"); };
     const wr = box.querySelector(".hmwrap"); wr.scrollLeft = wr.scrollWidth;   // kapealla uusimmat neljannekset nakyviin
-    $("eraBack").onclick = e => eraGo("bkt", { back: true, kb: !e.detail });
     box.querySelectorAll("tr.fp").forEach(tr => { const b = tr.querySelector(".efold"); tr.querySelector("th").onclick = e => { const i = +b.dataset.i; fo.has(i) ? fo.delete(i) : fo.add(i); renderEra(); const nb = box.querySelector(`.efold[data-i="${i}"]`); if (nb && !e.detail) nb.focus(); }; });
     $("eraRev").onclick = () => { grRev = !grRev; try { localStorage.setItem("grRev", grRev ? "1" : "0"); } catch (e) {} renderGrowth(); $("eraRev").focus({ preventScroll: true }); };
     [["eraM", setM], ["eraY", setY]].forEach(([g, f]) => { const el = $(g); if (!el) return;
@@ -4104,8 +4114,12 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const wr = card.querySelector(".hmwrap"); requestAnimationFrame(() => { wr.scrollLeft = wr.scrollWidth; });
     card.querySelectorAll("tr.pick").forEach(tr => { const go = () => {
         if (tr.dataset.sec && set.topics) return topicGo(tr.dataset.sec);   // rivi avaa aiheen erittelysivun (kuten reaalitaloudessa)
-        const id = tr.dataset.id, find = vis => [...document.querySelectorAll(".fcard")].find(x => x !== card && (!vis || x.offsetParent) && x._zc && [...(x._zc.lines || []), ...(x._zc.stack || [])].includes(id));
+        const id = tr.dataset.id, find = vis => [...document.querySelectorAll(".fcard")].find(x => x !== card && (!vis || x.offsetParent) && x._zc && [...(x._zc.lines || []), ...(x._zc.stack || [])].some(y => y === id || y === "h_" + id));
         let tg = find(true);
+        if (!tg && !find(false) && $("charts").classList.contains("osiot")) {   // kuvio toisessa osiossa: osio auki ja kuvioon; ilman omaa kuviota sarja valitaan osion taulukosta parikuvioon
+          const CH = set.charts, ch = CH.find(x => [...(x.lines || []), ...(x.stack || [])].includes(id)), tb = !ch && CH.find(x => x.type === "table" && x.pair && x.rows.some(y => y.id === id)), sec = (ch || tb || {}).section;
+          if (!sec) return; if (tb) tblSel[tb.id] = id; else CH.forEach(x => { if (x.pair === ch.id) delete tblSel[x.id]; });
+          osioGo(sec); let n = 0; const odota = () => { if (find(false)) go(); else if (n++ < 15) setTimeout(odota, 100); }; setTimeout(odota, 60); return; }
         if (!tg) { const hid = find(false), h = hid && hid.closest(".smore"); if (h) { h.querySelector(".rfold").click(); setTimeout(go, 120); } return; }   // kuvio taitettuna: avaa Lisää ja yritä uudelleen
         tg.scrollIntoView({ behavior: REDUCED.matches ? "auto" : "smooth", block: "center" }); tg.classList.remove("flash"); void tg.offsetWidth; tg.classList.add("flash"); };
       tr.onclick = go; tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (tr.dataset.sec && set.topics) topicGo(tr.dataset.sec, true); else go(); } }; });
@@ -4499,7 +4513,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     openSec[set.id] = sec || secFirst[set.id]; writeHash(); drawCharts();
     const box = $("charts"), y = box.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60) - 20;
     scrollTo({ top: Math.max(0, y), behavior: "auto" });
-    if (kb) { const f = sec ? box.querySelector(".tback .lnk") : box.querySelector(`.qcard tr[data-sec]`); if (f) f.focus({ preventScroll: true }); } }
+    if (kb) { const f = sec ? box.querySelector(".aihen [aria-current]") : box.querySelector(`.qcard tr[data-sec]`); if (f) f.focus({ preventScroll: true }); } }
   function renderCharts0(box = $("charts"), only = null) {
     box.innerHTML = ""; chartHooks = [];
     const S0 = set, ser = id => S0.series.find(x => x.id === id);     // piirron aikainen välilehti: vanhan kuvion hover-koukut (pointerleave välilehden vaihtuessa) eivät hae uuden välilehden sarjoista
@@ -4544,9 +4558,9 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
         clearTimeout(box._tinT); box._tinT = setTimeout(() => box.classList.remove("tin"), 900); });
       topLast[set.id] = topCur;
       charts = charts.filter(c => (c.section || topFirst) === topCur).map(c => topCur !== topFirst && c.more ? { ...c, more: false } : c);
-      if (topCur !== topFirst) { const hd = document.createElement("div"); hd.className = "tback";
-        hd.innerHTML = `<p class="eback"><button type="button" class="lnk">← Palaa</button></p><h2>${escH(topCur)}</h2>`;
-        hd.querySelector("button").onclick = e => topicGo(null, !e.detail); box.appendChild(hd); }
+      if (topCur !== topFirst) { const nav = document.createElement("nav"); nav.className = "aihen"; nav.setAttribute("aria-label", "Aiheet"); const vx = (box._aihen || {}).scrollLeft || 0; box.appendChild(nav); box._aihen = nav;
+        aiheNav(nav, ss.slice(1).map(x => [x, x]), topCur, (k, kb) => topicGo(k || null, kb)); nav.scrollLeft = vx;
+        const hd = document.createElement("h2"); hd.className = "vh"; hd.textContent = topCur; box.appendChild(hd); }
       lastSec = topCur; }
     const secs = [...new Set(charts.map(c => c.section).filter(Boolean))];
     const SECT = !TOP && !only && !col && box.id === "charts" && secs.length > 2; box.classList.toggle("osiot", SECT);   // osiot välilehtinä

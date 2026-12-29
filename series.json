@@ -3113,6 +3113,9 @@
             },
             {
               "id": "asuntokorko"
+            },
+            {
+              "id": "yrityskorko"
             }
           ],
           "note": "Korkojen muutokset korkopisteinä. Kuukausisarjoista vain muutos vuoden alusta. Lähteet: EKP, Suomen Pankki. Klikkaa riviä nähdäksesi historian.",
