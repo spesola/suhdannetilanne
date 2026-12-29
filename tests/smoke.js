@@ -71,6 +71,11 @@ let file;
       await p.goto("about:blank"); await p.goto(file + "#rahoitus"); await p.waitForSelector(`.qcard tr[data-id="${id}"]`, { timeout: 8000 });
       await p.evaluate(id => document.querySelector(`.qcard tr[data-id="${id}"] th`).click(), id);
       await p.waitForSelector(".fcard.flash", { timeout: 4000 }).catch(() => fails.push(`${w}px rahoitus: rivi ${id} ei avaa kuviota`)); }
+    // avainluvut: jokainen avaa oman aiheensa tai kuvionsa
+    for (const [h, os] of [["#reaalitalous", ["bkt", "tyottomat", "inflaatio", "palkat"]], ["#rahoitus", ["valuutat", "korot", "korot", "riskit"]], ["#julkinen-talous", ["julkisyhteisot", "velka", "julkisyhteisot", "velka"]]]) {
+      for (let k = 0; k < os.length; k++) { await p.goto("about:blank"); await p.goto(file + h); await p.waitForSelector("#kpiRow .kpi", { timeout: 8000 });
+        await p.evaluate(k => document.querySelectorAll("#kpiRow .kpi")[k].click(), k); await p.waitForTimeout(150);
+        const nyt = await p.evaluate(() => location.hash); if (!nyt.endsWith(os[k])) fails.push(`${w}px ${h}: avainluku ${k + 1} avaa ${nyt}, pitäisi ${os[k]}`); } }
     // aihevalikko: julkisen talouden aiheesta toiseen
     await p.goto("about:blank"); await p.goto(file + "#julkinen-talous/velka"); await p.waitForSelector("#charts .aihen button", { timeout: 8000 });
     await p.evaluate(() => [...document.querySelectorAll("#charts .aihen button")].find(b => b.textContent === "Verotulot").click()); await p.waitForTimeout(300);

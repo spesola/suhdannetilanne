@@ -135,18 +135,21 @@ body { font-variant-numeric: tabular-nums; background: var(--bg); min-height: 10
 .kpi:first-child { border-left: 0; padding-left: 0; }
 .kpih { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp2); }
 .kpil { font-size: 0.875rem; font-weight: 600; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 374px) { .kpi .kpil { font-size: 0.75rem; } }
+.kpi svg.kpin { display: inline-block; width: 10px; height: 10px; margin: 0 0 0 4px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
 .kpip { font-size: 0.78rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kpiv { font-size: 1.45rem; letter-spacing: -0.01em; line-height: 1.2; margin-top: var(--sp2); font-variant-numeric: tabular-nums; }
 .kpiv .ku { font-size: 0.8rem; color: var(--muted); margin-left: var(--sp1); letter-spacing: 0; }
 .kpic { font-size: 0.78rem; color: var(--muted); margin-top: var(--sp1); min-height: 1.2em; }
 .kpic b { color: var(--fg); font-weight: 500; white-space: nowrap; }
+.kpi[role="button"] { cursor: pointer; } .kpi[role="button"]:hover .kpil, .kpi[role="button"]:focus-visible .kpil { color: var(--accent); } .kpi[role="button"]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
 .kpi svg { display: block; width: 100%; height: 72px; margin-top: var(--sp3); }
 .kpiy { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-top: var(--sp1); font-variant-numeric: tabular-nums; }
 .hero.haskpi .hsum { margin-top: var(--sp4); }
 @media (max-width: 860px) {
   .kpirow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kpi { padding: var(--sp4) 0 var(--sp3) var(--sp4); } .kpi:nth-child(odd) { border-left: 0; padding-left: 0; } .kpi:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .kpih { flex-direction: column; gap: 2px; } .kpiv { font-size: 1.25rem; } .kpi svg { height: 52px; }
+  .kpih { flex-direction: column; gap: 2px; } .kpil { max-width: 100%; font-size: 0.8125rem; } .kpi svg.kpin { margin-left: 2px; } .kpiv { font-size: 1.25rem; } .kpi svg:not(.kpin) { height: 52px; }
 }
 .brand h1 { font: inherit; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.025em; line-height: 1; margin: 0; }
 .hsum { display: flex; flex-direction: column; gap: var(--sp3); }
@@ -3484,6 +3487,11 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   }
 
   // avainluvut sivun ylaosaan (series.json: kpis): luku, vertailu, viiden vuoden viiva; markkinaluvut paivatasolla taulukon rivilta
+  const KPIRIVI = { bkt_yy: "bkt", tm_tyottom: "tyottomat", x_khi_m: "inflaatio", palkat_yy: "palkat" };   // reaalitalouden avainluku -> kasvutaulukon rivi
+  function kpiGo(id, kb) {                                              // avainluvusta aiheeseen: reaalitaloudessa erittely, julkisessa taloudessa aihesivu, muualla kuvio
+    if (set.growth) return eraGo(KPIRIVI[id], kb);
+    if (set.topics) { const q = set.charts.find(x => x.type === "qtable"), w = q && q.rows.find(x => x.id === id); if (!w || !w.sec) return; topicGo(w.sec, kb); return void setTimeout(() => kuvioon(id, false), 120); }
+    kuvioon(id); }
   function renderKpis() {
     const hero = document.querySelector("section.hero"), K = set.kpis || [];
     hero.classList.toggle("haskpi", !!K.length); if (!K.length) { $("kpiRow").innerHTML = ""; return; }
@@ -3517,8 +3525,9 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
         `<stop offset="0" stop-color="var(--accent)" stop-opacity=".24"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>` +
         `<path d="${area}" fill="url(#${gid})"/>${zl}<path class="ln" d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>` : "";
       const vt = (t.sign ? sg(val, t.dec) : fmtV(val, t.dec)) + (t.unit ? `<span class="ku">${t.unit}</span>` : "");   // yksikkö pienenä luvun perässä
-      return `<div class="kpi"><div class="kpih"><span class="kpil">${t.label}</span><span class="kpip">${r ? fmtDay(r.date) : t.q ? "Q" + Math.ceil(+P[k].slice(5, 7) / 3) + "/" + P[k].slice(0, 4) : fmtP(P[k])}</span></div>
+      return `<div class="kpi" role="button" tabindex="0" data-k="${t.row || t.series}" title="Avaa kuviot"><div class="kpih"><span class="kpil">${t.label}<svg class="kpin" viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></span><span class="kpip">${r ? fmtDay(r.date) : t.q ? "Q" + Math.ceil(+P[k].slice(5, 7) / 3) + "/" + P[k].slice(0, 4) : fmtP(P[k])}</span></div>
         <div class="kpiv">${vt}</div><div class="kpic">${ct}</div>${svg}<div class="kpiy"><span>${P[f0].slice(0, 4)}</span><span>${P[k].slice(0, 4)}</span></div></div>`; }).join("");
+    $("kpiRow").querySelectorAll(".kpi").forEach(e => { e.onclick = () => kpiGo(e.dataset.k); e.onkeydown = v => { if (v.key === "Enter" || v.key === " ") { v.preventDefault(); kpiGo(e.dataset.k, true); } }; });
     if (!ANIM.has("kpi|" + set.id)) { ANIM.set("kpi|" + set.id, "done"); $("kpiRow").querySelectorAll(".kpi > svg").forEach(s => wipeIn(s, 0));   // kipinät piirtyvät kerran
       if (motion()) $("kpiRow").querySelectorAll(".kpiv").forEach((e, k) => countIn(e, k * 70)); }   // luvut liukuvat arvoonsa kipinän tahdissa
   }
@@ -4081,6 +4090,16 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   // yleiskuvataulukko: neljannesvuosisarjojen tasot (esim. % BKT:sta) viimeisilta neljanneksilta; vari kertoo tason suhteessa
   // sarjan keskiarvoon (voimakkuus keskihajonnoissa, taysi vari kahdesta). inv: korkea taso heikentaa, neutral: ei suuntaa.
   // Rivi vie kuvioon, jossa sarja on.
+  function kuvioon(id, haku = true) {                                   // vie kuvioon, jossa sarja on, ja korostaa sen; haku: kuviota haetaan myös muista osioista
+    const find = vis => [...document.querySelectorAll(".fcard")].find(x => (!vis || x.offsetParent) && x._zc && [...(x._zc.lines || []), ...(x._zc.stack || [])].some(y => y === id || y === "h_" + id)), uud = () => kuvioon(id, haku);
+    const tg = find(true);
+    if (!tg && haku && !find(false) && $("charts").classList.contains("osiot")) {   // kuvio toisessa osiossa: osio auki ja kuvioon; ilman omaa kuviota sarja valitaan osion taulukosta parikuvioon
+      const CH = set.charts, ch = CH.find(x => [...(x.lines || []), ...(x.stack || [])].includes(id)), tb = !ch && CH.find(x => x.type === "table" && x.pair && x.rows.some(y => y.id === id)), sec = (ch || tb || {}).section;
+      if (!sec) return; if (tb) tblSel[tb.id] = id; else CH.forEach(x => { if (x.pair === ch.id) delete tblSel[x.id]; });
+      if (openSec[set.id] === sec) { const y = scrollY; drawCharts(); scrollTo(0, y); } else osioGo(sec);
+      let n = 0; const odota = () => { if (find(false)) uud(); else if (n++ < 15) setTimeout(odota, 100); }; setTimeout(odota, 60); return; }
+    if (!tg) { const hid = find(false), h = hid && hid.closest(".smore"); if (h) { h.querySelector(".rfold").click(); setTimeout(uud, 120); } return; }   // kuvio taitettuna: avaa Lisää ja yritä uudelleen
+    tg.scrollIntoView({ behavior: REDUCED.matches ? "auto" : "smooth", block: "center" }); tg.classList.remove("flash"); void tg.offsetWidth; tg.classList.add("flash"); }
   function qtableCard(c, narrow, box) {
     const ser = id => set.series.find(x => x.id === id), P = set.periods, qi = P.map((p, k) => c.monthly || /-(03|06|09|12)$/.test(p) ? k : -1).filter(k => k >= 0);   // monthly: kaikki kuukaudet
     const rows = c.rows.filter(r => ser(r.id)); let anyRev = false;
@@ -4114,14 +4133,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const wr = card.querySelector(".hmwrap"); requestAnimationFrame(() => { wr.scrollLeft = wr.scrollWidth; });
     card.querySelectorAll("tr.pick").forEach(tr => { const go = () => {
         if (tr.dataset.sec && set.topics) return topicGo(tr.dataset.sec);   // rivi avaa aiheen erittelysivun (kuten reaalitaloudessa)
-        const id = tr.dataset.id, find = vis => [...document.querySelectorAll(".fcard")].find(x => x !== card && (!vis || x.offsetParent) && x._zc && [...(x._zc.lines || []), ...(x._zc.stack || [])].some(y => y === id || y === "h_" + id));
-        let tg = find(true);
-        if (!tg && !find(false) && $("charts").classList.contains("osiot")) {   // kuvio toisessa osiossa: osio auki ja kuvioon; ilman omaa kuviota sarja valitaan osion taulukosta parikuvioon
-          const CH = set.charts, ch = CH.find(x => [...(x.lines || []), ...(x.stack || [])].includes(id)), tb = !ch && CH.find(x => x.type === "table" && x.pair && x.rows.some(y => y.id === id)), sec = (ch || tb || {}).section;
-          if (!sec) return; if (tb) tblSel[tb.id] = id; else CH.forEach(x => { if (x.pair === ch.id) delete tblSel[x.id]; });
-          osioGo(sec); let n = 0; const odota = () => { if (find(false)) go(); else if (n++ < 15) setTimeout(odota, 100); }; setTimeout(odota, 60); return; }
-        if (!tg) { const hid = find(false), h = hid && hid.closest(".smore"); if (h) { h.querySelector(".rfold").click(); setTimeout(go, 120); } return; }   // kuvio taitettuna: avaa Lisää ja yritä uudelleen
-        tg.scrollIntoView({ behavior: REDUCED.matches ? "auto" : "smooth", block: "center" }); tg.classList.remove("flash"); void tg.offsetWidth; tg.classList.add("flash"); };
+        kuvioon(tr.dataset.id); };
       tr.onclick = go; tr.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (tr.dataset.sec && set.topics) topicGo(tr.dataset.sec, true); else go(); } }; });
     const fm = document.createElement("div"); fm.className = "fmeta";
     if (!c.monthly) { const rb = document.createElement("button"); rb.type = "button"; rb.className = "dl ck"; rb.setAttribute("role", "menuitemcheckbox"); rb.setAttribute("aria-checked", String(grRev)); rb.textContent = "Näytä revisiot";   // sama valinta kuin kasvutaulukossa
