@@ -35,6 +35,7 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 - Sama erä samalla värillä kaikissa kuvioissa (`stackColors`). Huom: kuvion `colors` on sivulla yhteinen sarjatunnukselle; jos sama sarja tarvitsee eri värin eri kuviossa, tee sarjasta kopio omalla tunnuksella.
 - Kuvioasetuksia: `size: "half"` (puolikas), `wide: true` (täysleveä), `tt` (leveä + erittelypalsta), oletus kolmannes. `from`: vuosi tai `"YYYY-MM"`. `hideLines`: viiva vain erittelyssä.
 - Pariton määrä puolikkaita kortteja: viimeinen täysleveäksi.
+- Julkisen talouden alasektorien sivuilla sama järjestys: rahoitusasema ja velka vierekkäin, vuosimuutokset, rakenteet, sitten sektorin omat kuviot. Kuntien ja hyvinvointialueiden velka tulee rahoitustilinpidosta (`rtp/11n9`), koska EDP-velkaa ei julkaista niistä erikseen.
 
 ## Data ja sisältö
 - Sektorirajat: sosiaali- ja terveyspalvelut siirtyivät kunnilta hyvinvointialueille vuoden 2023 alussa. Kuntien ja hyvinvointialueiden rakennekuviot alkavat 12/2023 (liukuva summa), vuosimuutokset 12/2024. Kela ja työttömyysvakuutus kuuluvat sosiaaliturvarahastoihin (S13149).

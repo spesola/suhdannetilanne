@@ -3963,6 +3963,7 @@
         },
         {
           "id": "jt_val_v",
+          "lvl": true,
           "section": "Valtionhallinto",
           "title": "Velka (EDP), % BKT:stä",
           "unit": "%",
@@ -4061,6 +4062,7 @@
         },
         {
           "id": "jt_val_trs",
+          "lvl": true,
           "section": "Valtionhallinto",
           "title": "Tulot ja niiden rakenne, % BKT:stä",
           "unit": "%",
@@ -4091,6 +4093,7 @@
         },
         {
           "id": "jt_val_tes",
+          "lvl": true,
           "section": "Valtionhallinto",
           "title": "Menot ja niiden rakenne, % BKT:stä",
           "unit": "%",
@@ -4197,25 +4200,23 @@
           ]
         },
         {
-          "id": "jt_paik_v",
+          "id": "jt_kun_v",
+          "lvl": true,
           "section": "Kuntahallinto",
-          "title": "Kuntien ja hyvinvointialueiden velka (EDP), % BKT:stä",
+          "title": "Velka, % BKT:stä",
           "unit": "%",
           "dec": 1,
           "lines": [
-            "jt_paik_velka"
+            "jt_kun_velka"
           ],
           "stack": [
-            "jt_paik_velka"
+            "jt_kun_velka"
           ],
           "barSpan": 3,
           "stackUnit": "%",
           "connect": true,
           "from": 2010,
-          "colors": {
-            "jt_paik_velka": "var(--fg)"
-          },
-          "note": "Paikallishallinnon velka (kunnat, kuntayhtymät ja hyvinvointialueet), ei sulautettu muiden alasektoreiden kanssa. Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Lähde: Tilastokeskus.",
+          "note": "Kuntien ja kuntayhtymien velka rahoitustilinpidon taseesta: käteisraha ja talletukset, velkapaperit ja lainat (F2–F4). Lähellä EDP-velkaa, jota Tilastokeskus ei julkaise kunnista ja hyvinvointialueista erikseen. Ennen vuotta 2023 laaja paikallishallinto, jonka veloista osa siirtyi hyvinvointialueille. Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Lähde: Tilastokeskus.",
           "size": "half",
           "hideLines": true,
           "stackColors": [
@@ -4294,6 +4295,7 @@
         },
         {
           "id": "jt_kun_trs",
+          "lvl": true,
           "section": "Kuntahallinto",
           "title": "Tulot ja niiden rakenne, % BKT:stä",
           "unit": "%",
@@ -4328,6 +4330,7 @@
         },
         {
           "id": "jt_kun_tes",
+          "lvl": true,
           "section": "Kuntahallinto",
           "title": "Menot ja niiden rakenne, % BKT:stä",
           "unit": "%",
@@ -4413,13 +4416,46 @@
           "lines": [
             "jt_b9_hva"
           ],
+          "stack": [
+            "jt_b9_hva"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%",
           "connect": true,
           "from": "2023-12",
           "colors": {
             "jt_b9_hva": "var(--fg)"
           },
           "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Hyvinvointialueet aloittivat vuonna 2023. Lähde: Tilastokeskus.",
-          "wide": true
+          "size": "half",
+          "hideLines": true,
+          "stackColors": [
+            "var(--g1)"
+          ]
+        },
+        {
+          "id": "jt_hva_v",
+          "lvl": true,
+          "section": "Hyvinvointialueet",
+          "title": "Velka, % BKT:stä",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "jt_hva_velka"
+          ],
+          "stack": [
+            "jt_hva_velka"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%",
+          "connect": true,
+          "from": "2023-12",
+          "note": "Hyvinvointialueiden velka rahoitustilinpidon taseesta: käteisraha ja talletukset, velkapaperit ja lainat (F2–F4). Lähellä EDP-velkaa, jota Tilastokeskus ei julkaise kunnista ja hyvinvointialueista erikseen. Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Lähde: Tilastokeskus.",
+          "size": "half",
+          "hideLines": true,
+          "stackColors": [
+            "var(--g1)"
+          ]
         },
         {
           "id": "jt_hva_tryy",
@@ -4491,6 +4527,7 @@
         },
         {
           "id": "jt_hva_trs",
+          "lvl": true,
           "section": "Hyvinvointialueet",
           "title": "Tulot ja niiden rakenne, % BKT:stä",
           "unit": "%",
@@ -4521,6 +4558,7 @@
         },
         {
           "id": "jt_hva_tes",
+          "lvl": true,
           "section": "Hyvinvointialueet",
           "title": "Menot ja niiden rakenne, % BKT:stä",
           "unit": "%",
@@ -4623,7 +4661,31 @@
             "jt_b9_ssr": "Sosiaaliturvarahastot yhteensä"
           },
           "note": "Nettoluotonanto, neljän neljänneksen liukuva summa suhteessa BKT:hen. Lähde: Tilastokeskus.",
-          "wide": true
+          "size": "half"
+        },
+        {
+          "id": "jt_ssr_v",
+          "lvl": true,
+          "section": "Sosiaaliturvarahastot",
+          "title": "Velka (EDP), % BKT:stä",
+          "unit": "%",
+          "dec": 1,
+          "lines": [
+            "jt_ssr_velka"
+          ],
+          "stack": [
+            "jt_ssr_velka"
+          ],
+          "barSpan": 3,
+          "stackUnit": "%",
+          "connect": true,
+          "from": 2010,
+          "note": "Alasektorin velka, ei sulautettu muiden alasektoreiden kanssa. Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Vuosina 2010–2011 tilastoitu velka oli lähes nolla. Lähde: Tilastokeskus.",
+          "size": "half",
+          "hideLines": true,
+          "stackColors": [
+            "var(--g1)"
+          ]
         },
         {
           "id": "jt_ssr_tryy",
@@ -4693,6 +4755,7 @@
         },
         {
           "id": "jt_ssr_trs",
+          "lvl": true,
           "section": "Sosiaaliturvarahastot",
           "title": "Tulot ja niiden rakenne, % BKT:stä",
           "unit": "%",
@@ -4725,6 +4788,7 @@
         },
         {
           "id": "jt_ssr_tes",
+          "lvl": true,
           "section": "Sosiaaliturvarahastot",
           "title": "Menot ja niiden rakenne, % BKT:stä",
           "unit": "%",
@@ -15507,16 +15571,93 @@
       ]
     },
     {
-      "id": "jt_paik_velka",
-      "label": "Kunnat ja hyvinvointialueet",
+      "id": "jt_kun_velka",
+      "label": "Kuntahallinto",
       "set": "julkinen",
-      "source": "statfin",
-      "table": "jyev/11yv.px",
-      "pick": {
-        "sektoriluokitus_7_20230101": "S1313",
-        "varojenluokitus_5_20180101": "F2TF4",
-        "contentscode": "jyev-K"
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "rtp/11n9.px",
+          "pick": {
+            "varojenluokitus_5_20180101": "F2",
+            "sektoriluokitus_7_20230101-rtp-sektori": "S0",
+            "sektoriluokitus_7_20230101-vastinsektori": "S13131",
+            "contentscode": "rtp-K"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "rtp/11n9.px",
+          "pick": {
+            "varojenluokitus_5_20180101": "F3",
+            "sektoriluokitus_7_20230101-rtp-sektori": "S0",
+            "sektoriluokitus_7_20230101-vastinsektori": "S13131",
+            "contentscode": "rtp-K"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "rtp/11n9.px",
+          "pick": {
+            "varojenluokitus_5_20180101": "F4",
+            "sektoriluokitus_7_20230101-rtp-sektori": "S0",
+            "sektoriluokitus_7_20230101-vastinsektori": "S13131",
+            "contentscode": "rtp-K"
+          }
+        }
+      ],
+      "q_to_m": true,
+      "div": {
+        "source": "statfin",
+        "table": "ntp/132h.px",
+        "pick": {
+          "taloustoimi_1_20180101": "B1GMH",
+          "contentscode": "tasmcp"
+        },
+        "q_to_m": true,
+        "roll": 4
       },
+      "handling": "none",
+      "kind": "level"
+    },
+    {
+      "id": "jt_hva_velka",
+      "label": "Hyvinvointialuehallinto",
+      "set": "julkinen",
+      "source": "sum",
+      "parts": [
+        {
+          "source": "statfin",
+          "table": "rtp/11n9.px",
+          "pick": {
+            "varojenluokitus_5_20180101": "F2",
+            "sektoriluokitus_7_20230101-rtp-sektori": "S0",
+            "sektoriluokitus_7_20230101-vastinsektori": "S13132",
+            "contentscode": "rtp-K"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "rtp/11n9.px",
+          "pick": {
+            "varojenluokitus_5_20180101": "F3",
+            "sektoriluokitus_7_20230101-rtp-sektori": "S0",
+            "sektoriluokitus_7_20230101-vastinsektori": "S13132",
+            "contentscode": "rtp-K"
+          }
+        },
+        {
+          "source": "statfin",
+          "table": "rtp/11n9.px",
+          "pick": {
+            "varojenluokitus_5_20180101": "F4",
+            "sektoriluokitus_7_20230101-rtp-sektori": "S0",
+            "sektoriluokitus_7_20230101-vastinsektori": "S13132",
+            "contentscode": "rtp-K"
+          }
+        }
+      ],
       "q_to_m": true,
       "div": {
         "source": "statfin",
