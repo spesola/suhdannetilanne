@@ -3917,6 +3917,11 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     if (s.growth) {
       if (s.growth.some(r => r.id === id)) return base + "/" + id;
       const V = (s.charts && s.charts[0] && s.charts[0].views) || {};
+  // valitun indikaattorin kuvio näkyviin taulukon alta: yläpalkki huomioidaan; ei vieritystä, jos kuvio näkyy jo
+  function indikKuvio(pehmea) {
+    const e = $("tsSec"); if (!e || e.hidden || !sel || sel === "comp") return; const r = e.getBoundingClientRect(), bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
+    if (pehmea && r.top >= bar && r.top + Math.min(320, r.height) <= innerHeight) return;
+    scrollTo({ top: Math.max(0, r.top + scrollY - bar - 16), behavior: pehmea && motion() ? "smooth" : "auto" }); }
       for (const row of Object.keys(V)) { const c = V[row].find(has); if (c) return base + "/" + row + (c.title ? "~" + slugAll(c.title) : ""); }
       const CB = (s.charts && s.charts[0] && s.charts[0].contribs) || {};   // rivin kontribuutiokuvio
       for (const row of Object.keys(CB)) if (has(CB[row])) return base + "/" + row + (CB[row].title ? "~" + slugAll(CB[row].title) : "");
@@ -3927,7 +3932,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   function goTo(h) {
     const top = h.startsWith("#suhdanne");
     if (osNyt() !== h) { osVie(h); osMuuttui(); } else { const k = h.split("~")[1]; if (k) { wantCard = k; goCard(); } }
-    if (top) setTimeout(() => { const t = etuNyt() ? (sel ? $("detail") : null) : $("topSec"); if (!t) return scrollTo({ top: 0 }); const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
+    if (top) setTimeout(() => { if (etuNyt() && sel) return indikKuvio(); const t = etuNyt() ? (sel ? $("detail") : null) : $("topSec"); if (!t) return scrollTo({ top: 0 }); const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
   const COMMITS = /*__COMMITS__*/[];   // muutoshistoria git-lokista (tools/kokoa_sivu.py): d aika, s viesti, f tiedostot, a lisätyt, r poistetut rivit
@@ -5462,7 +5467,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const t = $("hm");
     const fold = (r, on) => { const g = r.dataset.g; on ? hmAuki.add(g) : hmAuki.delete(g); r.classList.toggle("auki", on); r.setAttribute("aria-expanded", on);
       t.querySelectorAll("tr.hgm").forEach(m => { if (m.dataset.g === g) m.hidden = !on; }); };
-    const valitse = id => { picked.clear(); sel = id === "comp" ? null : id; update(); };   // valinta vaihtaa alakuvion
+    const valitse = id => { picked.clear(); sel = id === "comp" ? null : id; update(); if (sel && !sel.startsWith("g:")) indikKuvio(true); };   // valinta vaihtaa alakuvion
     const liuku = (g, run) => {                                        // taitto liukuen (20.12.2026): rivit siirtyvät vanhoilta paikoiltaan (FLIP), avautuvat rivit häivyttyvät esiin porrastetusti, taulukon korkeus muuttuu pehmeästi
       if (!motion()) return run(); const wrap = t.closest(".hmwrap"), rows = () => [...t.querySelectorAll("tr.tot, tr.hgv, tr.hgm")].filter(x => !x.hidden),
         key = x => x.classList.contains("hgm") ? "s:" + x.dataset.id : x.classList.contains("hgv") ? "g:" + x.dataset.g : "tot", y0 = new Map(rows().map(x => [key(x), x.getBoundingClientRect().top])), h0 = wrap.offsetHeight;
@@ -5483,7 +5488,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     t.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[tabindex]")) { e.preventDefault(); e.target.click(); } });
     t.addEventListener("pointerleave", () => hl(null)); }
   applyHash(); etuSync(); renderFoot(); renderAll(); thColor();
-  if (etuNyt() && sel) setTimeout(() => { const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60; scrollTo({ top: $("detail").getBoundingClientRect().top + scrollY - bar - 16 }); }, 300);   // luonnos: syvälinkki taulukkoon
+  if (etuNyt() && sel) setTimeout(() => indikKuvio(), 300);   // syvälinkki (#suhdanne/<sarja>) suoraan sarjan kuvioon
   { const nv = document.createElement("nav"); nv.className = "etul"; nv.setAttribute("aria-label", "Välilehdet");   // luonnos: etusivulta välilehdille avainlukuineen; logo vie etusivulle
     nv.innerHTML = D.sets.map(s => `<a href="${escH(osUrl("#" + (HASH[s.id] || s.id)))}" data-os="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span></a>`).join("");
     document.querySelector("section.hero").after(nv);
