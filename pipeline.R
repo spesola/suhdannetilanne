@@ -1561,7 +1561,7 @@ out <- list(
 # ---------------------------------------------------------------------
 for (st in sets_out) {
   lag_max <- if (st$freq == "M") 4 else 2
-  end_i <- per_idx(st$periods[length(st$periods)], st$freq)
+  end_i <- per_idx(st$periods[if (is.null(st$pmain)) length(st$periods) else st$pmain], st$freq)   # pmain: taulukon viimeinen jakso, ei kuvioiden jatkettu akseli
   lasts <- c(lapply(st$indicators, function(x) list(id = x$id, last = x$last)),
              lapply(st$series, function(x) list(id = x$id, last = x$last)))
   qm <- vapply(Filter(function(s) isTRUE(s$q_to_m), cfg$series), function(s) s$id, "")   # neljannessarja kuukausinakymassa: julkaisuviive pidempi
