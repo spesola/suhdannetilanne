@@ -66,6 +66,15 @@ let file;
         }
       }
     }
+    // indikaattorin valinta tuo kuvion otsikon näkyviin, ja suora linkki vie samaan kohtaan
+    const otsNakyy = () => p.waitForFunction(() => { const h = document.querySelector("#tsContrib h3"), r = h && h.getBoundingClientRect(); return !!r && r.height > 0 && r.top > 40 && r.bottom < innerHeight; }, null, { timeout: 5000 });
+    await p.goto("about:blank"); await p.goto(file); await p.waitForSelector("#hm tr[data-id=rak_luv]", { state: "attached", timeout: 8000 });
+    await p.evaluate(() => document.querySelector("#hm tr[data-id=rak_luv] th").click()); await otsNakyy().catch(() => fails.push(`${w}px: valitun indikaattorin kuvio ei tule näkyviin`));
+    await p.goto("about:blank"); await p.goto(file + "#suhdanne/rak_luv"); await otsNakyy().catch(() => fails.push(`${w}px: suora linkki indikaattoriin ei vie kuvioon`));
+    // haku ei näytä sarjojen sisäisiä tunnuksia
+    await p.keyboard.press("Control+k"); await p.waitForSelector(".kpq", { timeout: 4000 });
+    for (const q of ["bkt", "kulutus", "vienti", "tuonti", "investoinnit"]) { await p.fill(".kpq", q);
+      const x = await p.$$eval(".kpo", e => e.map(o => o.textContent).filter(s => /_/.test(s))); if (x.length) fails.push(`${w}px haku ${q}: sisäinen tunnus (${x[0]})`); }
     // rahoitusolojen taulukko: rivi avaa osion, jossa sarjan kuvio on (oma kuvio tai osion taulukon parikuvio)
     for (const id of ["euribor3m", "riskilisa"]) {
       await p.goto("about:blank"); await p.goto(file + "#rahoitus"); await p.waitForSelector(`.qcard tr[data-id="${id}"]`, { timeout: 8000 });
@@ -102,7 +111,7 @@ let file;
       const vrt = async (mista, os, ti, on) => { await p.waitForTimeout(600); const s = await tila(); if (s.os !== os || !s.ti.startsWith(ti) || !s.on.startsWith(on)) fails.push(`${w}px ${mista}: ${JSON.stringify(s)}, odotettu ${os} ${ti}`); };
       for (const [u, os, ti, on] of [["reaalitalous", "/reaalitalous", "Reaalitalous |", "Reaalitalous"], ["julkinen-talous#velka", "/julkinen-talous#velka", "Julkinen talous |", "Julkinen talous"], ["eurooppa", "/eurooppa", "EU-maat |", "EU"],
         ["#rahoitus/luotonanto", "/rahoitus#luotonanto", "Rahoitusmarkkinat |", "Rahoitusmarkkinat"], ["#eurooppa/swe", "/eurooppa#swe", "EU-maat |", "EU"], ["", "/", "Suhdannetilanne", "Suhdanne"]]) { await p.goto("about:blank"); await p.goto(file + u); await vrt("/" + u, os, ti, on); }
-      const ala = await p.evaluate(() => { const n = document.querySelector(".alap"); return !!n && n.getClientRects().length > 0 && n.querySelectorAll("button").length === document.querySelectorAll("#sets > button").length; });   // kapealla välilehdet alapalkissa
+      const ala = await p.evaluate(() => { const n = document.querySelector(".alap"); return !!n && n.getClientRects().length > 0 && n.querySelectorAll("a").length === document.querySelectorAll("#sets > a").length; });   // kapealla välilehdet alapalkissa
       if (ala !== (w <= 860)) fails.push(`${w}px: alapalkki ${ala ? "näkyy leveällä" : "puuttuu tai on vajaa"}`);
       await p.click(ala ? ".alap a:nth-of-type(2)" : "#sets a:nth-of-type(2)"); await vrt("välilehden vaihto", "/reaalitalous", "Reaalitalous |", "Reaalitalous");
       await p.goBack(); await vrt("Takaisin", "/", "Suhdannetilanne", "Suhdanne");
