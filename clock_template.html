@@ -2056,6 +2056,7 @@ html:root:root:root .kp.kpv .kpic { background: rgba(22, 27, 34, .04); box-shado
 html:root:root:root .kp.kpv .kpm .t, html:root:root:root .kp.kpv .kpo .t b { color: #161b22; } html:root:root:root .kp.kpv .kpo:not(.kpch) .r { color: #4a5160; }
 html:root:root:root .kp.kpv .kpo:not(.kpch)[aria-selected="true"], html:root:root:root .kp.kpv .kpo[aria-selected="true"] { background: rgba(22, 27, 34, .05); }
 html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-shadow: inset 0 0 0 1px rgba(22, 27, 34, .1); } html:root:root:root .kp.kpv .kpo.kpch svg { color: #6b7380; }
+html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .topbar *::after, html.alku .hero .hln, html.alku .hero .sqp *, html.alku .hero .ubox * { transition: none !important; }   /* ensimmäinen piirto ilman värisiirtymiä */
 </style>
 
 <header class="topbar">
@@ -3909,11 +3910,6 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     if (s.growth) {
       if (s.growth.some(r => r.id === id)) return base + "/" + id;
       const V = (s.charts && s.charts[0] && s.charts[0].views) || {};
-  // valitun indikaattorin kuvio näkyviin taulukon alta: yläpalkki huomioidaan; ei vieritystä, jos kuvio näkyy jo
-  function indikKuvio(pehmea) {
-    const e = $("tsSec"); if (!e || e.hidden || !sel || sel === "comp") return; const r = e.getBoundingClientRect(), bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
-    if (pehmea && r.top >= bar && r.top + Math.min(320, r.height) <= innerHeight) return;
-    scrollTo({ top: Math.max(0, r.top + scrollY - bar - 16), behavior: pehmea && motion() ? "smooth" : "auto" }); }
       for (const row of Object.keys(V)) { const c = V[row].find(has); if (c) return base + "/" + row + (c.title ? "~" + slugAll(c.title) : ""); }
       const CB = (s.charts && s.charts[0] && s.charts[0].contribs) || {};   // rivin kontribuutiokuvio
       for (const row of Object.keys(CB)) if (has(CB[row])) return base + "/" + row + (CB[row].title ? "~" + slugAll(CB[row].title) : "");
@@ -3921,6 +3917,11 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const c = (s.charts || []).find(has); if (!c) return base;
     const sec = c.section && (s.charts || []).find(x => x.section) && (s.charts || []).filter(x => x.section)[0].section !== c.section ? "/" + slug1(c.section) : "";
     return base + sec + (c.title ? "~" + slugAll(c.title) : ""); }
+  // valitun indikaattorin kuvio näkyviin taulukon alta: yläpalkki huomioidaan; ei vieritystä, jos kuvio näkyy jo
+  function indikKuvio(pehmea) {
+    const e = $("tsSec"); if (!e || e.hidden || !sel || sel === "comp") return; const r = e.getBoundingClientRect(), bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
+    if (pehmea && r.top >= bar && r.top + Math.min(320, r.height) <= innerHeight) return;
+    scrollTo({ top: Math.max(0, r.top + scrollY - bar - 16), behavior: pehmea && motion() ? "smooth" : "auto" }); }
   function goTo(h) {
     const top = h.startsWith("#suhdanne");
     if (osNyt() !== h) { osVie(h); osMuuttui(); } else { const k = h.split("~")[1]; if (k) { wantCard = k; goCard(); } }
@@ -5479,6 +5480,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       hl(r.classList.contains("hgm") ? [r.dataset.id] : set.indicators.filter(x => x.group === r.dataset.g).map(x => x.id)); });
     t.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr[tabindex]")) { e.preventDefault(); e.target.click(); } });
     t.addEventListener("pointerleave", () => hl(null)); }
+  document.documentElement.classList.add("alku"); setTimeout(() => document.documentElement.classList.remove("alku"), 600);   // ensimmäinen piirto suoraan lopullisilla teksteillä: ei värisiirtymää tummasta vaaleaan
   applyHash(); etuSync(); renderFoot(); renderAll(); thColor();
   if (etuNyt() && sel) setTimeout(() => indikKuvio(), 300);   // syvälinkki (#suhdanne/<sarja>) suoraan sarjan kuvioon
   { const nv = document.createElement("nav"); nv.className = "etul"; nv.setAttribute("aria-label", "Välilehdet");   // luonnos: etusivulta välilehdille avainlukuineen; logo vie etusivulle
