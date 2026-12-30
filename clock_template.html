@@ -112,11 +112,12 @@ body { font-variant-numeric: tabular-nums; background: var(--bg); min-height: 10
 .brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .sets { display: flex; flex-wrap: wrap; gap: var(--sp1) var(--sp5); }
 .sets .sh { display: none; }
-.sets button { font: inherit; font-size: 0.875rem; color: var(--muted); background: none; border: 0; padding: 2px 0 0; cursor: pointer; white-space: nowrap;
+.sets a, .alap a { text-decoration: none; }
+.sets a { font: inherit; font-size: 0.875rem; color: var(--muted); background: none; border: 0; padding: 2px 0 0; cursor: pointer; white-space: nowrap;
   border-bottom: 2px solid transparent; }
-.sets button:hover { color: var(--fg); }
-.sets button[aria-pressed="true"] { color: var(--fg); border-bottom-color: var(--fg); font-weight: 600; }
-.sets button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sets a:hover { color: var(--fg); }
+.sets a[aria-current] { color: var(--fg); border-bottom-color: var(--fg); font-weight: 600; }
+.sets a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .hero { padding-top: var(--sp1); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; }   /* samat palstat kuin kartta ja lista */
 .hlead:empty { display: none; }
 .hlead .hl { font-size: 0.78rem; color: var(--muted); margin: 0; }
@@ -135,8 +136,8 @@ body { font-variant-numeric: tabular-nums; background: var(--bg); min-height: 10
 .kpi:first-child { border-left: 0; padding-left: 0; }
 .kpih { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp2); }
 .kpil { font-size: 0.875rem; font-weight: 600; color: var(--fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 374px) { .kpi .kpil { font-size: 0.75rem; } }
 @media (min-width: 561px) and (max-width: 1180px) { .kpih { flex-direction: column; gap: 0; } .kpil { max-width: 100%; } }   /* kapeassa sarakkeessa jakso omalle rivilleen, jotta nimi ei katkea */
+@media (max-width: 374px) { .kpi .kpil { font-size: 0.75rem; } }
 .kpi svg.kpin { display: inline-block; width: 10px; height: 10px; margin: 0 0 0 4px; vertical-align: -1px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
 .kpip { font-size: 0.78rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kpiv { font-size: 1.45rem; letter-spacing: -0.01em; line-height: 1.2; margin-top: var(--sp2); font-variant-numeric: tabular-nums; }
@@ -269,11 +270,11 @@ html:root footer.fnew .fbot { height: 164px; }
 /* yläpalkki taivaan päällä: läpinäkyvä ja valkoinen teksti, vierittäessä vaalea lasi */
 :root body:is(.bwv, .bpg) .topbar:not(.scr)::before { background: transparent; border-bottom-color: transparent; border-image: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 :root body:is(.bwv, .bpg) .topbar:not(.scr) .brand { color: #fff; }
-:root body:is(.bwv, .bpg) .topbar:not(.scr) .sets button { color: rgba(255,255,255,.82); }
-:root body:is(.bwv, .bpg) .topbar:not(.scr) .sets button:hover, :root body:is(.bwv, .bpg) .topbar:not(.scr) .sets button[aria-pressed="true"] { color: #fff; }
-:root body:is(.bwv, .bpg) .topbar:not(.scr) .sets button[aria-pressed="true"] { border-bottom-color: #fff; } :root body:is(.bwv, .bpg) .topbar:not(.scr) .sets .sul { background: #fff; }
+:root body:is(.bwv, .bpg) .topbar:not(.scr) .sets a { color: rgba(255,255,255,.82); }
+:root body:is(.bwv, .bpg) .topbar:not(.scr) .sets a:hover, :root body:is(.bwv, .bpg) .topbar:not(.scr) .sets a[aria-current] { color: #fff; }
+:root body:is(.bwv, .bpg) .topbar:not(.scr) .sets a[aria-current] { border-bottom-color: #fff; } :root body:is(.bwv, .bpg) .topbar:not(.scr) .sets .sul { background: #fff; }
 :root body:is(.bwv, .bpg) .topbar:not(.scr) .smb { color: #fff; border-color: rgba(255,255,255,.45); }
-:root body:is(.bwv, .bpg) .topbar:not(.scr) .sets button, :root body:is(.bwv, .bpg) .topbar:not(.scr) .brand, :root body:is(.bwv, .bpg) .topbar:not(.scr) .smb { transition: color .2s, border-color .2s; }
+:root body:is(.bwv, .bpg) .topbar:not(.scr) .sets a, :root body:is(.bwv, .bpg) .topbar:not(.scr) .brand, :root body:is(.bwv, .bpg) .topbar:not(.scr) .smb { transition: color .2s, border-color .2s; }
 :root .wvsky::after { -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }   /* horisontti häipyy reunoilla */
 :root:root .wvb { color: color-mix(in srgb, var(--fg) 72%, transparent); }   /* vaiheiden nimet erottuvat taivaalla */
 @media (min-width: 700px) { :root:root .hero.wvon .ubox { text-shadow: 0 1px 2px rgba(60,30,30,.3), 0 0 14px rgba(60,30,30,.16); } :root:root .hero.wvon .ubox .fresh { background: #fff; box-shadow: 0 0 0 2px rgba(255,255,255,.3); }
@@ -971,7 +972,7 @@ footer .fbrand svg { width: 22px; height: 22px; flex: none; }
 .sul.on { opacity: 1; }
 .sul.mv { transition: transform .32s cubic-bezier(.3, .7, .3, 1), width .32s cubic-bezier(.3, .7, .3, 1); }
 .secnav .sul { height: 1.5px; }
-.sets.hasul button[aria-pressed="true"], .secnav.hasul button.on { border-bottom-color: transparent; }
+.sets.hasul a[aria-current], .secnav.hasul button.on { border-bottom-color: transparent; }
 .phx.anim .phr .sq i { animation: sqIn .45s cubic-bezier(.2, .7, .3, 1) both; animation-delay: calc(var(--k, 0) * 28ms); }
 @keyframes sqIn { from { transform: scale(.35); opacity: 0; } }
 .pt .fd { animation: fdIn .35s ease-out both; }
@@ -1410,8 +1411,8 @@ html.uusi .wvb .wvsq i.new { box-shadow: 0 0 0 1.5px #fff; }
   html:root:root.uusi.maisema .hero.wvon > .tb-hero { left: 50%; }
   html:root:root.uusi.maisema .hero.wvon .ubox { left: auto; right: 0; top: 30px; } }   /* julkaisut oikeaan yläkulmaan otsikon riville: kaari ei kulje listan läpi */   /* kuva rajautuu suoraan reunaan: tumma etuala säilyy (häivytys vaaleaan taustaan haalisti kuvan) */   /* julkaisut luettavina myös vaalean horisontin lähellä */
 /* luonnos (?luonnos&savy): ei maisemaa. Taivaan tilalla hento vaiheen sävy, joka häipyy sivun taustaan; aallon täyttö vaiheiden väreissä */
-html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) :is(.brand, .smb, .hkp) { color: var(--fg); border-color: var(--line); } html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets button { color: var(--muted); }   /* yläpalkki vaalealla taustalla kuten muilla sivuilla */
-html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets button:hover, html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets button[aria-pressed="true"] { color: var(--fg); border-bottom-color: var(--fg); } html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets .sul { background: var(--fg); }   /* puurajan väli pois */
+html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) :is(.brand, .smb, .hkp) { color: var(--fg); border-color: var(--line); } html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets a { color: var(--muted); }   /* yläpalkki vaalealla taustalla kuten muilla sivuilla */
+html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets a:hover, html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets a[aria-current] { color: var(--fg); border-bottom-color: var(--fg); } html:root:is(.etuk) body:is(.bwv, .bpg) .topbar:not(.scr) .sets .sul { background: var(--fg); }   /* puurajan väli pois */
 /* luonnos (?luonnos&tausta): etusivu omana näkymänä. Etusivulla maisema ja välilehtirivit, Suhdanne-välilehdellä aalto ilman maisemaa ja kartta heti alla */
 html.etu main > :not(.hero):not(.etul):not(dialog) { display: none !important; }   /* ikkunat eivät piiloon: näkymätön avattu ikkuna estäisi sivun käytön */
 /* luonnos (etusivu): vaihenimirivi pois, aalto lasipaneelin päällä */
@@ -1482,7 +1483,7 @@ html.uusi .vvalo::before { content: ""; position: absolute; left: 74%; top: var(
 .vvalo.v-down { --v1: #b4badf; --v2: #dfcbe0; --v3: #f8e2dc; --v4: #ffbfa8; } .vvalo.v-rec { --v1: #b4c6f3; --v2: #e3d4f1; --v3: #fce7d6; --v4: #ffdfae; }
 html.uusi:not(.etu) body:not(.bwv), html:root:root:root:root:root:root:root:root:root:root:root:root:root:root.uusi:not(.etu) #euSec { --muted: #485061; }   /* harmaa teksti luettava sävyn päällä */
 html.uusi:not(.etu) #euSec svg text { stroke: none !important; }
-html.uusi:not(.etu) body:not(.bwv) .topbar:not(.scr) > .sets button:not([aria-pressed="true"]) { color: color-mix(in srgb, var(--fg) 82%, transparent) !important; }
+html.uusi:not(.etu) body:not(.bwv) .topbar:not(.scr) > .sets a:not([aria-current]) { color: color-mix(in srgb, var(--fg) 82%, transparent) !important; }
 @media (max-width: 860px) { html.uusi:not(.etu) body > .vvalo { height: 340px; } html.uusi .vvalo::before { width: 420px; height: 420px; left: 80%; } }
 @media print { .vvalo { display: none !important; } }
 /* välilehdet puhelimella kelluvassa alapalkissa, yläreunaan jää haku. Palkki väistyy alas vieritettäessä */
@@ -1494,14 +1495,14 @@ html.uusi:not(.etu) body:not(.bwv) .topbar:not(.scr) > .sets button:not([aria-pr
   html.uusi .alap { position: fixed; z-index: 55; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: min(calc(100vw - 24px), 440px); transform: translateX(-50%); display: grid; grid-template-columns: repeat(var(--n), 1fr); padding: 5px; border-radius: 999px;
     background: rgba(253,253,254,.8); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), 0 0 0 .5px rgba(20,25,40,.14), 0 8px 28px -6px rgba(20,25,45,.28); transition: transform .32s var(--e-out), opacity .2s; }
   html.uusi .alap.pois { transform: translate(-50%, calc(100% + 40px)); opacity: 0; }
-  .alap button { position: relative; min-width: 0; min-height: 50px; padding: 5px 0 4px; border: 0; border-radius: 999px; background: none; color: #4b5363; font: 500 .65625rem/1.2 var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s; }
-  .alap button[aria-current] { color: #161b22; font-weight: 600; } .alap button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .alap a { position: relative; min-width: 0; min-height: 50px; padding: 5px 0 4px; border: 0; border-radius: 999px; background: none; color: #4b5363; font: 500 .65625rem/1.2 var(--font-body); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color .2s; }
+  .alap a[aria-current] { color: #161b22; font-weight: 600; } .alap a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .alap svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .alap svg .t { fill: currentColor; stroke: none; }
   .alap .alv { position: absolute; left: 5px; top: 5px; bottom: 5px; width: calc((100% - 10px) / var(--n)); border-radius: 999px; background: rgba(28,34,52,.09); transform: translateX(calc(100% * var(--i))); transition: transform .38s var(--e-out); }
   html.vtx.uusi .alap { view-transition-name: alapalkki; }
   html.uusi footer#foot { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; } html.uusi #toast { bottom: 96px; }
 }
-@media (max-width: 359px) { .alap button { font-size: .59375rem; letter-spacing: -.02em; } }
+@media (max-width: 359px) { .alap a { font-size: .59375rem; letter-spacing: -.02em; } }
 @media (prefers-reduced-motion: reduce) { html.uusi .alap, .alap .alv { transition: none; } }
 @media print { html .alap { display: none !important; } }
 ::view-transition-group(alapalkki) { z-index: 4; } ::view-transition-old(alapalkki) { display: none; } ::view-transition-new(alapalkki) { animation: none; }
@@ -1632,10 +1633,10 @@ html:root:root:root:root:root:root.uusi.etu .hero.wvon:not(.htumma) .wv.whist .h
   html:root:root:root:root.uusi .topbar > .sets a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; border-radius: 1px; background: currentColor; }
   html:root:root:root:root.uusi .topbar > .sets a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   html:root:root:root:root.uusi .topbar > .sets .sul { display: none; }
-  html:root:root:root:root.uusi body.bwv .topbar:not(.scr) > .sets button { color: rgba(255,255,255,.72); }
-  html:root:root:root:root.uusi body.bwv .topbar:not(.scr) > .sets button:hover, html:root:root:root:root.uusi body.bwv .topbar:not(.scr) > .sets button[aria-pressed="true"] { color: #fff; }
+  html:root:root:root:root.uusi body.bwv .topbar:not(.scr) > .sets a { color: rgba(255,255,255,.72); }
+  html:root:root:root:root.uusi body.bwv .topbar:not(.scr) > .sets a:hover, html:root:root:root:root.uusi body.bwv .topbar:not(.scr) > .sets a[aria-current] { color: #fff; }
   html:root:root:root:root.uusi body.bwv .topbar:not(.scr) .hkp { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.28); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-  html:root:root:root:root.uusi body.bwv .topbar:not(.scr) .sets button:focus-visible { outline-color: #fff; }
+  html:root:root:root:root.uusi body.bwv .topbar:not(.scr) .sets a:focus-visible { outline-color: #fff; }
 }
 html:root:root:root:root.uusi .topbar.scr::before { box-shadow: 0 1px 0 rgba(20,25,35,.08); }   /* vieritetty palkki: hiusviiva raskaan varjon sijaan */
 @media (min-width: 861px) and (max-width: 1180px) { html:root:root:root:root.uusi .topbar .brand .bn { display: none; } }   /* kapeahkolla vain logo: nimi ei mahdu kapselin viereen */
@@ -1643,7 +1644,7 @@ html:root:root:root:root.uusi .topbar.scr::before { box-shadow: 0 1px 0 rgba(20,
 html:root:root:root:root:root:root.uusi.etu .hero.wvon .wvw.hwr::before, html:root:root:root:root:root:root.uusi.etu .sqp { border-radius: 14px; }
 html:root:root:root:root:root:root.uusi.etu .sqv .sqhl { border-radius: 8px; }
 html:root:root:root:root:root:root.uusi .hero.wvon .hpill { border-radius: 9px; }
-@media (min-width: 861px) { html:root:root:root:root:root:root.uusi .topbar > .sets { border-radius: 12px; } html:root:root:root:root:root:root.uusi .topbar > .sets button { border-radius: 8px; } html:root:root:root:root:root:root.uusi .topbar .hkp { border-radius: 10px; } }
+@media (min-width: 861px) { html:root:root:root:root:root:root.uusi .topbar > .sets { border-radius: 12px; } html:root:root:root:root:root:root.uusi .topbar > .sets a { border-radius: 8px; } html:root:root:root:root:root:root.uusi .topbar .hkp { border-radius: 10px; } }
 /* hakupainike pelkkänä ikonina (17.12.2026): ei reunaa eikä taustaa, osoitettaessa hento ympyrä */
 html:root:root:root:root:root:root.uusi .topbar .hkp, html:root:root:root:root:root:root.uusi body.bwv .topbar:not(.scr) .hkp, html:root:root:root:root:root:root.eunyt .topbar .hkp { border-color: transparent; border-radius: 50%; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 html:root:root:root:root:root:root.uusi .topbar .hkp:hover, html:root:root:root:root:root:root.eunyt .topbar .hkp:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
@@ -2059,7 +2060,6 @@ html:root:root:root .kp.kpv .kpm .t, html:root:root:root .kp.kpv .kpo .t b { col
 html:root:root:root .kp.kpv .kpo:not(.kpch)[aria-selected="true"], html:root:root:root .kp.kpv .kpo[aria-selected="true"] { background: rgba(22, 27, 34, .05); }
 html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-shadow: inset 0 0 0 1px rgba(22, 27, 34, .1); } html:root:root:root .kp.kpv .kpo.kpch svg { color: #6b7380; }
 html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .topbar *::after, html.alku .hero .hln, html.alku .hero .sqp *, html.alku .hero .ubox * { transition: none !important; }   /* ensimmäinen piirto ilman värisiirtymiä */
-</style>
 /* kosketusalueet: ulkoasu ennallaan, osuma-alue vähintään 40 px korkea */
 @media (pointer: coarse) {
   .fchev, .useg button, footer.fmin .fml button, #ubAll { position: relative; }
@@ -2067,6 +2067,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
   .useg button::after { content: ""; position: absolute; inset: -10px 0; } #ubAll::after { content: ""; position: absolute; inset: -10px -8px; }
   html:root:root footer.fmin .fml { gap: 0 20px; } html:root:root footer.fmin .fml button { min-height: 40px; }
 }
+</style>
 
 <header class="topbar">
   <div class="brandw"><div class="brand"><svg aria-hidden="true" class="logo" viewBox="0 0 64 64"><rect x="1" y="1" width="62" height="62" rx="15" fill="#fff" stroke="rgba(20,25,35,.14)"/><rect x="5" y="5" width="54" height="54" rx="11" fill="#262c45"/><path d="M10.0 50.0L10.9 49.9L11.8 49.7L12.8 49.2L13.7 48.7L14.6 47.9L15.5 47.1L16.4 46.1L17.3 45.0L18.2 43.8L19.2 42.6L20.1 41.3L21.0 40.0L21.9 38.7L22.8 37.4L23.8 36.2L24.7 35.0L25.6 33.9L26.5 32.9L27.4 32.1L28.3 31.3L29.2 30.8L30.2 30.3L31.1 30.1L32.0 30.0L32.9 30.1L33.8 30.3L34.8 30.8L35.7 31.3L36.6 32.1L37.5 32.9L38.4 33.9L39.3 35.0L40.2 36.2L41.2 37.4L42.1 38.7L43.0 40.0L43.9 41.3L44.8 42.6L45.8 43.8L46.7 45.0L47.6 46.1L48.5 47.1L49.4 47.9L50.3 48.7L51.2 49.2L52.2 49.7L53.1 49.9L54.0 50.0" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle class="lsg" cx="41.4" cy="19.7" r="8.5" fill="#ec9a4a" opacity=".28"/><circle class="ls" cx="41.4" cy="19.7" r="4.8" fill="#ec9a4a"/></svg><a class="brandt" href="./"><span class="bn" id="headline">Suhdannetilanne</span></a></div></div>
@@ -2081,8 +2082,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
 </header>
 <noscript><style>html:not(.uusi)::after { content: none !important; }</style><p style="padding: 24px">Sivu tarvitsee JavaScriptin. Data: <a href="https://suhdannetilanne.fi/clock.json">clock.json</a>.</p></noscript>
 <div class="wrap">
-<main>
 <h1 class="vh" id="sivuH">Suhdannetilanne</h1>
+<main>
 
   <section class="hero">
     <div class="hlead" id="hlead"></div>
@@ -2342,23 +2343,26 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     $("headline").textContent = "Suhdannetilanne";   // sivuston nimi pysyy, valilehti kertoo osion
     $("sub").textContent = `Päivitetty ${gen.toLocaleDateString("fi-FI")}.`;
     $("updOpen").onclick = openUpd;
-    const box = $("sets"); box.querySelectorAll(":scope > button").forEach(b => b.remove());   // alleviiva jää paikalleen ja liukuu uuteen kohtaan
-    D.sets.forEach(s => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<span class="lg">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}</span><span class="sh">${SHORT[s.id] || s.label}</span>`;
-      b.setAttribute("aria-pressed", !euNyt && s.id === set.id && (!etuNyt() || s.id === "suhdanne")); b.onclick = () => { if (s.id === set.id && !etuNyt() && !euNyt) return;
+    const box = $("sets"); box.querySelectorAll(":scope > a").forEach(b => b.remove());   // alleviiva jää paikalleen ja liukuu uuteen kohtaan
+    // linkit: välilehden voi avata uuteen välilehteen; tavallinen klikkaus vaihtaa näkymän ilman uutta latausta
+    const linkki = (os, on, vie) => { const b = document.createElement("a"); b.href = os ? osUrl("#" + os) : POLUT ? "/" : "#"; if (on) b.setAttribute("aria-current", "page");
+      b.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); vie(); }; return b; };
+    D.sets.forEach(s => { const b = linkki(s.id === "suhdanne" ? "" : HASH[s.id] || s.id, !euNyt && s.id === set.id && (!etuNyt() || s.id === "suhdanne"), () => { if (s.id === set.id && !etuNyt() && !euNyt) return;
         const go = () => { stopPlay(); euNyt = false; set = s; idx = defIdx(s); sel = null; picked.clear(); qf = null;
           if (s.growth) grSel = "bkt";
           writeHash(); renderAll(); thColor(); };
         if (!document.startViewTransition || !motion()) return go();   // vaihto yhtenä liikkeenä, ilman tukea suoraan. wvLayout heti: taivaan luokat valmiina ennen uuden tilan kuvaa (muuten myöhempi vaihto keskeyttää siirtymän)
         const R = document.documentElement; R.classList.add("vtx");
-        try { document.startViewTransition(() => { go(); wvLayout(); }).finished.finally(() => R.classList.remove("vtx")); } catch (e) { R.classList.remove("vtx"); go(); } };
+        try { document.startViewTransition(() => { go(); wvLayout(); }).finished.finally(() => R.classList.remove("vtx")); } catch (e) { R.classList.remove("vtx"); go(); } });
+      b.innerHTML = `<span class="lg">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}</span><span class="sh">${SHORT[s.id] || s.label}</span>`;
       box.insertBefore(b, box.querySelector(":scope > .sul")); });
-    if (EUON) { const b = document.createElement("button"); b.type = "button"; b.innerHTML = '<span class="lg">EU</span><span class="sh">EU</span>';   // EU-kartta omana välilehtenä
-      b.setAttribute("aria-pressed", euNyt); b.onclick = () => { if (euNyt) return; stopPlay(); euNyt = true; osVie("#eurooppa" + (euGeo ? "/" + euGeo.toLowerCase() : "")); etuSync(); renderAll(); thColor(); scrollTo(0, 0); };
+    if (EUON) { const b = linkki("eurooppa", euNyt, () => { if (euNyt) return; stopPlay(); euNyt = true; osVie("#eurooppa" + (euGeo ? "/" + euGeo.toLowerCase() : "")); etuSync(); renderAll(); thColor(); scrollTo(0, 0); });
+      b.innerHTML = '<span class="lg">EU</span><span class="sh">EU</span>';   // EU-kartta omana välilehtenä
       box.insertBefore(b, box.querySelector(":scope > .sul")); }
     { const fd = () => { box.classList.toggle("fdr", box.scrollLeft + box.clientWidth < box.scrollWidth - 2); box.classList.toggle("fdl", box.scrollLeft > 2); };   // kapealla vieritettävä rivi: reuna häivytetään, valittu välilehti näkyviin
       if (!box._fd) { box._fd = 1; box.addEventListener("scroll", fd, { passive: true }); addEventListener("resize", fd); }
-      const a = box.querySelector('button[aria-pressed="true"]'); if (a && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, a.offsetLeft + a.offsetWidth / 2 - box.clientWidth / 2); fd(); }
-    requestAnimationFrame(() => placeUL(box, box.querySelector('button[aria-pressed="true"]'))); alaSync();
+      const a = box.querySelector("a[aria-current]"); if (a && box.scrollWidth > box.clientWidth) box.scrollLeft = Math.max(0, a.offsetLeft + a.offsetWidth / 2 - box.clientWidth / 2); fd(); }
+    requestAnimationFrame(() => placeUL(box, box.querySelector("a[aria-current]"))); alaSync();
   }
 
   /* ---------- kello ---------- */
@@ -3251,7 +3255,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
         `<button type="button" data-upd="1">Julkaisut</button><button type="button" id="chgOpen">Muutokset</button></nav></div>` +
         `<p class="fmupd">Avoimista tilastoista, päivittyy arkisin. Data päivitetty ${genTxt()}.</p><div class="fbot" aria-hidden="true"></div>`;   // tyhjää yötaivasta; huomautukset ja lähteet Tietoa sivusta- ja Lähteet-ikkunoissa
     $("foot").querySelectorAll("[data-go]").forEach((a, k) => a.onclick = e => { e.preventDefault(); scrollTo({ top: 0, behavior: "auto" });   // sivun alkuun ja välilehti kuten yläpalkista
-      const b = $("sets").querySelectorAll(":scope > button")[k]; if (b) b.click(); });
+      const b = $("sets").querySelectorAll(":scope > a")[k]; if (b) b.click(); });
     $("foot").querySelectorAll("[data-upd]").forEach(b => b.onclick = () => { updK = +b.dataset.upd; openUpd(); });
     INFO.about = { t: "Tietoa sivusta", h: `<p>Suhdannetilanne.fi kokoaa Suomen talouden suhdannetta kuvaavat avoimet tilastot yhdelle sivulle. Sivu päivittyy automaattisesti arkisin, kun tilastolähteet julkaisevat uusia lukuja.</p>
       <p>Sivu on yksityinen ja ei-kaupallinen. Se ei edusta minkään viranomaisen tai muun organisaation näkemyksiä, eikä sillä ole yhteyttä tilastojen tuottajiin.</p>
@@ -5295,17 +5299,17 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
   const ALAK = ['<path d="M2.5 15c3 0 3.6-8 7-8s3.4 9 6.5 9c2 0 2.8-2 3.5-4"/><circle class="t" cx="20" cy="10.5" r="2.2"/>', '<path d="M4 20v-6M9.5 20V9M15 20v-8M20.5 20V4"/>', '<path d="M7 3.500v3M7 15v5.500M17 3.500V9M17 17v3.5"/><rect x="4.5" y="6.5" width="5" height="8.5" rx="1"/><rect x="14.5" y="9" width="5" height="8" rx="1"/>',
     '<path d="m3.5 9 8.5-5 8.5 5zM6 9v8M10 9v8M14 9v8M18 9v8M3.5 20h17"/>', [...Array(12)].map((_, k) => `<circle class="t" cx="${(12 + 8.6 * Math.sin(k * Math.PI / 6)).toFixed(1)}" cy="${(12 - 8.6 * Math.cos(k * Math.PI / 6)).toFixed(1)}" r="1.35"/>`).join("")];
   function alaSync() {
-    const T = [...$("sets").querySelectorAll(":scope > button")]; let n = document.querySelector(".alap");
+    const T = [...$("sets").querySelectorAll(":scope > a")]; let n = document.querySelector(".alap");
     if (!n) { n = document.createElement("nav"); n.className = "alap"; n.setAttribute("aria-label", "Välilehdet"); n.style.setProperty("--n", T.length);
-      n.innerHTML = '<span class="alv" aria-hidden="true"></span>' + T.map((b, k) => `<button type="button"><svg viewBox="0 0 24 24" aria-hidden="true">${ALAK[k] || ""}</svg><span>${b.querySelector(".sh").textContent}</span></button>`).join(""); document.body.appendChild(n);
-      n.querySelectorAll("button").forEach((b, k) => b.onclick = () => { if (b.hasAttribute("aria-current")) return scrollTo({ top: 0, behavior: motion() ? "smooth" : "auto" });   // valittu kohta vie sivun alkuun
-        n._alku = true; $("sets").querySelectorAll(":scope > button")[k].click(); });
+      n.innerHTML = '<span class="alv" aria-hidden="true"></span>' + T.map((b, k) => `<a href="${escH(b.getAttribute("href"))}"><svg viewBox="0 0 24 24" aria-hidden="true">${ALAK[k] || ""}</svg><span>${b.querySelector(".sh").textContent}</span></a>`).join(""); document.body.appendChild(n);
+      n.querySelectorAll("a").forEach((b, k) => b.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); if (b.hasAttribute("aria-current")) return scrollTo({ top: 0, behavior: motion() ? "smooth" : "auto" });   // valittu kohta vie sivun alkuun
+        n._alku = true; $("sets").querySelectorAll(":scope > a")[k].click(); });
       let y0 = scrollY; addEventListener("scroll", () => { const mx = document.documentElement.scrollHeight - innerHeight, y = Math.max(0, Math.min(scrollY, mx)), d = y - y0, reuna = y <= 60 || y > mx - 40; if (performance.now() - n._t < 500) { y0 = y; return; } if (!reuna && Math.abs(d) < 8) return;   // selaimen palauttama vierityskohta, iOS:n reunajousto ja pienet liikkeet eivät vaikuta; sivun alussa ja lopussa palkki on näkyvissä
         n.classList.toggle("pois", !reuna && d > 0); y0 = y; }, { passive: true });
       n.addEventListener("focusin", () => n.classList.remove("pois")); }
     n._t = performance.now(); if (n._alku) { n._alku = false; scrollTo(0, 0); }                 // uusi välilehti alkaa ylhäältä, vieritys siirtymän sisällä
-    const i = Math.max(0, T.findIndex(b => b.getAttribute("aria-pressed") === "true")); n.style.setProperty("--i", i); n.classList.remove("pois");
-    n.querySelectorAll("button").forEach((b, k) => k === i ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    const i = Math.max(0, T.findIndex(b => b.hasAttribute("aria-current"))); n.style.setProperty("--i", i); n.classList.remove("pois");
+    n.querySelectorAll("a").forEach((b, k) => k === i ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   }
   function etuSync() {                                                 // luonnos: etusivu (html.etu) tai Suhdanne-välilehti ilman maisemaa (html.etuk + savy)
      const R = document.documentElement, e = etuNyt(), was = R.classList.contains("etu"); R.classList.add("etuon");
@@ -5369,7 +5373,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       if (p) { const q = quad(p.l, p.c), ps = document.createElement("div"); ps.className = "pgsky wp-" + q; ps.setAttribute("aria-hidden", "true"); document.body.prepend(ps); document.body.classList.add("bpg");
         const pgTop = () => { const h = document.querySelector("header"); if (h) ps.style.top = (h.offsetHeight - 30) + "px"; }; pgTop(); addEventListener("resize", pgTop); phFavicon(q); }   // pgTop: taivas alkaa ylätunnisteen alta
       set = sv; } }
-  addEventListener("resize", () => { placeUL($("sets"), $("sets").querySelector('button[aria-pressed="true"]')); const nv = document.querySelector("#charts .secnav"); if (nv) placeUL(nv, nv.querySelector("button.on")); });
+  addEventListener("resize", () => { placeUL($("sets"), $("sets").querySelector("a[aria-current]")); const nv = document.querySelector("#charts .secnav"); if (nv) placeUL(nv, nv.querySelector("button.on")); });
   function hakuInit() {                                                // hakuikoni yläpalkin oikeassa reunassa avaa hakuikkunan (myös Ctrl+K ja /); tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet, kirjoittaessa kuviot, rivit, indikaattorit ja osiot välilehdittäin
     const bar = document.querySelector(".topbar"), bw = bar && bar.querySelector(".brandw"); if (!bw) return;
     const KEY = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
@@ -5496,10 +5500,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
   document.documentElement.classList.add("alku"); setTimeout(() => document.documentElement.classList.remove("alku"), 600);   // ensimmäinen piirto suoraan lopullisilla teksteillä: ei värisiirtymää tummasta vaaleaan
   applyHash(); etuSync(); renderFoot(); renderAll(); thColor();
   if (etuNyt() && sel) setTimeout(() => indikKuvio(), 300);   // syvälinkki (#suhdanne/<sarja>) suoraan sarjan kuvioon
-  { const nv = document.createElement("nav"); nv.className = "etul"; nv.setAttribute("aria-label", "Välilehdet");   // luonnos: etusivulta välilehdille avainlukuineen; logo vie etusivulle
-    nv.innerHTML = D.sets.map(s => `<a href="${escH(osUrl("#" + (HASH[s.id] || s.id)))}" data-os="#${HASH[s.id] || s.id}"><span class="etn">${s.id === "suhdanne" ? SHORT.suhdanne : s.label}<span class="eta" aria-hidden="true">→</span></span></a>`).join("");
-    document.querySelector("section.hero").after(nv);
-    if (POLUT) nv.onclick = e => { const a = e.target.closest("a[data-os]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; e.preventDefault(); osVie(a.dataset.os); osMuuttui(); };   // ilman uutta sivulatausta
+  {
     const br = document.querySelector(".brand"); br.setAttribute("role", "link"); br.tabIndex = 0; br.title = "Etusivu";
     const koti = () => { if (etuNyt()) return; stopPlay(); const s = D.sets.find(x => x.default) || D.sets[0]; set = s; idx = defIdx(s); sel = null; picked.clear(); qf = null; wantCard = null;
       osVie(""); etuSync(); renderAll(); thColor(); scrollTo(0, 0); };
