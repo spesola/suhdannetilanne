@@ -4217,6 +4217,10 @@
           "connect": true,
           "from": 2010,
           "note": "Kuntien ja kuntayhtymien velka rahoitustilinpidon taseesta: käteisraha ja talletukset, velkapaperit ja lainat (F2–F4). Lähellä EDP-velkaa, jota Tilastokeskus ei julkaise kunnista ja hyvinvointialueista erikseen. Ennen vuotta 2023 laaja paikallishallinto, jonka veloista osa siirtyi hyvinvointialueille. Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Lähde: Tilastokeskus.",
+          "vl": {
+            "at": "2023-01",
+            "label": "Sote-uudistus 1.1.2023"
+          },
           "size": "half",
           "hideLines": true,
           "stackColors": [
@@ -4449,7 +4453,7 @@
           "barSpan": 3,
           "stackUnit": "%",
           "connect": true,
-          "from": "2023-12",
+          "from": "2023-03",
           "note": "Hyvinvointialueiden velka rahoitustilinpidon taseesta: käteisraha ja talletukset, velkapaperit ja lainat (F2–F4). Lähellä EDP-velkaa, jota Tilastokeskus ei julkaise kunnista ja hyvinvointialueista erikseen. Velka neljänneksen lopussa suhteessa neljän neljänneksen BKT:hen. Lähde: Tilastokeskus.",
           "size": "half",
           "hideLines": true,

@@ -4747,6 +4747,9 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
             el("rect", { x: xs(i - (sp - 1) / 2) - bw / 2, y: ys(Math.max(y0, y1)), width: bw, height: Math.abs(ys(y1) - ys(y0)),
               fill: isRes(c.stack[k]) ? `url(#${hid})` : stCol(c, k), "fill-opacity": isRes(c.stack[k]) ? 0.7 : 0.82, ...(bw >= 4 ? { class: "bar" } : {}) }, svg); }); }); }
       const path = (a, step, yf = ys) => { let d = "", pen = false, prev = -1, gap = Infinity;
+      if (c.vl) { const k = P.findIndex(p => p >= c.vl.at), x = k > 0 ? (xs(k) + xs(k - 1)) / 2 : null;   // vl: muutoskohta (esim. sote-uudistus) pystyviivana, nimi viivan vasemmalla puolella
+        if (x != null) { el("line", { x1: x, x2: x, y1: mt - 4, y2: pb, stroke: "var(--fg)", "stroke-opacity": 0.6, "stroke-width": 1, "stroke-dasharray": "4 3" }, svg);
+          el("text", { x: x - 6, y: mt + fs - 5, "text-anchor": "end", "font-size": fs, fill: "var(--muted)", stroke: "var(--surface)", "stroke-width": 3, "paint-order": "stroke" }, svg).textContent = c.vl.label; } }
         a.forEach((v, i) => { if (v == null) return; if (prev >= 0) gap = Math.min(gap, i - prev); prev = i; }); prev = -1;   // tihein havaintovali
         a.forEach((v, i) => { if (v == null) { if (!c.connect) pen = false; return; }   // connect: harva sarja (nelj.) yhtenaisena, pitka aukko (sarjakatko) katkaisee
           if (c.connect && prev >= 0 && i - prev > 2 * gap) pen = false; prev = i;
