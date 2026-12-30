@@ -376,7 +376,7 @@
               "k_netto",
               "k_muu"
             ],
-            "note": "Kontribuutiot edellisen vuoden hinnoin. Lähde: Tilastokeskus.",
+            "note": "Kontribuutiot edellisen vuoden hinnoin. Varastot ja tilastollinen ero lasketaan jäännöksenä: BKT:n kasvusta vähennetään muut erät. Se sisältää varastojen muutoksen, tilastollisen eron ja mahdolliset kirjausten ajoituserot, esimerkiksi kun vienti kirjautuu eri neljännekselle kuin tuotanto. Lähde: Tilastokeskus.",
             "resid": [
               "k_muu"
             ]
