@@ -75,6 +75,9 @@ let file;
     await p.keyboard.press("Control+k"); await p.waitForSelector(".kpq", { timeout: 4000 });
     for (const q of ["bkt", "kulutus", "vienti", "tuonti", "investoinnit"]) { await p.fill(".kpq", q);
       const x = await p.$$eval(".kpo", e => e.map(o => o.textContent).filter(s => /_/.test(s))); if (x.length) fails.push(`${w}px haku ${q}: sisäinen tunnus (${x[0]})`); }
+    // haku löytää taivutukset, synonyymit, EU-maat ja sivut ilman kuviota
+    for (const [q, n] of [["saksa", "Saksa"], ["kunnat", "Kuntahallinto"], ["bruttokansantuote", "BKT"], ["korko", "Ohjauskorot ja Euribor"], ["ennuste", "BKT-ennusteet"], ["menetelmä", "Menetelmä"], ["velka", "Julkinen velka, % BKT:stä"], ["tyottomyys", "Työttömyysaste"]]) { await p.fill(".kpq", q);
+      const x = await p.$$eval(".kpo .t", e => e.map(o => o.textContent)); if (!x.includes(n)) fails.push(`${w}px haku ${q}: puuttuu ${n}`); }
     // rahoitusolojen taulukko: rivi avaa osion, jossa sarjan kuvio on (oma kuvio tai osion taulukon parikuvio)
     for (const id of ["euribor3m", "riskilisa"]) {
       await p.goto("about:blank"); await p.goto(file + "#rahoitus"); await p.waitForSelector(`.qcard tr[data-id="${id}"]`, { timeout: 8000 });

@@ -1956,6 +1956,12 @@ html:root .kp .kpo:not(.kpch) .r { align-self: center; font-size: 0.875rem; line
 html:root .kp .kpo:not(.kpch)[aria-selected="true"] { background: rgba(255, 255, 255, .06); }
 @media (max-width: 600px) { html:root .kp { border-radius: 22px; } html:root .kp .kph { height: 60px; padding-right: var(--sp4); } html:root .kp .kpi { width: 38px; height: 38px; } html:root .kp .kpq { font-size: 1.0625rem; }
   html:root .kp .kpt { padding-left: var(--sp4); padding-right: var(--sp4); } html:root .kp .kpo:not(.kpch) { display: flex; } }
+html:root .kp .kpx1 { display: none; flex: none; place-items: center; width: 44px; height: 44px; margin-right: -8px; padding: 0; border: 0; border-radius: 50%; background: none; color: #c9cfdd; cursor: pointer; } html:root .kp .kpx1:hover { color: #fff; }
+@media (max-width: 600px), (pointer: coarse) { html:root .kp .kpx1 { display: grid; } html:root .kp .kph kbd { display: none; } }   /* kosketusnäytöllä sulkupainike Esc-merkin tilalle */
+html:root .kp .kpu { display: grid; place-items: center; flex: none; margin-left: calc(-1 * var(--sp1)); color: #8e94a6; } html:root .kp .kpu svg { width: 14px; height: 14px; }
+html:root .kp .kpe p { margin: 0 0 var(--sp3); font-size: .9375rem; } html:root .kp .kpeh { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp2); font-size: 0.8125rem; }
+html:root .kp .kpeh button { height: 32px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; background: none; color: #eceef4; font: inherit; cursor: pointer; } html:root .kp .kpeh button:hover { background: rgba(255, 255, 255, .08); }
+html:root .kp :is(.kpx1, .kpeh button):focus-visible { outline: 2px solid #a9bde3; outline-offset: 1px; }
 @media (prefers-reduced-motion: reduce) { html:root .kp[open] { animation: none; } }
 /* etusivun indikaattoritaulukko kuten Reaalitaloudessa (luonnoksesta käyttöön 21.12.2026): nimet samassa linjassa, nuoli nimen perässä, jäsenet sisennettyinä pienemmällä */
 html:root:root:root:root.uusi.etu #hm tr.tot th.rl, html:root:root:root:root.uusi.etu #hm tr.hgv th.rl { padding-left: 0; font-weight: 400; }
@@ -5382,20 +5388,21 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
         const pgTop = () => { const h = document.querySelector("header"); if (h) ps.style.top = (h.offsetHeight - 30) + "px"; }; pgTop(); addEventListener("resize", pgTop); phFavicon(q); }   // pgTop: taivas alkaa ylätunnisteen alta
       set = sv; } }
   addEventListener("resize", () => { placeUL($("sets"), $("sets").querySelector("a[aria-current]")); const nv = document.querySelector("#charts .secnav"); if (nv) placeUL(nv, nv.querySelector("button.on")); });
-  function hakuInit() {                                                // hakuikoni yläpalkin oikeassa reunassa avaa hakuikkunan (myös Ctrl+K ja /); tyhjänä uusimmat ja tulevat julkaisut sekä välilehdet, kirjoittaessa kuviot, rivit, indikaattorit ja osiot välilehdittäin
+  function hakuInit() {                                                // hakuikoni yläpalkin oikeassa reunassa avaa hakuikkunan (myös Ctrl+K ja /); tyhjänä välilehdet, keskeiset luvut ja uusimmat julkaisut, kirjoittaessa kuviot, rivit, indikaattorit, osiot, EU-maat ja tulevat julkaisut ryhmittäin, viimeisin luku rivin lopussa
     const bar = document.querySelector(".topbar"), bw = bar && bar.querySelector(".brandw"); if (!bw) return;
     const KEY = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent) ? "⌘K" : "Ctrl K";
     const sv = d => `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
     const IC = { haku: sv('<circle cx="7" cy="7" r="4.6"/><path d="m10.4 10.4 3.4 3.4"/>'), jul: sv('<path d="M4 2.5h5.5L12 5v8.5H4z"/><path d="M9.5 2.5V5H12M6 8h4M6 10.5h4"/>'), tul: sv('<rect x="2.5" y="3.5" width="11" height="10" rx="1.5"/><path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"/>'),
       tab: sv('<path d="M3 13.5V7l5-4 5 4v6.5H3z"/>'), kuv: sv('<path d="M2.5 12.5h11"/><path d="m3.5 9.5 3-3.5 2.5 2 3.5-4.5"/>'), ind: sv('<rect x="3" y="3" width="4" height="4" rx="1"/><rect x="9" y="3" width="4" height="4" rx="1"/><rect x="3" y="9" width="4" height="4" rx="1"/><rect x="9" y="9" width="4" height="4" rx="1"/>'),
-      osa: sv('<path d="M3 4h10M3 8h10M3 12h6"/>') };
+      osa: sv('<path d="M3 4h10M3 8h10M3 12h6"/>'),
+      eu: sv('<circle cx="8" cy="8" r="5.5"/><path d="M2.5 8h11M8 2.5c3.4 3.4 3.4 7.6 0 11M8 2.5c-3.4 3.4-3.4 7.6 0 11"/>'), ulos: sv('<path d="M5 11 11 5M6 5h5v5"/>') };
     const w = document.createElement("div"); w.className = "hk";
     w.innerHTML = `<div class="hkp"><button type="button" class="hkb" aria-label="Hae (${KEY})" title="Hae (${KEY})" aria-haspopup="dialog">${IC.haku}<span class="hkt">Hae</span></button></div>`;   // leveä hakupalkki tekstillä
     bw.after(w);
     const KPLU = true;   // luonnoksesta käyttöön 21.12.2026: hakupalkki lasipillerinä, joka avautuu paneeliksi; suodattimet, julkaisut siruina, rivit ikoneineen (21.12.2026)
     const SUO = [["all", "Kaikki"], ["ind", "Indikaattorit"], ["kuv", "Kuviot"], ["osa", "Osiot"]]; let suo = "all";
     const dlg = document.createElement("dialog"); dlg.className = "kp"; dlg.setAttribute("aria-label", "Haku");
-    if (KPLU) dlg.innerHTML = `<div class="kpb"><div class="kph"><span class="kpi">${IC.haku}</span><label class="kpw"><input type="text" class="kpq" placeholder="Hae kuviota, sarjaa tai osiota" aria-label="Hae kuviota, sarjaa tai osiota" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kpList" aria-autocomplete="list"></label><kbd>Esc</kbd></div>` +
+    if (KPLU) dlg.innerHTML = `<div class="kpb"><div class="kph"><span class="kpi">${IC.haku}</span><label class="kpw"><input type="text" class="kpq" placeholder="Hae kuviota, sarjaa tai osiota" aria-label="Hae kuviota, sarjaa tai osiota" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kpList" aria-autocomplete="list"></label><kbd>Esc</kbd><button type="button" class="kpx1" aria-label="Sulje haku">${sv('<path d="m4 4 8 8M12 4l-8 8"/>')}</button></div>` +
       `<div class="kpt" role="group" aria-label="Rajaa">${SUO.map(([k, l]) => `<button type="button" data-s="${k}" aria-pressed="${k === suo}">${l}</button>`).join("")}</div>` +
       `<div class="kpl" id="kpList" role="listbox" aria-label="Hakutulokset"></div></div>`;
     else dlg.innerHTML = `<div class="kpb"><div class="kph">${IC.haku}<input type="text" class="kpq" placeholder="Hae kuviota, sarjaa tai osiota" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="kpList" aria-autocomplete="list" aria-label="Hae kuviota, sarjaa tai osiota"><kbd>Esc</kbd></div>` +
@@ -5405,30 +5412,72 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     const nz = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");   // ä = a: haku toimii ilman ääkkösiä
     let IX = null, items = [], act = -1;
     const ERIT = { bkt_toim: "BKT", __gnp: "BKT", __np_kul: "Yksityinen kulutus", __hhi: "Yksityinen kulutus", __np_jul: "Julkinen kulutus", __jk: "Julkinen kulutus", __jb: "Julkinen kulutus", __np_inv: "Investoinnit", __np_vie: "Vienti", __ca: "Vienti", __np_tuo: "Tuonti" };   // rivit, joilla ei ole omaa nimeä taulukossa
+    const QP = p => "Q" + Math.ceil(+p.slice(5, 7) / 3) + "/" + p.slice(0, 4), PY = u => /^%/.test(u || "") ? " " + u : "", ET = (v, d) => (+v.toFixed(d) > 0 ? "+" : "") + fmtV(v, d);
+    const kpiArvo = (S, k) => { const mon = k.monthly && S.mperiods, s = (mon ? S.mseries || [] : S.series).find(x => x.id === k.series); let rw = null;   // avainluvun arvo ja jakso samoilla säännöillä kuin sivun yläosassa (renderKpis)
+      if (k.row) for (const c of S.charts || []) for (const x of c.rows || []) if (x.id === k.row) rw = rw || x;
+      const i = s ? lastNN(s.values) : -1, v = rw && rw.last != null ? rw.last : i >= 0 ? s.values[i] : null; if (v == null) return {};
+      const per = rw && rw.last != null ? fmtDay(rw.date) : k.q ? QP(S.periods[i]) : fmtP((mon ? S.mperiods : S.periods)[i]);
+      return { v: (k.sign ? ET(v, k.dec) : fmtV(v, k.dec)) + PY((k.unit || "").replace("% BKT", "%")), p: (/v\/v/.test(k.label) ? "vuosimuutos, " : "") + per }; };
+    const kuvArvo = (S, c) => { if (c.type || (c.lines || []).length !== 1) return {}; const s = S.series.find(x => x.id === c.lines[0]), i = s ? lastNN(s.values) : -1; if (i < 0) return {};   // yhden viivan (tai yhteensä-viivan) kuvio: viivan viimeisin arvo
+      const u = /^%/.test(c.unit || "") ? c.unit : (String(c.title).match(/%-yks\.|%/) || [""])[0]; return { v: fmtV(s.values[i], c.dec == null ? 1 : c.dec) + PY(u), p: S.freq === "M" && c.connect ? QP(S.periods[i]) : fmtP(S.periods[i]) }; };
+    const AVN = { jt_b9: "Julkinen rahoitusasema, % BKT:stä", jt_velka: "Julkinen velka, % BKT:stä", jt_te: "Julkiset menot, % BKT:stä", jt_korko_bkt: "Julkiset korkomenot, % BKT:stä", vstoxx: "Osakevolatiliteetti (VSTOXX)", ea_m2: "Rahan määrä euroalueella (M2)" };
+    const RNIMI = { aaa2: "Euroalueen 2 v valtionlainakorko (AAA)", aaa5: "Euroalueen 5 v valtionlainakorko (AAA)", y10_ea: "Euroalueen 10 v valtionlainakorko (AAA)", aaa30: "Euroalueen 30 v valtionlainakorko (AAA)", aaa_2s10: "Euroalueen korkoero 10 v – 2 v", fi10y: "Suomen 10 v korko", eer_d: "Euron efektiivinen kurssi (EER-40)", jt_vk_l_yht: "Verokertymä yhteensä" };   // taulukon rivit, joiden nimi ei kerro sisältöä yksinään
     const build = () => { const out = [], seen = new Set(); let G = "";
-      const add = (t, sub, h, kw, ic) => { if (!t || seen.has(h + "|" + t)) return; seen.add(h + "|" + t); const s = sub === G ? "" : sub.startsWith(G + " ·") ? sub.slice(G.length + 3) : sub;
-        out.push({ t, sub: s, g: G, h, ic: ic || "kuv", n: nz(t), ns: nz(sub) + " " + nz(kw).replace(/_/g, " ") }); };   // kw: rivin tunnus hakusanaksi (esim. asuntohinnat); g: välilehti ryhmän otsikoksi
+      const add = (t, sub, h, kw, ic, a, fn) => { if (!t || seen.has(h + "|" + t)) return; seen.add(h + "|" + t); const s = sub === G ? "" : sub.startsWith(G + " ·") ? sub.slice(G.length + 3) : sub;
+        a = a || {}; out.push({ t, sub: [s, a.p].filter(Boolean).join(" · "), v: a.v || "", fn, g: G, h, ic: ic || "kuv", n: nz(t), k: nz(kw), ns: nz(sub) + " " + nz(kw).replace(/_/g, " ") }); };   // kw: rivin tunnus hakusanaksi (esim. asuntohinnat); g: välilehti ryhmän otsikoksi
       D.sets.forEach(S => { const base = "#" + (HASH[S.id] || S.id), nm = G = S.id === "suhdanne" ? "Suhdanne" : S.label;
+        add(nm, "välilehti", base, "", "tab");
+        const KP = {}; (S.kpis || []).forEach(k => KP[S.growth ? KPIRIVI[k.series] : k.row || k.series] = kpiArvo(S, k));
+        if (!S.growth) (S.kpis || []).forEach(k => { const id = k.row || k.series, l = AVN[id]; if (l) add(l, nm, base + "#k-" + id, "", "ind", KP[id], () => { goTo(base); setTimeout(() => kpiGo(id), 200); }); });   // avainluvut omina riveinään
+        const yy = id => { const s = S.series.find(x => x.id === id + "_yy"), i = s ? lastNN(s.values) : -1; return i < 0 ? {} : { v: ET(s.values[i], 1) + " %", p: "vuosimuutos, " + fmtP(S.periods[i]) }; };
         if (S.indicators) { (S.groups || []).forEach(g => add(g, `${nm} · ryhmä`, base + "/ryhma-" + slug1(g), "", "ind"));
-          S.indicators.forEach(x => add(x.label, `${nm} · ${x.group || "indikaattori"}`, base + "/" + x.id, "", "ind")); }
+          S.indicators.forEach(x => add(x.label, `${nm} · ${x.group || "indikaattori"}`, base + "/" + x.id, "", "ind", (() => { const i = lastNN(x.raw || []); return i < 0 ? {} : { v: fmtRaw(x.raw[i]) + (x.unit === "%" ? " %" : ""), p: fmtP(S.periods[i]) + (x.unit && x.unit !== "%" ? ", " + x.unit : "") }; })())); }
         const rows = { ...ERIT }; (S.growth || []).forEach(r => rows[r.id] = r.label); (S.charts || []).forEach(c => (c.rows || []).forEach(r => { if (!rows[r.id]) rows[r.id] = r.label; }));
-        if (S.growth) { S.growth.forEach(r => add(r.label, nm, base + "/" + r.id, r.id, "osa"));
+        if (S.growth) { S.growth.forEach(r => add(r.label, nm, base + "/" + r.id, r.id, "osa", KP[r.id] || yy(r.id)));
           const c0 = (S.charts || [])[0] || {}, V = c0.views || {}, CB = c0.contribs || {};
-          Object.keys(V).forEach(row => [].concat(V[row]).forEach(c => c && c.title && add(c.title, `${nm} · ${rows[row] || ""}`, base + "/" + row + "~" + slugAll(c.title), row)));
+          Object.keys(V).forEach(row => [].concat(V[row]).forEach(c => c && c.title && add(c.title, `${nm} · ${rows[row] || ""}`, base + "/" + row + "~" + slugAll(c.title), row, "", kuvArvo(S, c))));
           Object.keys(CB).forEach(row => CB[row] && CB[row].title && add(CB[row].title, `${nm} · ${rows[row] || ""}`, base + "/" + row + "~" + slugAll(CB[row].title)));
           if (c0.contrib && c0.contrib.title) add(c0.contrib.title, `${nm} · BKT`, base + "/bkt~" + slugAll(c0.contrib.title));
-          (S.charts || []).slice(1).forEach(c => c.title && add(c.title, nm, base + "~" + slugAll(c.title))); }
+          (S.charts || []).slice(1).forEach(c => c.title && add(c.title, nm, base + "~" + slugAll(c.title), "", "", kuvArvo(S, c))); }
         else if (!S.indicators) { const secs = [...new Set((S.charts || []).map(c => c.section).filter(Boolean))];
           secs.forEach((x, k) => add(x, `${nm} · osio`, base + (k ? "/" + slug1(x) : ""), "", "osa"));
-          (S.charts || []).forEach(c => { if (!c.title) return; const k = secs.indexOf(c.section); add(c.title, nm + (c.section ? " · " + c.section : ""), base + (k > 0 ? "/" + slug1(c.section) : "") + "~" + slugAll(c.title)); }); }
+          (S.charts || []).forEach(c => { if (!c.title) return; const k = secs.indexOf(c.section); add(c.title, nm + (c.section ? " · " + c.section : ""), base + (k > 0 ? "/" + slug1(c.section) : "") + "~" + slugAll(c.title), "", "", kuvArvo(S, c)); });
+          (S.charts || []).filter(c => c.type === "table").forEach(c => c.rows.forEach(x => { if (x.last == null) return; const vk = c.id === "jt_vk_tab", k = secs.indexOf(c.section), h = base + (k > 0 ? "/" + slug1(c.section) : "");   // korot, kurssit, raaka-aineet ja verolajit: rivi avaa kuvion
+            add(RNIMI[x.id] || x.label, `${nm} · ${c.section}`, h + "#" + x.id, x.group, "ind", { v: fmtV(x.last, x.dec == null ? 2 : x.dec) + (vk ? " mrd. €" : x.unit === "$" ? "" : PY(x.unit || (/korko/.test(x.label) ? "%" : ""))), p: (vk ? "12 kk, " : "") + (x.date.length > 7 ? fmtDay(x.date) : fmtP(x.date)) },
+              () => { if (vk) { tblSel[c.id] = x.id; const on = osNyt() === h; goTo(h + "~" + slugAll(c.title)); if (on) drawCharts(); } else { goTo(h); setTimeout(() => kuvioon(x.id), 200); } }); })); }
         else (S.charts || []).forEach(c => c.title && add(c.title, nm, base + "~" + slugAll(c.title))); });
+      const bk = D.sets.find(S => S.forecast);                          // sivut ja osiot ilman omaa kuviota
+      if (bk) { G = bk.label; add("BKT-ennusteet", "osio", "#ennusteet", "ennuste ennusteet talouskasvu", "osa", null, () => { goTo("#" + (HASH[bk.id] || bk.id) + "/bkt"); setTimeout(() => scrollTo({ top: $("fcSec").getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60) - 16 }), 300); }); }
+      if (EUON) { G = "EU"; add("EU", "välilehti", "#eurooppa", "eurooppa euroopan unioni maavertailu", "tab");
+        EUMET.forEach(([id, l]) => { const d = euInds().find(x => x.id === id); if (!d) return; const i = euLast(d), v = (d.v.EU27_2020 || [])[i], ph = d.ph && euQ("EU27_2020", i);
+          add(`${l} EU-maissa`, "", "#eurooppa:" + id, "eu eurooppa", "eu", { v: ph ? Q[ph].short : v == null ? "" : fmtV(v, 1) + PY(d.unit), p: "EU, " + fmtP(d.t[i]) }, () => { goTo("#eurooppa"); setTimeout(() => euMetSet(id), 80); }); });
+        const d0 = D.eu.phase && euInds()[0], i0 = d0 ? euLast(d0) : -1;
+        Object.keys(d0 ? d0.v : euInds()[0].v).filter(g => EUNIMI[g] && g !== "EU27_2020").forEach(g => { const q = d0 && euQ(g, i0); add(EUNIMI[g], "", "#eurooppa/" + g.toLowerCase(), "", "eu", q ? { v: Q[q].short, p: "suhdannevaihe, " + fmtP(d0.t[i0]) } : { p: "maavertailu" }); }); }
+      G = "Tietoa sivustosta"; [["Menetelmä", "met", "laskentatapa trendi kokonaisindikaattori"], ["Lähteet", "src", "tilastokeskus eurostat data aineisto"], ["Tietoa sivusta", "about", ""]].forEach(([l, k, kw]) => { if (INFO[k]) add(l, "", "#info:" + k, kw, "osa", null, () => openInfo(k)); });
+      add("Julkaisukalenteri", "", "#info:jul", "tulevat uudet julkaisut aikataulu", "osa", null, () => { updK = 1; openUpd(); });
+      G = "Tulevat julkaisut"; const nyt = Date.now() - 6 * 36e5, tn = new Set();   // seuraava julkaisu kustakin tilastosta: avautuu lähteen sivulle
+      (D.meta.upcoming || []).filter(x => new Date(x.date).getTime() >= nyt).forEach(x => { const m = x.title.match(/^(.*?)\s\d{4},/), l = (m ? m[1] : x.title).replace(/\s*\(.*$/, ""); if (tn.has(l)) return; tn.add(l); add(l, "", x.url + "|" + l, "", "tul", { v: dl(new Date(x.date)) }); out[out.length - 1].url = x.url; });
       return out; };
+    // samaa tarkoittavat sanat ja taivutukset, joita otsikon kirjaimista ei löydy
+    const SYN = ["korko korot koron ohjauskorot talletuskorko", "kunta kunnat kuntien kuntahallinto", "sote hyvinvointialue hyvinvointialueet", "palkka palkat palkkojen ansiotaso ansiot", "bkt bruttokansantuote talouskasvu", "inflaatio kuluttajahinnat khi kuluttajahintaindeksi", "hinta hinnat hintojen", "ennuste ennusteet ennusteiden",
+      "tyoton tyottomyys tyottomat tyottomien tyottomyysaste", "tyollinen tyolliset tyollisyys tyollisyysaste", "laina lainat lainakanta luotot luotonanto", "asunto asunnot asuntojen asuntolainojen", "osake osakkeet porssi porssiosakkeiden osakevolatiliteetti", "velka velan valtionvelka", "alijaama ylijaama rahoitusasema budjetti", "vero verot verotus veroaste verotulot",
+      "elake elakkeet tyoelakelaitosten", "kela sosiaaliturvarahastot sosiaalietuudet", "valtio valtion valtionhallinto", "oljy brent wti raaka-aineet", "valuutta valuutat valuuttakurssi dollari eur/usd", "kruunu eur/sek", "punta eur/gbp", "jeni eur/jpy", "juan eur/cny", "rakentaminen rakennusluvat rakennukset rakentamisen", "vienti viennin vientihinnat", "tuonti tuonnin tuontihinnat",
+      "investointi investoinnit investointiaste", "kulutus kulutuksen kulutusmenot", "teollisuus teollisuuden teollisuustuotanto", "konkurssi konkurssit", "hollanti alankomaat", "tyopaikka tyopaikat beveridgen", "saasto saastaminen saastamisaste", "volatiliteetti vix vstoxx", "arvonlisavero alv", "ohjauskorko ohjauskorot talletuskorko", "menetelma laskentatapa"].map(s => s.split(" "));
+    const alts = t => t.length < 3 ? [] : [...new Set(SYN.filter(g => g.some(w => w === t || (t.length >= 5 && w.startsWith(t)))).flat())].filter(w => w !== t);
+    const osuu = (n, t) => { let b = -1; for (let i = n.indexOf(t); i >= 0; i = n.indexOf(t, i + 1)) { if (i === 0 || /[\s(,:/-]/.test(n[i - 1])) return [i, i ? 4 : 6]; if (b < 0) b = i; } return b < 0 || t.length < 3 ? null : [b, 2]; };   // paras osuma: otsikon alku, sanan alku, sanan sisällä (vain vähintään kolmella kirjaimella)
+    const alku = (n, t) => { const o = osuu(n, t); return !!o && o[1] > 2; };
     const score = (e, q) => { const toks = q.split(/\s+/).filter(Boolean); if (!toks.length) return -1; let sc = 0;
-      for (const t of toks) { const i = e.n.indexOf(t); if (i < 0) { if (e.ns.includes(t)) { sc += 1; continue; }
-          const st = t.length >= 6 ? t.slice(0, -2) : null, j = st ? e.n.indexOf(st) : -1; if (j >= 0) { sc += 1.5; continue; } return -1; }   // taivutus: vartalo ilman kahta viimeistä kirjainta
-        sc += i === 0 ? 6 : /[\s(,:/-]/.test(e.n[i - 1]) ? 4 : 2; }
+      for (const t of toks) { const o = osuu(e.n, t); let b = e.n === t ? 9 : o ? o[1] : 0;
+        if (b < 7 && (e.ic === "osa" ? e.k === t : e.ic === "eu" && e.k.split(" ").includes(t))) b = 7;   // rivi omalla tunnuksellaan (esim. inflaatio: Kuluttajahinnat)
+        else if (e.ic === "eu" && b === 6) b = 3.5;                      // EU-vertailu Suomen lukujen jälkeen
+        if (!b && (t.length > 3 ? e.ns.includes(t) : alku(e.ns, t))) b = 1;
+        if (!b && t.length >= 7 && alku(e.n, t.slice(0, -2))) b = 1.5;     // taivutus: vartalo ilman kahta viimeistä kirjainta, vain sanan alusta
+        if (b < 3) for (const a of alts(t)) if (alku(e.n, a)) { b = e.ic === "eu" ? 2 : 3; break; } else if (!b && alku(e.ns, a)) b = .8;
+        if (e.h.includes("#k-") && (b === 3 || (b > 3 && e.n.split(/[\s,()]+/).includes(t)))) b += 3;   // avainluku ennen osatekijöitä, kun hakusana on kokonainen sana
+        if (!b) return -1; sc += b; }
+      if (e.ic === "tul") sc = Math.max(0, sc - 3); else if (e.v) sc += .3;
       return sc - e.n.length / 200; };   // lyhyempi otsikko edelle, kun osuma on yhtä hyvä
-    const mark = (t, q) => { const n = nz(t), toks = q.split(/\s+/).filter(Boolean), on = new Array(t.length).fill(false);
+    const mark = (t, q) => { const n = nz(t), toks = q.split(/\s+/).filter(Boolean).map(k => n.includes(k) ? k : alts(k).find(a => alku(n, a)) || k), on = new Array(t.length).fill(false);
       toks.forEach(k => { let i = n.indexOf(k); if (i >= 0) for (let j = i; j < i + k.length && j < t.length; j++) on[j] = true; });
       let h = "", o = false; [...t].forEach((ch, j) => { if (on[j] !== o) { h += on[j] ? "<b>" : "</b>"; o = on[j]; } h += escH(ch); }); return h + (o ? "</b>" : ""); };
     const dl = d => `${d.getDate()}.${d.getMonth() + 1}.`;
@@ -5437,43 +5486,47 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
         for (const u of e.upd || []) { let n = u.src.includes(": ") ? u.src.slice(u.src.indexOf(": ") + 2) : u.src; n = n.charAt(0).toUpperCase() + n.slice(1);
           if (nm.has(n)) continue; nm.add(n);
           out.push({ t: escH(n), r: dl(d), ic: "jul", go: u.id ? targetOf(u.set, u.id) : null });   // pelkkä nimi ja päivämäärä
-          if (out.length >= 4) return out; } }
+          if (out.length >= 2) return out; } }
       return out; };
-    const coming = () => { const now = Date.now() - 6 * 36e5;            // tulevat julkaisut kalenterista: pelkkä nimi ja päivämäärä
-      return (D.meta.upcoming || []).filter(r => new Date(r.date).getTime() >= now).slice(0, 2).map(r => { const m = r.title.match(/^(.*?)\s\d{4},/);
-        return { t: escH((m ? m[1] : r.title).replace(/\s*\(.*$/, "")), r: dl(new Date(r.date)), ic: "tul", url: r.url }; }); };
-    const tabs = () => D.sets.map(S => ({ t: escH(S.id === "suhdanne" ? "Suhdanne" : S.label), s: "", ic: "tab", go: "#" + (HASH[S.id] || S.id) }));
+    const tabs = () => IX.filter(e => e.ic === "tab").map(e => ({ t: escH(e.t), chip: true, ic: "tab", go: e.h }));
+    const KESK = [["#reaalitalous/bkt", "BKT"], ["#reaalitalous/inflaatio", "Inflaatio"], [null, "Työttömyysaste"], ["#julkinen-talous#k-jt_velka", "Julkinen velka"]];   // tyhjän haun keskeiset luvut
+    const kesk = () => { const o = KESK.map(([h, l]) => { const e = IX.find(x => h ? x.h === h : x.ic === "ind" && x.t === l); return e && { t: l, s: h && e.ic === "osa" ? e.sub : (/BKT:stä/.test(e.t) ? "suhteessa BKT:hen, " : "") + e.sub.split(" · ").pop(), r: e.v, ic: "kuv", go: e.h, fn: e.fn }; }); return o.filter(x => x && x.r); };
+    const tulos = (e, q) => ({ t: q ? mark(e.t, q) : escH(e.t), s: e.sub, r: e.v, ic: e.ic, go: e.h, fn: e.fn, url: e.url });
     const row = (x, k) => KPLU ? (x.chip ? `<div class="kpo kpch" id="kpo${k}" role="option" aria-selected="false" data-k="${k}">${IC[x.ic] || ""}<span class="t">${x.t}</span>${x.r ? `<span class="r">${x.r}</span>` : ""}</div>`
-        : `<div class="kpo" id="kpo${k}" role="option" aria-selected="false" data-k="${k}"${x.url ? ' title="Avautuu lähteen sivulle"' : ""}><span class="kpic">${IC[x.ic] || IC.kuv}</span><span class="kpm"><span class="t">${x.t}</span>${x.s ? `<span class="s">${escH(x.s)}</span>` : ""}</span>${x.r ? `<span class="r">${x.r}</span>` : ""}</div>`)
+        : `<div class="kpo" id="kpo${k}" role="option" aria-selected="false" data-k="${k}"${x.url ? ' title="Avautuu lähteen sivulle"' : ""}><span class="kpic">${IC[x.ic] || IC.kuv}</span><span class="kpm"><span class="t">${x.t}</span>${x.s ? `<span class="s">${escH(x.s)}</span>` : ""}</span>${x.r ? `<span class="r">${x.r}</span>` : ""}${x.url ? `<span class="kpu">${IC.ulos}<span class="vh">avautuu lähteen sivulle</span></span>` : ""}</div>`)
       : `<div class="kpo" id="kpo${k}" role="option" aria-selected="false" data-k="${k}"${x.url ? ' title="Avautuu lähteen sivulle"' : ""}><span class="t">${x.t}</span>` +
       `<span class="s">${escH(x.s || "")}</span>${x.r ? `<span class="r">${x.r}</span>` : ""}</div>`;
     const setAct = k => { act = k; list.querySelectorAll(".kpo").forEach((o, j) => o.setAttribute("aria-selected", j === k));
       const o = list.querySelector(`#kpo${k}`); inp.setAttribute("aria-activedescendant", o ? o.id : ""); if (o) o.scrollIntoView({ block: "nearest" }); };
     const draw = () => { const q = nz(inp.value).trim(); let G;
-      if (KPLU && suo !== "all") { const M = new Map(); IX.filter(e => e.ic === suo && (!q || score(e, q) >= 0)).sort((a, b) => q ? score(b, q) - score(a, q) : 0).slice(0, q ? 20 : 60)   // rajaus: tyhjänä kaikki tämän tyypin kohteet välilehdittäin
-          .forEach(e => { if (!M.has(e.g)) M.set(e.g, []); M.get(e.g).push({ t: q ? mark(e.t, q) : escH(e.t), s: e.sub, ic: e.ic, go: e.h }); }); G = [...M]; }
-      else if (!q) G = [["Uudet julkaisut", recent()], ["Tulevat julkaisut", coming()], ["Välilehdet", tabs()]];
-      else { const M = new Map(); IX.map(e => ({ e, s: score(e, q) })).filter(x => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 14)
-          .forEach(({ e }) => { if (!M.has(e.g)) M.set(e.g, []); M.get(e.g).push({ t: mark(e.t, q), s: e.sub, ic: e.ic, go: e.h }); }); G = [...M]; }   // välilehdet parhaan osuman mukaan järjestyksessä
+      if (KPLU && suo !== "all") { const M = new Map(); IX.filter(e => (e.ic === suo || (q && suo === "osa" && /^(tab|eu)$/.test(e.ic))) && (!q || score(e, q) >= 0)).sort((a, b) => q ? score(b, q) - score(a, q) : 0).slice(0, q ? 20 : 60)   // rajaus: tyhjänä kaikki tämän tyypin kohteet välilehdittäin
+          .forEach(e => { if (!M.has(e.g)) M.set(e.g, []); M.get(e.g).push(tulos(e, q)); }); G = [...M]; }
+      else if (!q) G = [["Välilehdet", tabs()], ["Keskeiset luvut", kesk()], ["Uudet julkaisut", recent()]];
+      else { const M = new Map(); IX.map(e => ({ e, s: score(e, q) })).filter(x => x.s >= 0).sort((a, b) => b.s - a.s).slice(0, 16)
+          .forEach(({ e }) => { if (!M.has(e.g)) M.set(e.g, []); M.get(e.g).push(tulos(e, q)); }); G = [...M].sort((a, b) => (a[0] === "Tulevat julkaisut") - (b[0] === "Tulevat julkaisut")); }   // välilehdet parhaan osuman mukaan järjestyksessä
       items = []; let h = "";
       G.forEach(([nm, xs]) => { if (!xs.length) return; h += `<div class="kpg${KPLU && xs[0].chip ? " kpcg" : ""}" role="group" aria-label="${escH(nm)}"><div class="kpgh" aria-hidden="true">${escH(nm)}</div>`; xs.forEach(x => { h += row(x, items.length); items.push(x); }); h += "</div>"; });
-      list.innerHTML = h || `<p class="kpe">Ei osumia haulle ”${escH(inp.value.trim())}”.</p>`;
+      if (!h) { const muut = suo !== "all" ? IX.filter(e => score(e, q) >= 0).length : 0;   // ei osumia: rajauksen poisto tai ehdotuksia
+        h = `<div class="kpe"><p>Ei osumia haulle ”${escH(inp.value.trim())}”${muut ? " tällä rajauksella" : ""}.</p><div class="kpeh">${muut ? `<button type="button" data-kaikki>Hae kaikista (${muut})</button>` : `<span>Kokeile:</span>${["BKT", "Inflaatio", "Työttömyys", "Velka", "Korot"].map(x => `<button type="button" data-q="${x}">${x}</button>`).join("")}`}</div></div>`; }
+      list.innerHTML = h;
+      list.querySelectorAll(".kpeh button").forEach(b => b.onclick = () => { if (b.dataset.q) inp.value = b.dataset.q; rajaa("all"); });
       list.querySelectorAll(".kpo").forEach(o => { const k = +o.dataset.k; o.onmousemove = () => { if (act !== k) setAct(k); }; o.onclick = () => choose(k); });
-      list.scrollTop = 0; setAct(items.length ? 0 : -1); };
+      list.scrollTop = 0; setAct(items.length && (q || suo !== "all") ? 0 : -1); };   // tyhjässä haussa mikään rivi ei ole valmiiksi valittuna
     const RM = matchMedia("(prefers-reduced-motion: reduce)"), R0 = document.documentElement; let shut = 0, tin = 0;   // sulkeminen animoidaan ennen close()-kutsua
     const done = () => { clearTimeout(shut); shut = 0; dlg.classList.remove("kpx"); };
-    const open = () => { if (shut) { done(); return inp.focus(); } if (dlg.open) return inp.focus(); if (!IX) IX = build(); inp.value = ""; draw();
+    const open = () => { inp.placeholder = innerWidth > 600 ? "Hae kuviota, sarjaa tai osiota" : "Hae kuviota tai lukua"; if (shut) { done(); return inp.focus(); } if (dlg.open) return inp.focus(); if (!IX) IX = build(); inp.value = ""; draw();
       if (R0.classList.contains("luonnos")) { const hr = R0.classList.contains("etu") && document.querySelector(".hero"); dlg.classList.toggle("kpv", !(hr && hr.getBoundingClientRect().bottom > 120)); }   // ?luonnos: vaalea ikkuna, tumma vain etusivun maiseman päällä
       list.classList.add("kpin"); clearTimeout(tin); tin = setTimeout(() => list.classList.remove("kpin"), 500); dlg.showModal(); inp.focus(); };
     const close = () => { if (!dlg.open || shut) return; if (RM.matches) return dlg.close(); dlg.classList.add("kpx"); shut = setTimeout(() => { done(); dlg.close(); }, 160); };
-    const choose = k => { const x = items[k]; if (!x) return; if (x.url) { window.open(x.url, "_blank", "noopener"); return; } close(); if (x.go) goTo(x.go); };
+    const choose = k => { const x = items[k]; if (!x) return; if (x.url) { window.open(x.url, "_blank", "noopener"); return; } close(); if (x.fn) x.fn(); else if (x.go) goTo(x.go); };
+    const rajaa = s => { suo = s; dlg.querySelectorAll(".kpt [data-s]").forEach(x => x.setAttribute("aria-pressed", x.dataset.s === s)); draw(); inp.focus(); };
     btn.onclick = open; inp.oninput = draw;
-    dlg.querySelectorAll(".kpt [data-s]").forEach(b => b.onclick = () => { suo = b.dataset.s; dlg.querySelectorAll(".kpt [data-s]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); inp.focus(); });
+    dlg.querySelectorAll(".kpt [data-s]").forEach(b => b.onclick = () => rajaa(b.dataset.s)); dlg.querySelector(".kpx1").onclick = close;
     dlg.addEventListener("click", e => { if (e.target === dlg) close(); });   // klikkaus ikkunan ulkopuolelle sulkee
     dlg.addEventListener("close", () => { done(); btn.focus({ preventScroll: true }); });
     dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });   // Esc: animoitu sulkeminen
     inp.onkeydown = e => { const n = items.length;
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (n) setAct((act + (e.key === "ArrowDown" ? 1 : n - 1)) % n); }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (n) setAct(e.key === "ArrowDown" ? (act + 1) % n : act <= 0 ? n - 1 : act - 1); }
       else if (e.key === "Enter") { e.preventDefault(); choose(act); } };
     document.addEventListener("keydown", e => { const t = e.target, typing = t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
       if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") || (e.key === "/" && !typing)) { e.preventDefault(); open(); } });
