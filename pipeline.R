@@ -1425,7 +1425,7 @@ for (set in cfg$sets) {
 SRC_NAMES <- list(
   statfin  = list(.n = "Tilastokeskus", ntp = "kansantalouden tilinpito", tpulk = "tavaroiden ja palveluiden ulkomaankauppa", jtume = "julkisyhteisöjen tulot ja menot", jyev = "julkisyhteisöjen velka", rtp = "rahoitustilinpito",
                   tyti = "työvoimatutkimus", atp = "avoimet työpaikat", tyonv = "työnvälitystilasto", ati = "ansiotasoindeksi",
-                  ktps = "palkkasummakuvaajat", khi = "kuluttajahintaindeksi", kbar = "kuluttajabarometri",
+                  ktps = "palkkasummakuvaajat", khi = "kuluttajahintaindeksi", kbar = "kuluttajien luottamus",
                   ashi = "osakeasuntojen hinnat", asvu = "asuntojen vuokrat", raku = "rakennus- ja asuntotuotanto",
                   rlv = "rakentamisen liikevaihtokuvaaja", rki = "rakennuskustannusindeksi", uvliik = "ulkomaan meriliikenne", ttvi = "teollisuustuotanto", teul = "teollisuuden uudet tilaukset",
                   ktkk = "tuotannon suhdannekuvaaja", kony = "konkurssit",
@@ -1720,6 +1720,8 @@ for (i in seq_along(log)) {
   log[[i]]$phase <- lapply(log[[i]]$phase, function(p) { if (is.null(p[["id"]])) p[["id"]] <- id_by(p$set, function(a) identical(a$label, p$label)); p })
 }
 # since: paiva, jolloin sarjan viimeisin havainto ilmestyi (sivun "paivittynyt"-merkki); ensimmaisella kerralla lokista
+# revisiopäivien alkutila arkistosta 15.11.-30.12.2026; käytetään vain, kun edellisessä tilassa ei ole vielä tarkistetta (h)
+REV0 <- tryCatch(fromJSON("data/revisiot_alku.json", simplifyVector = FALSE), error = function(e) list())
 for (k in names(log_state)) {
   a <- log_state[[k]]; b <- if (is.null(prev)) NULL else prev[[k]]
   ld <- NA_character_; if (!is.null(b) && a$last > b$last) for (e in log) if (any(vapply(e$upd, function(u) identical(u$src, a$src) && identical(u$set, a$set) && identical(u$last, a$last), TRUE))) { ld <- e$date; break }
@@ -1727,10 +1729,12 @@ for (k in names(log_state)) {
   if (is.na(sn)) for (e in log) { hit <- any(vapply(e$upd, function(u) identical(u$src, a$src) && identical(u$set, a$set) && identical(u$last, a$last), TRUE))
     if (hit) { sn <- e$date; break } }
   log_state[[k]]$since <- sn
+  # rev: päivä, jona vanhat arvot muuttuivat ilman uutta havaintoa. Lähteen updated-aika ei kelpaa: StatFinin taulukko ladataan jo päiviä ennen julkaisua
+  rv <- if (is.null(b)) NULL else if (is.null(b$h)) REV0[[k]] else if (a$last > b$last) NULL else if (!identical(a$h, b$h)) today else b$rev
+  if (!is.null(rv) && (is.na(sn) || rv > sn)) log_state[[k]]$rev <- rv
 }
+out$meta$rev <- lapply(Filter(function(a) !is.null(a$rev), log_state), function(a) a$rev)
 out$meta$seen <- lapply(Filter(function(a) !is.na(a$since), log_state), function(a) a$since)
-# revisiopäivien alkutila arkistosta 15.11.-30.12.2026; käytetään vain, kun edellisessä tilassa ei ole vielä tarkistetta (h)
-REV0 <- tryCatch(fromJSON("data/revisiot_alku.json", simplifyVector = FALSE), error = function(e) list())
 # Julkaisutahti: huomio, jos lahteesta ei ole tullut uutta havaintoa noin 1,5 kertaa tavallista valia pidempaan
 # (kuukausisarja 55 pv, neljannessarja 147 pv havainnon ilmestymisesta). Jos ilmestymispaiva ei ole tiedossa, verrataan
 # havaintojakson loppuun (kuukausi 105 pv, neljannes 191 pv, vuosi 565 pv). Kalibroitu 29.11.2026: ei huomioita.
@@ -1738,11 +1742,7 @@ per_end <- function(p) { if (grepl("^\\d{4}-Q\\d$", p)) { y <- as.integer(substr
   else if (grepl("^\\d{4}-\\d{2}$", p)) { y <- as.integer(substr(p, 1, 4)); m <- as.integer(substr(p, 6, 7)) }
   else if (grepl("^\\d{4}$", p)) { y <- as.integer(p); m <- 12L } else return(NA)
   seq(as.Date(sprintf("%d-%02d-01", y, m)), by = "month", length.out = 2)[2] - 1 }
-  # rev: päivä, jona vanhat arvot muuttuivat ilman uutta havaintoa. Lähteen updated-aika ei kelpaa: StatFinin taulukko ladataan jo päiviä ennen julkaisua
-  rv <- if (is.null(b)) NULL else if (is.null(b$h)) REV0[[k]] else if (a$last > b$last) NULL else if (!identical(a$h, b$h)) today else b$rev
-  if (!is.null(rv) && (is.na(sn) || rv > sn)) log_state[[k]]$rev <- rv
 OVERDUE <- list()
-out$meta$rev <- lapply(Filter(function(a) !is.null(a$rev), log_state), function(a) a$rev)
 for (k in names(log_state)) { a <- log_state[[k]]; if (is.na(a$src)) next
   pe <- per_end(a$last); if (is.na(pe)) next
   step <- if (grepl("-Q", a$last) || isTRUE(a$qo)) 91 else if (nchar(a$last) == 4) 365 else 30
@@ -1777,8 +1777,11 @@ out$meta$upcoming <- tryCatch({
   x <- fromJSON(get_text(u), simplifyVector = FALSE)$calendarPublications
   x <- Filter(function(r) !isTRUE(r$cancelledPublication) && !isTRUE(r$published) &&
                 any(vapply(r$statisticalPrograms, function(p) isTRUE(p$statisticalProgramId %in% tk_progs), TRUE)), x)
-  lapply(x, function(r) list(date = r$plannedReleaseDate, title = trimws(r$workingTitle),
+  x <- lapply(x, function(r) list(date = r$plannedReleaseDate, title = trimws(r$workingTitle),
                               url = paste0("https://stat.fi/tilasto/", r$statisticalPrograms[[1]]$statisticalProgramSlug)))
+  # sama tilasto samana päivänä vain kerran: ensisijaisesti nimi, jossa on kuukausi tai neljännes, sitten lyhyin
+  ky <- vapply(x, function(r) paste(substr(r$date, 1, 10), r$url), ""); jk <- vapply(x, function(r) grepl("kuu\\b|neljännes", r$title), TRUE)
+  o <- order(ky, !jk, nchar(vapply(x, function(r) r$title, ""))); x[sort(o[!duplicated(ky[o])])]
 }, error = function(e) { message("  VAROITUS julkaisukalenteri: ", conditionMessage(e)); list() })
 # Euroopan komission yritys- ja kuluttajabarometrit (EK:n luottamusindikaattorit Eurostatin kautta), klo 11 Brysselin aikaa.
 # Lahde: komission julkaisukalenteri (Publication dates 2026.pdf ja 2027.pdf); paivitettava vuosittain, tarkistus muistuttaa.
