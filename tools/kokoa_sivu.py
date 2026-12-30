@@ -39,7 +39,7 @@ def commits():
         head, *rows = rec.strip("\n").split("\n")
         h, ad, s = (head.split("\x1f", 2) + [""])[:3]; tr = mlog.get(h, "")
         t = next((v for k, v in sel.items() if h.startswith(k)), None)
-        if t is None and not tr: continue
+        if t == "-" or (t is None and not tr): continue   # "-": trailerista huolimatta ei näytetä (esim. peruttu muutos)
         txt = t or (tr if tr.lower() not in ("kyllä", "kylla") else "") or s
         rows = [x.split("\t") for x in rows if x.strip()]
         num = lambda v: int(v) if v.isdigit() else 0   # binaaritiedosto: "-"

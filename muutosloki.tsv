@@ -1,5 +1,7 @@
 # Sivuston muutokset -luettelo: vain sisältöä koskevat ja isot, olennaiset ulkoasumuutokset.
 # Muoto: commitin lyhyt tunniste <TAB> sivulla näkyvä teksti. Uudet muutokset myös commit-viestin trailerilla "Muutosloki: <teksti>".
+# Teksti - piilottaa commitin, jolla on traileri (esim. peruttu muutos).
+328cf0b	-
 61efb29	Etusivun vaiheluettelossa kaksivärinen piste osoittaa indikaattorin, joka siirtyi uuteen vaiheeseen valittuna kuukautena
 31a9474	Kuvioiden y-akseli alkaa nollasta, kun vaihtelu on suurta suhteessa tasoon; katkaistu akseli on merkitty
 11ed6db	Julkinen talous: Julkisyhteisöt- ja Verotulot-sivut, velka alasektoreittain, sektorisivut yhtenäistetty

@@ -70,10 +70,6 @@ let file;
     const otsNakyy = () => p.waitForFunction(() => { const h = document.querySelector("#tsContrib h3"), r = h && h.getBoundingClientRect(); return !!r && r.height > 0 && r.top > 40 && r.bottom < innerHeight; }, null, { timeout: 5000 });
     await p.goto("about:blank"); await p.goto(file); await p.waitForSelector("#hm tr[data-id=rak_luv]", { state: "attached", timeout: 8000 });
     await p.evaluate(() => document.querySelector("#hm tr[data-id=rak_luv] th").click()); await otsNakyy().catch(() => fails.push(`${w}px: valitun indikaattorin kuvio ei tule näkyviin`));
-    // kuvio on heti valitun rivin alla; uusi klikkaus sulkee sen
-    if (!await p.evaluate(() => { const x = document.querySelector("#hm tr.hmx"); return !!x && x.previousElementSibling.dataset.id === "rak_luv" && !!x.querySelector("#tsContrib svg"); })) fails.push(`${w}px: kuvio ei ole valitun rivin alla`);
-    await p.evaluate(() => document.querySelector("#hm tr[data-id=rak_luv] th").click());
-    if (await p.evaluate(() => !!document.querySelector("#hm tr.hmx"))) fails.push(`${w}px: uusi klikkaus ei sulje kuviota`);
     await p.goto("about:blank"); await p.goto(file + "#suhdanne/rak_luv"); await otsNakyy().catch(() => fails.push(`${w}px: suora linkki indikaattoriin ei vie kuvioon`));
     // haku ei näytä sarjojen sisäisiä tunnuksia
     await p.keyboard.press("Control+k"); await p.waitForSelector(".kpq", { timeout: 4000 });
