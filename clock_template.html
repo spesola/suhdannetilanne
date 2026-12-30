@@ -5381,17 +5381,18 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
     const btn = w.querySelector(".hkb"), inp = dlg.querySelector(".kpq"), list = dlg.querySelector(".kpl");
     const nz = t => String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");   // ä = a: haku toimii ilman ääkkösiä
     let IX = null, items = [], act = -1;
+    const ERIT = { bkt_toim: "BKT", __gnp: "BKT", __np_kul: "Yksityinen kulutus", __hhi: "Yksityinen kulutus", __np_jul: "Julkinen kulutus", __jk: "Julkinen kulutus", __jb: "Julkinen kulutus", __np_inv: "Investoinnit", __np_vie: "Vienti", __ca: "Vienti", __np_tuo: "Tuonti" };   // rivit, joilla ei ole omaa nimeä taulukossa
     const build = () => { const out = [], seen = new Set(); let G = "";
-      const add = (t, sub, h, kw, ic) => { if (!t || seen.has(h + "|" + t)) return; seen.add(h + "|" + t); const s = sub === G ? "" : sub.startsWith(G + " · ") ? sub.slice(G.length + 3) : sub;
+      const add = (t, sub, h, kw, ic) => { if (!t || seen.has(h + "|" + t)) return; seen.add(h + "|" + t); const s = sub === G ? "" : sub.startsWith(G + " ·") ? sub.slice(G.length + 3) : sub;
         out.push({ t, sub: s, g: G, h, ic: ic || "kuv", n: nz(t), ns: nz(sub) + " " + nz(kw).replace(/_/g, " ") }); };   // kw: rivin tunnus hakusanaksi (esim. asuntohinnat); g: välilehti ryhmän otsikoksi
       D.sets.forEach(S => { const base = "#" + (HASH[S.id] || S.id), nm = G = S.id === "suhdanne" ? "Suhdanne" : S.label;
         if (S.indicators) { (S.groups || []).forEach(g => add(g, `${nm} · ryhmä`, base + "/ryhma-" + slug1(g), "", "ind"));
           S.indicators.forEach(x => add(x.label, `${nm} · ${x.group || "indikaattori"}`, base + "/" + x.id, "", "ind")); }
-        const rows = {}; (S.growth || []).forEach(r => rows[r.id] = r.label); (S.charts || []).forEach(c => (c.rows || []).forEach(r => { if (!rows[r.id]) rows[r.id] = r.label; }));
+        const rows = { ...ERIT }; (S.growth || []).forEach(r => rows[r.id] = r.label); (S.charts || []).forEach(c => (c.rows || []).forEach(r => { if (!rows[r.id]) rows[r.id] = r.label; }));
         if (S.growth) { S.growth.forEach(r => add(r.label, nm, base + "/" + r.id, r.id, "osa"));
           const c0 = (S.charts || [])[0] || {}, V = c0.views || {}, CB = c0.contribs || {};
-          Object.keys(V).forEach(row => [].concat(V[row]).forEach(c => c && c.title && add(c.title, `${nm} · ${rows[row] || row}`, base + "/" + row + "~" + slugAll(c.title), row)));
-          Object.keys(CB).forEach(row => CB[row] && CB[row].title && add(CB[row].title, `${nm} · ${rows[row] || row}`, base + "/" + row + "~" + slugAll(CB[row].title)));
+          Object.keys(V).forEach(row => [].concat(V[row]).forEach(c => c && c.title && add(c.title, `${nm} · ${rows[row] || ""}`, base + "/" + row + "~" + slugAll(c.title), row)));
+          Object.keys(CB).forEach(row => CB[row] && CB[row].title && add(CB[row].title, `${nm} · ${rows[row] || ""}`, base + "/" + row + "~" + slugAll(CB[row].title)));
           if (c0.contrib && c0.contrib.title) add(c0.contrib.title, `${nm} · BKT`, base + "/bkt~" + slugAll(c0.contrib.title));
           (S.charts || []).slice(1).forEach(c => c.title && add(c.title, nm, base + "~" + slugAll(c.title))); }
         else if (!S.indicators) { const secs = [...new Set((S.charts || []).map(c => c.section).filter(Boolean))];
