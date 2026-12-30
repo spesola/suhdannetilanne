@@ -2,6 +2,7 @@
 // koska GitHubin oma ajastus viivastyy ja kytkeytyy pois, jos repoon ei tule committeja 60 paivaan.
 // Vaatii salaisuuden GH_TOKEN (fine-grained token, vain tama repo, Actions: Read and write).
 const BACKUP = ["35 6 * * mon-fri", "5 11 * * mon-fri"];
+const SIVUT = ["/reaalitalous", "/rahoitus", "/julkinen-talous", "/eurooppa"];
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -10,16 +11,18 @@ export default {
       url.hostname = "suhdannetilanne.fi"; url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
     }
-    const alias = { "/eu": "/eurooppa", "/suhdanne": "/" }[url.pathname.toLowerCase()];
+    // vanhat ja lyhyet osoitteet, isot kirjaimet ja vinoviiva lopussa: ohjaus oikeaan osoitteeseen
+    const pieni = url.pathname.toLowerCase().replace(/(.)\/+$/, "$1"), alias = { "/eu": "/eurooppa", "/suhdanne": "/", "/rahoitusmarkkinat": "/rahoitus", "/julkinen": "/julkinen-talous" }[pieni] || (SIVUT.includes(pieni) && pieni !== url.pathname ? pieni : null);
     if (alias) return Response.redirect(url.origin + alias + url.search, 301);
-    const res = await env.ASSETS.fetch(request);
+    let res = await env.ASSETS.fetch(request), tila = res.status;
+    // tuntematon osoite: oma virhesivu koodilla 404
+    if (tila === 404 && !url.pathname.startsWith("/v/") && (request.method === "GET" || request.method === "HEAD")) res = await env.ASSETS.fetch(new Request(url.origin + "/404", { method: request.method }));
+    const h = new Headers(res.headers);
+    if (tila === 404) h.set("Cache-Control", "no-store");
     // v/-tiedostojen nimi vaihtuu sisallon mukana: selain sailyttaa ne pysyvasti; fontti kuukauden
     const aika = url.pathname.startsWith("/v/") ? "public, max-age=31536000, immutable" : url.pathname.startsWith("/fonts/") ? "public, max-age=2592000" : null;
-    if (aika && (res.status === 200 || res.status === 304)) { const h = new Headers(res.headers); h.set("Cache-Control", aika); return new Response(res.body, { status: res.status, headers: h }); }
-    if (url.pathname.startsWith("/v/")) return res;   // puuttuva tiedosto: 404, ei ohjausta etusivulle
-    // tuntematon osoite etusivulle
-    if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) return Response.redirect(url.origin + "/", 302);
-    return res;
+    if (aika && (tila === 200 || tila === 304)) h.set("Cache-Control", aika);
+    return new Response([204, 304].includes(tila) ? null : res.body, { status: tila, headers: h });
   },
   async scheduled(event, env, ctx) {
     if (!env.GH_TOKEN) { console.log("GH_TOKEN puuttuu, ajoa ei kaynnistetty"); return; }

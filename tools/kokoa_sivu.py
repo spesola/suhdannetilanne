@@ -51,6 +51,15 @@ if PH in t:
     c = commits(); t = t.replace(PH, json.dumps(c, ensure_ascii=False).replace("</", "<\\/"), 1)
     print(f"Muutoshistoria: {len(c)} committia")
 
+EI_SIVUA = """<!doctype html>
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Sivua ei löytynyt | Suhdannetilanne</title><link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>@font-face { font-family: "Manrope"; src: url("/fonts/manrope-latin.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+body { margin: 0; min-height: 100vh; background: #fbfbfc; color: #161b22; font: 400 1rem/1.6 Manrope, system-ui, sans-serif; } main { max-width: 560px; margin: 0 auto; padding: 18vh 24px 48px; }
+h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 8px; } p { color: #6b7380; margin: 0 0 24px; } ul { list-style: none; margin: 0; padding: 0; } li { border-top: 1px solid #e3e6ea; }
+a { display: block; padding: 12px 0; color: inherit; text-decoration: none; } a:hover, a:focus-visible { text-decoration: underline; }</style></head>
+<body><main><h1>Sivua ei löytynyt</h1><p>Osoitteessa ei ole sivua. Tarkista osoite tai siirry jollekin näistä.</p><ul><li><a href="/">Suhdanne (etusivu)</a></li>"""
+
 def julkaise(t, kansio):
     os.makedirs(f"{kansio}/v", exist_ok=True)
     def v(nimi, paate, sis):
@@ -77,6 +86,8 @@ def julkaise(t, kansio):
             x, n = re.subn(a, lambda _: b, x, count=1); assert n == 1, a
         open(f"{kansio}/{polku}.html", "w", encoding="utf-8").write(x)
     pv = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+    # tuntematon osoite: Worker palauttaa tämän koodilla 404
+    open(f"{kansio}/404.html", "w", encoding="utf-8").write(EI_SIVUA + "".join(f'<li><a href="/{p}">{esc(s["otsikko"])}</a></li>' for p, s in sivut.items()) + "</ul></main></body></html>\n")
     open(f"{kansio}/sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{OSOITE}/{p}</loc><lastmod>{pv}</lastmod><changefreq>daily</changefreq></url>" for p in ["", *sivut]) + "</urlset>\n")
     try:
