@@ -2158,7 +2158,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     <div id="view-hm">
       <div class="viewhead"><h2 class="hmhead" id="hmHead"><button type="button" class="hbtn" aria-expanded="false" aria-controls="hmBody"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Taulukko<span class="hmsub" id="hmTitle">Poikkeama trendistä</span></button></h2>
         <div class="hmctl">
-          <div class="mini" role="group" aria-label="Taulukon arvo"><button type="button" id="hm-raw" aria-pressed="true">Arvo</button><button type="button" id="hm-chg" aria-pressed="false">Muutos</button><button type="button" id="hm-lvl" aria-pressed="false">Taso</button></div><span class="tdots"><button type="button" class="more" aria-haspopup="true" aria-expanded="false" aria-label="Taulukon toiminnot" title="Lataa"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="cmenu" hidden><button type="button" class="dl" id="hm-dl">Lataa CSV</button></div></span></div></div>
+          <div class="mini" role="group" aria-label="Taulukon arvo"><button type="button" id="hm-chg" aria-pressed="true">Muutos</button><button type="button" id="hm-lvl" aria-pressed="false">Taso</button><button type="button" id="hm-raw" aria-pressed="false">Arvo</button></div><span class="tdots"><button type="button" class="more" aria-haspopup="true" aria-expanded="false" aria-label="Taulukon toiminnot" title="Lataa"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="cmenu" hidden><button type="button" class="dl" id="hm-dl">Lataa CSV</button></div></span></div></div>
       <div id="hmBody"><div class="hmwrap"><table class="hm" id="hm"></table></div>
       <details class="selr" id="hmSel"><summary aria-label="Lukujen selitys"><span class="fchev"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></span></summary><p class="fnote" id="hmNote"></p><p class="fnote" id="hmNote2"></p></details></div>
     </div>
@@ -3157,7 +3157,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
   }
 
   /* ---------- heatmap ---------- */
-  let hmMode = "raw";   // oletuksena julkaistut arvot (29.12.2026)
+  let hmMode = "chg";   // oletuksena muutos (30.12.2026)
   $("hm-lvl").onclick = () => { hmMode = "lvl"; update(); };
   $("hm-chg").onclick = () => { hmMode = "chg"; update(); };
   $("hm-raw").onclick = () => { hmMode = "raw"; update(); };
