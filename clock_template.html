@@ -2200,6 +2200,10 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
 
   D.sets.forEach(s => (s.tabs || []).forEach(tb => { tb.rows = [].concat(tb.rows); }));   // yhden rivin lista voi tulla merkkijonona
   D.sets.forEach(s => (s.indicators || []).forEach(v => { delete v.list; delete v.map; }));   // luonnos: sarjojen pitkät nimet kaikkialla (listassa, kartassa ja taulukossa)
+  // pmain: taulukon ja avainlukujen jaksojen määrä; vain kuvioissa olevan sarjan tuoreempi havainto (esim. inflaatio-odotukset) on jatketulla akselilla (xser)
+  D.sets.forEach(s => { if (!s.pmain || s.pmain >= s.periods.length) return;
+    s.xser = { periods: s.periods, series: s.series }; s.periods = s.periods.slice(0, s.pmain); s.series = s.series.map(x => ({ ...x, values: x.values.slice(0, s.pmain) })); });
+  const xSet = (s, c) => s.xser && [...(c.lines || []), ...(c.stack || []), c.bars].some(id => { const x = id && s.xser.series.find(q => q.id === id); return x && x.values.slice(s.pmain).some(v => v != null); }) ? { ...s, ...s.xser } : s;
   let set = D.sets.find(s => s.default) || D.sets[0];
   const defIdx = st => st.composite ? Math.max(0, st.periods.indexOf(st.composite.last)) : st.periods.length - 1;   // viimeisin kuukausi, jolta kaikki sarjat
   let idx = defIdx(set);
@@ -4009,7 +4013,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
   $("zoom").addEventListener("click", e => { if (e.target === $("zoom")) closeZoom(); });
   $("zoomClose").onclick = closeZoom;
   const slug = s => s.toLowerCase().replace(/[åä]/g, "a").replace(/ö/g, "o").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
-  function chartCSV(c) {
+  function chartCSV(c, set) {
     const ser = id => set.series.find(x => x.id === id), lbl = id => (c.labels && c.labels[id]) || ser(id).label;
     const ids = [...c.lines, ...(c.bars ? [c.bars] : []), ...(c.stack || [])].filter(id => ser(id));
     const i0 = c.from ? Math.max(0, set.periods.findIndex(p => p >= String(c.from))) : 0, rows = [["Jakso", ...ids.map(lbl)]];
@@ -4204,7 +4208,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       dot.setAttribute("cx", PX(p)); dot.setAttribute("cy", PY(p));
       if (h == null) { hmS.hide(); return; }
       hmS.show(PX(p), [{ y: PY(p) - 7, col: "var(--fg)", t: p.lab }, { y: PY(p) + 8, col: "var(--muted)", w: 500, t: `${fmtV(p.x, c.dec)} % / ${fmtV(p.y, c.dec)} %` }]); };
-    show(null); chartHooks.push(show);
+    show(null); chartHooks.push(h => show(h != null && h >= set.periods.length ? null : h));
     const hit = el("rect", { x: ml, y: mt, width: W2 - ml - mr, height: H2 - mt - mb, fill: "transparent" }, svg);
     hit.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(), sx = (e.clientX - r.left) / r.width * W2, sy = (e.clientY - r.top) / r.height * H2;
       let best = lp, bd = Infinity; C.forEach(p => { const d = (PX(p) - sx) ** 2 + (PY(p) - sy) ** 2; if (d < bd) { bd = d; best = p; } });
@@ -4611,7 +4615,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       const bq = h => mHooks.forEach(f => f !== bm && f(h == null ? null : q2m(h))), bm = h => chartHooks.forEach(f => f !== bq && f(h == null ? null : m2q(h)));
       chartHooks.push(bq); mHooks.push(bm); }
     charts.forEach(c0 => {
-      const mon = !!(c0.monthly && MSET), set = mon ? MSET : SET, ser = mon ? (id => set.series.find(x => x.id === id)) : SER;
+      const mon = !!(c0.monthly && MSET), set = mon ? MSET : xSet(SET, c0), ser = set !== SET ? (id => set.series.find(x => x.id === id)) : SER;
       const hooks = mon ? (mHooks || []) : chartHooks;                   // kuukausikuvio: oma hover (kuukausikuviot keskenään ja neljänneksen kautta muiden tahdissa)
       if (col && nth > 0) tgt = more;                                    // valitun rivin lisakuviot ylaparin alle
       if (c0.section && c0.section !== lastSec) {                        // valiotsikko osioiden valiin
@@ -4659,7 +4663,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
         fm.appendChild(lg);
       }
       const db = document.createElement("button"); db.type = "button"; db.className = "dl"; db.textContent = "Lataa CSV"; db.title = "Lataa kuvan data";
-      db.onclick = () => chartCSV(c);
+      db.onclick = () => chartCSV(c, set);
       card._zc = { ...c, colors: Object.fromEntries([...c.lines].map(id => [id, colOf[id]])) };   // suurennus: samat varit
       if (c.lines.length > 1 || (c.stack && c.stack.length) || c.bars) { const lg = fm.querySelector(".legend"); if (lg && (!c.bars || !c.hdr)) lg.classList.add("hide"); }   // nimet varikoodattuina alaotsikossa
       if (c.ts) card.querySelector(".fhead").appendChild(db); else fm.appendChild(db);   // aikasarjanakymassa kuten vasen kuvio: otsikkoriville
@@ -4839,7 +4843,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
           valEl.innerHTML = `${fmtP(set.periods[j])}: v/v <b>${sg1(gy[j])}</b>, q/q <b>${sg1(gq[j])}</b>`;
         }
       };
-      show(null); hooks.push(show);
+      show(null); hooks.push(h => show(h != null && h >= set.periods.length ? null : h));
       if (subEl && !subEl.hidden) subEl.style.minHeight = subEl.offsetHeight + "px";   // alaotsikon rivimaaran vaihtelu ei heiluta kuviota
       if (erit && (S.length || c.eritLines)) {   // eritLines (luonnos, etusivu): viivakuvion arvot valitulta jaksolta                                             // valitun jakson erittely kuvion viereen tai alle
         const side = document.createElement("div"); side.className = "card fcard side";

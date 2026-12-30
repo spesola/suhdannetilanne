@@ -1231,7 +1231,11 @@ for (set in cfg$sets) {
       det_out[[ek]] <- E }
     last_i  <- max(vapply(members, function(s) max(per_idx(raws[[s$id]]$date, freq)), numeric(1)))
     start_i <- per_idx(if (freq == "M") sprintf("%d-01", from_y) else sprintf("%d-Q1", from_y), freq)
-    periods <- idx_per(start_i:last_i, freq)
+    # vain kuvioissa olevan sarjan havainto voi olla tuoreempi kuin taulukon sarjat (esim. inflaatio-odotukset ennen BKT:tä): akseli jatkuu siihen,
+    # ja pmain kertoo taulukon ja muiden kuvioiden jaksojen määrän
+    ser_i   <- unlist(lapply(ser, function(x) { r <- raws[[x$id]]; d <- r$date[!is.na(r$value)]; if (length(d) && (freq == "M") != grepl("-Q", d[length(d)])) max(per_idx(d, freq)) else NULL }))
+    pmain   <- length(start_i:last_i)
+    periods <- idx_per(start_i:max(last_i, min(c(max(c(ser_i, last_i)), last_i + 2))), freq)
     fc <- set$forecast                             # BKT-ennusteet (series.json, kasin): toteutunut vuosikasvu alkuperaisesta sarjasta
     if (!is.null(fc)) {
       d <- fetch_series(list(id = "bkt_vuosi", source = "statfin", table = "ntp/132h.px",
@@ -1253,7 +1257,7 @@ for (set in cfg$sets) {
     }
     sets_out[[length(sets_out) + 1]] <- list(
       id = set$id, label = set$label, freq = freq, default = isTRUE(set$default), view = "charts",
-      from = from_y, periods = periods, charts = set$charts, colors = set$colors, forecast = fc,
+      from = from_y, periods = periods, pmain = pmain, charts = set$charts, colors = set$colors, forecast = fc,
       growth = unname(rows), tabs = set$tabs, kpis = set$kpis,   # kasvunakyma: taulukko ja kuviot (ei karttaa), alavalilehdet
       detail = if (length(det_out)) det_out else NULL,
       series = unname(lapply(ser, function(x) { r <- raws[[x$id]]
@@ -1654,6 +1658,7 @@ for (si in seq_along(out$sets)) for (j in seq_along(out$sets[[si]]$indicators)) 
 quad_of <- function(l, c) if (is.na(l) || is.na(c)) NA_character_ else if (l >= 0) (if (c >= 0) "up" else "turn") else (if (c < 0) "down" else "rec")
 base_id <- function(id) sub("_(qq|yy)$", "", sub("^h_", "", id))
 fmt_per <- function(p, q = FALSE) if (grepl("-Q", p)) paste0("Q", substr(p, 7, 7), "/", substr(p, 1, 4)) else if (q) paste0("Q", as.integer(substr(p, 6, 7)) %/% 3, "/", substr(p, 1, 4)) else paste0(as.integer(substr(p, 6, 7)), "/", substr(p, 1, 4))
+txt_md5 <- function(x) { f <- tempfile(); on.exit(unlink(f)); writeLines(x, f); unname(tools::md5sum(f)) }
 log_state <- list()
 for (st in sets_out) {
   for (x in c(lapply(st$indicators, function(x) c(x, list(clock = TRUE))), st$series, lapply(st$mseries, function(x) c(x, list(mon = TRUE))))) {
@@ -1663,7 +1668,11 @@ for (st in sets_out) {
     q <- NA_character_; if (isTRUE(x$clock)) { i <- match(x$last, st$periods); if (!is.na(i)) q <- quad_of(x$level[i], x$change[i]) }
     v <- if (!is.null(x$values)) x$values else x$raw; pm <- (if (isTRUE(x$mon)) st$mperiods else st$periods)[!is.na(v)]   # neljannessarja kuukausiakselilla: Q-merkinta
     qo <- st$freq == "M" && length(pm) > 0 && all(as.integer(substr(pm, 6, 7)) %% 3 == 0)
-    log_state[[k]] <- list(last = x$last, src = src_of(s), label = s$label, set = st$label, q = q, qo = qo, id = base_id(x$id))
+    vv <- round(as.numeric(v[!is.na(v)]), 3)
+    # tarkistus: sarjan viimeinen havainto on mukana julkaistavassa datassa
+    if (!isTRUE(x$clock) && length(pm) && !identical(pm[length(pm)], x$last) && !identical(sub("-Q", "", pm[length(pm)]), x$last))
+      CHECKS <- c(CHECKS, sprintf("viimeinen havainto puuttuu kuviosta: %s/%s (sarja %s, kuvio %s)", st$id, x$id, x$last, pm[length(pm)]))
+    log_state[[k]] <- list(last = x$last, src = src_of(s), label = s$label, set = st$label, q = q, qo = qo, id = base_id(x$id), h = txt_md5(paste(vv, collapse = " ")))
   }
 }
 LOG_STATE <- file.path(CACHE_DIR, "loki_tila.json"); LOG_FILE <- file.path(CACHE_DIR, "loki.json")
