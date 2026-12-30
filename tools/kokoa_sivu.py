@@ -82,12 +82,13 @@ def julkaise(t, kansio):
         u, o, k = f"{OSOITE}/{polku}", esc(s["otsikko"] + " | Suhdannetilanne"), esc(s["kuvaus"]); x = t
         for a, b in [(r"<title>.*?</title>", f"<title>{o}</title>"), (r'<meta name="description" content=".*?">', f'<meta name="description" content="{k}">'),
                      (r'<link rel="canonical" href=".*?">', f'<link rel="canonical" href="{u}">'), (r'<meta property="og:url" content=".*?">', f'<meta property="og:url" content="{u}">'),
-                     (r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{o}">'), (r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{k}">')]:
+                     (r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{o}">'), (r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{k}">'),
+                     (r'(<h1 [^>]*id="sivuH">).*?</h1>', f'<h1 class="vh" id="sivuH">{esc(s["otsikko"])}</h1>')]:
             x, n = re.subn(a, lambda _: b, x, count=1); assert n == 1, a
         open(f"{kansio}/{polku}.html", "w", encoding="utf-8").write(x)
-    pv = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     # tuntematon osoite: Worker palauttaa tämän koodilla 404
     open(f"{kansio}/404.html", "w", encoding="utf-8").write(EI_SIVUA + "".join(f'<li><a href="/{p}">{esc(s["otsikko"])}</a></li>' for p, s in sivut.items()) + "</ul></main></body></html>\n")
+    pv = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     open(f"{kansio}/sitemap.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{OSOITE}/{p}</loc><lastmod>{pv}</lastmod><changefreq>daily</changefreq></url>" for p in ["", *sivut]) + "</urlset>\n")
     try:
