@@ -4875,7 +4875,6 @@ html:root:root.uusi.etu .hmxw #tsContrib { margin: 0; } html:root:root.uusi.etu 
         }
       };
       show(null); hooks.push(h => show(h != null && h >= set.periods.length ? null : h));
-      if (subEl && !subEl.hidden) subEl.style.minHeight = subEl.offsetHeight + "px";   // alaotsikon rivimaaran vaihtelu ei heiluta kuviota
       if (erit && (S.length || c.eritLines)) {   // eritLines (luonnos, etusivu): viivakuvion arvot valitulta jaksolta                                             // valitun jakson erittely kuvion viereen tai alle
         const side = document.createElement("div"); side.className = "card fcard side";
         const su0 = c.stackUnit != null ? c.stackUnit : S.length ? "%-yks." : "";
