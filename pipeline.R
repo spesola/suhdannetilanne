@@ -1291,14 +1291,17 @@ for (set in cfg$sets) {
   }, clock_members, res)
 
   # kokonaisindikaattori: keskiarvo jaksoilta, joilla kaikki mukana olevat sarjat ovat saatavilla;
-  # uusimmille jaksoille ennakkoluku, kun vahintaan COMP_MIN sarjoista on saatavilla: puuttuvan sarjan tilalla sen viimeisin arvo
-  # (koostumus ei muutu). Takautuva testi 11/2026: 2/18 puuttuessa keskim. ero lopulliseen 0,01, 12/18 puuttuessa 0,05 (maks. 0,4).
-  COMP_MIN <- 0.75
+  # uusimmille jaksoille ennakkoluku, kun vahintaan COMP_MIN sarjoista on saatavilla: puuttuva sarja jatkaa viimeista muutostaan
+  # vaimennettuna (PRE_D kuukaudessa, enintaan kaksi kuukautta), koostumus ei muutu. Raja 0.55 = 10/18 sarjaa: kyselyt ja tyomarkkinat (30.12.2026, aiemmin 0.75).
+  # Takautuva testi 1/2016-3/2026, tasot laskettu kuhunkin kuukauteen katkaistusta datasta, vertailu saman kuukauden taydelliseen lukuun:
+  # 10/18 jatkettuna suunta oikein 94 %, vaihe 93 %; 10/18 viimeisella arvolla 91 % ja 87 %; 14/18 viimeisella arvolla (aiempi tapa) 95 % ja 92 %.
+  COMP_MIN <- 0.55; PRE_D <- 0.8
   comp_ids <- which(vapply(inds, function(x) x$in_composite, logical(1)))
   L <- sapply(inds[comp_ids], function(x) unlist(lapply(x$level, function(v) if (is.null(v)) NA else v)))
   full_lvl <- rowMeans(L)                            # NA jos yksikin puuttuu
   i_full <- max(which(!is.na(full_lvl))); comp_lvl <- full_lvl; comp_prelim <- list()
-  Lf <- L; for (j in seq_len(ncol(L))) { k <- max(which(!is.na(L[, j]))); if (k < nrow(L)) Lf[(k + 1):nrow(L), j] <- L[k, j] }
+  Lf <- L; for (j in seq_len(ncol(L))) { k <- max(which(!is.na(L[, j]))); if (k < nrow(L)) { m <- if (k > 1 && !is.na(L[k - 1, j])) L[k, j] - L[k - 1, j] else 0
+    Lf[(k + 1):nrow(L), j] <- L[k, j] + PRE_D * pmin(seq_len(nrow(L) - k), 2) * m } }
   for (i in seq_len(nrow(L))[-seq_len(i_full)]) {    # perakkaiset jaksot taydellisen jalkeen
     av <- sum(!is.na(L[i, ])); if (av / ncol(L) < COMP_MIN) break
     comp_lvl[i] <- mean(Lf[i, ])
@@ -1415,7 +1418,7 @@ for (set in cfg$sets) {
   sets_out[[length(sets_out) + 1]] <- list(
     id = set$id, label = set$label, freq = freq, default = isTRUE(set$default),
     tail = TAIL_N[[freq]], groups = set$groups, lead = set$lead, periods = periods,
-    composite = list(last = comp_last, level = r3(comp_lvl), change = r3(comp_chg), prelim = comp_prelim),
+    composite = list(last = comp_last, level = r3(comp_lvl), change = r3(comp_chg), prelim = comp_prelim, min = ceiling(COMP_MIN * ncol(L)), pre_d = PRE_D),
     indicators = unname(inds), series = unname(cser), contribs = contribs)
 }
 
@@ -1551,7 +1554,7 @@ out <- list(
                     "Riskilisä on Suomen ja Saksan 10 vuoden korkojen ero."),
     caveat = paste0("Trendisuotimen loppupisteet tarkentuvat uuden datan myötä, ",
                     "joten viimeisimmät pisteet voivat siirtyä."),
-    composite = paste0("Kokonaisindikaattori: sarjojen tasojen keskiarvo. Uusimmille kuukausille lasketaan ennakkoluku, kun vähintään 75 % sarjoista on saatavilla; puuttuvan sarjan tilalla käytetään sen viimeisintä arvoa. BKT ei ole mukana keskiarvossa. Käyttöaste, konkurssit ja tavaravienti näkyvät taulukossa, mutta eivät ole mukana keskiarvossa; tavaravienti julkaistaan muita myöhemmin.", VALID_TXT),
+    composite = paste0("Kokonaisindikaattori: sarjojen tasojen keskiarvo. Uusimmille kuukausille lasketaan ennakkoluku, kun vähintään 10 sarjaa 18:sta on julkaistu, käytännössä kyselyt ja työmarkkinatilastot. Puuttuvan sarjan oletetaan jatkavan viimeistä muutostaan vaimennettuna, ja luku tarkentuu, kun loput sarjat julkaistaan. Takautuvassa testissä (2016–3/2026) ennakon suhdannevaihe oli sama kuin saman kuukauden täydellisessä luvussa 93 prosentissa kuukausista. BKT ei ole mukana keskiarvossa. Käyttöaste, konkurssit ja tavaravienti näkyvät taulukossa, mutta eivät ole mukana keskiarvossa; tavaravienti julkaistaan muita myöhemmin.", VALID_TXT),
     sources = sources_out, links = src_links, fred_api = FRED_API_OK),
   sets = sets_out)
 

@@ -39,6 +39,7 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 
 ## Data ja sisältö
 - Sektorirajat: sosiaali- ja terveyspalvelut siirtyivät kunnilta hyvinvointialueille vuoden 2023 alussa. Kuntien ja hyvinvointialueiden rakennekuviot alkavat 12/2023 (liukuva summa), vuosimuutokset 12/2024. Kela ja työttömyysvakuutus kuuluvat sosiaaliturvarahastoihin (S13149).
+- Kokonaisindikaattorin ennakko: raja 10/18 sarjaa (`COMP_MIN` 0,55), puuttuva sarja jatkaa viimeistä muutostaan vaimennettuna (`PRE_D`). Sivu lukee rajan ja vaimennuksen datasta (`composite.min`, `pre_d`). Sama laskenta on sivulla funktiossa `lvlCF`: muuta molemmat. EU-vertailun raja on erikseen 0,75.
 - Alasektorien tulot ja menot ovat sulauttamattomia (OTRU/OTEU): sisältävät siirrot muiden julkisyhteisöjen kanssa.
 - Kuntien ja hyvinvointialueiden kirjanpito: Valtiokonttorin neljännesvuosiraportointi (KKNR, HHKNR), kaikkien raportoijien summa vuodesta 2023. Raportoijakohtainen pohja `data/kuntatalous_raportit.csv`, uudet ja jälkikorjatut raportit haetaan välimuistiin (`fetch_kt`). Helsingin sote on HHKNR:ssä, ei KKNR:ssä.
 - BKT-ennusteet (`series.json`: `forecast`): kun VM:n, Suomen Pankin, Etlan, Laboren, PTT:n, komission, OECD:n tai IMF:n rivi `rows` päivittyy, siirrä vanha rivi listan `history.rows` loppuun (`[julkaisupäivä, luku, luku]`). Uusin ennuste luetaan aina riviltä `rows`.

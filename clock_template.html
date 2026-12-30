@@ -48,6 +48,7 @@
   --hover-line: color-mix(in srgb, var(--fg) 35%, transparent); --fc-zone: color-mix(in srgb, var(--fg) 3.5%, transparent); }
 /* lampokartat: pelkkä täyttö */
 .hm td.hc { background: color-mix(in srgb, var(--hc) var(--hp), var(--surface)); }
+.hm td small.enn { display: block; font-size: 0.656rem; line-height: 1.1; margin-top: 1px; font-weight: 400; color: var(--muted); } .wsel .wenn { position: absolute; right: 0; top: 0; line-height: 24px; white-space: nowrap; font-size: 0.78rem; opacity: .9; }
 .hm td small.rv { display: block; font-size: 0.656rem; line-height: 1.1; margin-top: 1px; font-weight: 600; }
 .hm td small.rv.z { font-weight: 400; opacity: .55; }
 .cmenu .dl.ck { position: relative; padding-right: var(--sp6); }   /* valintamerkki oikealle, teksti linjassa muiden kanssa */
@@ -2300,16 +2301,18 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
 
   function comp() { return { id: "comp", label: "Kokonaisindikaattori", last: set.composite.last,
     level: set.composite.level, change: set.composite.change, comp: true, prelim: [].concat(set.composite.prelim || []) }; }
-  // ennakkojaksot: puuttuvan sarjan tilalla sen viimeisin arvo (sama kuin putkessa)
+  // ennakkojaksot: puuttuva sarja jatkaa viimeistä muutostaan vaimennettuna (sama kuin putkessa: composite.min ja pre_d)
+  const compMin = n => (set.composite && set.composite.min) || Math.ceil(0.75 * n), PRE_T = () => set.composite && set.composite.pre_d ? "Puuttuva sarja jatkaa viimeistä muutostaan vaimennettuna." : "Puuttuvan sarjan tilalla on sen viimeisin arvo.";
   const prelimIdx = () => new Set([].concat((set.composite && set.composite.prelim) || []).map(r => set.periods.indexOf(r.period)));
+  const preN = k => { const r = [].concat((set.composite && set.composite.prelim) || []).find(x => set.periods.indexOf(x.period) === k); return r ? `${r.avail}/${r.n}` : ""; };   // ennakkoluvun julkaistut sarjat, esim. 11/18
   const preInfo = k => { const r = [].concat((set.composite && set.composite.prelim) || []).find(x => set.periods.indexOf(x.period) === k); if (!r) return null;   // ennakkoluvun selite
-    const m = [].concat(r.missing || []); return `Ennakkoluku: ${r.avail}/${r.n} sarjaa saatavilla.${m.length ? " Puuttuu: " + m.join(", ") + "." : ""} Puuttuvan sarjan tilalla on sen viimeisin arvo.`; };
+    const m = [].concat(r.missing || []); return `Ennakkoluku: ${r.avail}/${r.n} sarjaa julkaistu.${m.length ? " Puuttuu: " + m.map(x => x[0].toLowerCase() + x.slice(1)).join(", ") + "." : ""} ${PRE_T()}`; };
   const compCnt = () => {                                            // valitun kuukauden saatavilla olevat sarjat, aina nakyvissa
     const mem = set.indicators.filter(x => x.in_composite), n = mem.length, av = mem.filter(x => x.level[idx] != null).length, C = comp();
-    const t = C.level[idx] == null ? `${fmtP(set.periods[idx])}: ${av}/${n} sarjaa saatavilla. Kokonaisindikaattori lasketaan, kun vähintään ${Math.ceil(0.75 * n)} sarjaa on saatavilla, joten näkyvissä on edellinen arvo.`
+    const t = C.level[idx] == null ? `${fmtP(set.periods[idx])}: ${av}/${n} sarjaa saatavilla. Kokonaisindikaattori lasketaan, kun vähintään ${compMin(n)} sarjaa on saatavilla, joten näkyvissä on edellinen arvo.`
       : preInfo(idx) || `${fmtP(set.periods[idx])}: kaikki ${n} sarjaa saatavilla.`;
     return `<span class="cnt" data-tip="${t}">${av}/${n}</span>`; };
-  const lvlCF = (x, k) => { if (x.level[k] != null) return x.level[k]; const j = lastNN(x.level); return prelimIdx().has(k) && j >= 0 && j < k ? x.level[j] : 0; };
+  const lvlCF = (x, k) => { if (x.level[k] != null) return x.level[k]; const j = lastNN(x.level); return prelimIdx().has(k) && j >= 0 && j < k ? x.level[j] + (set.composite.pre_d || 0) * Math.min(k - j, 2) * (j > 0 && x.level[j - 1] != null ? x.level[j] - x.level[j - 1] : 0) : 0; };
   // ryhmapiste: ryhman sarjojen tasojen keskiarvo (vain jaksot, joilla kaikki sarjat ovat saatavilla)
   // ryhman jasenet keskiarvoon: kokonaisindikaattorin sarjat (ei *-merkittyja), jos niita on
   const grpMem = g => { const a = set.indicators.filter(s => s.group === g), c = a.filter(s => s.in_composite); return c.length ? c : a; };
@@ -2785,8 +2788,9 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     while (k > 0 && C.level[k - 1] != null && C.change[k - 1] != null && quad(C.level[k - 1], C.change[k - 1]) === cq) k--;
     const m = Math.abs(cp.l), yl = cp.l >= 0, nou = cp.c >= 0, si = o.items.filter(x => /\bnew\b/.test(x.cls));
     const siS = ["rec", "up", "turn", "down"].map(q => [q, si.filter(x => x.q === q).map(x => escH(x.label))]).filter(x => x[1].length);
-    return `<details class="wsel"${selAuki ? " open" : ""} style="--x0:${(histData().X(histData().k0) / WV.w * 100).toFixed(2)}%"><summary aria-label="Kuvion selitys"><span class="fchev"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></span></summary><div class="wselb">`
+    return `<details class="wsel"${selAuki ? " open" : ""} style="--x0:${(histData().X(histData().k0) / WV.w * 100).toFixed(2)}%"><summary aria-label="Kuvion selitys"><span class="fchev"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M3.5 2 7 5l-3.5 3"/></svg></span>${preN(cp.i) ? `<span class="wenn">Ennakko, ${preN(cp.i)} sarjaa</span>` : ""}</summary><div class="wselb">`
       + `<p>Kokonaisindikaattori on ${m < .25 ? "hieman " : m >= 1 ? "selvästi " : ""}trendin ${yl ? "yläpuolella" : "alapuolella"}${yl === nou ? " ja" : ", mutta"} ${nou ? "nousussa" : "laskussa"} (${fmtP(P[cp.i])}). ${Q[cq].name} alkoi ${fmtP(P[k])}.</p>`
+      + (preN(cp.i) ? `<p>${preInfo(cp.i)}</p>` : "")
       + (siS.length ? `<p>Uuteen vaiheeseen siirtyneet: ${siS.map(([q, a]) => `${a.join(", ")} (${QMIHIN[q]})`).join("; ")}.</p>` : "")
       + `<p>Käyrä on ${set.indicators.filter(s => s.in_composite).length} indikaattorin keskimääräinen poikkeama pitkän aikavälin trendistä (katkoviiva). Trendin yläpuolella vaihe on nousu tai hidastuminen, alapuolella lasku tai elpyminen sen mukaan, kumpaan suuntaan indikaattori liikkuu. Pisteet ovat yksittäisiä indikaattoreita. Valkoinen reunus kertoo, että indikaattori siirtyi vaiheeseen valittuna kuukautena.</p></div></details>`;
   }
@@ -3049,7 +3053,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       : growthTS ? "Kasvun ero omaan keskiarvoonsa keskihajontoina." : "Poikkeama pitkän aikavälin trendistä keskihajontoina.") +
       " Harmaa vyöhyke on tavanomainen vaihtelu, −1…+1. Viivan väri kertoo vaiheen, värit kuten yläosan palkissa. Klikkaa kuvaa vaihtaaksesi ajankohtaa." +
       (s.comp && s.prelim.length ? " Katkoviiva: ennakkoluku (" + s.prelim.map(r => { const m = [].concat(r.missing || []);
-        return `${fmtP(r.period)}: ${r.avail}/${r.n} sarjaa${m.length ? ", puuttuu " + m.join(", ").toLowerCase() : ""}`; }).join("; ") + "). Puuttuvan sarjan tilalla käytetään sen viimeisintä arvoa." : "") +
+        return `${fmtP(r.period)}: ${r.avail}/${r.n} sarjaa${m.length ? ", puuttuu " + m.join(", ").toLowerCase() : ""}`; }).join("; ") + "). " + PRE_T() : "") +
       (s.comp && set.composite.first ? ` Vihjeessä näkyy aiempi arvio, jos kuukauden vaihe on sen jälkeen muuttunut tai taso tarkentunut yli 0,05. Seuranta alkoi ${dmy(set.composite.first.since)}.` : "");
     const pre = s.comp ? prelimIdx() : new Set();
     // oikea puoli: osatekijat (luottamus ym.), BKT-vertailu (kokonaisindikaattori) tai lahteen julkaisema arvo
@@ -3070,7 +3074,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
                 gs.map(g => ({ id: "__c_" + g, label: g, values: s.level.map((v, k) => v == null ? null : mem.filter(x => x.group === g).reduce((a, x) => a + lvlCF(x, k), 0) / n0) })));
       cc = { id: "comp_grp", title: "Kokonaisindikaattori: ryhmien osuudet", lines: ["__cline"], stack: gs.map(g => "__c_" + g), stackColors: gs.map(gcol),
              unit: "", stackUnit: "", dec: 2, from: 2010, lineColor: "var(--fg)",
-             note: `Kokonaisindikaattori on sarjojen keskiarvo. Ryhmän palkki on sen sarjojen poikkeamien summa jaettuna kaikkien sarjojen määrällä (${n0}), joten palkit summautuvat kokonaisindikaattoriin. Lähde: omat laskelmat.` };
+             note: `Kokonaisindikaattori on sarjojen keskiarvo. Ryhmän palkki on sen sarjojen poikkeamien summa jaettuna kaikkien sarjojen määrällä (${n0}), joten palkit summautuvat kokonaisindikaattoriin.${s.prelim.length ? " Ennakko: " + s.prelim.map(r => `${fmtP(r.period)} (${r.avail}/${r.n} sarjaa)`).join(", ") + ". " + PRE_T() : ""} Lähde: omat laskelmat.` };
     }
     if (!cc && s.raw && s.raw.some(v => v != null)) {
       const hasTr = s.trend && s.trend.some(v => v != null);
@@ -3206,8 +3210,9 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       const ar = !lvl || c == null ? "" : `<span class="ar">${c >= 0 ? "▲" : "▼"}</span>`;
       return `<td class="hc${t < 0.35 ? " lo" : ""}" style="--hc:${base};--hp:${Math.round(8 + 45 * t)}%;--hv:${Math.round(22 + 48 * t)}%" ${s ? tipA(s, k, `taso ${l == null ? "–" : fmtN(l)}, muutos ${c == null ? "–" : fmtN(c)}`) : ""}${nw}>${fmtN(v)}${ar}</td>`;
     };
-    const kS = set.indicators.filter(x => x.in_composite !== false), kN = Math.ceil(0.75 * kS.length);   // kokonaisindikaattorin sarjat; ennakkoluku, kun vähintään 75 % on saatavilla (pipeline.R)
+    const kS = set.indicators.filter(x => x.in_composite !== false), kN = compMin(kS.length);   // kokonaisindikaattorin sarjat; ennakkoluvun raja putkesta (composite.min)
     let ks = null;   // kesken oleva kuukausi: kokonaisindikaattorin rivillä julkaistujen sarjojen määrä arvon paikalla
+    const enn = (td, k) => preN(k) ? td.replace("</td>", `<small class="enn">${preN(k)}</small></td>`).replace(/data-sub="([^"]*)"/, (_, a) => `data-sub="${a}\n${esc(preInfo(k))}"`) : td;   // ennakkoluku: julkaistujen sarjojen määrä luvun alla
     const kesk = k => { if (comp().level[k] != null) return null; const n = kS.filter(x => x.level[k] != null).length; if (!n) return null; ks = `${n}/${kS.length}`;
       return `<td class="na hmk" data-tip="Julkaistu ${n}/${kS.length} sarjaa" data-sub="Kokonaisindikaattori lasketaan, kun vähintään ${kN} sarjaa on julkaistu.">${n}/${kS.length}</td>`; };
     let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${start + k === idx ? ' class="cur"' : ""} title="${fmtP(p)}">${innerWidth <= 1240 ? fmtP(p).replace(/\/20(\d\d)$/, "/$1") : fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
@@ -3215,8 +3220,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     const row = s => { const fk = nwK(s); if (fk >= start && fk < start + cols.length) anyNw = true;
       return raw
       ? `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}${s.unit ? ` <span class="hu">${s.unit}</span>` : ""}</th>${cols.map((_, k) => rawCell(s.raw, start + k, nwA(start + k === fk, s), s)).join("")}<td class="unit">${s.unit || ""}</td></tr>`
-      : `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => (s.comp && kesk(start + k)) || cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k)).join("")}</tr>`; };
-    const cr = raw ? `<tr><th class="rl">${comp().label}</th>${cols.map((_, k) => kesk(start + k) || merkki(comp(), start + k)).join("")}<td class="unit"></td></tr>` : row(comp());
+      : `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => (s.comp && kesk(start + k)) || (s.comp ? enn : x => x)(cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k), start + k)).join("")}</tr>`; };
+    const cr = raw ? `<tr><th class="rl">${comp().label}</th>${cols.map((_, k) => kesk(start + k) || enn(merkki(comp(), start + k), start + k)).join("")}<td class="unit"></td></tr>` : row(comp());
     const on = id => (sel || "comp") === id ? " on" : "";   // luonnos (etusivu): valittu rivi
     h += cr.replace("<tr>", `<tr class="tot${on("comp")}" tabindex="0">`);
     const GR = [...(set.groups || []), ...new Set(set.indicators.map(x => x.group))].filter((g, i, a) => a.indexOf(g) === i);   // listan ryhmat ja jarjestys
@@ -3235,6 +3240,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     if (fk) { const r = [...$("hm").querySelectorAll("tr[tabindex]")].find(r => (r.dataset.id || r.dataset.g || "tot") === fk); if (r) r.focus({ preventScroll: true }); }
     { const wr = $("hm").parentElement; wr.scrollLeft = wr.scrollWidth; }   // luonnos: kapealla uusimmat kuukaudet näkyviin kuten Reaalitaloudessa
     if (ks) $("hmNote").textContent += ` Kokonaisindikaattori lasketaan, kun vähintään ${kN} sen ${kS.length} sarjasta on julkaistu. Sitä ennen rivillä on julkaistujen sarjojen määrä (${ks}).`;
+    { const e = cols.map((_, k) => start + k).filter(preN).pop(); if (e != null) $("hmNote").textContent += ` ${fmtP(set.periods[e])} kokonaisindikaattori on ennakko, jossa on mukana ${preN(e)} sarjaa. ${PRE_T()}`; }
     if (anyNw) $("hmNote").textContent += " Sininen piste: julkaistu viimeisen viikon aikana tai edellisen käyntisi jälkeen.";
   }
 
