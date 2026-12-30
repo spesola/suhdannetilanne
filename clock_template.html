@@ -244,6 +244,8 @@ body.bwv #topSec > .card { border-top-color: var(--line); }   /* pehmeä siirtym
 /* sivun alaosa: päivä kuluu iltaan ja yöhön (vieritettäessä uusi liukuma, alatunniste yötaivaalla) */
 /* sivun alaosa: ilta ja yö alatunnisteen taakse, sidottu alatunnisteeseen pelkällä CSS:llä (ei sijainnin laskentaa) */
 body { overflow-x: clip; } body { isolation: isolate; }
+/* lyhyellä sivulla yötaivas alkaa vasta näytön alareunasta */
+html.uusi main { min-height: calc(100vh - 210px); }
 footer#foot { position: relative; margin-top: 150px; padding-top: var(--sp7); }
 footer#foot::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: calc(50% - 50vw); width: 100vw; top: -500px; bottom: -64px;
   background: linear-gradient(transparent 0, #fbf6f3 130px, #f7ece6 300px, #efd8d1 405px, #d9b0b4 465px, #4f5878 540px, var(--yo1) 645px, var(--yo2) 100%); }
