@@ -66,10 +66,10 @@ jobs:
 
       - name: Valimuisti (edelliset onnistuneet haut)
         if: ${{ !inputs.pika }}
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: cache
-          key: sarjat-${{ github.run_id }}
+          key: sarjat-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: sarjat-
 
       - name: Aja putki
@@ -78,6 +78,16 @@ jobs:
         continue-on-error: true
         env: { LANG: C.UTF-8, STRICT: "1", FRED_API_KEY: "${{ secrets.FRED_API_KEY }}" }   # FRED-avain vapaaehtoinen: ilman sita CSV-osoite
         run: Rscript pipeline.R
+
+      # tallennus omana vaiheena: actions/cache ei tallenna, kun ajo päättyy virheeseen, ja jo yksi tarkistushuomio merkitsee ajon virheeksi.
+      # Silloin loki vertaisi joka ajossa samaan vanhaan tilaan ja samat havainnot kirjautuisivat uusina päivästä toiseen (28.–30.12.2026)
+      - name: Tallenna välimuisti
+        if: ${{ !cancelled() && !inputs.pika && hashFiles('clock.json') != '' }}
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: cache
+          key: sarjat-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Pikajulkaisu (data edellisestä julkaisusta)
         if: ${{ inputs.pika }}

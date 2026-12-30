@@ -1694,8 +1694,16 @@ if (!is.null(prev)) {
   }
 }
 # kasin lisatyt rivit: sarja tuli mukaan vasta julkaisupaivana, joten edellista tilaa ei ollut vertailuun
-for (sd in list(list(date = "2026-11-13", key = "bkt/x_khi_m"))) {
+# (28.12.2026: välimuisti ei tallentunut 28.-30.12., joten kuluttajien luottamus kirjautui joka ajossa uutena; arkiston mukaan se tuli 28.12.)
+# lähteen nimi vaihtui 30.12.2026 samaksi kuin julkaisukalenterissa
+log <- lapply(log, function(e) { e$upd <- lapply(e$upd, function(u) { u$src <- sub("kuluttajabarometri", "kuluttajien luottamus", u$src, fixed = TRUE); u }); e })
+for (sd in list(list(date = "2026-11-13", key = "bkt/x_khi_m"), list(date = "2026-12-28", key = "suhdanne/kul_luot", last = "2026-12"), list(date = "2026-12-28", key = "bkt/x_ie_kul", last = "2026-Q4"))) {
   a <- log_state[[sd$key]]; if (is.null(a) || is.na(a$src)) next
+  if (!is.null(sd$last)) { if (!identical(a$last, sd$last)) next
+    for (i in seq_along(log)) if (log[[i]]$date > sd$date) {                  # sama havainto myöhemmällä päivällä: siirretään oikealle päivälle
+      log[[i]]$upd <- Filter(function(u) !(identical(u$set, a$set) && identical(u$src, a$src) && identical(u$last, a$last)), log[[i]]$upd)
+      log[[i]]$phase <- Filter(function(p) !(identical(p$set, a$set) && identical(p$label, a$label)), log[[i]]$phase) }
+    log <- Filter(function(e) length(e$upd) || length(e$phase), log) }
   if (any(vapply(log, function(e) any(vapply(e$upd, function(u) identical(u$set, a$set) && identical(u$src, a$src) && identical(u$last, a$last), TRUE)), TRUE))) next
   u <- list(set = a$set, src = a$src, last = a$last, period = fmt_per(a$last, isTRUE(a$qo)), id = a$id)
   i <- which(vapply(log, function(e) identical(e$date, sd$date), TRUE))
@@ -1714,7 +1722,8 @@ for (i in seq_along(log)) {
 # since: paiva, jolloin sarjan viimeisin havainto ilmestyi (sivun "paivittynyt"-merkki); ensimmaisella kerralla lokista
 for (k in names(log_state)) {
   a <- log_state[[k]]; b <- if (is.null(prev)) NULL else prev[[k]]
-  sn <- if (!is.null(b) && a$last > b$last) today else if (!is.null(b) && !is.null(b$since)) b$since else NA_character_
+  ld <- NA_character_; if (!is.null(b) && a$last > b$last) for (e in log) if (any(vapply(e$upd, function(u) identical(u$src, a$src) && identical(u$set, a$set) && identical(u$last, a$last), TRUE))) { ld <- e$date; break }
+  sn <- if (!is.null(b) && a$last > b$last) (if (is.na(ld)) today else ld) else if (!is.null(b) && !is.null(b$since)) b$since else NA_character_
   if (is.na(sn)) for (e in log) { hit <- any(vapply(e$upd, function(u) identical(u$src, a$src) && identical(u$set, a$set) && identical(u$last, a$last), TRUE))
     if (hit) { sn <- e$date; break } }
   log_state[[k]]$since <- sn
