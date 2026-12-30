@@ -4670,7 +4670,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
       addPng(db, card);
       if (fm.children.length) card.appendChild(fm);
       if (c.note) {                                                     // selitteessa aina jotain: paivityspaiva, muuten viimeisin havainto
-        const upd = !c.ts && c.lines.map(id => (D.meta.seen || {})[set.id + "/" + id]).find(Boolean);
+        const pv = m => c.lines.map(id => (m || {})[set.id + "/" + id]).find(Boolean) || "", s0 = pv(D.meta.seen), r0 = pv(D.meta.rev), upd = !c.ts && (r0 > s0 ? r0 : s0);   // rev: vanhat arvot muuttuneet ilman uutta jaksoa
         let li = -1; c.lines.forEach(id => { const v = (ser(id) || {}).values || []; for (let k = v.length - 1; k > li; k--) if (v[k] != null) { li = k; break; } });
         const lp = li >= 0 ? (c.qlab ? "Q" + Math.ceil(+set.periods[li].slice(5, 7) / 3) + "/" + set.periods[li].slice(0, 4) : fmtP(set.periods[li])) : null;
         noteInto(card, fm, !upd && lp && /^\s*(Lähde|Lähteet):/.test(c.note) ? `Viimeisin havainto ${lp}. ` + c.note : c.note, upd); }

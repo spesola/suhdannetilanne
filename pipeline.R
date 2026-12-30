@@ -1720,6 +1720,8 @@ for (k in names(log_state)) {
   log_state[[k]]$since <- sn
 }
 out$meta$seen <- lapply(Filter(function(a) !is.na(a$since), log_state), function(a) a$since)
+# revisiopäivien alkutila arkistosta 15.11.-30.12.2026; käytetään vain, kun edellisessä tilassa ei ole vielä tarkistetta (h)
+REV0 <- tryCatch(fromJSON("data/revisiot_alku.json", simplifyVector = FALSE), error = function(e) list())
 # Julkaisutahti: huomio, jos lahteesta ei ole tullut uutta havaintoa noin 1,5 kertaa tavallista valia pidempaan
 # (kuukausisarja 55 pv, neljannessarja 147 pv havainnon ilmestymisesta). Jos ilmestymispaiva ei ole tiedossa, verrataan
 # havaintojakson loppuun (kuukausi 105 pv, neljannes 191 pv, vuosi 565 pv). Kalibroitu 29.11.2026: ei huomioita.
@@ -1727,7 +1729,11 @@ per_end <- function(p) { if (grepl("^\\d{4}-Q\\d$", p)) { y <- as.integer(substr
   else if (grepl("^\\d{4}-\\d{2}$", p)) { y <- as.integer(substr(p, 1, 4)); m <- as.integer(substr(p, 6, 7)) }
   else if (grepl("^\\d{4}$", p)) { y <- as.integer(p); m <- 12L } else return(NA)
   seq(as.Date(sprintf("%d-%02d-01", y, m)), by = "month", length.out = 2)[2] - 1 }
+  # rev: päivä, jona vanhat arvot muuttuivat ilman uutta havaintoa. Lähteen updated-aika ei kelpaa: StatFinin taulukko ladataan jo päiviä ennen julkaisua
+  rv <- if (is.null(b)) NULL else if (is.null(b$h)) REV0[[k]] else if (a$last > b$last) NULL else if (!identical(a$h, b$h)) today else b$rev
+  if (!is.null(rv) && (is.na(sn) || rv > sn)) log_state[[k]]$rev <- rv
 OVERDUE <- list()
+out$meta$rev <- lapply(Filter(function(a) !is.null(a$rev), log_state), function(a) a$rev)
 for (k in names(log_state)) { a <- log_state[[k]]; if (is.na(a$src)) next
   pe <- per_end(a$last); if (is.na(pe)) next
   step <- if (grepl("-Q", a$last) || isTRUE(a$qo)) 91 else if (nchar(a$last) == 4) 365 else 30
