@@ -3,6 +3,11 @@
 // Vaatii salaisuuden GH_TOKEN (fine-grained token, vain tama repo, Actions: Read and write).
 const BACKUP = ["35 6 * * mon-fri", "5 11 * * mon-fri"];
 const SIVUT = ["/reaalitalous", "/rahoitus", "/julkinen-talous", "/eurooppa"];
+// Tietoturvaotsakkeet. CSP on aluksi vain raportoiva (nakyy selaimen konsolissa); Cloudflare Web Analytics vaatii kaksi ulkoista osoitetta
+const OTSAKKEET = [
+  ["Strict-Transport-Security", "max-age=31536000"], ["X-Content-Type-Options", "nosniff"], ["Referrer-Policy", "strict-origin-when-cross-origin"], ["X-Frame-Options", "SAMEORIGIN"],
+  ["Content-Security-Policy-Report-Only", "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; "
+    + "font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'"]];
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -17,7 +22,7 @@ export default {
     let res = await env.ASSETS.fetch(request), tila = res.status;
     // tuntematon osoite: oma virhesivu koodilla 404
     if (tila === 404 && !url.pathname.startsWith("/v/") && (request.method === "GET" || request.method === "HEAD")) res = await env.ASSETS.fetch(new Request(url.origin + "/404", { method: request.method }));
-    const h = new Headers(res.headers);
+    const h = new Headers(res.headers); for (const [k, v] of OTSAKKEET) h.set(k, v);
     if (tila === 404) h.set("Cache-Control", "no-store");
     // v/-tiedostojen nimi vaihtuu sisallon mukana: selain sailyttaa ne pysyvasti; fontti kuukauden
     const aika = url.pathname.startsWith("/v/") ? "public, max-age=31536000, immutable" : url.pathname.startsWith("/fonts/") ? "public, max-age=2592000" : null;
