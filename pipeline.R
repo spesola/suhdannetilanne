@@ -1532,7 +1532,7 @@ out <- list(
                     "Muutos on tason muutos edellisestä jaksosta jaettuna sen keskihajonnalla. Sarjoissa, joilla ei ole kasvutrendiä (saldoluvut, ",
                     "käyttöaste, työllisyys- ja työttömyysaste), muutos lasketaan kohinasuodatetun sarjan omasta muutoksesta, jotta trendin ",
                     "liike ei näy muutoksena. Käännetyissä sarjoissa ",
-                    "(työttömyysaste, lomautetut, konkurssit) etumerkki on vaihdettu, joten ylhäällä = parempi. Majoitus- ja ravitsemuspalvelujen ",
+                    "(työttömyysaste, lomautetut, konkurssit) etumerkki on vaihdettu, joten suurempi arvo tarkoittaa parempaa tilannetta. Majoitus- ja ravitsemuspalvelujen ",
                     "myynti on deflatoitu alan kuluttajahintaindeksillä, koska Eurostat ei julkaise Suomelle volyymisarjaa."),
     growth = paste0("Reaalitalous: q/q kausitasoitetusta sarjasta, v/v työpäiväkorjatusta (tilinpito) tai alkuperäisestä sarjasta ",
                     "(inflaatio, asuntohinnat, ansiot, työttömät), kuten virallisissa tilastoissa. Taulukon värin voimakkuus on muutos ",
@@ -1551,7 +1551,7 @@ out <- list(
                     "Riskilisä on Suomen ja Saksan 10 vuoden korkojen ero."),
     caveat = paste0("Trendisuotimen loppupisteet tarkentuvat uuden datan myötä, ",
                     "joten viimeisimmät pisteet voivat siirtyä."),
-    composite = paste0("Kokonaisindikaattori: sarjojen tasojen keskiarvo. Uusimmille kuukausille lasketaan ennakkoluku, kun vähintään 75 % sarjoista on saatavilla; puuttuvan sarjan tilalla käytetään sen viimeisintä arvoa. BKT ei ole mukana keskiarvossa. Käyttöaste, konkurssit ja tavaravienti näkyvät kartalla, mutta eivät ole mukana keskiarvossa; tavaravienti julkaistaan muita myöhemmin.", VALID_TXT),
+    composite = paste0("Kokonaisindikaattori: sarjojen tasojen keskiarvo. Uusimmille kuukausille lasketaan ennakkoluku, kun vähintään 75 % sarjoista on saatavilla; puuttuvan sarjan tilalla käytetään sen viimeisintä arvoa. BKT ei ole mukana keskiarvossa. Käyttöaste, konkurssit ja tavaravienti näkyvät taulukossa, mutta eivät ole mukana keskiarvossa; tavaravienti julkaistaan muita myöhemmin.", VALID_TXT),
     sources = sources_out, links = src_links, fred_api = FRED_API_OK),
   sets = sets_out)
 
