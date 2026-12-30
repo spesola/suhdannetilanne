@@ -47,7 +47,7 @@ let file;
       if (h === "#reaalitalous" && r.rows < 5) fails.push(`${w}px ${h}: taulukossa vain ${r.rows} rivia`);
       if (h === "#rahoitus" && (r.charts < 1 || r.osiot < 3)) fails.push(`${w}px ${h}: ensimmäinen osio puutteellinen (${r.charts} kuviota, ${r.osiot} osiopainiketta)`);   // osiot välilehtinä (20.12.2026)
       if (h === "#rahoitus/luotonanto" && r.charts < 3) fails.push(`${w}px ${h}: osiossa vain ${r.charts} kuviota`);
-      if (h === "#julkinen-talous" && r.charts < 1) fails.push(`${w}px ${h}: yleiskuvan taulukko puuttuu`);
+      if (h === "#julkinen-talous" && r.charts < 3) fails.push(`${w}px ${h}: yleiskuvassa vain ${r.charts} korttia (taulukko ja kaksi kuviota)`);
       if (h === "#julkinen-talous/velka" && r.charts < 3) fails.push(`${w}px ${h}: aihesivulla vain ${r.charts} kuviota`);
       if (h === "#julkinen-talous/valtionhallinto" && r.charts < 6) fails.push(`${w}px ${h}: sektorisivulla vain ${r.charts} kuviota`);
       if (h === "#reaalitalous") {

@@ -4572,6 +4572,7 @@ html:root:root:root .kp.kpv .kpo.kpch { background: rgba(22, 27, 34, .03); box-s
         clearTimeout(box._tinT); box._tinT = setTimeout(() => box.classList.remove("tin"), 900); });
       topLast[set.id] = topCur;
       charts = charts.filter(c => (c.section || topFirst) === topCur).map(c => topCur !== topFirst && c.more ? { ...c, more: false } : c);
+      if (topCur === topFirst) charts = charts.concat(["jt_b9", "jt_nv"].map(id => set.charts.find(c => c.id === id)).filter(Boolean).map(c => ({ ...c, size: "half", section: topFirst })));   // yleiskuvan taulukon alle rahoitusasema ja velka samoina kuin aihesivuilla
       if (topCur !== topFirst) { const nav = document.createElement("nav"); nav.className = "aihen"; nav.setAttribute("aria-label", "Aiheet"); const vx = (box._aihen || {}).scrollLeft || 0; box.appendChild(nav); box._aihen = nav;
         aiheNav(nav, ss.slice(1).map(x => [x, x]), topCur, (k, kb) => topicGo(k || null, kb)); nav.scrollLeft = vx;
         const hd = document.createElement("h2"); hd.className = "vh"; hd.textContent = topCur; box.appendChild(hd); }
