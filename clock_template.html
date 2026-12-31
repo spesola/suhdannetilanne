@@ -4254,8 +4254,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     if (c.note) noteInto(card, null, c.note, null, c);
     return card;
   }
-  // y-akseli nollasta, jos vaihtelu on suurta suhteessa tasoon (c.zero: true pakottaa, false estää); muuten akseli katkaistaan ja merkitään
-  const zeroAx = (lo, hi, c) => { if (c.zero === false) return [lo, hi]; const m = Math.max(Math.abs(lo), Math.abs(hi)), ok = c.zero || (hi - lo) / m >= 0.4;
+  // y-akseli nollasta, jos vaihtelu on vähintään 60 % tasosta (c.zero: true pakottaa, false estää; palkit aina nollasta); muuten akseli katkaistaan ja merkitään
+  const zeroAx = (lo, hi, c) => { if (c.zero === false) return [lo, hi]; const m = Math.max(Math.abs(lo), Math.abs(hi)), ok = c.zero || (hi - lo) / m >= 0.6;
     return lo > 0 && ok ? [0, hi] : hi < 0 && ok ? [lo, 0] : [lo, hi]; };
   const yBrk = (svg, x, y) => el("path", { d: `M${x + 2} ${y + 4}l5 -8M${x + 7} ${y + 4}l5 -8`, stroke: "var(--muted)", "stroke-width": 1.2, fill: "none", class: "ybrk" }, svg);
   function curveCard(c, narrow) {

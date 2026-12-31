@@ -31,7 +31,7 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 
 ## Ulkoasun periaatteet
 - Korteton ulkoasu: osiot erotetaan viivoilla, ei laatikoilla. Pastelliväripaletti `:root`-muuttujissa (`--q-up/turn/down/rec`, `--g1..--g8`).
-- Y-akseli nollasta, kun vaihtelu on vähintään 40 % tasosta (`zeroAx`), muuten katkaistu akseli merkitään vinoviivoilla. Kuvion `zero: true/false` ohittaa säännön.
+- Y-akseli nollasta, kun vaihtelu on vähintään 60 % tasosta (`zeroAx`), ja palkit aina nollasta, muuten katkaistu akseli merkitään vinoviivoilla. Kuvion `zero: true/false` ohittaa säännön.
 - Sama erä samalla värillä kaikissa kuvioissa (`stackColors`). Huom: kuvion `colors` on sivulla yhteinen sarjatunnukselle; jos sama sarja tarvitsee eri värin eri kuviossa, tee sarjasta kopio omalla tunnuksella.
 - Kuvioasetuksia: `size: "half"` (puolikas), `wide: true` (täysleveä), `tt` (leveä + erittelypalsta), oletus kolmannes. `from`: vuosi tai `"YYYY-MM"`. `hideLines`: viiva vain erittelyssä.
 - Pariton määrä puolikkaita kortteja: viimeinen täysleveäksi.
