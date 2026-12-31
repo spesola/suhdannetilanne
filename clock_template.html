@@ -506,9 +506,6 @@ html:root footer.fnew .fbot { height: 164px; }
 .grp.gtop .ind:last-child { border-bottom: 1px solid color-mix(in srgb, var(--fg) 35%, transparent); }
 .tabs { display: flex; gap: var(--sp5); margin: 0 0 var(--sp5); flex-wrap: wrap; border-bottom: 1px solid var(--line); }
 /* valitun sarjan aikasarjat omana taittuvana osionaan kartan alla, kaksi kuviota vierekkain */
-#tsBody { margin-top: var(--sp4); }
-.tsgrid.solo .tsmain { max-width: calc(50% - 24px); }
-@media (max-width: 860px) { .tsgrid.solo .tsmain { max-width: none; } }
 .grrow.noside { grid-template-columns: minmax(0, 1fr) !important; }
 .grrow.noside.pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
 @media (max-width: 860px) { .grrow.noside.pair { grid-template-columns: minmax(0, 1fr) !important; } }
@@ -518,11 +515,7 @@ html:root footer.fnew .fbot { height: 164px; }
 .tabs button:disabled { opacity: .4; cursor: default; }
 .viewhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp2); margin-bottom: var(--sp2); }
 .viewhead h2 { font-family: var(--font-body); font-weight: 600; font-size: 1rem; margin: 0; text-wrap: balance; }
-.tsnow { display: flex; align-items: center; gap: var(--sp2); font-size: 0.875rem; color: var(--fg); margin: 0 0 var(--sp1); }
-.tsnow i { width: 8px; height: 8px; border-radius: 50%; background: var(--qc); flex: none; }
 .viewhead .now { font-size: 0.875rem; color: var(--muted); }
-#ts { width: 100%; height: auto; display: block; margin-top: var(--sp3); }
-#ts text { font-family: var(--font-body); }
 .legend { display: flex; flex-wrap: wrap; gap: var(--sp3); font-size: 0.78rem; color: var(--muted); margin-top: var(--sp2); }
 .legend span.sq::before { height: 10px; width: 10px; border-radius: 2px; vertical-align: -1px; }
 .legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--qc); vertical-align: middle; margin-right: var(--sp2); }
@@ -575,8 +568,8 @@ html:root footer.fnew .fbot { height: 164px; }
 .haszoom > .more:not(.zb), .haszoom > .cmenu { right: 24px; }
 .more.zb svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .haszoom > .fhead { padding-right: 56px; }
-#tsContrib .card > .more, .zoom .card > .more { top: -4px; }
-#tsContrib .card > .cmenu, .zoom .card > .cmenu { top: 26px; }
+.zoom .card > .more { top: -4px; }
+.zoom .card > .cmenu { top: 26px; }
 .ffoot { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp2) var(--sp4); margin-top: var(--sp2); }
 .ffoot > .fnote { margin: 0; flex: 1 1 260px; }
 .fnote.fx { cursor: pointer; }
@@ -688,11 +681,6 @@ html:root .utabs button { white-space: nowrap; } @media (max-width: 420px) { htm
 .zpanel .zr i.sq { width: 10px; height: 10px; border-radius: 2px; transform: translateY(0); }
 body.zoomed { overflow: hidden; }
 @media (max-width: 640px) { .zoom { padding: var(--sp3) var(--sp3) var(--sp4); } }
-.tsgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp7); align-items: start; }
-.tsgrid.solo { grid-template-columns: minmax(0, 1fr); }
-#tsContrib { grid-template-columns: minmax(0, 1fr); }
-#tsContrib .card { border-top: 0; padding-top: 0; }
-@media (max-width: 860px) { .tsgrid { grid-template-columns: minmax(0, 1fr); } #tsContrib .card { border-top: 1px solid var(--rule); padding-top: var(--sp4); } }
 .fcard.half { grid-column: span 3; }
 .fcard.wide { grid-column: 1 / -1; }
 .fcard.tt { grid-column: 1 / span 4; }
@@ -900,8 +888,8 @@ table.snap { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-v
 .hbtn { display: flex; align-items: center; gap: var(--sp2); font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; text-align: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }   /* avattavan otsikon painike */
 .hbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 .hmsub { font-weight: 400; color: var(--muted); margin-left: var(--sp1); }
-#detail.hmfold #hmBody, #detail.hmfold .hmctl, #detail.hmfold .hmsub, #tsSec.hmfold #tsBody { display: none; }
-#detail.hmfold .viewhead, #tsSec.hmfold .viewhead { margin-bottom: 0; }
+#detail.hmfold #hmBody, #detail.hmfold .hmctl, #detail.hmfold .hmsub { display: none; }
+#detail.hmfold .viewhead { margin-bottom: 0; }
 .mini { display: inline-flex; gap: var(--sp3); }
 .grsub { font-size: 0.78rem; color: var(--muted); margin: var(--sp1) 0 0; }
 .hmctl > .mini + .mini { border-left: 1px solid var(--line); padding-left: var(--sp4); align-self: center; }   /* valintaryhmien välissä erotinviiva */
@@ -956,8 +944,6 @@ footer .fbrand svg { width: 22px; height: 22px; flex: none; }
   .ind .per { font-size: 0.6875rem; }
   .timebar .pertrk { flex-basis: 120px; }
   #clock text { font-size: 17px; }
-  #tsContrib .fc text { font-size: 17px; }
-  #ts text { font-size: 18px; }
 }
 @media (max-width: 560px), (pointer: coarse) { .ind, .gh { min-height: 44px; } }
 /* ---------- liike: kuviot piirtyvät esiin, kortit nousevat, alleviivat liukuvat, vaiheneliöt syttyvät, uusin havainto sykähtää, vaiheviiva ---------- */
@@ -1433,7 +1419,7 @@ html:root:root.uusi.etu .etul { display: none; }   /* luonnos (etusivu): välile
   html:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp { text-shadow: none; }   /* vaalealla taivaalla ei varjoa */
 @media (min-width: 861px) and (max-width: 1100px) { html:root:root.uusi.etu .hero.wvon .wvw.hwr::before { inset: -22px -14px -30px; } html:root:root:root.uusi.etu .hero.wvon .wvw.hwr { margin-top: 98px !important; } html:root.uusi.etu .hero.wvon .ubox .ubr .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } html:root:root.uusi.etu .hero.wvon .ubox { width: 300px; max-width: 300px; } }   /* kapea työpöytä: paneeli ei ruudun reunaan eikä julkaisulistan päälle (lista ei rivity, joten sen korkeus pysyy vakiona) */
 html:root:root:root.uusi.etu .hero.wvon .hpill { height: 24px; border-radius: 12px; padding: 0 1px; gap: 0; } html:root:root:root.uusi.etu .hero.wvon .hpill .hstep { width: 20px; height: 20px; } html:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill span { font-size: .8125rem; }   /* luonnos (etusivu): pienempi aikavalitsin */
-/* luonnos (?luonnos, 31.12.2026): taulukon rivin kuvio ikkunassa */
+/* taulukon rivin kuvio ikkunassa (31.12.2026) */
 @media (min-width: 861px) { html:root:root #rivB { grid-template-columns: repeat(6, minmax(0, 1fr)); } html:root:root #rivB .card.fcard { grid-column: span 4; } html:root:root #rivB .card.fcard.side { grid-column: span 2; } #rivB .card.side { padding-left: var(--sp4); } }
 html:root:root #rivB .card { border-top: 0; padding-top: 0; } #rivB .card > .zb { display: none; }
 html:root .rivd { width: min(1120px, calc(100vw - 24px)); min-height: min(480px, calc(100dvh - 24px)); padding: var(--sp4) var(--sp6) var(--sp5); border-radius: 16px; box-sizing: border-box; }
@@ -1447,11 +1433,11 @@ html:root .rivd { width: min(1120px, calc(100vw - 24px)); min-height: min(480px,
 @media (max-width: 640px) { html:root .rivd { padding: var(--sp3) var(--sp4) var(--sp4); } .rivd .rvb { width: 44px; height: 44px; } .rivd .rvb[data-d="0"] { margin-left: 0; } .rivd .rvn span { display: none; } .rivd .rvh p span { display: block; margin: 2px 0 0 16px; } }
 @media (prefers-reduced-motion: reduce) { .rivd[open] { animation: none; } }
 /* luonnos (etusivu): Suhdanne-välilehden lista maiseman alle, iso kartta pois; kapealla pienoiskartta aallon alle */
-html:root.uusi.etu main > #detail, html:root.uusi.etu main > #tsSec { display: block !important; } /* luonnos: Suhdanne-sisältö etusivulla maiseman alla: taulukko ja ryhmien osuudet */
-html:root.uusi.etu #detail { margin-top: var(--sp7); } @media (min-width: 861px) { html:root.uusi.etu #detail { margin-top: 80px; } html:root:root:root.uusi.etu .hero.wvon { margin-bottom: var(--vesi, 0px); } } html:root:root.uusi.etu #detail .tchev { display: none !important; } html:root.uusi.etu #hmHead .chev, html:root.uusi.etu #tsHead, html:root.uusi.etu #tsSec .tsmain { display: none; }
+html:root.uusi.etu main > #detail { display: block !important; }   /* etusivun indikaattoritaulukko maiseman alla */
+html:root.uusi.etu #detail { margin-top: var(--sp7); } @media (min-width: 861px) { html:root.uusi.etu #detail { margin-top: 80px; } html:root:root:root.uusi.etu .hero.wvon { margin-bottom: var(--vesi, 0px); } } html:root:root.uusi.etu #detail .tchev { display: none !important; } html:root.uusi.etu #hmHead .chev { display: none; }
 .brk .lsw { display: inline-block; width: 14px; margin: 0 var(--sp2) 0 0; vertical-align: middle; border-top: 2px solid var(--qc); }   /* viivakuvion erittely: viivan merkki */
 html:root.uusi.etu .hm tr:is(.tot, .hgv, .hgm) { cursor: pointer; } html:root.uusi.etu .hm tr:is(.tot, .hgv, .hgm):hover th.rl { color: var(--accent); } html:root.uusi.etu .hm tr.on th.rl { color: var(--accent); box-shadow: none; } html:root.uusi.etu .hm tr[tabindex]:focus { outline: none; } html:root.uusi.etu .hm tr[tabindex]:focus-visible th.rl { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }   /* luonnos: rivi valitsee alakuvion */
-html:root.uusi.etu #hmHead .hbtn { cursor: default; display: flex; flex-direction: column; align-items: flex-start; text-align: left; } html:root:root.uusi.etu #hmHead .hmsub { display: block; margin: -3px 0 0; font-size: 0.78rem; font-weight: 400; color: var(--muted); }   /* arvon tyyppi alaotsikkona kuten Reaalitaloudessa */ html:root.uusi.etu .tsgrid { grid-template-columns: minmax(0, 1fr); } html:root.uusi.etu #tsContrib { grid-template-columns: repeat(6, minmax(0, 1fr)); } html:root.uusi.etu #tsContrib .card { border-top: 0; padding-top: 0; }
+html:root.uusi.etu #hmHead .hbtn { cursor: default; display: flex; flex-direction: column; align-items: flex-start; text-align: left; } html:root:root.uusi.etu #hmHead .hmsub { display: block; margin: -3px 0 0; font-size: 0.78rem; font-weight: 400; color: var(--muted); }   /* arvon tyyppi alaotsikkona kuten Reaalitaloudessa */
 /* luonnos: viimeistely. Sivu reunasta reunaan, paneelien tekstit samalla sisennyksellä ja koolla, taulukon nimet otsikon linjaan */
 html.uusi body { margin: 0; }
 html:root:root.uusi.etu #hm tr.tot th.rl { padding-left: var(--sp4); } html:root:root.uusi.etu #hm tr.hgv th.rl { padding-left: 0; } html:root:root.uusi.etu #hm tr.hgm th.rl.sub { padding-left: var(--sp6); } html:root:root.uusi.etu #hm thead th:first-child { padding-left: 0; } @media (min-width: 561px) { html:root:root.uusi.etu #detail .hmwrap { margin: 0 -2px; } }   /* solujen väli ei siirrä reunoja palstasta */
@@ -2139,21 +2125,6 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       <div class="phead"><span class="ph2"><h2>Indikaattorit</h2><button type="button" class="xbtn" data-x="listNote" aria-expanded="false" aria-label="Näytä selite" title="Näytä selite"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button></span><span class="pmeta"><button type="button" class="chip" id="clrSel" hidden></button><span class="meta" id="listMeta"></span></span></div>
       <p class="cdesc" id="listNote" hidden></p>
       <div class="list" id="list"></div>
-    </div>
-  </section>
-
-  <section class="card" id="tsSec">
-    <div class="viewhead"><h2 class="hmhead" id="tsHead"><button type="button" class="hbtn" aria-expanded="true" aria-controls="tsBody"><span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="14" height="14"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>Aikasarjat</button></h2></div>
-    <div id="tsBody">
-      <div class="tsgrid" id="tsGrid">
-        <div class="tsmain">
-          <div class="viewhead"><span class="ph2"><h2 id="tsTitle"></h2><button type="button" class="xbtn" data-x="tsSub" aria-expanded="false" aria-label="Näytä selite" title="Näytä selite"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button></span></div>
-          <p class="tsnow" id="tsNow"></p>
-          <svg id="ts" viewBox="0 0 560 300" role="img" aria-label="Poikkeama trendistä ajassa"></svg>
-                    <p class="fnote" id="tsSub" hidden></p>
-        </div>
-        <div class="fgrid" id="tsContrib"></div>
-      </div>
     </div>
   </section>
 
@@ -2872,13 +2843,12 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     { const sqA = motion() && !playT && (!panLast || panLast.set !== set || panLast.idx !== idx); panLast = { set, idx };   // neliöt syttyvät porrastetusti, kun kuukausi vaihtuu (ei suodatuksessa eikä toistossa)
       const x = $("summary").querySelector(".phx"); if (sqA && x) { x.querySelectorAll(".sq i").forEach((e, k) => e.style.setProperty("--k", k)); x.classList.add("anim"); } }
     wvLayout(); if (!WV_ON) wvSky(null); if (WV_ON) { histPlay(wvd); $("summary").querySelectorAll(".wvsq i").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; }); $("summary").querySelectorAll(".wvq").forEach(r => { r.onmouseenter = () => { hlPoints([r.dataset.id]); hlRow(r.dataset.id); }; r.onmouseleave = () => { hlPoints([]); hlRow(null); }; });
-      $("summary").querySelectorAll(".wvq").forEach(r => r.onclick = () => { const id = r.dataset.id;
-        if (sel === id && picked.size === 1) { clearPicks(); return; } qf = null; picked.clear(); sel = null; pick(id); }); }
+      $("summary").querySelectorAll(".wvq").forEach(r => r.onclick = () => { qf = null; picked.clear(); rivAuki(r.dataset.id); }); }
     { const lb = $("summary").querySelector(".phleg");                 // selitteet nuolen takana; tila sailyy kuukautta vaihdettaessa
       if (lb) lb.onclick = () => { phLeg = !phLeg; lb.setAttribute("aria-expanded", String(phLeg)); $("phLegB").classList.toggle("off", !phLeg); }; }
     $("summary").querySelectorAll("[data-q]").forEach(b => b.onclick = e => {
-      const sq = e.target.closest("i[data-id]");                       // yksittainen neliö: vain se sarja valituksi
-      if (sq) { const id = sq.dataset.id; if (sel === id && picked.size === 1) { clearPicks(); return; } qf = null; picked.clear(); sel = null; pick(id); return; }
+      const sq = e.target.closest("i[data-id]");                       // yksittäinen pallo: sarjan kuvio ikkunaan
+      if (sq) { qf = null; picked.clear(); rivAuki(sq.dataset.id); return; }
       qf = qf === b.dataset.q ? null : b.dataset.q; update(); });   // muu rivi: vaiheen suodatus
     if (lazy("list")) renderList();
   }
@@ -3072,42 +3042,35 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       hide() { lab.replaceChildren(); chip.setAttribute("visibility", "hidden"); }
     };
   }
-  // luonnos (?luonnos, 31.12.2026): taulukon rivi avaa kuvion ikkunaan; nuolet selaavat rivejä, taulukon alla pysyy kokonaisindikaattori
-  let rivD = null;
-  const rivJ = () => [...$("hm").querySelectorAll("tr.hgv, tr.hgm")].filter(x => x.dataset.id || x.dataset.g).map(x => x.dataset.id || "g:" + x.dataset.g);
+  // etusivun taulukon rivi avaa kuvion ikkunaan; nuolet selaavat rivejä (31.12.2026)
+  const rivD = document.createElement("dialog");
+  const rivId = x => x.classList.contains("tot") ? "comp" : x.dataset.id || "g:" + x.dataset.g;
+  const rivJ = () => [...$("hm").querySelectorAll("tr.tot, tr.hgv, tr.hgm")].map(rivId);
   function rivHead(s) { const J = rivJ(), k = J.indexOf(sel), p = at(s, idx), q = p && quad(p.l, p.c);
     rivD.setAttribute("aria-label", s.label); $("rivN").innerHTML = p ? `<i style="--qc:${qcol(q)}"></i><b>${Q[q].name}</b> ${fmtP(set.periods[p.i])}<span>taso ${fmtN(p.l)}, muutos ${fmtN(p.c)}</span>` : "";
     $("rivK").textContent = `${k + 1}/${J.length}`; }
   const rivGo = d => { const J = rivJ(); sel = J[(J.indexOf(sel) + d + J.length) % J.length]; update(); };
   let rivKb = false;
-  function rivAuki(id, kb = false) { if (id) sel = id; if (!sel || !rivD) return; rivKb = kb; if (!rivD.open) { rivD.showModal(); document.body.classList.add("zoomed"); $("rivB").focus({ preventScroll: true }); } update(); }
+  function rivAuki(id, kb = false) { if (id) sel = id; if (!sel) return; rivKb = kb; if (!rivD.open) { rivD.showModal(); document.body.classList.add("zoomed"); $("rivB").focus({ preventScroll: true }); } update(); }
   const rivKiinni = () => { if (!rivD.open || rivD._z) return; if (!motion()) return rivD.close(); rivD._z = true;
     rivD.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(8px) scale(.985)" }], { duration: 150, easing: "cubic-bezier(.4, 0, .6, 1)" }).onfinish = () => { rivD._z = false; rivD.close(); }; };
-  if (document.documentElement.classList.contains("luonnos")) {
+  {
     const nu = (d, l, p) => `<button type="button" class="rvb" data-d="${d}" aria-label="${l}"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="${p}"/></svg></button>`;
-    rivD = document.createElement("dialog"); rivD.className = "zoom rivd"; rivD.id = "rivi";
+    rivD.className = "zoom rivd"; rivD.id = "rivi";
     rivD.innerHTML = `<div class="rvh"><p id="rivN" aria-live="polite"></p><div class="rvn">${nu(-1, "Edellinen rivi", "M10 3.5 5.5 8l4.5 4.5")}<span id="rivK"></span>${nu(1, "Seuraava rivi", "M6 3.5 10.5 8 6 12.5")}${nu(0, "Sulje", "m4 4 8 8M12 4l-8 8")}</div></div><div class="fgrid" id="rivB" tabindex="-1"></div>`;
     document.body.appendChild(rivD);
     rivD.addEventListener("click", e => { if (e.target === rivD) return rivKiinni(); const b = e.target.closest(".rvb"); if (b) +b.dataset.d ? rivGo(+b.dataset.d) : rivKiinni(); });
     rivD.addEventListener("cancel", e => { if (e.target === rivD) { e.preventDefault(); rivKiinni(); } });
     rivD.addEventListener("keydown", e => { if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest("svg, input")) return; const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]; if (d) { e.preventDefault(); rivGo(d); } });
-    rivD.addEventListener("close", () => { const v = sel; $("rivB").innerHTML = ""; document.body.classList.remove("zoomed"); if (!v) return; sel = null; update();
-      const tr = [...$("hm").querySelectorAll("tr[tabindex]")].find(x => (x.dataset.id || "g:" + x.dataset.g) === v); if (tr && rivKb) tr.focus({ preventScroll: true }); else if (document.activeElement) document.activeElement.blur(); });
+    rivD.addEventListener("close", () => { if (rivD.open) return; const v = sel;   // ehti jo avautua uudelleen: tapahtuma koskee edellistä kertaa
+      $("rivB").innerHTML = ""; document.body.classList.remove("zoomed"); if (!v) return; sel = null; picked.clear(); update();
+      const tr = [...$("hm").querySelectorAll("tr[tabindex]")].find(x => rivId(x) === v); if (tr && rivKb) tr.focus({ preventScroll: true }); else if (document.activeElement) document.activeElement.blur(); });
   }
   function renderTS() {
-    const RI = rivD && rivD.open && sel, s = (sel && (!rivD || RI) && findItem(sel)) || comp(), dmy = d => `${+d.slice(8, 10)}.${+d.slice(5, 7)}.${d.slice(0, 4)}`;
-    const lvlKind = s.kind === "level";   // esim. konkurssit: taso suhteessa omaan historiaan, ei trendia
-    const growthTS = s.kind === "growth" || (s.comp && set.indicators.every(x => x.kind === "growth"));
-    $("tsTitle").textContent = s.label;
-    $("tsSub").textContent = (lvlKind ? "Taso suhteessa omaan historiaan vuodesta 2010 keskihajontoina."
-      : growthTS ? "Kasvun ero omaan keskiarvoonsa keskihajontoina." : "Poikkeama pitkän aikavälin trendistä keskihajontoina.") +
-      " Harmaa vyöhyke on tavanomainen vaihtelu, −1…+1. Viivan väri kertoo vaiheen, värit kuten yläosan palkissa. Klikkaa kuvaa vaihtaaksesi ajankohtaa." +
-      (s.comp && s.prelim.length ? " Katkoviiva: ennakkoluku (" + s.prelim.map(r => { const m = [].concat(r.missing || []);
-        return `${fmtP(r.period)}: ${r.avail}/${r.n} sarjaa${m.length ? ", puuttuu " + m.join(", ").toLowerCase() : ""}`; }).join("; ") + "). " + PRE_T() : "") +
-      (s.comp && set.composite.first ? ` Vihjeessä näkyy aiempi arvio, jos kuukauden vaihe on sen jälkeen muuttunut tai taso tarkentunut yli 0,05. Seuranta alkoi ${dmy(set.composite.first.since)}.` : "");
-    const pre = s.comp ? prelimIdx() : new Set();
+    if (!sel) { if (rivD.open) rivD.close(); return; } if (!rivD.open) return;   // kuvio piirretään vain ikkunaan
+    const s = findItem(sel) || comp();
     // oikea puoli: osatekijat (luottamus ym.), BKT-vertailu (kokonaisindikaattori) tai lahteen julkaisema arvo
-    let cc = set.contribs && set.contribs[(!rivD || RI) && sel || "comp"];
+    let cc = set.contribs && set.contribs[sel];
     if (!cc && s.isGroup) {               // ryhma = sarjojen poikkeamien keskiarvo, joten osuus = poikkeama / n (tasmalleen)
       const mem = grpMem(s.group), n0 = mem.length;
       set.series = (set.series || []).filter(x => !x.id.startsWith("__g"))
@@ -3147,69 +3110,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     if (cc) [...cc.lines, ...(cc.stack || [])].filter(id => id.startsWith("raw:")).forEach(id => {   // raw:<sarja> = julkaistu arvo
       const ind = set.indicators.find(x => x.id === id.slice(4)); if (!ind) return;
       set.series = (set.series || []).filter(x => x.id !== id).concat([{ id, label: ind.label, values: ind.raw }]); });
-    $("tsGrid").classList.toggle("solo", !cc);
-    if (rivD && !RI && rivD.open) rivD.close();
-    if (RI) rivHead(s);
-    if (cc) renderCharts(RI ? $("rivB") : $("tsContrib"), [{ ...cc, ...((RI ? $("rivB").clientWidth > 760 : innerWidth > 860) ? { size: "tt", wide: false, height: 300, eritLines: !(cc.stack && cc.stack.length) } : { wide: true, w: RI ? $("rivB").clientWidth : 560, height: RI ? 260 : 300 }), ...({ from: String(+set.periods[set.periods.length - 1].slice(0, 4) - 5) }), defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty else $("tsContrib").innerHTML = "";
-    const p = at(s, idx);
-    $("tsNow").innerHTML = p && !s.comp ? `<i style="--qc:${qcol(quad(p.l, p.c))}"></i>${Q[quad(p.l, p.c)].name} ${fmtP(set.periods[p.i])}. Taso ${fmtN(p.l)}, muutos ${fmtN(p.c)}.` : "";
-    const svg = $("ts"); svg.innerHTML = "";
-    const solo = false, W2 = 560, H2 = 300,   // puolen leveyden sarake kartan alla
-    ml = 40, mr = 14, mt = 12, mb = 33;
-    svg.setAttribute("viewBox", `0 0 ${W2} ${H2}`);
-    if (!ANIM.has("ts|" + set.id) && svg.getBoundingClientRect().width) { ANIM.set("ts|" + set.id, "done"); wipeIn(svg, ml / W2); }
-    const n = set.periods.length, xs = i => ml + i * (W2 - ml - mr) / (n - 1);
-    const vals = s.level.filter(v => v != null);
-    const lim = Math.max(2.5, Math.ceil(Math.max(...vals.map(Math.abs)) * 2) / 2);
-    const ys = v => mt + (lim - v) / (2 * lim) * (H2 - mt - mb);
-    el("rect", { x: ml, y: ys(1), width: W2 - ml - mr, height: ys(-1) - ys(1), fill: "var(--grid)", "fill-opacity": 0.75 }, svg);   // tavanomainen vaihtelu
-    for (let v = -Math.floor(lim); v <= Math.floor(lim); v++) {
-      el("line", { x1: ml, x2: W2 - mr, y1: ys(v), y2: ys(v), stroke: v ? "var(--grid)" : "var(--muted)", "stroke-width": 1 }, svg);
-      el("text", { x: ml - 6, y: ys(v) + 4, "text-anchor": "end", "font-size": 11, fill: "var(--muted)" }, svg).textContent = tick(v);
-    }
-    set.periods.forEach((per, i) => {
-      const yr = per.slice(0, 4), first = i === 0 || set.periods[i - 1].slice(0, 4) !== yr;
-      if (first && (+yr % (solo ? 2 : 5) === 0)) {
-        el("line", { x1: xs(i), x2: xs(i), y1: H2 - mb, y2: H2 - mb + 4, stroke: "var(--muted)" }, svg);
-        el("text", { x: xs(i), y: H2 - 8, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }, svg).textContent = yr;
-      }
-    });
-    el("line", { x1: xs(idx), x2: xs(idx), y1: mt, y2: H2 - mb, stroke: "var(--muted)", "stroke-width": 1, "stroke-dasharray": "2 3" }, svg);
-    for (let i = 1; i < n; i++) {
-      const a = s.level[i - 1], b = s.level[i], c = s.change[i];
-      if (a == null || b == null || c == null) continue;
-      el("line", { x1: xs(i - 1), y1: ys(a), x2: xs(i), y2: ys(b), stroke: qcol(quad(b, c)), "stroke-width": 2.6, "stroke-linecap": "round",
-        ...(s.comp && pre.has(i) ? { "stroke-dasharray": "3 4" } : {}) }, svg);   // ennakkojakso katkoviivalla
-    }
-    // aiempi arvio (putken composite.first): vihjeessä, jos vaihe on muuttunut tai taso tarkentunut yli 0,05
-    const F0 = s.comp && set.composite.first && set.composite.first.p || {};
-    const fAt = i => { const f = F0[set.periods[i]], l = s.level[i], c = s.change[i]; if (!f || l == null || c == null) return null;
-      return quad(f.l, f.c) !== quad(l, c) || Math.abs(f.l - l) >= 0.05 ? f : null; };
-    const fLab = f => f.b ? `arvio ${dmy(f.d)}` : `ensimmäinen arvio ${dmy(f.d)}`;
-    if (p) el("circle", { cx: xs(p.i), cy: ys(p.l), r: 4.5, fill: qcol(quad(p.l, p.c)), stroke: "var(--surface)", "stroke-width": 2 }, svg);
-    // hover-viiva seuraa hiirta ja on synkassa viereisen kuvan kanssa (chartHooks)
-    const hov = el("line", { y1: mt, y2: H2 - mb, stroke: "var(--fg)", "stroke-opacity": 0.35, "stroke-width": 1, visibility: "hidden" }, svg);
-    const hovDot = el("circle", { r: 4, fill: "var(--surface)", stroke: "var(--fg)", "stroke-width": 1.5, visibility: "hidden" }, svg);
-    const hmT = hoverMarks(svg, { fs: 11, ay: H2 - mb, x0: ml, x1: W2 - mr, yt: mt, yb: H2 - mb });
-    const moveHov = i => { if (i == null || i < 0 || i >= n) { hov.setAttribute("visibility", "hidden"); hovDot.setAttribute("visibility", "hidden"); hmT.hide(); return; }
-      hov.setAttribute("x1", xs(i)); hov.setAttribute("x2", xs(i)); hov.setAttribute("visibility", "visible");
-      const l = s.level[i], q = l == null || s.change[i] == null ? null : quad(l, s.change[i]);
-      if (l != null) { hovDot.setAttribute("cx", xs(i)); hovDot.setAttribute("cy", ys(l)); hovDot.setAttribute("visibility", "visible"); }
-      else hovDot.setAttribute("visibility", "hidden");
-      const f = fAt(i), fq = f && quad(f.l, f.c);
-      hmT.show(xs(i), l == null ? [] : [{ y: ys(l), col: q ? qcol(q) : "var(--fg)", t: `${fmtN(l)}${q ? " " + Q[q].name.toLowerCase() : ""}` }]
-        .concat(f ? [{ y: ys(f.l), col: qcol(fq), w: 500, t: `${fLab(f)}: ${fmtN(f.l)} ${Q[fq].name.toLowerCase()}` }] : []), fmtP(set.periods[i])); };
-    chartHooks.push(moveHov); const sideHooks = { forEach: f => chartHooks.forEach(fn => { if (fn !== moveHov) f(fn); }) };   // aina ajantasaiset viereiset kuviot
-    const hit = el("rect", { x: ml, y: mt, width: W2 - ml - mr, height: H2 - mt - mb, fill: "transparent" }, svg);
-    hit.addEventListener("pointermove", e => {
-      const box = svg.getBoundingClientRect(); const fx = (e.clientX - box.left) / box.width * W2;
-      const i = Math.max(0, Math.min(n - 1, Math.round((fx - ml) / (W2 - ml - mr) * (n - 1))));
-      moveHov(i); sideHooks.forEach(fn => fn(i));
-    });
-    hit.addEventListener("pointerleave", () => { moveHov(null); sideHooks.forEach(fn => fn(null)); });
-    hit.addEventListener("click", e => { const box = svg.getBoundingClientRect();
-      const i = Math.round(((e.clientX - box.left) / box.width * W2 - ml) / (W2 - ml - mr) * (n - 1));
-      if (i >= 0 && i < n) { idx = i; update(); } });
+    rivHead(s);
+    if (cc) renderCharts($("rivB"), [{ ...cc, ...($("rivB").clientWidth > 760 ? { size: "tt", wide: false, height: 300, eritLines: !(cc.stack && cc.stack.length) } : { wide: true, w: $("rivB").clientWidth, height: 260 }), ...({ from: String(+set.periods[set.periods.length - 1].slice(0, 4) - 5) }), defIdx: idx === defIdx(set) ? null : idx, ts: true, rawv: cc.id.startsWith("raw_") }]);   // oletuksena uusin havainto; valittu kuukausi vain, jos aikaa on siirretty
   }
 
   /* ---------- heatmap ---------- */
@@ -3274,7 +3176,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       ? `<tr><th class="rl${s.comp ? "" : " sub"}"${nm(s) !== s.label ? ` title="${s.label}"` : ""}>${nm(s)}${s.unit ? ` <span class="hu">${s.unit}</span>` : ""}</th>${cols.map((_, k) => rawCell(s.raw, start + k, nwA(start + k === fk, s), s)).join("")}<td class="unit">${s.unit || ""}</td></tr>`
       : `<tr><th class="rl${s.comp ? "" : " sub"}"${nm(s) !== s.label ? ` title="${s.label}"` : ""}>${nm(s)}</th>${cols.map((_, k) => (s.comp && kesk(start + k)) || (s.comp ? enn : x => x)(cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k), start + k)).join("")}</tr>`; };
     const cr = raw ? `<tr><th class="rl">${comp().label}</th>${cols.map((_, k) => kesk(start + k) || enn(merkki(comp(), start + k), start + k)).join("")}<td class="unit"></td></tr>` : row(comp());
-    const on = id => (sel || "comp") === id ? " on" : "";   // luonnos (etusivu): valittu rivi
+    const on = id => sel === id ? " on" : "";   // luonnos (etusivu): valittu rivi
     h += cr.replace("<tr>", `<tr class="tot${on("comp")}" tabindex="0">`);
     const GR = [...(set.groups || []), ...new Set(set.indicators.map(x => x.group))].filter((g, i, a) => a.indexOf(g) === i);   // listan ryhmat ja jarjestys
     GR.forEach(g => { const m = set.indicators.filter(x => x.group === g); if (!m.length) return;
@@ -3380,7 +3282,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     if (euNyt) return;                                                 // viivästetty päivitys (asettelun seuranta) ei palauta etusivun taivastilaa EU-näkymän alle
     syncHash();
     const charts = set.view === "charts", clock = !!(set.indicators && set.indicators.length) && !set.growth;   // kasvunakyma: taulukko ja kuviot kartan sijaan
-    $("topSec").hidden = !clock; $("tsSec").hidden = !clock; $("detail").hidden = charts; $("charts").hidden = !charts;
+    $("topSec").hidden = !clock; $("detail").hidden = charts; $("charts").hidden = !charts;
     if (clock) { renderMeta(); renderTime(); if (lazy("clock")) renderClock(); renderPanel(); } else { $("summary").innerHTML = ""; $("hlead").innerHTML = ""; }
     if (!scrubbing || !clock) renderUbox(clock);   // julkaisulista ei riipu ajankohdasta: ei uudelleen vedon aikana
     $("tiles").hidden = !(charts && set.tiles && set.tiles.length);
@@ -3989,16 +3891,10 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     const c = (s.charts || []).find(has); if (!c) return base;
     const sec = c.section && (s.charts || []).find(x => x.section) && (s.charts || []).filter(x => x.section)[0].section !== c.section ? "/" + slug1(c.section) : "";
     return base + sec + (c.title ? "~" + slugAll(c.title) : ""); }
-  // valitun indikaattorin kuvio näkyviin taulukon alta: yläpalkki huomioidaan; ei vieritystä, jos kuvio näkyy jo
-  function indikKuvio(pehmea) {
-    if (rivD) return rivAuki();
-    const e = $("tsSec"); if (!e || e.hidden || !sel || sel === "comp") return; const r = e.getBoundingClientRect(), bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
-    if (pehmea && r.top >= bar && r.top + Math.min(320, r.height) <= innerHeight) return;
-    scrollTo({ top: Math.max(0, r.top + scrollY - bar - 16), behavior: pehmea && motion() ? "smooth" : "auto" }); }
   function goTo(h) {
     const top = h.startsWith("#suhdanne");
     if (osNyt() !== h) { osVie(h); osMuuttui(); } else { const k = h.split("~")[1]; if (k) { wantCard = k; goCard(); } }
-    if (top) setTimeout(() => { if (etuNyt() && sel) return indikKuvio(); const t = etuNyt() ? (sel ? $("detail") : null) : $("topSec"); if (!t) return scrollTo({ top: 0 }); const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
+    if (top) setTimeout(() => { if (etuNyt() && sel) return rivAuki(); const t = etuNyt() ? null : $("topSec"); if (!t) return scrollTo({ top: 0 }); const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
       scrollTo({ top: t.getBoundingClientRect().top + scrollY - bar - 16 }); }, 120); }
   // sivuston muutokset: uudet kuviot ja muut isommat lisaykset (kasin yllapidetty, uusin ensin); set + id -> linkki kuvioon
   const COMMITS = /*__COMMITS__*/[];   // muutoshistoria git-lokista (tools/kokoa_sivu.py): d aika, s viesti, f tiedostot, a lisätyt, r poistetut rivit
@@ -5311,7 +5207,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     const hv = CSS.supports("animation-timeline: scroll()") && !matchMedia("(prefers-reduced-motion: reduce)").matches;   // etusivun häivytys vierittäessä (hvHaivy, 0–200 px)
     const sc = () => h.classList.toggle("scr", scrollY > (hv && document.body.classList.contains("bwv") ? 200 : 4)); addEventListener("scroll", sc, { passive: true }); sc();   // varjo vain vieritettaessa; etusivulla vasta häivytyksen jälkeen
   })();
-  [["tsHead", "tsSec", "aikasarjat", true, () => renderTS()], ["hmHead", "detail", "taulukko", false, null]].forEach(([hid, sid, key, def, onOpen]) => {
+  [["hmHead", "detail", "taulukko", false, null]].forEach(([hid, sid, key, def, onOpen]) => {
     const h = $(hid), d = $(sid); let on = def; d.classList.remove("hmfold"); h.querySelector("button").setAttribute("aria-expanded", true); return;});
   (function () {                                                    // Reaalitalous: lisakuviot taittuvana osiona (oletuksena auki)
     const hs = [...document.querySelectorAll(".rfold")], open = new Set(hs.map(h => h.dataset.k));
@@ -5375,7 +5271,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     const S = SIVUT[osNyt().slice(1).split(/[\/~]/)[0]]; document.title = S ? S.otsikko + " | " + PERUS : PERUS; $("sivuH").textContent = S ? S.otsikko : "Suhdannetilanne"; return was !== e; }
   function syncHash() {                                                // valinnan ja osion muutos osoitteeseen ilman uutta historiamerkintaa
     if (euNyt) return;
-    if (set.id === "suhdanne") { const e = sel ? hashFor() : "";   // luonnos: etusivu, valinta osoitteeseen (#suhdanne/<sarja>)
+    if (set.id === "suhdanne") { const e = sel && sel !== "comp" ? hashFor() : "";   // luonnos: etusivu, valinta osoitteeseen (#suhdanne/<sarja>)
       if (osNyt().split("~")[0] !== e) osVaihda(e); return; }
     const h = hashFor(); if (osNyt().split("~")[0] === h) return;
     if (!osNyt() && set.default && h === "#" + (HASH[set.id] || set.id)) return;
@@ -5416,7 +5312,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--barv")) || 60;
       const nav = c.closest("#charts") && [...document.querySelectorAll("#charts .secnav")].find(n => n.offsetParent);
       scrollTo({ top: c.getBoundingClientRect().top + scrollY - bar - (nav ? nav.offsetHeight + 8 : 0) - 16 }); }, 350); }
-  function osMuuttui() { const c = applyHash(), e = etuSync(); if (c || e) renderAll(); if (e) scrollTo(0, 0); goCard(); }
+  function osMuuttui() { const c = applyHash(), e = etuSync(); if (c || e) renderAll(); if (e) scrollTo(0, 0); goCard();
+    if (etuNyt() && sel && !rivD.open) setTimeout(() => rivAuki(), 60); else if (rivD.open && !(etuNyt() && sel)) rivD.close(); }   // selaimen edellinen ja seuraava
   addEventListener("popstate", osMuuttui); addEventListener("hashchange", osMuuttui);
   // taulukoiden selite: pelkka nuoli, joka avaa selitteen (sama paneeli kuin kuvioissa)
   ["grNote"].forEach(id => { const p = $(id); if (!p) return;
@@ -5577,12 +5474,10 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
   }
   hakuInit();
   {                                                          // luonnos: Suhdanne-sisältö etusivulla: taulukko ennen ryhmien osuuksia, ryhmät taittuvina, osoitus korostaa pienoiskartassa
-    $("tsSec").before($("detail"));
     { const b = $("hmHead").querySelector("button"); [...b.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim() === "Taulukko") n.textContent = "Indikaattorit"; }); }
     const t = $("hm");
     const fold = (r, on) => { const g = r.dataset.g; on ? hmAuki.add(g) : hmAuki.delete(g); r.classList.toggle("auki", on); r.setAttribute("aria-expanded", on);
       t.querySelectorAll("tr.hgm").forEach(m => { if (m.dataset.g === g) m.hidden = !on; }); };
-    const valitse = id => { picked.clear(); sel = id === "comp" ? null : id; update(); if (sel && !sel.startsWith("g:")) indikKuvio(true); };   // valinta vaihtaa alakuvion
     const liuku = (g, run) => {                                        // taitto liukuen (20.12.2026): rivit siirtyvät vanhoilta paikoiltaan (FLIP), avautuvat rivit häivyttyvät esiin porrastetusti, taulukon korkeus muuttuu pehmeästi
       if (!motion()) return run(); const wrap = t.closest(".hmwrap"), rows = () => [...t.querySelectorAll("tr.tot, tr.hgv, tr.hgm")].filter(x => !x.hidden),
         key = x => x.classList.contains("hgm") ? "s:" + x.dataset.id : x.classList.contains("hgv") ? "g:" + x.dataset.g : "tot", y0 = new Map(rows().map(x => [key(x), x.getBoundingClientRect().top])), h0 = wrap.offsetHeight;
@@ -5592,13 +5487,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
         else if (Math.abs(a - b) > .5) x.animate([{ transform: `translateY(${(a - b).toFixed(1)}px)` }, { transform: "none" }], { duration: D, easing: E }); }
       if (Math.abs(h1 - h0) > .5) { wrap.style.overflow = "hidden"; wrap.animate([{ height: h0 + "px" }, { height: h1 + "px" }], { duration: D, easing: E }).onfinish = () => { wrap.style.overflow = ""; }; } };
     t.addEventListener("click", e => { const r = e.target.closest("tr.tot, tr.hgv, tr.hgm"); if (!r) return;
-      if (rivD) { const kb = !e.detail; if (r.classList.contains("tot")) return $("tsSec").scrollIntoView({ behavior: motion() ? "smooth" : "auto", block: "center" });   // luonnos: rivi avaa kuvion ikkunaan, nuoli (puhelimella koko ryhmärivi) taittaa ryhmän
-        if (r.classList.contains("hgv") && (e.target.closest(".chev") || innerWidth <= 560)) return liuku(r.dataset.g, () => fold(r, !hmAuki.has(r.dataset.g)));
-        picked.clear(); return rivAuki(r.dataset.id || "g:" + r.dataset.g, kb); }
-      if (r.classList.contains("hgv")) { const id = "g:" + r.dataset.g, auki = hmAuki.has(r.dataset.g);
-        if (e.target.closest(".chev") || (sel || "comp") === id) return liuku(r.dataset.g, () => fold(r, !auki));   // nuoli tai jo valittu ryhmä: vain taitto
-        return liuku(auki ? null : r.dataset.g, () => { fold(r, true); valitse(id); }); }
-      valitse(r.classList.contains("tot") ? "comp" : (sel === r.dataset.id ? "comp" : r.dataset.id)); });
+      if (r.classList.contains("hgv") && (e.target.closest(".chev") || innerWidth <= 560)) return liuku(r.dataset.g, () => fold(r, !hmAuki.has(r.dataset.g)));   // nuoli (puhelimella koko ryhmärivi) taittaa ryhmän
+      picked.clear(); rivAuki(r.classList.contains("tot") ? "comp" : r.dataset.id || "g:" + r.dataset.g, !e.detail); });
     const hl = ids => { const p = document.querySelector("#summary .sqp"); if (!p) return; p.classList.toggle("hl", !!ids);
       p.querySelectorAll(".wvsq i").forEach(c => c.classList.toggle("hlon", !!ids && ids.includes(c.dataset.id))); };
     t.addEventListener("pointerover", e => { const r = e.target.closest("tr.hgv, tr.hgm"); if (!r) return hl(null);
@@ -5607,7 +5497,7 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     t.addEventListener("pointerleave", () => hl(null)); }
   document.documentElement.classList.add("alku"); setTimeout(() => document.documentElement.classList.remove("alku"), 600);   // ensimmäinen piirto suoraan lopullisilla teksteillä: ei värisiirtymää tummasta vaaleaan
   applyHash(); etuSync(); renderFoot(); renderAll(); thColor();
-  if (etuNyt() && sel) setTimeout(() => indikKuvio(), 300);   // syvälinkki (#suhdanne/<sarja>) suoraan sarjan kuvioon
+  if (etuNyt() && sel) setTimeout(() => rivAuki(), 300);   // syvälinkki (#suhdanne/<sarja>) avaa sarjan kuvion
   {
     const br = document.querySelector(".brand"); br.setAttribute("role", "link"); br.tabIndex = 0; br.title = "Etusivu";
     const koti = () => { if (etuNyt()) return; stopPlay(); const s = D.sets.find(x => x.default) || D.sets[0]; set = s; idx = defIdx(s); sel = null; picked.clear(); qf = null; wantCard = null;

@@ -29,19 +29,23 @@ let file;
       if (r.sw > r.iw + 1) fails.push(`${w}px ${h}: vaakavieritys ${r.sw} > ${r.iw}`);
       const pii = await p.evaluate(() => [...document.querySelectorAll("dialog[id]")].filter(d => { if (d.open) return false; d.showModal(); const b = d.getBoundingClientRect(); d.close(); return b.width < 100 || b.height < 20; }).map(d => d.id));   // näkymätön avattu ikkuna jumittaisi sivun
       if (pii.length) fails.push(`${w}px ${h}: ikkuna avautuu näkymättömänä (${pii.join(", ")})`);
-      if (h === "#suhdanne") {                                         // etusivu: aalto, aurinko, taivas, pienoiskartta, indikaattoritaulukko ja alakuvio
+      if (h === "#suhdanne") {                                         // etusivu: aalto, aurinko, taivas, pienoiskartta, ja indikaattoritaulukko
         const wv = await p.evaluate(() => ({ sun: !!document.querySelector("svg.wv .wvsun"),
           sky: (() => { const k = document.querySelector(".hero > .wvsky"); return !!k && k.getBoundingClientRect().height > 50; })(),
-          sq: document.querySelectorAll("#summary .sqv .wvsq i").length, grp: document.querySelectorAll("#hm tr.hgv").length, ts: document.querySelectorAll("#tsContrib svg").length }));
-        if (!wv.sun || !wv.sky || wv.sq < 5 || wv.grp < 3 || !wv.ts) fails.push(`${w}px ${h}: etusivu puutteellinen ${JSON.stringify(wv)}`);
+          sq: document.querySelectorAll("#summary .sqv .wvsq i").length, grp: document.querySelectorAll("#hm tr.hgv").length }));
+        if (!wv.sun || !wv.sky || wv.sq < 5 || wv.grp < 3) fails.push(`${w}px ${h}: etusivu puutteellinen ${JSON.stringify(wv)}`);
         if (w <= 860) {                                                // kapealla julkaisulista on kuvion alla: ei saa häipyä vieritettäessä
           const ub = await p.evaluate(async () => { const u = document.querySelector(".hero .ubox"); if (!u) return "puuttuu"; u.scrollIntoView({ block: "center" }); await new Promise(ok => setTimeout(ok, 300)); const c = getComputedStyle(u); return c.visibility === "visible" && +c.opacity > .99 ? "" : `opacity ${c.opacity}, ${c.visibility}`; });
           if (ub) fails.push(`${w}px ${h}: julkaisulista ei näy (${ub})`); await p.evaluate(() => scrollTo(0, 0)); }
-        const t0 = await p.evaluate(() => (document.querySelector("#tsContrib h3") || {}).textContent);   // rivin valinta vaihtaa alakuvion
-        await p.click("#hm tr.hgv th.rl", { position: { x: 60, y: 6 } });
-        await p.waitForFunction(t0 => { const h = document.querySelector("#tsContrib h3"); return !!h && h.textContent !== t0; }, t0, { timeout: 8000 }).catch(() => {});
-        const t1 = await p.evaluate(() => (document.querySelector("#tsContrib h3") || {}).textContent);
-        if (!t1 || t1 === t0) fails.push(`${w}px ${h}: taulukon rivin valinta ei vaihda kuviota (${t0} -> ${t1})`);
+        // rivi avaa kuvion ikkunaan, nuoli vaihtaa rivin ja Esc sulkee; kokonaisindikaattorin rivillä ryhmien osuudet
+        await p.evaluate(() => document.querySelector("#hm tr[data-id=rak_luv] th").click());
+        await p.waitForSelector("#rivi[open] #rivB svg", { timeout: 8000 }).catch(() => fails.push(`${w}px ${h}: taulukon rivi ei avaa kuviota`));
+        const o1 = await p.evaluate(() => document.querySelector("#rivB h3")?.textContent); await p.keyboard.press("ArrowRight");
+        await p.waitForFunction(o1 => { const x = document.querySelector("#rivB h3"); return !!x && x.textContent !== o1; }, o1, { timeout: 4000 }).catch(() => fails.push(`${w}px ${h}: nuoli ei vaihda ikkunan kuviota`));
+        await p.keyboard.press("Escape"); await p.waitForFunction(() => !document.querySelector("#rivi").open, null, { timeout: 4000 }).catch(() => fails.push(`${w}px ${h}: kuvioikkuna ei sulkeudu`));
+        await p.evaluate(() => document.querySelector("#hm tr.tot th").click());
+        await p.waitForFunction(() => /ryhmien osuudet/.test((document.querySelector("#rivi[open] #rivB h3") || {}).textContent), null, { timeout: 4000 }).catch(() => fails.push(`${w}px ${h}: kokonaisindikaattorin kuvio ei avaudu`));
+        await p.keyboard.press("Escape"); await p.waitForFunction(() => !document.querySelector("#rivi").open, null, { timeout: 4000 }).catch(() => fails.push(`${w}px ${h}: kuvioikkuna ei sulkeudu`));
       }
       if (h !== "#suhdanne" && await p.evaluate(() => { const k = document.querySelector(".hero > .wvsky"); return !!k && getComputedStyle(k).display !== "none" && k.getBoundingClientRect().height > 50; })) fails.push(`${w}px ${h}: etusivun taivas näkyy väärällä välilehdellä`);
       if (h === "#reaalitalous" && r.rows < 5) fails.push(`${w}px ${h}: taulukossa vain ${r.rows} rivia`);
@@ -67,10 +71,11 @@ let file;
       }
     }
     // indikaattorin valinta tuo kuvion otsikon näkyviin, ja suora linkki vie samaan kohtaan
-    const otsNakyy = () => p.waitForFunction(() => { const h = document.querySelector("#tsContrib h3"), r = h && h.getBoundingClientRect(); return !!r && r.height > 0 && r.top > 40 && r.bottom < innerHeight; }, null, { timeout: 5000 });
+    const otsNakyy = () => p.waitForFunction(() => { const h = document.querySelector("#rivB h3"), r = h && h.getBoundingClientRect(); return !!r && r.height > 0 && r.top > 0 && r.bottom < innerHeight; }, null, { timeout: 5000 });
     await p.goto("about:blank"); await p.goto(file); await p.waitForSelector("#hm tr[data-id=rak_luv]", { state: "attached", timeout: 8000 });
     await p.evaluate(() => document.querySelector("#hm tr[data-id=rak_luv] th").click()); await otsNakyy().catch(() => fails.push(`${w}px: valitun indikaattorin kuvio ei tule näkyviin`));
     await p.goto("about:blank"); await p.goto(file + "#suhdanne/rak_luv"); await otsNakyy().catch(() => fails.push(`${w}px: suora linkki indikaattoriin ei vie kuvioon`));
+    await p.keyboard.press("Escape"); await p.waitForFunction(() => !document.querySelector("#rivi").open, null, { timeout: 4000 }).catch(() => fails.push(`${w}px: kuvioikkuna ei sulkeudu`));
     // haku ei näytä sarjojen sisäisiä tunnuksia
     await p.keyboard.press("Control+k"); await p.waitForSelector(".kpq", { timeout: 4000 });
     for (const q of ["bkt", "kulutus", "vienti", "tuonti", "investoinnit"]) { await p.fill(".kpq", q);
