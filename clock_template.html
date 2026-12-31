@@ -1969,6 +1969,9 @@ html:root:root:root:root.uusi.etu #hm tr.tot th.rl, html:root:root:root:root.uus
 html:root:root:root:root.uusi.etu #hm tr.tot th.rl { font-weight: 600; } html:root:root:root:root.uusi.etu #hm tr.hgv td { font-weight: 400; }
 html:root:root:root:root.uusi.etu #hm tr.hgv th.rl .chev { width: auto; margin: 0 0 0 var(--sp1); color: var(--muted); }
 html:root:root:root:root.uusi.etu #hm tr.hgv:hover th.rl .chev { color: currentColor; }
+/* hiiren kohdalla oleva rivi: kevyt sävy nimestä rivin loppuun ja solujen värit vahvempina (31.12.2026) */
+@media (hover: hover) { html:root:root:root:root.uusi.etu #hm tbody tr:hover > td { background-color: color-mix(in srgb, var(--accent) 9%, var(--surface)); } html:root:root:root:root.uusi.etu #hm tbody tr:hover > td.hc { background-color: color-mix(in srgb, var(--hc) calc(var(--hp) + 16%), var(--surface)); }
+  html:root:root:root:root.uusi.etu #hm tbody tr:hover > th { background-image: linear-gradient(to right, transparent, color-mix(in srgb, var(--accent) 9%, transparent) 60px); } html:root:root:root:root.uusi.etu #hm tbody tr:hover > td:first-of-type { border-radius: 0; } }
 /* matalat rivit ja ryhmien väli (31.12.2026); puhelimella korkeammat kosketusta varten */
 @media (min-width: 561px) { html:root:root:root:root.uusi.etu #hm { border-spacing: 0 2px; } html:root:root:root:root.uusi.etu #hm tbody td { height: 24px; padding-top: 0; padding-bottom: 0; line-height: 1.2; } html:root:root:root:root.uusi.etu #hm tbody th.rl { padding-top: 0; padding-bottom: 0; }
   html:root:root:root:root.uusi.etu #hm tr.tot td { height: 38px; } html:root:root:root:root.uusi.etu #hm tr.hgv > * { border-top: 8px solid transparent; background-clip: padding-box; } html:root:root:root:root.uusi.etu #hm tr.hgv td { height: 34px; } }
@@ -3231,8 +3234,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     const nm = s => s.comp ? s.label : (s.list || s.label);
     const row = s => { const fk = nwK(s); if (fk >= start && fk < start + cols.length) anyNw = true;
       return raw
-      ? `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}${s.unit ? ` <span class="hu">${s.unit}</span>` : ""}</th>${cols.map((_, k) => rawCell(s.raw, start + k, nwA(start + k === fk, s), s)).join("")}<td class="unit">${s.unit || ""}</td></tr>`
-      : `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => (s.comp && kesk(start + k)) || (s.comp ? enn : x => x)(cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k), start + k)).join("")}</tr>`; };
+      ? `<tr><th class="rl${s.comp ? "" : " sub"}"${nm(s) !== s.label ? ` title="${s.label}"` : ""}>${nm(s)}${s.unit ? ` <span class="hu">${s.unit}</span>` : ""}</th>${cols.map((_, k) => rawCell(s.raw, start + k, nwA(start + k === fk, s), s)).join("")}<td class="unit">${s.unit || ""}</td></tr>`
+      : `<tr><th class="rl${s.comp ? "" : " sub"}"${nm(s) !== s.label ? ` title="${s.label}"` : ""}>${nm(s)}</th>${cols.map((_, k) => (s.comp && kesk(start + k)) || (s.comp ? enn : x => x)(cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k), start + k)).join("")}</tr>`; };
     const cr = raw ? `<tr><th class="rl">${comp().label}</th>${cols.map((_, k) => kesk(start + k) || enn(merkki(comp(), start + k), start + k)).join("")}<td class="unit"></td></tr>` : row(comp());
     const on = id => (sel || "comp") === id ? " on" : "";   // luonnos (etusivu): valittu rivi
     h += cr.replace("<tr>", `<tr class="tot${on("comp")}" tabindex="0">`);
