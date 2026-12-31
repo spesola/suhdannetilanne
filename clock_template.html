@@ -1969,6 +1969,9 @@ html:root:root:root:root.uusi.etu #hm tr.tot th.rl, html:root:root:root:root.uus
 html:root:root:root:root.uusi.etu #hm tr.tot th.rl { font-weight: 600; } html:root:root:root:root.uusi.etu #hm tr.hgv td { font-weight: 400; }
 html:root:root:root:root.uusi.etu #hm tr.hgv th.rl .chev { width: auto; margin: 0 0 0 var(--sp1); color: var(--muted); }
 html:root:root:root:root.uusi.etu #hm tr.hgv:hover th.rl .chev { color: currentColor; }
+/* matalat rivit ja ryhmien väli (31.12.2026); puhelimella korkeammat kosketusta varten */
+@media (min-width: 561px) { html:root:root:root:root.uusi.etu #hm { border-spacing: 0 2px; } html:root:root:root:root.uusi.etu #hm tbody td { height: 24px; padding-top: 0; padding-bottom: 0; line-height: 1.2; } html:root:root:root:root.uusi.etu #hm tbody th.rl { padding-top: 0; padding-bottom: 0; }
+  html:root:root:root:root.uusi.etu #hm tr.tot td { height: 38px; } html:root:root:root:root.uusi.etu #hm tr.hgv > * { border-top: 8px solid transparent; background-clip: padding-box; } html:root:root:root:root.uusi.etu #hm tr.hgv td { height: 34px; } }
 html:root:root:root:root.uusi.etu #hm tr.hgm th.rl.sub { padding-left: var(--sp3); font-size: 0.78rem; color: var(--muted); } html:root:root:root:root.uusi.etu #hm tr.hgm:hover th.rl.sub, html:root:root:root:root.uusi.etu #hm tr.hgm.on th.rl.sub { color: var(--accent); }
 /* EU-kartan uudistus (luonnoksesta käyttöön 21.12.2026): tiedon valitsin, järjestyslista, uudet värit, tumma myös kapealla */
 html:root #euSec { --fg: #eceef4; --muted: #9aa1b6; --plot: transparent; --surface: var(--yo1); --line: rgba(255, 255, 255, .1); --grid: rgba(255, 255, 255, .08); color: var(--fg);
