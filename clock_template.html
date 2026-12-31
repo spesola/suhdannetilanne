@@ -1433,27 +1433,6 @@ html:root:root.uusi.etu .etul { display: none; }   /* luonnos (etusivu): välile
   html:root:root.uusi.etu .hero.wvon:not(.htumma) .sqp { text-shadow: none; }   /* vaalealla taivaalla ei varjoa */
 @media (min-width: 861px) and (max-width: 1100px) { html:root:root.uusi.etu .hero.wvon .wvw.hwr::before { inset: -22px -14px -30px; } html:root:root:root.uusi.etu .hero.wvon .wvw.hwr { margin-top: 98px !important; } html:root.uusi.etu .hero.wvon .ubox .ubr .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } html:root:root.uusi.etu .hero.wvon .ubox { width: 300px; max-width: 300px; } }   /* kapea työpöytä: paneeli ei ruudun reunaan eikä julkaisulistan päälle (lista ei rivity, joten sen korkeus pysyy vakiona) */
 html:root:root:root.uusi.etu .hero.wvon .hpill { height: 24px; border-radius: 12px; padding: 0 1px; gap: 0; } html:root:root:root.uusi.etu .hero.wvon .hpill .hstep { width: 20px; height: 20px; } html:root:root:root:root:root:root:root.uusi.etu .hero.wvon .hpill span { font-size: .8125rem; }   /* luonnos (etusivu): pienempi aikavalitsin */
-/* luonnos (?luonnos, 31.12.2026): indikaattoritaulukko värikarttana. Kaksi vuotta kuukausia, luku vain uusimmassa solussa, viimeisin julkaistu arvo rivin lopussa */
-html:root:root:root:root:root.luonnos.etu #hm.vk { table-layout: fixed; width: 100%; border-spacing: 0 2px; }
-html:root:root:root:root:root.luonnos.etu #hm.vk :is(th.rl, thead th:first-child) { width: 262px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-html:root:root:root:root:root.luonnos.etu #hm.vk td { min-width: 0; padding: 0; height: 24px; line-height: 1.1; border-radius: 0; box-shadow: inset -1px 0 0 var(--surface); }
-html:root:root:root:root:root.luonnos.etu #hm.vk tr.tot td { height: 38px; }
-html:root:root:root:root:root.luonnos.etu #hm.vk tr.hgv td { height: 28px; }
-html:root:root:root:root:root.luonnos.etu #hm.vk tr.hgv > * { border-top: 10px solid transparent; background-clip: padding-box; }
-html:root:root:root:root:root.luonnos.etu #hm.vk th.rl { padding-top: 0; padding-bottom: 0; }
-html:root:root:root:root:root.luonnos.etu #hm.vk .hn { opacity: 0; font-size: 0.75rem; } html:root:root:root:root:root.luonnos.etu #hm.vk :is(td.nyt, td:hover) .hn { opacity: 1; } html:root:root:root:root:root.luonnos.etu #hm.vk td.nyt { font-weight: 600; }
-html:root:root:root:root:root.luonnos.etu #hm.vk .enn { font-size: 0.625rem; }
-html:root:root:root:root:root.luonnos.etu #hm.vk thead th { padding: 0 0 4px; vertical-align: bottom; font-size: 0.75rem; } html:root:root:root:root:root.luonnos.etu #hm.vk thead small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--fg); }
-html:root:root:root:root:root.luonnos.etu #hm.vk .vkv { width: 86px; padding: 0 0 0 var(--sp4); background: none; box-shadow: none; text-align: right; white-space: nowrap; color: var(--fg); font-weight: 400; }
-html:root:root:root:root:root.luonnos.etu #hm.vk :is(.vkv.vaihe, thead .vkv) { text-align: left; padding-left: var(--sp5); } html:root:root:root:root:root.luonnos.etu #hm.vk tr.tot .vkv { font-weight: 600; } html:root:root:root:root:root.luonnos.etu #hm.vk thead .vkv { color: var(--muted); padding-bottom: 4px; } html:root:root:root:root:root.luonnos.etu #hm.vk .vku { width: 96px; padding-left: 6px; text-align: left; font-size: 0.75rem; color: var(--muted); }
-html:root:root:root:root:root.luonnos.etu #hm.vk td[data-nw]::after { top: 2px; right: 2px; }
-html:root:root:root:root:root.luonnos.etu #hm.vk thead small { width: 0; margin: 0 auto; white-space: nowrap; text-indent: -4px; }
-#hm.vk .c1 { width: 262px; } #hm.vk .c2 { width: 92px; } #hm.vk .c3 { width: 106px; } @media (max-width: 1000px) { #hm.vk .c1 { width: 220px; } } @media (max-width: 560px) { #hm.vk .c1 { width: 126px; } #hm.vk .c2 { width: 86px; } #hm.vk .c3 { width: 10px; } }
-.vk .vkv.vaihe i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--qc); }
-.hmsub .vka { margin-left: var(--sp4); white-space: nowrap; } .hmsub .vka i { display: none; } .hmsub .vka b { display: inline-block; width: 84px; height: 9px; margin: 0 var(--sp2); border-radius: 3px; background: linear-gradient(to right, color-mix(in srgb, var(--q-down) 75%, var(--surface)), color-mix(in srgb, var(--q-down) 7%, var(--surface)) 50%, color-mix(in srgb, var(--q-up) 7%, var(--surface)) 50%, color-mix(in srgb, var(--q-up) 75%, var(--surface))); }
-@media (max-width: 1000px) { html:root:root:root:root:root.luonnos.etu #hm.vk :is(th.rl, thead th:first-child) { width: 220px; } }
-@media (max-width: 560px) { html:root:root:root:root:root.luonnos.etu #hm.vk :is(th.rl, thead th:first-child) { width: 124px; max-width: none; } html:root:root:root:root:root.luonnos.etu #hm.vk tr.tot th.rl { font-size: 0.75rem; letter-spacing: -.01em; } html:root:root:root:root:root.luonnos.etu #hm.vk .vkv { width: 82px; font-size: 0.75rem; } html:root:root:root:root:root.luonnos.etu #hm.vk :is(.vkv.vaihe, thead .vkv) { padding-left: 0; } html:root:root:root:root:root.luonnos.etu #hm.vk .vku { width: 14px; font-size: 0; } html:root:root:root:root:root.luonnos.etu #hm.vk th.rl { overflow-wrap: anywhere; hyphens: auto; }
-  html:root:root:root:root:root.luonnos.etu #hm.vk td :is(.hn, .enn) { display: none; } html:root:root:root:root:root.luonnos.etu #hm.vk td.hmk { font-size: 0; } html:root:root:root:root:root.luonnos.etu #hm.vk tr.hgm td, html:root:root:root:root:root.luonnos.etu #hm.vk tr.hgv td { height: 32px; } .hmsub .vka { display: block; margin: 4px 0 0; } }
 /* luonnos (etusivu): Suhdanne-välilehden lista maiseman alle, iso kartta pois; kapealla pienoiskartta aallon alle */
 html:root.uusi.etu main > #detail, html:root.uusi.etu main > #tsSec { display: block !important; } /* luonnos: Suhdanne-sisältö etusivulla maiseman alla: taulukko ja ryhmien osuudet */
 html:root.uusi.etu #detail { margin-top: var(--sp7); } @media (min-width: 861px) { html:root.uusi.etu #detail { margin-top: 80px; } html:root:root:root.uusi.etu .hero.wvon { margin-bottom: var(--vesi, 0px); } } html:root:root.uusi.etu #detail .tchev { display: none !important; } html:root.uusi.etu #hmHead .chev, html:root.uusi.etu #tsHead, html:root.uusi.etu #tsSec .tsmain { display: none; }
@@ -3201,16 +3180,13 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
   const HMLU = true;   // luonnoksesta käyttöön 21.12.2026: taulukko kuten Reaalitaloudessa (nuoli nimen perässä), ryhmät oletuksena auki (puhelimella kiinni 29.12.2026), ryhmän riville ei julkaistujen määrää (21.12.2026)
   function renderHM() {
     // oletuskohdassa taulukko jatkuu viimeisimpaan jaksoon, jolta on yksikin havainto (kokonaisindikaattori voi olla jaksoa jaljessa)
-    const TI = document.documentElement.classList.contains("luonnos") && hmMode !== "raw", KA = innerWidth <= 560;   // luonnos: värikartta, luku vain rivin uusimmassa solussa ja viimeisin julkaistu arvo rivin lopussa
-    $("hm").classList.toggle("vk", TI);
-    const N = TI && !KA && innerWidth > 1000 ? (innerWidth > 1400 ? 24 : 18) : set.freq === "M" ? (hmMode === "raw" && innerWidth > 560 && innerWidth <= 1240 ? 9 : 12) : 8;   // kapeassa ikkunassa vähemmän kuukausia, jotta yksiköt mahtuvat ilman vieritystä
+    const N = set.freq === "M" ? (hmMode === "raw" && innerWidth > 560 && innerWidth <= 1240 ? 9 : 12) : 8;   // kapeassa ikkunassa vähemmän kuukausia, jotta yksiköt mahtuvat ilman vieritystä
     let end = idx;
     if (idx >= defIdx(set)) for (let k = set.periods.length - 1; k > idx; k--) if (set.indicators.some(s => s.level[k] != null || (s.raw && s.raw[k] != null))) { end = k; break; }
     const start = Math.max(0, end - N + 1);
     const cols = set.periods.slice(start, end + 1), lvl = hmMode === "lvl", raw = hmMode === "raw";
     ["lvl", "chg", "raw"].forEach(m => $("hm-" + m).setAttribute("aria-pressed", hmMode === m));
     $("hmTitle").textContent = raw ? "Vihreä: trendiä parempi, punainen: trendiä heikompi" : lvl ? "Poikkeama trendistä" : `${set.freq === "M" ? "Kuukausimuutos" : "Neljännesmuutos"} keskihajontoina`;
-    if (TI) $("hmTitle").innerHTML += `<span class="vka"><i></i>${lvl ? "trendiä heikompi" : "heikkenee"}<b></b>${lvl ? "trendiä parempi" : "paranee"}</span>`;
     $("hmNote").textContent = raw ? "Lähteen julkaisema luku sarjan omassa yksikössä. Väri kertoo tilanteen sarjan pitkän aikavälin trendiin verrattuna: vihreä on suhdanteen kannalta trendiä parempi, punainen heikompi. Kokonaisindikaattorin ja ryhmien riveillä saman kertovat merkit + ja −."
       : lvl ? "Sarjan poikkeama pitkän aikavälin trendistä, keskihajontoina. Nuoli: suunta edelliseen jaksoon."
       : (() => { const C = comp(), k = Math.min(idx, C ? C.level.length - 1 : -1), a = k > 0 ? C.level[k - 1] : null, b = k > 0 ? C.level[k] : null;   // esimerkki: tason muutos ja sitä vastaava taulukon luku
@@ -3236,12 +3212,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       if (v == null) return `<td class="na">–</td>`;
       return `<td ${l == null ? 'class="rawc"' : savy(l)}${nw}${s ? tipA(s, k, `${fmtRaw(v)}${s.unit ? " " + s.unit : ""}`) : ""}>${fmtRaw(v)}</td>`; };
     const merkki = (o, k, nw = "") => o.level[k] == null ? `<td class="na"></td>` : `<td ${savy(o.level[k])}${nw}${tipA(o, k, `${o.level[k] >= 0 ? "Trendin yläpuolella" : "Trendin alapuolella"}`)}>${o.level[k] >= 0 ? "+" : "−"}</td>`;   // arvonäkymä: kokonaisindikaattorilla ja ryhmillä ei ole omaa yksikköä
-    const uusin = s => { if (s.comp || s.g || !s.raw) { const k = lastNN(s.level), q = k >= 0 && s.change[k] != null ? quad(s.level[k], s.change[k]) : null; return `<td class="vkv vaihe" colspan="2">${q ? `<i style="--qc:${qcol(q)}"></i>${Q[q].short}` : ""}</td>`; }   // luonnos: rivin viimeisin julkaistu arvo; kokonaisindikaattorilla ja ryhmillä vaihe
-      const k = lastNN(s.raw); return `<td class="vkv" title="${k >= 0 ? fmtP(set.periods[k]) : ""}">${k < 0 ? "" : `${fmtRaw(s.raw[k])}${KA && s.unit === "%" ? " %" : ""}`}</td><td class="vkv vku">${s.unit || ""}</td>`; };
     const cell = (l, c, nw = "", s = null, k = -1) => {
       const v = lvl ? l : c;
-      if (TI) { if (v == null) return `<td class="na"></td>`; const t = Math.min(1, Math.abs(v) / 2.2), u = s && lastNN(s.level) === k;
-        return `<td class="hc${u ? " nyt" : ""}" style="--hc:${v >= 0 ? "var(--q-up)" : "var(--q-down)"};--hp:${Math.round(7 + 68 * t)}%" ${s ? tipA(s, k, `${fmtP(set.periods[k])}: taso ${l == null ? "–" : fmtN(l)}, muutos ${c == null ? "–" : fmtN(c)}`) : ""}${nw}><span class="hn">${fmtN(v)}</span></td>`; }
       if (v == null) return `<td class="na">–</td>`;
       const t = Math.min(1, Math.abs(v) / 2.5), base = v >= 0 ? "var(--q-up)" : "var(--q-down)";
       const ar = !lvl || c == null ? "" : `<span class="ar">${c >= 0 ? "▲" : "▼"}</span>`;
@@ -3253,12 +3225,11 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     const kesk = k => { if (comp().level[k] != null) return null; const n = kS.filter(x => x.level[k] != null).length; if (!n) return null; ks = `${n}/${kS.length}`;
       return `<td class="na hmk" data-tip="Julkaistu ${n}/${kS.length} sarjaa" data-sub="Kokonaisindikaattori lasketaan, kun vähintään ${kN} sarjaa on julkaistu.">${n}/${kS.length}</td>`; };
     let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${start + k === idx ? ' class="cur"' : ""} title="${fmtP(p)}">${innerWidth <= 1240 ? fmtP(p).replace(/\/20(\d\d)$/, "/$1") : fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
-    if (TI) h = `<colgroup><col class="c1">${cols.map(() => "<col>").join("")}<col class="c2"><col class="c3"></colgroup><thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => { const m = +p.slice(5, 7), v = m === 1 || (!k && m < 11); return `<th class="${start + k === idx ? "cur" : ""}${m === 1 ? " vv" : ""}" title="${fmtP(p)}">${v ? `<small>${p.slice(0, 4)}</small>` : ""}${KA && start + k !== idx && (m % 3 !== 1 || Math.abs(start + k - idx) < 2) ? `<span class="vh">${m}</span>` : m}</th>`; }).join("")}<th class="vkv" colspan="2">Viimeisin</th></tr></thead><tbody>`;
     const nm = s => s.comp ? s.label : (s.list || s.label);
     const row = s => { const fk = nwK(s); if (fk >= start && fk < start + cols.length) anyNw = true;
       return raw
       ? `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}${s.unit ? ` <span class="hu">${s.unit}</span>` : ""}</th>${cols.map((_, k) => rawCell(s.raw, start + k, nwA(start + k === fk, s), s)).join("")}<td class="unit">${s.unit || ""}</td></tr>`
-      : `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => (s.comp && kesk(start + k)) || (s.comp ? enn : x => x)(cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k), start + k)).join("")}${TI ? uusin(s) : ""}</tr>`; };
+      : `<tr><th class="rl${s.comp ? "" : " sub"}" title="${s.label}">${nm(s)}</th>${cols.map((_, k) => (s.comp && kesk(start + k)) || (s.comp ? enn : x => x)(cell(s.level[start + k], s.change[start + k], nwA(start + k === fk, s), s, start + k), start + k)).join("")}</tr>`; };
     const cr = raw ? `<tr><th class="rl">${comp().label}</th>${cols.map((_, k) => kesk(start + k) || enn(merkki(comp(), start + k), start + k)).join("")}<td class="unit"></td></tr>` : row(comp());
     const on = id => (sel || "comp") === id ? " on" : "";   // luonnos (etusivu): valittu rivi
     h += cr.replace("<tr>", `<tr class="tot${on("comp")}" tabindex="0">`);
@@ -3268,8 +3239,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       if (HMLU && !renderHM.auki && innerWidth > 560) hmAuki.add(g);   // luonnos: ensimmäisellä piirrolla kaikki ryhmät auki
       { const o = grp(g), auki = hmAuki.has(g), ga = ` data-g="${esc(g)}"`;   // luonnos (etusivu): ryhmän oma arvo, jäsenet taittuvina
         h += `<tr class="hgv${auki ? " auki" : ""}${on("g:" + g)}" tabindex="0"${ga} aria-expanded="${auki}"><th class="rl">${HMLU ? g : ""}<span class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M4 2.5 7.5 6 4 9.5"/></svg></span>${HMLU ? "" : g}</th>${raw ? cols.map((_, k0) => merkki(o, start + k0, !auki && m.some(x => nwK(x) === start + k0) ? ' data-nw="1"' : "")).join("") + `<td class="unit"></td>` : cols.map((_, k0) => { const k = start + k0, nw = !(HMLU && auki) && m.some(x => nwK(x) === k) ? ' data-nw="1"' : "";
-          if (TI && o.level[k] == null) return `<td class="na"${nw}></td>`; if (HMLU && o.level[k] == null) return `<td class="na hmk"${nw}>–</td>`; if (o.level[k] == null && comp().level[k] == null) { const n = m.filter(x => x.level[k] != null).length; return `<td class="na hmk"${nw} data-tip="${esc(g)}" data-sub="Julkaistu ${n}/${m.length} sarjaa">${n}/${m.length}</td>`; }
-          return cell(o.level[k], o.change[k], nw, o, k); }).join("") + (TI ? uusin({ ...o, g: 1 }) : "")}</tr>`;
+          if (HMLU && o.level[k] == null) return `<td class="na hmk"${nw}>–</td>`; if (o.level[k] == null && comp().level[k] == null) { const n = m.filter(x => x.level[k] != null).length; return `<td class="na hmk"${nw} data-tip="${esc(g)}" data-sub="Julkaistu ${n}/${m.length} sarjaa">${n}/${m.length}</td>`; }
+          return cell(o.level[k], o.change[k], nw, o, k); }).join("")}</tr>`;
         m.forEach(s => { h += row(s).replace("<tr>", `<tr class="hgm${on(s.id)}" tabindex="0"${ga} data-id="${esc(s.id)}"${auki ? "" : " hidden"}>`); }); return; }
       h += `<tr class="hg"><th class="rl">${g}</th><td colspan="${cols.length + (raw ? 1 : 0)}"></td></tr>`; m.forEach(s => { h += row(s); }); });
     h += "</tbody>"; renderHM.auki = true;
