@@ -949,9 +949,9 @@
                   "x_nl_s2"
                 ],
                 "colors": {
-                  "x_nl_s11": "var(--accent)",
+                  "x_nl_s11": "var(--g2)",
                   "x_nl_s13": "var(--g6)",
-                  "x_nl_s14": "var(--g3)",
+                  "x_nl_s14": "var(--accent)",
                   "x_nl_s2": "var(--fg)"
                 },
                 "unit": "%",
@@ -1341,10 +1341,11 @@
                 ],
                 "colors": {
                   "x_khi_m": "var(--fg)",
-                  "x_ykhi_m": "var(--g2)",
+                  "x_ykhi_m": "var(--fg)",
                   "x_core_m": "var(--accent)"
                 },
                 "dash": [
+                  "x_ykhi_m",
                   "x_core_m"
                 ],
                 "unit": "%",
@@ -1409,9 +1410,9 @@
                 },
                 "colors": {
                   "x_ie_kul": "var(--accent)",
-                  "x_ie_nyt": "var(--g2)",
+                  "x_ie_nyt": "var(--g3)",
                   "ki_khi": "var(--fg)",
-                  "x_ie_spf": "var(--g3)"
+                  "x_ie_spf": "var(--g2)"
                 },
                 "dash": [
                   "x_ie_spf"
@@ -3459,8 +3460,8 @@
           "dec": 1,
           "from": 2010,
           "colors": {
-            "ea_lyr": "var(--accent)",
-            "ea_lkt": "var(--g3)"
+            "ea_lyr": "var(--g2)",
+            "ea_lkt": "var(--accent)"
           },
           "note": "Kausitasoitettu. Lähde: EKP."
         },
@@ -3515,10 +3516,10 @@
             "bls_h_d"
           ],
           "colors": {
-            "bls_e_st": "var(--accent)",
-            "bls_h_st": "var(--g6)",
-            "bls_e_d": "var(--accent)",
-            "bls_h_d": "var(--g6)"
+            "bls_e_st": "var(--g2)",
+            "bls_h_st": "var(--accent)",
+            "bls_e_d": "var(--g2)",
+            "bls_h_d": "var(--accent)"
           },
           "note": "Nettoprosentti, neljän neljänneksen liukuva keskiarvo. Lähde: EKP.",
           "more": true
@@ -3560,10 +3561,10 @@
             "gpr_fin": "Geopoliittinen riski, Suomi"
           },
           "colors": {
-            "epu": "var(--fg)",
+            "epu": "var(--g5)",
             "tpu": "var(--accent)",
             "gpr": "var(--g6)",
-            "gpr_fin": "var(--g5)"
+            "gpr_fin": "var(--fg)"
           },
           "dash": [
             "gpr_fin"
@@ -3618,6 +3619,13 @@
         "euribor3m": "var(--fg)",
         "dfr": "var(--g3)",
         "us10y": "var(--g6)",
+        "fi10y": "var(--fg)",
+        "de10y": "var(--g3)",
+        "clifs": "var(--fg)",
+        "ciss_m": "var(--g2)",
+        "vstoxx": "var(--g2)",
+        "vix": "var(--g6)",
+        "reaali_10": "var(--fg)",
         "fwd1y": "var(--accent)",
         "fwd2y": "var(--g2)",
         "fed": "var(--g6)",
@@ -5197,7 +5205,7 @@
           "colors": {
             "jt_vs_val": "var(--g1)",
             "jt_vs_paik": "var(--g2)",
-            "jt_ssr_velka": "var(--g3)"
+            "jt_ssr_velka": "var(--g6)"
           }
         },
         {

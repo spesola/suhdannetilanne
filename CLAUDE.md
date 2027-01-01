@@ -33,6 +33,7 @@ Yksityinen, ei-kaupallinen sivu Suomen talouden suhdannetilanteesta avoimista ti
 - Korteton ulkoasu: osiot erotetaan viivoilla, ei laatikoilla. Pastelliväripaletti `:root`-muuttujissa (`--q-up/turn/down/rec`, `--g1..--g8`).
 - Y-akseli nollasta, kun vaihtelu on vähintään 60 % tasosta (`zeroAx`), ja palkit aina nollasta, muuten katkaistu akseli merkitään vinoviivoilla. Kuvion `zero: true/false` ohittaa säännön.
 - Sama erä samalla värillä kaikissa kuvioissa (`stackColors`). Huom: kuvion `colors` on sivulla yhteinen sarjatunnukselle; jos sama sarja tarvitsee eri värin eri kuviossa, tee sarjasta kopio omalla tunnuksella.
+- Kiinteät värit vertailukuvioissa: Suomi `--fg`, euroalue `--g2`, Saksa `--g3`, Yhdysvallat `--g6`, Ruotsi `--accent`; kotitaloudet `--accent`, yritykset `--g2`; valtionhallinto `--g1`, kunnat `--g2`, hyvinvointialueet `--g3`, sosiaaliturvarahastot `--g6`. YKHI on KHI:n rinnalla musta katkoviiva.
 - Kuvioasetuksia: `size: "half"` (puolikas), `wide: true` (täysleveä), `tt` (leveä + erittelypalsta), oletus kolmannes. `from`: vuosi tai `"YYYY-MM"`. `hideLines`: viiva vain erittelyssä.
 - Pariton määrä puolikkaita kortteja: viimeinen täysleveäksi.
 - Julkisen talouden alasektorien sivuilla sama järjestys: rahoitusasema ja velka vierekkäin, vuosimuutokset, rakenteet, sitten sektorin omat kuviot. Kuntien ja hyvinvointialueiden velka tulee rahoitustilinpidosta (`rtp/11n9`), koska EDP-velkaa ei julkaista niistä erikseen.
