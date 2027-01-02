@@ -3151,10 +3151,12 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
       return `<td class="hc${t < 0.35 ? " lo" : ""}" style="--hc:${base};--hp:${Math.round(8 + 45 * t)}%;--hv:${Math.round(22 + 48 * t)}%" ${s ? tipA(s, k, `taso ${l == null ? "–" : fmtN(l)}, muutos ${c == null ? "–" : fmtN(c)}`) : ""}${nw}>${fmtN(v)}${ar}</td>`;
     };
     const kS = set.indicators.filter(x => x.in_composite !== false), kN = compMin(kS.length);   // kokonaisindikaattorin sarjat; ennakkoluvun raja putkesta (composite.min)
-    let ks = null;   // kesken oleva kuukausi: kokonaisindikaattorin rivillä julkaistujen sarjojen määrä arvon paikalla
-    const enn = (td, k) => preN(k) ? td.replace("</td>", `<small class="enn">${preN(k)}</small></td>`).replace(/data-sub="([^"]*)"/, (_, a) => `data-sub="${a}\n${esc(preInfo(k))}"`) : td;   // ennakkoluku: julkaistujen sarjojen määrä luvun alla
-    const kesk = k => { if (comp().level[k] != null) return null; const n = kS.filter(x => x.level[k] != null).length; if (!n) return null; ks = `${n}/${kS.length}`;
-      return `<td class="na hmk" data-tip="Julkaistu ${n}/${kS.length} sarjaa" data-sub="Kokonaisindikaattori lasketaan, kun vähintään ${kN} sarjaa on julkaistu.">${n}/${kS.length}</td>`; };
+    let ks = null;   // kesken oleva kuukausi: kokonaisindikaattorilla ei vielä arvoa
+    const julkN = k => kS.filter(x => x.level[k] != null).length, maara = k => `<small class="enn">${preN(k) || `${julkN(k)}/${kS.length}`}</small>`;   // kokonaisindikaattorin rivillä julkaistujen sarjojen määrä joka solussa (2.1.2027)
+    const enn = (td, k) => { if (comp().level[k] == null) return td; const a = td.replace("</td>", maara(k) + "</td>");
+      return preN(k) ? a.replace(/data-sub="([^"]*)"/, (_, s) => `data-sub="${s}\n${esc(preInfo(k))}"`) : a; };
+    const kesk = k => { if (comp().level[k] != null) return null; const n = julkN(k); if (!n) return null; ks = `${n}/${kS.length}`;
+      return `<td class="na hmk" data-tip="Julkaistu ${n}/${kS.length} sarjaa" data-sub="Kokonaisindikaattori lasketaan, kun vähintään ${kN} sarjaa on julkaistu.">–${maara(k)}</td>`; };
     let h = `<thead><tr><th><span class="vh">Sarja</span></th>${cols.map((p, k) => `<th${start + k === idx ? ' class="cur"' : ""} title="${fmtP(p)}">${innerWidth <= 1240 ? fmtP(p).replace(/\/20(\d\d)$/, "/$1") : fmtP(p)}</th>`).join("")}</tr></thead><tbody>`;
     const nm = s => s.comp ? s.label : (s.list || s.label);
     const row = s => { const fk = nwK(s); if (fk >= start && fk < start + cols.length) anyNw = true;
@@ -3179,7 +3181,8 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     $("hm").innerHTML = h;
     if (fk) { const r = [...$("hm").querySelectorAll("tr[tabindex]")].find(r => (r.dataset.id || r.dataset.g || "tot") === fk); if (r) r.focus({ preventScroll: true }); }
     { const wr = $("hm").parentElement; wr.scrollLeft = wr.scrollWidth; }   // luonnos: kapealla uusimmat kuukaudet näkyviin kuten Reaalitaloudessa
-    if (ks) $("hmNote").textContent += ` Kokonaisindikaattori lasketaan, kun vähintään ${kN} sen ${kS.length} sarjasta on julkaistu. Sitä ennen rivillä on julkaistujen sarjojen määrä (${ks}).`;
+    $("hmNote").textContent += ` Kokonaisindikaattorin rivillä pieni luku on julkaistujen sarjojen määrä.`;
+    if (ks) $("hmNote").textContent += ` Kokonaisindikaattori lasketaan, kun vähintään ${kN} sen ${kS.length} sarjasta on julkaistu.`;
     { const e = cols.map((_, k) => start + k).filter(preN).pop(); if (e != null) $("hmNote").textContent += ` ${fmtP(set.periods[e])} kokonaisindikaattori on ennakko, jossa on mukana ${preN(e)} sarjaa. ${PRE_T()}`; }
     if (anyNw) $("hmNote").textContent += " Sininen piste: julkaistu viimeisen viikon aikana tai edellisen käyntisi jälkeen.";
   }
