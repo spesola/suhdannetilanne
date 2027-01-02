@@ -76,6 +76,12 @@ let file;
     await p.evaluate(() => document.querySelector("#hm tr[data-id=rak_luv] th").click()); await otsNakyy().catch(() => fails.push(`${w}px: valitun indikaattorin kuvio ei tule näkyviin`));
     await p.goto("about:blank"); await p.goto(file + "#suhdanne/rak_luv"); await otsNakyy().catch(() => fails.push(`${w}px: suora linkki indikaattoriin ei vie kuvioon`));
     await p.keyboard.press("Escape"); await p.waitForFunction(() => !document.querySelector("#rivi").open, null, { timeout: 4000 }).catch(() => fails.push(`${w}px: kuvioikkuna ei sulkeudu`));
+    // EU: jokainen mittari piirtää kartan, kuvion ja maalistan; BKT:n erät näkyvät vain BKT:n kohdalla
+    await p.goto("about:blank"); await p.goto(file + "#eurooppa/fr"); await p.waitForSelector("#euSec .eumet button", { timeout: 8000 });
+    const mit = await p.$$eval("#euSec .eumet button", e => e.map(x => x.dataset.m)); if (mit.length < 8) fails.push(`${w}px EU: vain ${mit.length} mittaria`);
+    for (const m of mit) { await p.evaluate(m => document.querySelector(`#euSec .eumet [data-m="${m}"]`).click(), m); await p.waitForTimeout(150);
+      const x = await p.evaluate(() => ({ kuvio: !!document.querySelector("#euBody svg.euch"), maat: document.querySelectorAll("#euBody .eujr li").length, erat: document.querySelectorAll("#euSec .euera:not([hidden]) .brk .bl").length, sw: document.documentElement.scrollWidth }));
+      if (!x.kuvio || (m !== "suhdanne" && x.maat < 20) || x.erat !== (m === "bkt" ? 6 : 0) || x.sw > w + 1) fails.push(`${w}px EU ${m}: ${JSON.stringify(x)}`); }
     // haku ei näytä sarjojen sisäisiä tunnuksia
     await p.keyboard.press("Control+k"); await p.waitForSelector(".kpq", { timeout: 4000 });
     for (const q of ["bkt", "kulutus", "vienti", "tuonti", "investoinnit"]) { await p.fill(".kpq", q);
