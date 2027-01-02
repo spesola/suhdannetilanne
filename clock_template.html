@@ -5010,10 +5010,6 @@ html.alku .topbar, html.alku .topbar *, html.alku .topbar *::before, html.alku .
     const fo = euGeo; s += pts.filter(o => o.g !== fo).map(o => o.g === "EU27_2020" ? `<circle cx="${X(o.c).toFixed(1)}" cy="${Y(o.l).toFixed(1)}" r="5" class="eueu" data-g="EU27_2020"/><text x="${(X(o.c) + 8).toFixed(1)}" y="${(Y(o.l) + 3.5).toFixed(1)}" class="eulb" data-f="EU27_2020">EU</text>`
       : `<circle cx="${X(o.c).toFixed(1)}" cy="${Y(o.l).toFixed(1)}" r="4.5" class="eupt" data-g="${o.g}" style="fill:${qcol(o.q)}" data-tip="${EUNIMI[o.g]}: ${Q[o.q].name}"/>`).join("");
     const me = pts.find(o => o.g === fo); if (me) s += `<circle cx="${X(me.c).toFixed(1)}" cy="${Y(me.l).toFixed(1)}" r="6.5" class="eupt eume" data-g="${me.g}" style="fill:${qcol(me.q)}"/><text x="${(X(me.c) + 10).toFixed(1)}" y="${(Y(me.l) + 4).toFixed(1)}" class="eulb eulbm" data-f="${me.g}">${EUNIMI[me.g]}</text>`;
-    { const box = pts.filter(o => o.g === fo || o.g === "EU27_2020").map(o => [X(o.c), Y(o.l), X(o.c) + 60, 12]);   // isoimmille maille nimi, jos se mahtuu
-      ["FI", "DE", "FR", "IT", "ES", "PL", "SE", "NL"].forEach(g => { const o = pts.find(z => z.g === g); if (!o || g === fo) return; const x = X(o.c) + 8, y = Y(o.l), w = 6 * EUNIMI[g].length;
-        if (x + w > W - 4 || (y < 30) || y > H - 26 || box.some(b => x < b[2] && x + w > b[0] - 6 && Math.abs(y - b[1]) < 12) || pts.some(z => z !== o && X(z.c) > x - 4 && X(z.c) < x + w + 4 && Math.abs(Y(z.l) - y) < 9)) return;
-        box.push([x, y, x + w]); s += `<text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" class="eulb" data-f="${g}">${EUNIMI[g]}</text>`; }); }
     return `<svg class="euclk" viewBox="0 0 ${W} ${H}" role="img" aria-label="Suhdannekello ${fmtP(d.t[i])}">${s}</svg>`;
   }
   function euSel(d, i) {                                              // luonnos: tunnusluvun jatkuva asteikko, keskellä EU
